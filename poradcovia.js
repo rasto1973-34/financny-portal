@@ -2,11 +2,15 @@
   ÚDAJE FIRMY A PORADCOV
 
   Firemná verzia webu:      https://.../                       (prvý záznam, 'vsg')
-  Verzia poradcu:           https://.../?p=SKRATKA             (napr. ?p=andrea-lackovicova)
-  Konkrétne poistenie:      https://.../poistenie.html?p=SKRATKA#pzp
+  Verzia poradcu:           https://.../?p=KOD                 (napr. ?p=V0009)
+  Konkrétne poistenie:      https://.../poistenie.html?p=V0009#pzp
                             (#pzp, #kasko, #cp, #dbd, #pzz)
 
-  Nový poradca: skopírujte celý blok { ... }, zmeňte skratku, meno, kontakty a kódy.
+  Poradca môže aj dole na stránke kliknúť „Som poradca“ a zadať svoj kód.
+  Potom vidí pri kalkulačkách tlačidlo na skopírovanie odkazu pre klienta.
+
+  Nový poradca: skopírujte celý blok { ... }, zmeňte kód, iniciály a kódy kalkulačiek.
+  Meno poradcu sa na stránke nezobrazuje, len iniciály a kód.
   Kódy kalkulačiek (dlhé id) a promo kód sú v brokerportáli pri každej kalkulačke.
   Prázdny kód ('') = kalkulačka sa nezobrazí.
 */
@@ -39,14 +43,10 @@ window.PORADCOVIA = {
     }
   },
 
-  // UKÁŽKOVÁ PORADKYŇA – zatiaľ s firemnými kódmi
-  'andrea-lackovicova': {
-    meno:    'Andrea Lackovičová',
-    rola:    'Finančná agentka',
-    telefon: '+421 915 337 323',
-    email:   'andrea.lackovicova@universal.sk',
-    nbs:     '',
-    promo:   '3407-P3659',
+  // TESTOVACÍ PORADCA – zatiaľ s firemnými kódmi kalkulačiek
+  'V0009': {
+    inicialy:'RH',
+    promo:   '3710-P3659',                           // TEST – overiť správny promo kód
     kody: {
       pzp:   '853ce8103a733efab4c864717ba76ab20012031d',
       kasko: '555ca537833bc4767dcb5e66c525e7920751a35b',

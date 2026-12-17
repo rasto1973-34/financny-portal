@@ -24,6 +24,12 @@
   <section id="slotwrap">
     <h2 id="sT"></h2>
     <p class="note" id="sD" style="margin:0"></p>
+    <div class="share" id="share" hidden>
+      <b>Odkaz pre klienta</b>
+      <input id="shU" readonly aria-label="Odkaz na kalkulačku">
+      <button class="btn t" type="button" id="shC">Kopírovať odkaz</button>
+      <span class="ok" id="shM" role="status"></span>
+    </div>
     <div class="slot" id="slot"></div>
   </section>
 </div>
@@ -73,6 +79,10 @@ function tab(k){
   $('tiles').innerHTML = TABS.map(([id,l,d,c,tc,ic,im]) => `<button class="tile" type="button" id="t-${id}" data-k="${id}" aria-pressed="${id===k}" style="--c:${c};--img:url(img/${im}.jpg);color:${tc}"><svg viewBox="0 0 66 40" aria-hidden="true" style="stroke:${tc}">${I[ic]}</svg><span>${l}<small>${d}</small></span></button>`).join('');
   $('sT').textContent = t[1];
   $('sD').textContent = t[2] + '.';
+  if (VSG.isMe) {
+    const u = new URL(location.href); u.search = '?p=' + encodeURIComponent(VSG.slug); u.hash = k;
+    $('shU').value = u.href; $('shM').textContent = ''; $('share').hidden = false;
+  }
   build();
   const slot = $('slot'), id = CODES[k];
   slot.querySelectorAll('.__bpo').forEach(d => d.hidden = d._k !== k);
@@ -97,6 +107,11 @@ $('tiles').addEventListener('click', e => {
   $('slotwrap').scrollIntoView({block:'start'});
 });
 VSG.onConsent(() => tab(cur));
+$('shC').addEventListener('click', async () => {
+  const v = $('shU').value;
+  try { await navigator.clipboard.writeText(v); } catch(_) { $('shU').select(); document.execCommand('copy'); }
+  $('shM').textContent = 'Skopírované – pošlite ho klientovi.';
+});
 const fromHash = () => { const h = location.hash.slice(1); if (keys.includes(h)) { tab(h); $('slotwrap').scrollIntoView({block:'start'}); return true; } };
 addEventListener('hashchange', fromHash);
 if (!fromHash() && cur) tab(cur);

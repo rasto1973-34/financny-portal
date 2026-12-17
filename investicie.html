@@ -27,7 +27,9 @@
     <label id="lS">Jednorazový vklad<div class="inp"><input id="iS" type="number" inputmode="decimal" min="0" step="100" value="5000"><span>€</span></div></label>
     <label id="lM">Mesačný vklad<div class="inp"><input id="iM" type="number" inputmode="decimal" min="0" step="10" value="100"><span>€</span></div></label>
     <label>Doba investovania: <b id="iYo"></b><input id="iY" type="range" min="1" max="40" step="1" value="20"></label>
-    <label>Očakávaný ročný výnos<small>Výnos nie je zaručený, hodnota investície môže aj klesnúť.</small><div class="inp"><input id="iR" type="number" inputmode="decimal" min="-10" max="20" step="0.1" value="6"><span>% ročne</span></div></label>
+    <div class="rq"><label for="iR">Očakávaný ročný výnos<small>Výnos nie je zaručený, hodnota investície môže aj klesnúť.</small></label>
+      <div class="seg" id="rQ" role="group" aria-label="Rýchla voľba výnosu"><button type="button" data-r="3">3 %</button><button type="button" data-r="5">5 %</button><button type="button" data-r="7">7 %</button><button type="button" data-r="9">9 %</button><button type="button" data-r="11">11 %</button></div>
+      <div class="inp"><input id="iR" type="number" inputmode="decimal" min="-10" max="20" step="0.1" value="7"><span>% ročne</span></div></div>
     <label>Ročné poplatky<div class="inp"><input id="iF" type="number" inputmode="decimal" min="0" max="5" step="0.05" value="1"><span>% ročne</span></div></label>
     <label>Inflácia<div class="inp"><input id="iN" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="3"><span>% ročne</span></div></label>
   </div>
@@ -88,6 +90,9 @@ function draw(){
 }
 $('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); });
 ['iS','iM','iY','iR','iF','iN'].forEach(id => $(id).addEventListener('input', calc));
+const rqMark = () => $('rQ').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.r === num('iR')));
+$('rQ').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('iR').value = b.dataset.r; calc(); rqMark(); });
+$('iR').addEventListener('input', rqMark); rqMark();
 const ro = new ResizeObserver(draw); ro.observe($('ch'));
 setMode('both');
 }
