@@ -314,29 +314,18 @@ footer a{color:#8fd3d7}
   <div><b>Upozornenie</b><br>Výpočty na tejto stránke sú orientačné a nie sú ponukou ani odporúčaním.</div>
 </div></footer>
 
+<script src="poradcovia.js"></script>
 <script>
 {
 /* Kalkulačky partnera (Universal maklérsky dom). Kódy z partnerského portálu. */
-/* ÚDAJE PORADCU – tu ich zmeňte pre každého PFA */
-const PFA = {
-  meno:    'Ján Vzorový',
-  rola:    'Finančný agent pre poistenie',
-  telefon: '+421 900 555 555',
-  email:   'jan.vzorovy@example.sk',
-  nbs:     '000000',
-  sfa:     'Universal maklérsky dom a.s.',
-  test:    true          // false = skryje žltý pruh „Testovacia verzia“
-};
-const PROMO  = '3407-P3659';   // promo kód poradcu v kalkulačkách
+/* Údaje poradcov sú v súbore poradcovia.js */
+const ALL = window.PORADCOVIA || {};
+const slug = new URLSearchParams(location.search).get('p');
+const AG = ALL[slug] || Object.values(ALL)[0] || {kody:{}};
+const PFA = Object.assign({}, window.SPOLOCNE, AG);
+const PROMO = AG.promo || '';
 const LOADER = 'https://api.brokerportal.sk/online/app.js';
-const WIDGETS = {
-  pzp:   '853ce8103a733efab4c864717ba76ab20012031d',
-  kasko: '555ca537833bc4767dcb5e66c525e7920751a35b',
-  dbd:   '683435e95ed2eb1a14a47fc5a53a80d44dc91b8d',
-  cp:    'a334e117a0c7948cad619957d25f57ace65758a9',
-  pzz:   'eb250bf756a5dd5d1306343fc90d13804d605d62',
-  vse:   'd37e3e8e5900efd05481eef3a5aa4512772910ed'
-};
+const WIDGETS = AG.kody || {};
 const TABS = [
   ['pzp','PZP','Povinné zmluvné poistenie vozidla'],
   ['kasko','Kasko','Havarijné poistenie vozidla'],
