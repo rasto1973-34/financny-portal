@@ -218,7 +218,7 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05}
 .rq .seg button{padding:9px 14px;min-width:58px}
 
 .adv.svg{display:block;padding-left:16px;margin-left:-6px}
-.adv.svg svg{height:46px;width:auto;display:block}
+.adv.svg svg{height:46px;width:auto;display:block;overflow:visible}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* kontakt na mobile: kompaktnejší */
