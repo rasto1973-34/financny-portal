@@ -133,12 +133,26 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 @media(prefers-reduced-motion:reduce){.tile{transition:none}}
 #slotwrap{margin-top:22px}
 #slotwrap h3{color:var(--ink)}
-footer{background:#3d3d3d;color:#e4e4e4;text-align:center;font-size:17px;line-height:1.6}
-footer .w{display:grid;gap:18px;justify-items:center}
-footer b{color:#fff;font-size:20px}
-footer a{color:#fff}
-footer p{margin:0 auto}
-.pz{display:inline-flex;align-items:center;gap:12px;border:2px solid #fff;border-radius:8px;padding:10px 26px;color:#fff;text-decoration:none;font-weight:700;font-size:20px}
+footer{background:#3d3d3d;color:#dcdcdc;font-size:15px;line-height:1.6;border-top:6px solid var(--tl2);margin-top:clamp(24px,4vw,48px)}
+.fm{max-width:1240px;margin:0 auto;padding:clamp(32px,5vw,56px) max(5vw,16px);display:grid;gap:32px 40px;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr))}
+footer h4{margin:0 0 12px;color:#fff;font-size:15px;font-weight:700}
+footer p{margin:0 0 10px}
+footer b{color:#fff;font-size:17px}
+footer a{color:#fff;text-decoration:none}
+footer a:hover{text-decoration:underline}
+.flogo{display:inline-block;background:#fff;border-radius:8px;padding:8px 12px;margin-bottom:14px}
+.flogo img{height:56px;width:auto;display:block}
+#flinks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#flinks a{display:inline-flex;align-items:center;gap:10px;min-height:30px}
+#flinks i{width:10px;height:10px;border-radius:2px;flex:none}
+.fl{background:#2e2e2e;color:#b5b5b5;font-size:13px;padding:18px max(5vw,16px)}
+.fl p{max-width:1240px;margin:0 auto 6px}
+.fx{display:flex;flex-wrap:wrap;gap:6px 20px}
+.fx span{margin-left:auto}
+.fl a{color:#e4e4e4}
+@media(max-width:900px){.fm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fb{grid-column:1/-1}}
+@media(max-width:560px){.fm{grid-template-columns:minmax(0,1fr);text-align:center}.fm .pz{margin:0 auto}#flinks{justify-items:center}.fl{text-align:center}.fx{justify-content:center}.fx span{margin-left:0;width:100%}}
+.pz{display:inline-flex;align-items:center;gap:12px;border:2px solid #fff;border-radius:8px;padding:10px 22px;min-height:48px;color:#fff;text-decoration:none!important;font-weight:700;font-size:18px;white-space:nowrap}
 .pz svg{width:28px;height:28px;fill:#fff}
 .pz:hover{background:#ffffff1a}
 </style>
@@ -308,14 +322,31 @@ footer p{margin:0 auto}
   </div>
 </div>
 
-<footer class="band"><div class="w">
-  <p><b data-f="meno"></b><br><span data-f="rola"></span></p>
-  <p>telefón: <a data-f="telefon" data-href="tel"></a><br>e-mail: <a data-f="email" data-href="mailto"></a></p>
-  <p style="font-size:15px;max-width:60ch">Podriadený finančný agent, registrácia NBS č. <span data-f="nbs"></span>. Finančné sprostredkovanie vykonáva v mene samostatného finančného agenta <span data-f="sfa"></span></p>
-  <p><a href="#ochrana-udajov">Ochrana osobných údajov</a> · <a href="#cookies">Cookies</a></p>
-  <a class="pz" href="https://umd.universal.sk/user/login?destination=oauth2/authorize" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a>
-  <p style="font-size:13px;color:#bdbdbd">Výpočty na tejto stránke sú orientačné a nie sú ponukou ani odporúčaním.</p>
-</div></footer>
+<footer>
+  <div class="fm">
+    <div class="fc fb">
+      <span class="flogo"><img src="vsg-logo.png" alt="VSG online.sk" width="250" height="150"></span>
+      <p>Online rýchle poistenie. Porovnajte ponuky poisťovní a uzatvorte zmluvu z pohodlia domova.</p>
+    </div>
+    <div class="fc">
+      <h4>Poistenie</h4>
+      <ul id="flinks"></ul>
+    </div>
+    <div class="fc">
+      <h4>Váš poradca</h4>
+      <p><b data-f="meno"></b><br><span data-f="rola"></span></p>
+      <p>Tel.: <a data-f="telefon" data-href="tel"></a><br>E-mail: <a data-f="email" data-href="mailto"></a></p>
+    </div>
+    <div class="fc">
+      <h4>Pre poradcov</h4>
+      <a class="pz" href="https://umd.universal.sk/user/login?destination=oauth2/authorize" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a>
+    </div>
+  </div>
+  <div class="fl">
+    <p>Podriadený finančný agent, registrácia NBS č. <span data-f="nbs"></span>. Finančné sprostredkovanie vykonáva v mene samostatného finančného agenta <span data-f="sfa"></span><br>Výpočty sú orientačné a nie sú ponukou ani odporúčaním.</p>
+    <p class="fx"><a href="#ochrana-udajov">Ochrana osobných údajov</a><a href="#cookies">Cookies</a><span>© <span id="yr"></span> VSG online.sk</span></p>
+  </div>
+</footer>
 
 <script src="poradcovia.js"></script>
 <script>
@@ -407,12 +438,17 @@ function tab(k){
     ph.innerHTML = `<b>Kalkulačka ${t[1]}</b><p>${t[2]}. Tu sa zobrazí kalkulačka s porovnaním ponúk a online uzatvorením zmluvy.</p><p class="note">${id ? 'Kalkulačka sa zobrazí na zverejnenom webe, v náhľade v Claude ju nevidno.' : 'Chýba kód kalkulačky.'}</p>`;
   }
 }
-$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tab(b.dataset.k); $('t-'+b.dataset.k).focus({preventScroll:true}); $('slotwrap').scrollIntoView({block:'start'}); } });
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tab(b.dataset.k); try { history.replaceState(null, '', location.pathname + location.search + '#' + b.dataset.k); } catch(_) {} $('t-'+b.dataset.k).focus({preventScroll:true}); $('slotwrap').scrollIntoView({block:'start'}); } });
 /* menu */
 $('burger').addEventListener('click', () => { const on = $('menu').classList.toggle('on'); $('burger').setAttribute('aria-expanded', on); });
 $('menu').addEventListener('click', e => { if (e.target.closest('a')) { $('menu').classList.remove('on'); $('burger').setAttribute('aria-expanded', false); } });
 document.querySelectorAll('[data-tel]').forEach(a => { if (PFA.telefon) a.href = 'tel:' + PFA.telefon.replace(/\s/g,''); });
-tab('pzp');
+const keys = TABS.map(t => t[0]);
+$('flinks').innerHTML = TABS.map(([id,l,,c]) => `<li><a href="#${id}"><i style="background:${c}"></i>${l}</a></li>`).join('');
+const fromHash = () => { const h = location.hash.slice(1); if (keys.includes(h)) { tab(h); $('slotwrap').scrollIntoView({block:'start'}); return true; } };
+addEventListener('hashchange', fromHash);
+if (!fromHash()) tab('pzp');
+$('yr').textContent = new Date().getFullYear();
 if (!consent) $('cb').classList.add('on');
 
 /* mortgage */
