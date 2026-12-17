@@ -110,8 +110,9 @@ footer a{color:#8fd3d7}
 </style>
 </head>
 <body>
+<div id="test" style="background:#ffd84a;color:#14161a;text-align:center;font-size:14px;padding:6px 16px">Testovacia verzia webu s ukážkovými údajmi.</div>
 <header><div class="w">
-  <a class="logo" href="#top"><i></i>Finančný portál</a>
+  <a class="logo" href="#top"><i></i><span data-f="meno">Finančný portál</span></a>
   <nav>
     <a href="#poistenie">Poistenie</a>
     <a href="#hypoteka" data-off>Hypotéka</a>
@@ -243,8 +244,8 @@ footer a{color:#8fd3d7}
   <div>
     <h2>Ozvite sa nám</h2>
     <p class="lead">Nechajte nám kontakt a poradca sa vám ozve, zvyčajne do jedného pracovného dňa.</p>
-    <p><b>Telefón:</b> +421 900 555 555<br><b>E-mail:</b> info@financny-portal.sk</p>
-    <p class="note">Kontaktné údaje sú ukážkové.</p>
+    <p><b data-f="meno"></b><br><span data-f="rola"></span><br><b>Telefón:</b> <a data-f="telefon" data-href="tel"></a><br><b>E-mail:</b> <a data-f="email" data-href="mailto"></a></p>
+    <p class="note">Testovacie údaje.</p>
   </div>
   <form id="f">
     <div class="fields">
@@ -263,7 +264,7 @@ footer a{color:#8fd3d7}
 
 <section class="band doc" id="ochrana-udajov"><div class="w">
   <h2>Ochrana osobných údajov</h2>
-  <p class="note">Návrh textu. Žlté miesta doplňte a celý text dajte skontrolovať právnikovi alebo zodpovednej osobe.</p>
+  <p class="note">Návrh textu. Podriadený finančný agent sprostredkúva v mene samostatného finančného agenta, preto je prevádzkovateľom osobných údajov klientov spravidla on. Text nahraďte znením, ktoré poskytne SFA, alebo ho dajte skontrolovať právnikovi.</p>
   <h3>Kto spracúva vaše údaje</h3>
   <p>Prevádzkovateľ: <span class="blank">obchodné meno</span>, sídlo <span class="blank">adresa</span>, IČO <span class="blank">číslo</span>, zapísaný v registri NBS ako <span class="blank">samostatný finančný agent / podriadený finančný agent</span> pod číslom <span class="blank">číslo</span>. Kontakt: <span class="blank">e-mail</span>. Zodpovedná osoba: <span class="blank">meno a kontakt, ak je určená</span>.</p>
   <h3>Prečo a na akom základe</h3>
@@ -307,15 +308,25 @@ footer a{color:#8fd3d7}
 </div>
 
 <footer class="band"><div class="w">
-  <div><b>Finančný portál</b><br>Poistenie online.</div>
-  <div><b>Informácie</b><br>Údaje o sprostredkovateľovi a registrácii v NBS doplníme.<br><a href="#ochrana-udajov">Ochrana osobných údajov</a> · <a href="#cookies">Cookies</a> · Reklamácie</div>
+  <div><b data-f="meno"></b><br><span data-f="rola"></span><br>Tel.: <span data-f="telefon"></span><br>E-mail: <span data-f="email"></span></div>
+  <div><b>Informácie</b><br>Podriadený finančný agent, registrácia NBS č. <span data-f="nbs"></span>. Finančné sprostredkovanie vykonáva v mene samostatného finančného agenta <span data-f="sfa"></span>.<br><a href="#ochrana-udajov">Ochrana osobných údajov</a> · <a href="#cookies">Cookies</a> · Reklamácie</div>
   <div><b>Upozornenie</b><br>Výpočty na tejto stránke sú orientačné a nie sú ponukou ani odporúčaním.</div>
 </div></footer>
 
 <script>
 {
 /* Kalkulačky partnera (Universal maklérsky dom). Kódy z partnerského portálu. */
-const PROMO  = '3407-P3659';
+/* ÚDAJE PORADCU – tu ich zmeňte pre každého PFA */
+const PFA = {
+  meno:    'Ján Vzorový',
+  rola:    'Finančný agent pre poistenie',
+  telefon: '+421 900 555 555',
+  email:   'jan.vzorovy@example.sk',
+  nbs:     '000000',
+  sfa:     'Universal maklérsky dom a.s.',
+  test:    true          // false = skryje žltý pruh „Testovacia verzia“
+};
+const PROMO  = '3407-P3659';   // promo kód poradcu v kalkulačkách
 const LOADER = 'https://api.brokerportal.sk/online/app.js';
 const WIDGETS = {
   pzp:   '853ce8103a733efab4c864717ba76ab20012031d',
@@ -338,6 +349,15 @@ const eur = (n, d=0) => new Intl.NumberFormat('sk-SK',{style:'currency',currency
 const pct = n => new Intl.NumberFormat('sk-SK',{maximumFractionDigits:1}).format(n)+' %';
 const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
 const yrs = n => n + (n===1?' rok':n<5?' roky':' rokov');
+
+/* fill agent data */
+document.querySelectorAll('[data-f]').forEach(e => {
+  const v = PFA[e.dataset.f] || '';
+  e.textContent = v;
+  if (e.dataset.href) e.href = e.dataset.href + ':' + v.replace(/\s/g, '');
+});
+$('test').hidden = !PFA.test;
+document.title = PFA.meno + ' – poistenie online';
 
 /* consent */
 let consent = null;
