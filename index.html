@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Finančný portál</title>
-<meta name="claude:search" content="Web finančného poradcu pre klientov aj poradcov. Obsahuje sekciu poistenia s miestom pre kalkulačky PZP, kasko, DBD, CP a PZZ, hypotekárnu kalkulačku so splátkou, LTV a DSTI a investičnú kalkulačku s grafom rastu. Biely čistý vzhľad s tmavotyrkysovým akcentom, kontaktný formulár, lišta súhlasu s cookies, stránka ochrany osobných údajov (GDPR) a päta.">
+<meta name="claude:search" content="Web finančného poradcu zameraný na poistenie online. Obsahuje kalkulačky partnera na PZP, kasko, poistenie domu, bytu a domácnosti, cestovné poistenie, zodpovednosť a ďalšie poistenia s online uzatvorením. Biely čistý vzhľad s tmavotyrkysovým akcentom, kontaktný formulár, lišta súhlasu s cookies a stránka ochrany osobných údajov (GDPR).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -91,6 +91,7 @@ input[type=range]{width:100%;accent-color:var(--tl);height:28px}
 textarea,select{width:100%;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);font:16px Inter,sans-serif;padding:11px 12px}
 textarea:focus,select:focus,.btn:focus-visible,nav a:focus-visible,.tabs button:focus-visible{outline:3px solid var(--tl);outline-offset:2px}
 #msg{margin-top:12px}
+[data-off]{display:none!important}
 .doc{display:none}.doc:target{display:block}
 .doc h3{margin-top:1.4em}.doc ul{max-width:66ch;padding-left:1.2em}.doc li{margin-bottom:.4em}
 .blank{background:#ffd84a33;border-bottom:1px dashed var(--acc);padding:0 4px}
@@ -113,20 +114,20 @@ footer a{color:#8fd3d7}
   <a class="logo" href="#top"><i></i>Finančný portál</a>
   <nav>
     <a href="#poistenie">Poistenie</a>
-    <a href="#hypoteka">Hypotéka</a>
-    <a href="#investovanie">Investovanie</a>
-    <a href="#poradcovia">Pre poradcov</a>
+    <a href="#hypoteka" data-off>Hypotéka</a>
+    <a href="#investovanie" data-off>Investovanie</a>
+    <a href="#poradcovia" data-off>Pre poradcov</a>
     <a class="cta" href="#kontakt">Kontakt</a>
   </nav>
 </div></header>
 
 <section class="hero band" id="top"><div class="w">
   <div>
-    <h1>Poistenie, hypotéka a investície na jednom mieste</h1>
-    <p class="lead">Vypočítajte si poistenie a uzatvorte ho online. Zistite, akú splátku hypotéky zvládnete a koľko môžu narásť vaše úspory. Poradca vám pomôže s rozhodnutím.</p>
+    <h1>Porovnajte poistenie a uzatvorte ho online</h1>
+    <p class="lead">PZP, kasko, poistenie domu, bytu a domácnosti, cestovné poistenie aj zodpovednosť. Ponuky poisťovní na jednom mieste a poradca, ktorý vám pomôže s výberom.</p>
     <div class="btns">
       <a class="btn w1" href="#poistenie">Vypočítať poistenie</a>
-      <a class="btn o" href="#hypoteka">Hypotekárna kalkulačka</a>
+      <a class="btn o" href="#kontakt">Poradiť sa s poradcom</a>
     </div>
   </div>
   <svg viewBox="0 0 480 360" role="img" aria-label="Ilustrácia: dom, auto a dáždnik ako symbol ochrany">
@@ -169,7 +170,7 @@ footer a{color:#8fd3d7}
   <div class="slot" id="slot" role="tabpanel"></div>
 </div></section>
 
-<section class="band alt" id="hypoteka"><div class="w">
+<section class="band alt" id="hypoteka" data-off><div class="w">
   <h2>Hypotekárna kalkulačka</h2>
   <p class="lead">Mesačná splátka, celkové náklady a orientačná kontrola limitov NBS (LTV, DSTI).</p>
   <div class="calc">
@@ -202,7 +203,7 @@ footer a{color:#8fd3d7}
   </div>
 </div></section>
 
-<section class="band" id="investovanie"><div class="w">
+<section class="band" id="investovanie" data-off><div class="w">
   <h2>Investičná kalkulačka</h2>
   <p class="lead">Koľko môžu narásť vaše peniaze pri jednorazovom vklade a pravidelnom investovaní.</p>
   <div class="calc">
@@ -228,7 +229,7 @@ footer a{color:#8fd3d7}
   </div>
 </div></section>
 
-<section class="band alt" id="poradcovia"><div class="w">
+<section class="band alt" id="poradcovia" data-off><div class="w">
   <h2>Pre poradcov</h2>
   <p class="lead">Nástroje, ktoré použijete priamo na stretnutí s klientom.</p>
   <div class="adv">
@@ -250,7 +251,7 @@ footer a{color:#8fd3d7}
       <label>Meno a priezvisko<div class="inp"><input id="fN" required autocomplete="name"></div></label>
       <label>Telefón alebo e-mail<div class="inp"><input id="fC" required></div></label>
       <label>Mám záujem o
-        <select id="fT"><option>Poistenie</option><option>Hypotéku</option><option>Investovanie</option><option>Spoluprácu ako poradca</option></select></label>
+        <select id="fT"><option>Poistenie</option><option data-off>Hypotéku</option><option data-off>Investovanie</option><option>Spoluprácu ako poradca</option></select></label>
       <label>Správa<textarea id="fM" rows="4"></textarea></label>
       <label class="chkl"><input type="checkbox" id="fMk"> Súhlasím so zasielaním noviniek a ponúk. Súhlas môžem kedykoľvek odvolať.</label>
       <p class="note" style="margin:0">Odoslaním formulára spracúvame vaše údaje na vybavenie dopytu. Viac v časti <a href="#ochrana-udajov">Ochrana osobných údajov</a>.</p>
