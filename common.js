@@ -21,7 +21,7 @@ const hdr = $('hdr');
 if (hdr) hdr.outerHTML = `
 <div id="test"${S.test ? '' : ' hidden'}>Testovacia verzia webu.</div>
 <header class="top"><div class="w hd">
-  <a class="lg" href="index.html"><img src="vsg-logo.png" alt="VSG online.sk" width="250" height="150"></a>
+  <a class="lg" href="index.html"><img src="vsg-logo-biele.svg" alt="VSG online.sk" width="212" height="108"></a>
   <nav aria-label="Hlavné menu">${navHtml}</nav>
   <a class="tel" href="${telHref(tel)}">${esc(tel)}</a>
   <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>

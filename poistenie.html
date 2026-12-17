@@ -13,7 +13,7 @@
 <body data-page="poistenie">
 <div id="hdr"></div>
 
-<section class="ph" style="background:var(--teal);padding-bottom:84px"><div class="w">
+<section class="ph f-poist" style="--img:url(img/auto-jazda.jpg);padding-bottom:84px"><div class="w">
   <small>Uzatvorenie online</small>
   <h1>Poistenie</h1>
   <p>Vyberte druh poistenia, porovnajte ponuky poisťovní a zmluvu uzatvorte priamo tu.</p>
@@ -46,11 +46,11 @@ const I = {
   burst: '<path d="M32 20l12-12-6 14 18-2-16 6 12 10-16-6 2 12-6-10-8 10 2-12-14 4 12-8-14-6 16 0-6-14z"/>'
 };
 const TABS = [
-  ['pzp',  'Povinné zmluvné poistenie', 'PZP pre auto, motorku aj prívesný vozík',  'var(--navy)', '#fff', 'car'],
-  ['kasko','Havarijné poistenie',       'Ochrana vášho auta pri nehode a krádeži',   '#17707a',     '#fff', 'crash'],
-  ['cp',   'Cestovné poistenie',        'Liečebné náklady a asistencia v zahraničí', 'var(--gold)', 'var(--ink)', 'plane'],
-  ['dbd',  'Dom, byt, domácnosť',       'Poistenie nehnuteľnosti a vecí v nej',      'var(--green)','#fff', 'house'],
-  ['pzz',  'Zodpovednosť za škodu',     'Keď spôsobíte škodu niekomu inému',         'var(--red)',  '#fff', 'burst']
+  ['pzp',  'Povinné zmluvné poistenie', 'PZP pre auto, motorku aj prívesný vozík',  '#1a2757', '#fff', 'car',   'pzp'],
+  ['kasko','Havarijné poistenie',       'Ochrana vášho auta pri nehode a krádeži',   '#0e6f66', '#fff', 'crash', 'havarijne'],
+  ['cp',   'Cestovné poistenie',        'Liečebné náklady a asistencia v zahraničí', '#9a7136', '#fff', 'plane', 'cestovne'],
+  ['dbd',  'Dom, byt, domácnosť',       'Poistenie nehnuteľnosti a vecí v nej',      '#3d7a4f', '#fff', 'house', 'dom'],
+  ['pzz',  'Zodpovednosť za škodu',     'Keď spôsobíte škodu niekomu inému',         '#a8453b', '#fff', 'burst', 'zodpovednost']
 ].filter(t => t[0] in CODES);
 
 let cur = TABS[0]?.[0], built = false;
@@ -70,7 +70,7 @@ function build(){
 function tab(k){
   cur = k;
   const t = TABS.find(x => x[0] === k);
-  $('tiles').innerHTML = TABS.map(([id,l,d,c,tc,ic]) => `<button class="tile" type="button" id="t-${id}" data-k="${id}" aria-pressed="${id===k}" style="--c:${c};color:${tc}"><svg viewBox="0 0 66 40" aria-hidden="true" style="stroke:${tc}">${I[ic]}</svg><span>${l}<small>${d}</small></span></button>`).join('');
+  $('tiles').innerHTML = TABS.map(([id,l,d,c,tc,ic,im]) => `<button class="tile" type="button" id="t-${id}" data-k="${id}" aria-pressed="${id===k}" style="--c:${c};--img:url(img/${im}.jpg);color:${tc}"><svg viewBox="0 0 66 40" aria-hidden="true" style="stroke:${tc}">${I[ic]}</svg><span>${l}<small>${d}</small></span></button>`).join('');
   $('sT').textContent = t[1];
   $('sD').textContent = t[2] + '.';
   build();
