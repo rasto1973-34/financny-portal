@@ -1,7 +1,7 @@
 /*
   ZOZNAM PORADCOV (PFA)
   Každý poradca má vlastný záznam. Web daného poradcu sa otvorí na adrese:
-    https://rasto1973-34.github.io/financny-portal/?p=SKRATKA   (napr. ?p=andrea-lackovicova)
+    https://rasto1973-34.github.io/financny-portal/?p=SKRATKA   (napr. ?p=vzor)
   Bez ?p=... sa zobrazí prvý poradca v zozname.
 
   Nový poradca: skopírujte celý blok { ... } a zmeňte skratku, meno a kódy.
@@ -10,12 +10,12 @@
 */
 window.PORADCOVIA = {
 
-  'andrea-lackovicova': {
-    meno:    'Andrea Lackovičová',
+  'vzor': {
+    meno:    'Ján Vzorový',
     rola:    'Finančný agent pre poistenie',
-    telefon: '+421 915 337 323',
-    email:   '',
-    nbs:     '',
+    telefon: '+421 900 555 555',
+    email:   'jan.vzorovy@example.sk',
+    nbs:     '000000',
     promo:   '3407-P3659',
     kody: {
       pzp:   '853ce8103a733efab4c864717ba76ab20012031d',
