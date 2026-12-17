@@ -14,7 +14,7 @@ window.PORADCOVIA = {
     meno:    'Andrea Lackovičová',
     rola:    'Finančný agent pre poistenie',
     telefon: '+421 915 337 323',
-    email:   '',
+    email:   'andrea.lackovicova@universal.sk',
     nbs:     '',
     promo:   '3407-P3659',
     kody: {
