@@ -246,3 +246,5 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05}
   .fbt .pz{flex:1 1 0;justify-content:center;padding:9px 10px;font-size:14px;gap:7px;border-width:1.5px;white-space:nowrap}
   .fbt .pz svg{width:17px;height:17px}
 }
+
+.share{border:0;background:none;padding:0;margin:14px 0 0}

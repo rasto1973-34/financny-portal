@@ -25,9 +25,8 @@
     <h2 id="sT"></h2>
     <p class="note" id="sD" style="margin:0"></p>
     <div class="share" id="share" hidden>
-      <b>Odkaz pre klienta</b>
-      <input id="shU" readonly aria-label="Odkaz na kalkulačku">
-      <button class="btn t" type="button" id="shC">Kopírovať odkaz</button>
+      <input id="shU" type="hidden">
+      <button class="btn t" type="button" id="shC">Kopírovať odkaz pre klienta</button>
       <span class="ok" id="shM" role="status"></span>
     </div>
     <div class="slot" id="slot"></div>
@@ -109,7 +108,8 @@ $('tiles').addEventListener('click', e => {
 VSG.onConsent(() => tab(cur));
 $('shC').addEventListener('click', async () => {
   const v = $('shU').value;
-  try { await navigator.clipboard.writeText(v); } catch(_) { $('shU').select(); document.execCommand('copy'); }
+  try { await navigator.clipboard.writeText(v); }
+  catch(_) { const t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
   $('shM').textContent = 'Skopírované – pošlite ho klientovi.';
 });
 const fromHash = () => { const h = location.hash.slice(1); if (keys.includes(h)) { tab(h); $('slotwrap').scrollIntoView({block:'start'}); return true; } };
