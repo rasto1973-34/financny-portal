@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finančný portál</title>
+<meta name="claude:search" content="Web finančného poradcu pre klientov aj poradcov. Obsahuje sekciu poistenia s miestom pre kalkulačky PZP, kasko, DBD, CP a PZZ, hypotekárnu kalkulačku so splátkou, LTV a DSTI a investičnú kalkulačku s grafom rastu. Biely čistý vzhľad s tmavotyrkysovým akcentom, kontaktný formulár, lišta súhlasu s cookies, stránka ochrany osobných údajov (GDPR) a päta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eeee);--mut:light-dark(#545b63,#9aa8aa);--tl:light-dark(#0b5d63,#4fb3b9);--tlbg:light-dark(#e7f1f1,#12272a);--rule:light-dark(#dde2e5,#24393c);--card:light-dark(#f6f8f8,#132024);--acc:light-dark(#c8553d,#ff8a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px}
+p{margin:0 0 1em;max-width:66ch}a{color:var(--tl)}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.w{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}
+/* nav */
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+header .w{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.logo{font:700 20px "Libre Caslon Text",Georgia,serif;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:50%;background:var(--tl);display:inline-block}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;font-weight:500;font-size:15px}
+nav a:hover{background:var(--tlbg)}
+nav a.cta{background:var(--tl);color:#fff}
+@media(max-width:760px){nav a:not(.cta){display:none}}
+/* hero */
+.hero{background:var(--tl);color:#fff}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero .lead{color:#d6ecec}
+.hero h1{color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.w1{background:#fff;color:#0b5d63}.btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff99}
+.btn.p{background:var(--tl);color:#fff}
+.hero svg{width:100%;height:auto;max-height:420px}
+@media(max-width:820px){.hero .w{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:260px}}
+/* product strip */
+.prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:28px}
+.prods a{background:var(--bg);padding:18px;text-decoration:none;color:var(--ink)}
+.prods a b{display:block;font:700 22px "Libre Caslon Text",serif;color:var(--tl)}
+.prods a span{font-size:14px;color:var(--mut)}
+.prods a:hover{background:var(--tlbg)}
+/* tabs + iframe slot */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 0}
+.tabs button{min-height:44px;padding:0 18px;border-radius:10px 10px 0 0;border:1px solid var(--rule);border-bottom:0;background:var(--card);color:var(--ink);font:600 16px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--tl);color:#fff;border-color:var(--tl)}
+.slot{border:2px solid var(--tl);border-radius:0 12px 12px 12px;min-height:420px;display:grid;place-items:center;padding:24px;background:var(--card)}
+.slot.live{display:block;padding:12px;background:var(--bg)}.slot .__bpo{width:100%;min-height:600px}.__bpo iframe{width:100%;border:none}
+.ph{text-align:center;max-width:460px}
+.ph b{display:block;font:400 26px "Libre Caslon Text",serif;margin-bottom:6px}
+/* calculators */
+.alt{background:var(--card)}
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;margin-top:24px}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}}
+.fields{display:grid;gap:14px;align-content:start}
+label{display:grid;gap:4px;font-weight:500;font-size:15px}
+label small{font-weight:400;color:var(--mut);font-size:13px}
+.inp{display:flex;align-items:center;border:1px solid var(--rule);border-radius:10px;background:var(--bg);overflow:hidden}
+.inp:focus-within{outline:3px solid var(--tl);outline-offset:1px}
+.inp input{flex:1;border:0;background:transparent;color:var(--ink);font:16px Inter,sans-serif;padding:11px 12px;outline:none;width:100%}
+.inp span{padding:0 12px;color:var(--mut);font-size:15px}
+input[type=range]{width:100%;accent-color:var(--tl);height:28px}
+.res{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:24px}
+.big{font:400 clamp(40px,6vw,60px)/1 "Libre Caslon Text",serif;color:var(--tl);margin:4px 0 16px}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.rows div{background:var(--bg);padding:12px 0}
+.rows div span{display:block;font-size:13px;color:var(--mut)}
+.rows div b{font-size:20px;font-weight:600}
+.bar{height:14px;border-radius:7px;background:var(--rule);overflow:hidden;display:flex;margin:6px 0 4px}
+.bar i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mut)}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.ok{color:var(--tl);font-weight:600}.bad{color:var(--acc);font-weight:600}
+.chk{margin-top:18px;display:grid;gap:10px}
+.chk div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:8px}
+#ch{width:100%;height:260px;display:block;margin-top:10px}
+/* advisors */
+.adv{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px;margin-top:24px}
+.adv div{border-top:3px solid var(--tl);padding-top:14px}
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+@media(max-width:820px){.ct{grid-template-columns:minmax(0,1fr)}}
+textarea,select{width:100%;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);font:16px Inter,sans-serif;padding:11px 12px}
+textarea:focus,select:focus,.btn:focus-visible,nav a:focus-visible,.tabs button:focus-visible{outline:3px solid var(--tl);outline-offset:2px}
+#msg{margin-top:12px}
+.doc{display:none}.doc:target{display:block}
+.doc h3{margin-top:1.4em}.doc ul{max-width:66ch;padding-left:1.2em}.doc li{margin-bottom:.4em}
+.blank{background:#ffd84a33;border-bottom:1px dashed var(--acc);padding:0 4px}
+.chkl{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+.chkl input{width:20px;height:20px;margin-top:2px;accent-color:var(--tl);flex:none}
+#cb{position:fixed;left:16px;right:16px;bottom:16px;z-index:9;max-width:760px;margin:0 auto;background:var(--bg);border:1px solid var(--rule);border-radius:14px;box-shadow:0 10px 40px #0003;padding:18px 20px;display:none}
+#cb.on{display:block}
+#cb p{font-size:15px;margin:0 0 12px}
+#cb .opts{display:grid;gap:8px;margin:0 0 12px}
+#cb .btns{margin:0}
+.btn.s{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}
+footer{background:#14161a;color:#c9d1d3;font-size:14px}
+footer .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+footer b{color:#fff}
+footer a{color:#8fd3d7}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a class="logo" href="#top"><i></i>Finančný portál</a>
+  <nav>
+    <a href="#poistenie">Poistenie</a>
+    <a href="#hypoteka">Hypotéka</a>
+    <a href="#investovanie">Investovanie</a>
+    <a href="#poradcovia">Pre poradcov</a>
+    <a class="cta" href="#kontakt">Kontakt</a>
+  </nav>
+</div></header>
+
+<section class="hero band" id="top"><div class="w">
+  <div>
+    <h1>Poistenie, hypotéka a investície na jednom mieste</h1>
+    <p class="lead">Vypočítajte si poistenie a uzatvorte ho online. Zistite, akú splátku hypotéky zvládnete a koľko môžu narásť vaše úspory. Poradca vám pomôže s rozhodnutím.</p>
+    <div class="btns">
+      <a class="btn w1" href="#poistenie">Vypočítať poistenie</a>
+      <a class="btn o" href="#hypoteka">Hypotekárna kalkulačka</a>
+    </div>
+  </div>
+  <svg viewBox="0 0 480 360" role="img" aria-label="Ilustrácia: dom, auto a dáždnik ako symbol ochrany">
+    <defs>
+      <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d7a80"/><stop offset="1" stop-color="#0b5d63"/></linearGradient>
+      <linearGradient id="um" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6ecec"/></linearGradient>
+    </defs>
+    <circle cx="380" cy="70" r="40" fill="#e6f5c8" opacity=".35"/>
+    <ellipse cx="240" cy="330" rx="230" ry="22" fill="#063e42" opacity=".55"/>
+    <!-- umbrella -->
+    <path d="M70 150 Q240 0 410 150 Q382 132 353 150 Q325 132 297 150 Q268 132 240 150 Q212 132 183 150 Q155 132 127 150 Q98 132 70 150Z" fill="url(#um)"/>
+    <path d="M240 54 Q200 90 183 150 M240 54 Q280 90 297 150" stroke="#9fcfd1" stroke-width="2" fill="none"/>
+    <line x1="240" y1="40" x2="240" y2="54" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <line x1="240" y1="150" x2="240" y2="175" stroke="#fff" stroke-width="4"/>
+    <!-- house -->
+    <rect x="150" y="215" width="130" height="105" fill="#f4f7f7"/>
+    <rect x="230" y="215" width="50" height="105" fill="#d3e2e3"/>
+    <path d="M135 222 L215 165 L295 222Z" fill="#c8553d"/>
+    <path d="M215 165 L295 222 L265 222Z" fill="#a8432e"/>
+    <rect x="166" y="240" width="30" height="28" rx="2" fill="#0b5d63"/>
+    <rect x="203" y="262" width="26" height="58" rx="2" fill="#0b5d63"/>
+    <rect x="243" y="240" width="26" height="28" rx="2" fill="#0b5d63" opacity=".8"/>
+    <!-- car -->
+    <path d="M292 300 Q296 270 322 266 L344 248 Q352 242 364 242 L404 242 Q416 242 424 252 L438 268 Q456 272 458 290 L458 304 Q458 310 452 310 L298 310 Q292 310 292 304Z" fill="#e6f5c8"/>
+    <path d="M350 252 Q354 248 362 248 L384 248 L384 268 L334 268Z" fill="#0b5d63" opacity=".85"/>
+    <path d="M390 248 L404 248 Q412 248 418 255 L428 268 L390 268Z" fill="#0b5d63" opacity=".85"/>
+    <rect x="292" y="292" width="166" height="6" fill="#c4dba0"/>
+    <circle cx="330" cy="312" r="16" fill="#14161a"/><circle cx="330" cy="312" r="6" fill="#9aa8aa"/>
+    <circle cx="422" cy="312" r="16" fill="#14161a"/><circle cx="422" cy="312" r="6" fill="#9aa8aa"/>
+    <!-- coins -->
+    <ellipse cx="96" cy="316" rx="30" ry="9" fill="#d8b44a"/><rect x="66" y="290" width="60" height="26" fill="#e9c75a"/><ellipse cx="96" cy="290" rx="30" ry="9" fill="#f5dc84"/>
+    <ellipse cx="96" cy="272" rx="30" ry="9" fill="#e9c75a"/><rect x="66" y="262" width="60" height="10" fill="#e9c75a"/><ellipse cx="96" cy="262" rx="30" ry="9" fill="#f5dc84"/>
+  </svg>
+</div></section>
+
+<section class="band" id="poistenie"><div class="w">
+  <h2>Poistenie online</h2>
+  <p class="lead">Vyberte druh poistenia, porovnajte ponuky poisťovní a zmluvu uzatvorte priamo tu.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="slot" id="slot" role="tabpanel"></div>
+</div></section>
+
+<section class="band alt" id="hypoteka"><div class="w">
+  <h2>Hypotekárna kalkulačka</h2>
+  <p class="lead">Mesačná splátka, celkové náklady a orientačná kontrola limitov NBS (LTV, DSTI).</p>
+  <div class="calc">
+    <div class="fields">
+      <label>Výška úveru<div class="inp"><input id="hA" type="number" inputmode="decimal" min="1000" step="1000" value="150000"><span>€</span></div></label>
+      <label>Hodnota nehnuteľnosti<div class="inp"><input id="hV" type="number" inputmode="decimal" min="1000" step="1000" value="200000"><span>€</span></div></label>
+      <label>Úroková sadzba<div class="inp"><input id="hR" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="3.9"><span>% p. a.</span></div></label>
+      <label>Doba splácania: <b id="hYo">30 rokov</b><input id="hY" type="range" min="5" max="40" step="1" value="30"></label>
+      <label>Čistý mesačný príjem domácnosti<div class="inp"><input id="hI" type="number" inputmode="decimal" min="0" step="50" value="2600"><span>€</span></div></label>
+      <label>Iné mesačné splátky úverov<div class="inp"><input id="hO" type="number" inputmode="decimal" min="0" step="10" value="0"><span>€</span></div></label>
+      <label>Životné minimum domácnosti<small>Súčet za všetkých členov domácnosti. Doplňte aktuálnu hodnotu.</small><div class="inp"><input id="hM" type="number" inputmode="decimal" min="0" step="10" value="560"><span>€</span></div></label>
+    </div>
+    <div class="res">
+      <span class="note">Mesačná splátka</span>
+      <div class="big" id="hPay">–</div>
+      <div class="rows">
+        <div><span>Spolu zaplatíte</span><b id="hTot">–</b></div>
+        <div><span>Z toho úroky</span><b id="hInt">–</b></div>
+        <div><span>Splátka pri sadzbe +2 p. b.</span><b id="hStr">–</b></div>
+      </div>
+      <div class="bar" id="hBar"></div>
+      <div class="leg"><span><i style="background:var(--tl)"></i>Istina</span><span><i style="background:var(--acc)"></i>Úroky</span></div>
+      <div class="chk">
+        <div><span>LTV (úver / hodnota nehnuteľnosti)</span><span id="hLtv">–</span></div>
+        <div><span>DSTI so stresovou sadzbou</span><span id="hDsti">–</span></div>
+        <div><span>Najvyššia splátka v rámci DSTI 60 %</span><span id="hMax">–</span></div>
+      </div>
+      <p class="note" style="margin-top:14px">Výpočet je orientačný. Limity: LTV do 80 % (do 90 % len pri časti úverov), DSTI do 60 % disponibilného príjmu so sadzbou zvýšenou o 2 p. b. (najviac na 6 %). Konečné posúdenie robí banka.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="investovanie"><div class="w">
+  <h2>Investičná kalkulačka</h2>
+  <p class="lead">Koľko môžu narásť vaše peniaze pri jednorazovom vklade a pravidelnom investovaní.</p>
+  <div class="calc">
+    <div class="fields">
+      <label>Jednorazový vklad<div class="inp"><input id="iS" type="number" inputmode="decimal" min="0" step="100" value="5000"><span>€</span></div></label>
+      <label>Mesačný vklad<div class="inp"><input id="iM" type="number" inputmode="decimal" min="0" step="10" value="150"><span>€</span></div></label>
+      <label>Doba investovania: <b id="iYo">20 rokov</b><input id="iY" type="range" min="1" max="40" step="1" value="20"></label>
+      <label>Očakávaný ročný výnos<small>Výnos nie je zaručený. Hodnota investície môže aj klesnúť.</small><div class="inp"><input id="iR" type="number" inputmode="decimal" min="-10" max="20" step="0.1" value="6"><span>% p. a.</span></div></label>
+      <label>Ročné poplatky<div class="inp"><input id="iF" type="number" inputmode="decimal" min="0" max="5" step="0.05" value="1"><span>% p. a.</span></div></label>
+      <label>Inflácia<div class="inp"><input id="iN" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="2.5"><span>% p. a.</span></div></label>
+    </div>
+    <div class="res">
+      <span class="note">Odhadovaná hodnota na konci</span>
+      <div class="big" id="iEnd">–</div>
+      <div class="rows">
+        <div><span>Vložíte spolu</span><b id="iDep">–</b></div>
+        <div><span>Zisk</span><b id="iGain">–</b></div>
+        <div><span>V dnešných cenách</span><b id="iReal">–</b></div>
+      </div>
+      <svg id="ch" role="img" aria-label="Graf rastu investície po rokoch"></svg>
+      <div class="leg"><span><i style="background:var(--rule)"></i>Vložené peniaze</span><span><i style="background:var(--tl)"></i>Hodnota investície</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="poradcovia"><div class="w">
+  <h2>Pre poradcov</h2>
+  <p class="lead">Nástroje, ktoré použijete priamo na stretnutí s klientom.</p>
+  <div class="adv">
+    <div><h3>Kalkulačky na stretnutí</h3><p>Hypotekárnu a investičnú kalkulačku prejdete s klientom na tablete alebo notebooku a hneď vidí, čo si môže dovoliť.</p></div>
+    <div><h3>Poistenie online</h3><p>Klient si poistenie porovná a uzatvorí sám, alebo ho prevediete procesom vy.</p></div>
+    <div><h3>Vstup pre poradcov</h3><p>Prihlásenie, prehľad klientov a podklady pripravujeme.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="kontakt"><div class="w ct">
+  <div>
+    <h2>Ozvite sa nám</h2>
+    <p class="lead">Nechajte nám kontakt a poradca sa vám ozve, zvyčajne do jedného pracovného dňa.</p>
+    <p><b>Telefón:</b> +421 900 555 555<br><b>E-mail:</b> info@financny-portal.sk</p>
+    <p class="note">Kontaktné údaje sú ukážkové.</p>
+  </div>
+  <form id="f">
+    <div class="fields">
+      <label>Meno a priezvisko<div class="inp"><input id="fN" required autocomplete="name"></div></label>
+      <label>Telefón alebo e-mail<div class="inp"><input id="fC" required></div></label>
+      <label>Mám záujem o
+        <select id="fT"><option>Poistenie</option><option>Hypotéku</option><option>Investovanie</option><option>Spoluprácu ako poradca</option></select></label>
+      <label>Správa<textarea id="fM" rows="4"></textarea></label>
+      <label class="chkl"><input type="checkbox" id="fMk"> Súhlasím so zasielaním noviniek a ponúk. Súhlas môžem kedykoľvek odvolať.</label>
+      <p class="note" style="margin:0">Odoslaním formulára spracúvame vaše údaje na vybavenie dopytu. Viac v časti <a href="#ochrana-udajov">Ochrana osobných údajov</a>.</p>
+      <div><button class="btn p" type="submit">Odoslať</button></div>
+      <p id="msg" class="note" role="status"></p>
+    </div>
+  </form>
+</div></section>
+
+<section class="band doc" id="ochrana-udajov"><div class="w">
+  <h2>Ochrana osobných údajov</h2>
+  <p class="note">Návrh textu. Žlté miesta doplňte a celý text dajte skontrolovať právnikovi alebo zodpovednej osobe.</p>
+  <h3>Kto spracúva vaše údaje</h3>
+  <p>Prevádzkovateľ: <span class="blank">obchodné meno</span>, sídlo <span class="blank">adresa</span>, IČO <span class="blank">číslo</span>, zapísaný v registri NBS ako <span class="blank">samostatný finančný agent / podriadený finančný agent</span> pod číslom <span class="blank">číslo</span>. Kontakt: <span class="blank">e-mail</span>. Zodpovedná osoba: <span class="blank">meno a kontakt, ak je určená</span>.</p>
+  <h3>Prečo a na akom základe</h3>
+  <ul>
+    <li><b>Vybavenie dopytu z kontaktného formulára:</b> opatrenia pred uzavretím zmluvy na vašu žiadosť (čl. 6 ods. 1 písm. b) GDPR).</li>
+    <li><b>Finančné sprostredkovanie</b> poistenia, úverov a investícií: plnenie zákonných povinností, najmä podľa zákona č. 186/2009 Z. z. o finančnom sprostredkovaní a zákona č. 297/2008 Z. z. o ochrane pred legalizáciou príjmov z trestnej činnosti (čl. 6 ods. 1 písm. c) GDPR).</li>
+    <li><b>Zasielanie noviniek a ponúk:</b> len s vaším súhlasom (čl. 6 ods. 1 písm. a) GDPR), ktorý môžete kedykoľvek odvolať.</li>
+  </ul>
+  <h3>Aké údaje</h3>
+  <p>Meno, kontaktné údaje a obsah správy. Pri sprostredkovaní aj údaje potrebné na uzavretie zmluvy, ktoré od vás vyžiada poisťovňa, banka alebo iná finančná inštitúcia.</p>
+  <h3>Komu ich odovzdávame</h3>
+  <p>Finančným inštitúciám, ktorých produkt si vyberiete, partnerom, ktorí prevádzkujú kalkulačky poistenia na tomto webe (<span class="blank">názov partnera</span>), poskytovateľovi hostingu (<span class="blank">názov</span>) a orgánom verejnej moci, ak to vyžaduje zákon.</p>
+  <h3>Ako dlho</h3>
+  <p>Dopyt bez uzavretia zmluvy <span class="blank">napr. 1 rok</span>. Záznamy z finančného sprostredkovania počas lehoty, ktorú určuje zákon. Údaje na marketing do odvolania súhlasu.</p>
+  <h3>Vaše práva</h3>
+  <p>Máte právo na prístup k údajom, opravu, vymazanie, obmedzenie spracúvania, prenosnosť a právo namietať. Súhlas môžete kedykoľvek odvolať. Sťažnosť môžete podať na Úrad na ochranu osobných údajov Slovenskej republiky (dataprotection.gov.sk).</p>
+  <p><a class="btn p" href="#top">Späť na web</a></p>
+</div></section>
+
+<section class="band doc" id="cookies"><div class="w">
+  <h2>Cookies</h2>
+  <ul>
+    <li><b>Nevyhnutné:</b> zapamätajú si vašu voľbu cookies. Sú vždy zapnuté.</li>
+    <li><b>Kalkulačky partnerov:</b> kalkulačky poistenia prevádzkujú partneri a môžu ukladať vlastné cookies. Načítajú sa len s vaším súhlasom.</li>
+    <li><b>Analytické:</b> web zatiaľ žiadne nepoužíva. Ak pribudnú, napríklad Google Analytics, doplníme ich sem.</li>
+  </ul>
+  <div class="btns"><button class="btn p" type="button" id="cOpen">Zmeniť nastavenia cookies</button><a class="btn s" href="#top">Späť na web</a></div>
+</div></section>
+
+<div id="cb" role="dialog" aria-label="Nastavenia cookies">
+  <p>Tento web používa nevyhnutné cookies. Kalkulačky poistenia od partnerov môžu ukladať vlastné cookies, preto ich načítame len s vaším súhlasom. <a href="#cookies">Viac o cookies</a></p>
+  <div class="opts">
+    <label class="chkl"><input type="checkbox" checked disabled> Nevyhnutné</label>
+    <label class="chkl"><input type="checkbox" id="cF"> Kalkulačky partnerov</label>
+  </div>
+  <div class="btns">
+    <button class="btn p" type="button" id="cAll">Prijať všetko</button>
+    <button class="btn s" type="button" id="cSave">Uložiť výber</button>
+    <button class="btn s" type="button" id="cNec">Len nevyhnutné</button>
+  </div>
+</div>
+
+<footer class="band"><div class="w">
+  <div><b>Finančný portál</b><br>Poistenie, úvery a investície.</div>
+  <div><b>Informácie</b><br>Údaje o sprostredkovateľovi a registrácii v NBS doplníme.<br><a href="#ochrana-udajov">Ochrana osobných údajov</a> · <a href="#cookies">Cookies</a> · Reklamácie</div>
+  <div><b>Upozornenie</b><br>Výpočty na tejto stránke sú orientačné a nie sú ponukou ani odporúčaním.</div>
+</div></footer>
+
+<script>
+{
+/* Kalkulačky partnera (Universal maklérsky dom). Kódy z partnerského portálu. */
+const PROMO  = '3407-P3659';
+const LOADER = 'https://api.brokerportal.sk/online/app.js';
+const WIDGETS = {
+  pzp:   '',   // kód PZP doplniť (na snímke bol odrezaný)
+  kasko: '555ca537833bc4767dcb5e66c525e7920751a35b',
+  dbd:   '683435e95ed2eb1a14a47fc5a53a80d44dc91b8d',
+  cp:    'a334e117a0c7948cad619957d25f57ace65758a9',
+  pzz:   'eb250bf756a5dd5d1306343fc90d13804d605d62'
+};
+const TABS = [
+  ['pzp','PZP','Povinné zmluvné poistenie vozidla'],
+  ['kasko','Kasko','Havarijné poistenie vozidla'],
+  ['dbd','DBD','Poistenie domu, bytu a domácnosti'],
+  ['cp','CP','Cestovné poistenie'],
+  ['pzz','PZZ','Poistenie zodpovednosti zamestnanca za škodu']
+];
+const $ = id => document.getElementById(id);
+const eur = (n, d=0) => new Intl.NumberFormat('sk-SK',{style:'currency',currency:'EUR',maximumFractionDigits:d,minimumFractionDigits:d}).format(isFinite(n)?n:0);
+const pct = n => new Intl.NumberFormat('sk-SK',{maximumFractionDigits:1}).format(n)+' %';
+const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+const yrs = n => n + (n===1?' rok':n<5?' roky':' rokov');
+
+/* consent */
+let consent = null;
+try { consent = JSON.parse(localStorage.getItem('cookieConsent')); } catch(e) {}
+const setC = f => { consent = {f, t: Date.now()}; try { localStorage.setItem('cookieConsent', JSON.stringify(consent)); } catch(e) {} $('cb').classList.remove('on'); tab(cur); };
+const openC = () => { $('cF').checked = !!consent?.f; $('cb').classList.add('on'); $('cAll').focus(); };
+$('cAll').addEventListener('click', () => setC(true));
+$('cNec').addEventListener('click', () => setC(false));
+$('cSave').addEventListener('click', () => setC($('cF').checked));
+$('cOpen').addEventListener('click', openC);
+
+/* tabs */
+let cur = 'pzp';
+let built = false;
+function build(){
+  if (built || !LOADER || !consent?.f) return;
+  built = true;
+  const slot = $('slot');
+  for (const [k, id] of Object.entries(WIDGETS)) {
+    if (!id) continue;
+    const d = document.createElement('div');
+    d.className = '__bpo'; d.id = id; d.dataset.promo = PROMO; d._k = k; d.hidden = true;
+    slot.appendChild(d);
+  }
+  const sc = document.createElement('script');
+  sc.src = LOADER; sc.async = true; sc.crossOrigin = 'anonymous';
+  document.body.appendChild(sc);
+}
+function tab(k){
+  cur = k;
+  $('tabs').innerHTML = TABS.map(([id,l]) => `<button role="tab" id="t-${id}" aria-selected="${id===k}" data-k="${id}">${l}</button>`).join('');
+  const t = TABS.find(x=>x[0]===k), id = WIDGETS[k];
+  build();
+  const slot = $('slot');
+  slot.querySelectorAll('.__bpo').forEach(d => d.hidden = d._k !== k);
+  let ph = $('ph');
+  if (!ph) { ph = document.createElement('div'); ph.id = 'ph'; ph.className = 'ph'; slot.prepend(ph); }
+  const live = id && built;
+  slot.classList.toggle('live', !!live);
+  ph.hidden = !!live;
+  if (live) return;
+  if (id && LOADER && !consent?.f) {
+    ph.innerHTML = `<b>Kalkulačka ${t[1]}</b><p>${t[2]}. Kalkulačku prevádzkuje partner a môže ukladať vlastné cookies.</p><button class="btn p" type="button" id="cLoad">Povoliť a načítať kalkulačku</button>`;
+    $('cLoad').addEventListener('click', () => setC(true));
+  } else {
+    ph.innerHTML = `<b>Kalkulačka ${t[1]}</b><p>${t[2]}. Tu sa zobrazí kalkulačka s porovnaním ponúk a online uzatvorením zmluvy.</p><p class="note">${id ? 'Kalkulačka sa zobrazí na zverejnenom webe, v náhľade v Claude ju nevidno.' : 'Chýba kód kalkulačky.'}</p>`;
+  }
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tab(b.dataset.k); $('t-'+b.dataset.k).focus(); } });
+$('tabs').addEventListener('keydown', e => {
+  const i = TABS.findIndex(x=>x[0]===cur);
+  if (e.key==='ArrowRight'||e.key==='ArrowLeft') { const n = TABS[(i + (e.key==='ArrowRight'?1:-1) + TABS.length) % TABS.length][0]; tab(n); $('t-'+n).focus(); }
+});
+tab('pzp');
+if (!consent) $('cb').classList.add('on');
+
+/* mortgage */
+const pay = (P, rate, years) => { const r = rate/100/12, n = years*12; return r ? P*r/(1-(1+r)**-n) : P/n; };
+function hypo(){
+  const A=num('hA'), V=num('hV'), R=num('hR'), Y=num('hY'), I=num('hI'), O=num('hO'), M=num('hM');
+  $('hYo').textContent = yrs(Y);
+  const p = pay(A,R,Y), tot = p*Y*12, int = tot - A;
+  const sr = Math.min(R+2, Math.max(R,6)), ps = pay(A,sr,Y);
+  $('hPay').textContent = eur(p,2);
+  $('hTot').textContent = eur(tot);
+  $('hInt').textContent = eur(int);
+  $('hStr').textContent = eur(ps,2);
+  const ip = tot ? int/tot*100 : 0;
+  $('hBar').innerHTML = `<i style="width:${100-ip}%;background:var(--tl)"></i><i style="width:${ip}%;background:var(--acc)"></i>`;
+  const ltv = V ? A/V*100 : 0;
+  $('hLtv').innerHTML = `<span class="${ltv<=80?'ok':'bad'}">${pct(ltv)}</span>`;
+  const disp = I - M, dsti = disp>0 ? (ps+O)/disp*100 : Infinity, mx = Math.max(0, disp*0.6 - O);
+  $('hDsti').innerHTML = isFinite(dsti) ? `<span class="${dsti<=60?'ok':'bad'}">${pct(dsti)}</span>` : '<span class="bad">príjem nestačí</span>';
+  $('hMax').textContent = eur(mx,2);
+}
+['hA','hV','hR','hY','hI','hO','hM'].forEach(id => $(id).addEventListener('input', hypo));
+hypo();
+
+/* investment */
+let series = [];
+function inv(){
+  const S=num('iS'), Mo=num('iM'), Y=num('iY'), R=num('iR'), F=num('iF'), N=num('iN');
+  $('iYo').textContent = yrs(Y);
+  const r = (R-F)/100/12;
+  let v = S, d = S; series = [[0,S,S]];
+  for (let m=1; m<=Y*12; m++){ v = v*(1+r) + Mo; d += Mo; if (m%12===0) series.push([m/12,d,v]); }
+  $('iEnd').textContent = eur(v);
+  $('iDep').textContent = eur(d);
+  $('iGain').textContent = eur(v-d);
+  $('iReal').textContent = eur(v/(1+N/100)**Y);
+  draw();
+}
+function draw(){
+  const svg = $('ch'), W = svg.clientWidth || 600, H = 260, pl = 64, pb = 26, pt = 10;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  if (series.length < 2) { svg.innerHTML=''; return; }
+  const maxV = Math.max(...series.map(s=>Math.max(s[1],s[2]))) || 1, last = series[series.length-1][0];
+  const x = t => pl + (W-pl-8) * t/last, y = v => pt + (H-pt-pb) * (1 - v/maxV);
+  const area = k => `M${x(0)},${y(0)} ` + series.map(s=>`L${x(s[0])},${y(s[k])}`).join(' ') + ` L${x(last)},${y(0)}Z`;
+  const ticks = [0, .5, 1].map(f => maxV*f);
+  const step = Math.max(1, Math.ceil(last/6));
+  const xt = series.filter(s => s[0]%step===0 || s[0]===last).map(s=>s[0]);
+  svg.innerHTML =
+    ticks.map(t => `<line x1="${pl}" x2="${W-8}" y1="${y(t)}" y2="${y(t)}" stroke="var(--rule)"/><text x="${pl-8}" y="${y(t)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${eur(t).replace(/\s?€/,'')} €</text>`).join('') +
+    `<path d="${area(2)}" fill="var(--tl)" opacity=".9"/><path d="${area(1)}" fill="var(--rule)"/>` +
+    xt.map(t => `<text x="${x(t)}" y="${H-6}" text-anchor="${t===last?"end":"middle"}" font-size="12" fill="var(--mut)">${t}. r.</text>`).join('');
+}
+['iS','iM','iY','iR','iF','iN'].forEach(id => $(id).addEventListener('input', inv));
+const ro = new ResizeObserver(draw); ro.observe($('ch'));
+inv();
+
+/* contact */
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  $('msg').textContent = 'Ďakujeme. Toto je ukážka webu, formulár zatiaľ správu nikam neodosiela.';
+  e.target.reset();
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
