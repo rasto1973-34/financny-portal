@@ -4,40 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Finančný portál</title>
-<meta name="claude:search" content="Web finančného poradcu zameraný na poistenie online. Obsahuje kalkulačky partnera na PZP, kasko, poistenie domu, bytu a domácnosti, cestovné poistenie, zodpovednosť a ďalšie poistenia s online uzatvorením. Biely čistý vzhľad s tmavotyrkysovým akcentom, kontaktný formulár, lišta súhlasu s cookies a stránka ochrany osobných údajov (GDPR).">
+<meta name="claude:search" content="Web finančného poradcu zameraný na poistenie online. Obsahuje kalkulačky partnera na PZP, kasko, poistenie domu, bytu a domácnosti, cestovné poistenie, zodpovednosť a ďalšie poistenia s online uzatvorením. Farebné pruhy poistení s ikonami (modrá, zlatá, tyrkysová, zelená, červená), tyrkysová hlavička s hamburger menu a tmavosivá päta s tlačidlom partnerskej zóny, kontaktný formulár, lišta súhlasu s cookies a stránka ochrany osobných údajov (GDPR).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eeee);--mut:light-dark(#545b63,#9aa8aa);--tl:light-dark(#0b5d63,#4fb3b9);--tlbg:light-dark(#e7f1f1,#12272a);--rule:light-dark(#dde2e5,#24393c);--card:light-dark(#f6f8f8,#132024);--acc:light-dark(#c8553d,#ff8a70)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eeee);--mut:light-dark(#545b63,#9aa8aa);--tl:light-dark(#087a6e,#3cc4b3);--tl2:#0f9b8b;--tld:#03463f;--navy:light-dark(#283a8f,#8ea0f0);--tlbg:light-dark(#e3f4f1,#10272a);--rule:light-dark(#dde2e5,#24393c);--card:light-dark(#f6f8f8,#132024);--acc:light-dark(#c8553d,#ff8a70)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .5em}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Open Sans",system-ui,sans-serif;font-weight:700;line-height:1.15;margin:0 0 .5em;color:var(--tl)}
 h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px}
 p{margin:0 0 1em;max-width:66ch}a{color:var(--tl)}
 .band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
 .w{max-width:1240px;margin:0 auto}
 .lead{font-size:18px;color:var(--mut)}
 .note{font-size:13px;color:var(--mut)}
-/* nav */
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
-header .w{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
-.logo{font:700 20px "Libre Caslon Text",Georgia,serif;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
-.logo i{width:26px;height:26px;border-radius:50%;background:var(--tl);display:inline-block}
-nav{display:flex;gap:4px;overflow-x:auto}
-nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap;font-weight:500;font-size:15px}
-nav a:hover{background:var(--tlbg)}
-nav a.cta{background:var(--tl);color:#fff}
-@media(max-width:760px){nav a:not(.cta){display:none}}
 /* hero */
 .hero{background:var(--tl);color:#fff}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 .hero .lead{color:#d6ecec}
 .hero h1{color:#fff}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font:600 16px "Open Sans",system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
 .btn.w1{background:#fff;color:#0b5d63}.btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff99}
 .btn.p{background:var(--tl);color:#fff}
 .hero svg{width:100%;height:auto;max-height:420px}
@@ -45,17 +35,17 @@ nav a.cta{background:var(--tl);color:#fff}
 /* product strip */
 .prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:28px}
 .prods a{background:var(--bg);padding:18px;text-decoration:none;color:var(--ink)}
-.prods a b{display:block;font:700 22px "Libre Caslon Text",serif;color:var(--tl)}
+.prods a b{display:block;font:700 22px "Open Sans",system-ui,sans-serif;color:var(--tl)}
 .prods a span{font-size:14px;color:var(--mut)}
 .prods a:hover{background:var(--tlbg)}
 /* tabs + iframe slot */
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 0}
-.tabs button{min-height:44px;padding:0 18px;border-radius:10px 10px 0 0;border:1px solid var(--rule);border-bottom:0;background:var(--card);color:var(--ink);font:600 16px Inter,sans-serif;cursor:pointer}
+.tabs button{min-height:44px;padding:0 18px;border-radius:10px 10px 0 0;border:1px solid var(--rule);border-bottom:0;background:var(--card);color:var(--ink);font:600 16px "Open Sans",system-ui,sans-serif;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--tl);color:#fff;border-color:var(--tl)}
-.slot{border:2px solid var(--tl);border-radius:0 12px 12px 12px;min-height:420px;display:grid;place-items:center;padding:24px;background:var(--card)}
+.slot{border:2px solid var(--rule);border-radius:6px;min-height:420px;display:grid;place-items:center;padding:24px;background:var(--card)}
 .slot.live{display:block;padding:12px;background:var(--bg)}.slot .__bpo{width:100%;min-height:600px}.__bpo iframe{width:100%;border:none}
 .ph{text-align:center;max-width:460px}
-.ph b{display:block;font:400 26px "Libre Caslon Text",serif;margin-bottom:6px}
+.ph b{display:block;font:400 26px "Open Sans",system-ui,sans-serif;margin-bottom:6px}
 /* calculators */
 .alt{background:var(--card)}
 .calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;margin-top:24px}
@@ -65,11 +55,11 @@ label{display:grid;gap:4px;font-weight:500;font-size:15px}
 label small{font-weight:400;color:var(--mut);font-size:13px}
 .inp{display:flex;align-items:center;border:1px solid var(--rule);border-radius:10px;background:var(--bg);overflow:hidden}
 .inp:focus-within{outline:3px solid var(--tl);outline-offset:1px}
-.inp input{flex:1;border:0;background:transparent;color:var(--ink);font:16px Inter,sans-serif;padding:11px 12px;outline:none;width:100%}
+.inp input{flex:1;border:0;background:transparent;color:var(--ink);font:16px "Open Sans",system-ui,sans-serif;padding:11px 12px;outline:none;width:100%}
 .inp span{padding:0 12px;color:var(--mut);font-size:15px}
 input[type=range]{width:100%;accent-color:var(--tl);height:28px}
 .res{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:24px}
-.big{font:400 clamp(40px,6vw,60px)/1 "Libre Caslon Text",serif;color:var(--tl);margin:4px 0 16px}
+.big{font:400 clamp(40px,6vw,60px)/1 "Open Sans",system-ui,sans-serif;color:var(--tl);margin:4px 0 16px}
 .rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .rows div{background:var(--bg);padding:12px 0}
 .rows div span{display:block;font-size:13px;color:var(--mut)}
@@ -88,7 +78,7 @@ input[type=range]{width:100%;accent-color:var(--tl);height:28px}
 /* contact */
 .ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
 @media(max-width:820px){.ct{grid-template-columns:minmax(0,1fr)}}
-textarea,select{width:100%;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);font:16px Inter,sans-serif;padding:11px 12px}
+textarea,select{width:100%;border:1px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink);font:16px "Open Sans",system-ui,sans-serif;padding:11px 12px}
 textarea:focus,select:focus,.btn:focus-visible,nav a:focus-visible,.tabs button:focus-visible{outline:3px solid var(--tl);outline-offset:2px}
 #msg{margin-top:12px}
 [data-off]{display:none!important}
@@ -103,73 +93,74 @@ textarea:focus,select:focus,.btn:focus-visible,nav a:focus-visible,.tabs button:
 #cb .opts{display:grid;gap:8px;margin:0 0 12px}
 #cb .btns{margin:0}
 .btn.s{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}
-footer{background:#14161a;color:#c9d1d3;font-size:14px}
-footer .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
-footer b{color:#fff}
-footer a{color:#8fd3d7}
+/* header VSG style */
+.top{height:6px;background:var(--tl2)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.hd{display:flex;align-items:center;gap:14px;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand b{font:800 clamp(20px,3.4vw,28px)/1.05 "Open Sans",sans-serif;color:var(--navy)}
+.brand b small{display:block;font-size:.62em;color:var(--tl);font-weight:800}
+.badge{background:var(--tl2);color:#fff;border-radius:6px;padding:6px 12px;font:800 13px/1.3 "Open Sans",sans-serif;text-align:center}
+.hd nav{display:flex;gap:4px}
+.hd nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px;white-space:nowrap}
+.hd nav a:hover{background:var(--tlbg)}
+.hd nav a.cta{background:var(--tl);color:#fff}
+#burger{display:none;width:52px;height:44px;border:0;background:none;cursor:pointer;padding:6px}
+#burger i{display:block;height:6px;border-radius:3px;background:var(--tl2);margin:5px 0}
+#menu{display:none}
+#menu.on{display:block}
+#menu a{display:block;text-align:center;background:var(--tl2);color:#fff;text-decoration:none;padding:14px 16px;border-top:1px solid #ffffff55;font-size:20px;text-transform:uppercase}
+#menu a.d{background:var(--tld)}
+@media(max-width:820px){.hd nav{display:none}#burger{display:block}}
+@media(max-width:420px){.badge{display:none}}
+/* tiles */
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:8px}
+.tile{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:96px;padding:14px 22px;border:0;border-radius:4px;cursor:pointer;color:#fff;text-align:left;font:600 clamp(17px,2.2vw,21px)/1.2 "Open Sans",sans-serif;text-transform:uppercase;background:linear-gradient(100deg,var(--c) 0%,var(--c2) 100%);overflow:hidden;transition:transform .15s}
+.tile::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 50%,#ffffff26,transparent 60%);pointer-events:none}
+.tile svg{flex:none;width:96px;height:60px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;position:relative;z-index:1}
+.tile span{position:relative;z-index:1}
+.tile:hover{transform:translateY(-2px)}
+.tile[aria-pressed=true]{font-weight:800;box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--c)}
+.tile:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+#slotwrap{margin-top:22px}
+#slotwrap h3{color:var(--ink)}
+footer{background:#3d3d3d;color:#e4e4e4;text-align:center;font-size:17px;line-height:1.6}
+footer .w{display:grid;gap:18px;justify-items:center}
+footer b{color:#fff;font-size:20px}
+footer a{color:#fff}
+footer p{margin:0 auto}
+.pz{display:inline-flex;align-items:center;gap:12px;border:2px solid #fff;border-radius:8px;padding:10px 26px;color:#fff;text-decoration:none;font-weight:700;font-size:20px}
+.pz svg{width:28px;height:28px;fill:#fff}
+.pz:hover{background:#ffffff1a}
 </style>
 </head>
 <body>
 <div id="test" style="background:#ffd84a;color:#14161a;text-align:center;font-size:14px;padding:6px 16px">Testovacia verzia webu s ukážkovými údajmi.</div>
-<header><div class="w">
-  <a class="logo" href="#top"><i></i><span data-f="meno">Finančný portál</span></a>
-  <nav>
-    <a href="#poistenie">Poistenie</a>
-    <a href="#hypoteka" data-off>Hypotéka</a>
-    <a href="#investovanie" data-off>Investovanie</a>
-    <a href="#poradcovia" data-off>Pre poradcov</a>
-    <a href="https://umd.universal.sk/user/login?destination=oauth2/authorize" rel="noopener">Partnerská zóna</a>
-    <a class="cta" href="#kontakt">Kontakt</a>
-  </nav>
-</div></header>
-
-<section class="hero band" id="top"><div class="w">
-  <div>
-    <h1>Porovnajte poistenie a uzatvorte ho online</h1>
-    <p class="lead">PZP, kasko, poistenie domu, bytu a domácnosti, cestovné poistenie aj zodpovednosť. Ponuky poisťovní na jednom mieste a poradca, ktorý vám pomôže s výberom.</p>
-    <div class="btns">
-      <a class="btn w1" href="#poistenie">Vypočítať poistenie</a>
-      <a class="btn o" href="#kontakt">Poradiť sa s poradcom</a>
-    </div>
+<div class="top"></div>
+<header>
+  <div class="hd">
+    <a class="brand" href="#top"><b><span data-f="meno"></span><small>ONLINE POISTENIE</small></b><span class="badge">ONLINE RÝCHLE<br>POISTENIE</span></a>
+    <nav>
+      <a href="#top">Poistenie online</a>
+      <a href="#hypoteka" data-off>Hypotéka</a>
+      <a href="#investovanie" data-off>Investovanie</a>
+      <a href="#kontakt">Kontakt</a>
+      <a class="cta" data-tel>Infolinka: <span data-f="telefon"></span></a>
+    </nav>
+    <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
   </div>
-  <svg viewBox="0 0 480 360" role="img" aria-label="Ilustrácia: dom, auto a dáždnik ako symbol ochrany">
-    <defs>
-      <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d7a80"/><stop offset="1" stop-color="#0b5d63"/></linearGradient>
-      <linearGradient id="um" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6ecec"/></linearGradient>
-    </defs>
-    <circle cx="380" cy="70" r="40" fill="#e6f5c8" opacity=".35"/>
-    <ellipse cx="240" cy="330" rx="230" ry="22" fill="#063e42" opacity=".55"/>
-    <!-- umbrella -->
-    <path d="M70 150 Q240 0 410 150 Q382 132 353 150 Q325 132 297 150 Q268 132 240 150 Q212 132 183 150 Q155 132 127 150 Q98 132 70 150Z" fill="url(#um)"/>
-    <path d="M240 54 Q200 90 183 150 M240 54 Q280 90 297 150" stroke="#9fcfd1" stroke-width="2" fill="none"/>
-    <line x1="240" y1="40" x2="240" y2="54" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-    <line x1="240" y1="150" x2="240" y2="175" stroke="#fff" stroke-width="4"/>
-    <!-- house -->
-    <rect x="150" y="215" width="130" height="105" fill="#f4f7f7"/>
-    <rect x="230" y="215" width="50" height="105" fill="#d3e2e3"/>
-    <path d="M135 222 L215 165 L295 222Z" fill="#c8553d"/>
-    <path d="M215 165 L295 222 L265 222Z" fill="#a8432e"/>
-    <rect x="166" y="240" width="30" height="28" rx="2" fill="#0b5d63"/>
-    <rect x="203" y="262" width="26" height="58" rx="2" fill="#0b5d63"/>
-    <rect x="243" y="240" width="26" height="28" rx="2" fill="#0b5d63" opacity=".8"/>
-    <!-- car -->
-    <path d="M292 300 Q296 270 322 266 L344 248 Q352 242 364 242 L404 242 Q416 242 424 252 L438 268 Q456 272 458 290 L458 304 Q458 310 452 310 L298 310 Q292 310 292 304Z" fill="#e6f5c8"/>
-    <path d="M350 252 Q354 248 362 248 L384 248 L384 268 L334 268Z" fill="#0b5d63" opacity=".85"/>
-    <path d="M390 248 L404 248 Q412 248 418 255 L428 268 L390 268Z" fill="#0b5d63" opacity=".85"/>
-    <rect x="292" y="292" width="166" height="6" fill="#c4dba0"/>
-    <circle cx="330" cy="312" r="16" fill="#14161a"/><circle cx="330" cy="312" r="6" fill="#9aa8aa"/>
-    <circle cx="422" cy="312" r="16" fill="#14161a"/><circle cx="422" cy="312" r="6" fill="#9aa8aa"/>
-    <!-- coins -->
-    <ellipse cx="96" cy="316" rx="30" ry="9" fill="#d8b44a"/><rect x="66" y="290" width="60" height="26" fill="#e9c75a"/><ellipse cx="96" cy="290" rx="30" ry="9" fill="#f5dc84"/>
-    <ellipse cx="96" cy="272" rx="30" ry="9" fill="#e9c75a"/><rect x="66" y="262" width="60" height="10" fill="#e9c75a"/><ellipse cx="96" cy="262" rx="30" ry="9" fill="#f5dc84"/>
-  </svg>
-</div></section>
+  <div id="menu">
+    <a href="#top">Poistenie online</a>
+    <a href="#kontakt">Kontakt</a>
+    <a class="d" data-tel>Infolinka: <span data-f="telefon"></span></a>
+  </div>
+</header>
 
-<section class="band" id="poistenie"><div class="w">
-  <h2>Poistenie online</h2>
-  <p class="lead">Vyberte druh poistenia, porovnajte ponuky poisťovní a zmluvu uzatvorte priamo tu.</p>
-  <div class="tabs" role="tablist" id="tabs"></div>
-  <div class="slot" id="slot" role="tabpanel"></div>
+<section class="band" id="top" style="padding-top:24px"><div class="w">
+  <h1 style="font-size:clamp(22px,3vw,30px)">Poistenie online: vyberte druh poistenia</h1>
+  <div class="tiles" id="tabs"></div>
+  <div id="slotwrap"><div class="slot" id="slot"></div></div>
 </div></section>
 
 <section class="band alt" id="hypoteka" data-off><div class="w">
@@ -309,9 +300,12 @@ footer a{color:#8fd3d7}
 </div>
 
 <footer class="band"><div class="w">
-  <div><b data-f="meno"></b><br><span data-f="rola"></span><br>Tel.: <span data-f="telefon"></span><br>E-mail: <span data-f="email"></span></div>
-  <div><b>Informácie</b><br>Podriadený finančný agent, registrácia NBS č. <span data-f="nbs"></span>. Finančné sprostredkovanie vykonáva v mene samostatného finančného agenta <span data-f="sfa"></span><br><a href="#ochrana-udajov">Ochrana osobných údajov</a> · <a href="#cookies">Cookies</a> · Reklamácie<br><a href="https://umd.universal.sk/user/login?destination=oauth2/authorize" rel="noopener">Partnerská zóna pre poradcov</a></div>
-  <div><b>Upozornenie</b><br>Výpočty na tejto stránke sú orientačné a nie sú ponukou ani odporúčaním.</div>
+  <p><b data-f="meno"></b><br><span data-f="rola"></span></p>
+  <p>telefón: <a data-f="telefon" data-href="tel"></a><br>e-mail: <a data-f="email" data-href="mailto"></a></p>
+  <p style="font-size:15px;max-width:60ch">Podriadený finančný agent, registrácia NBS č. <span data-f="nbs"></span>. Finančné sprostredkovanie vykonáva v mene samostatného finančného agenta <span data-f="sfa"></span></p>
+  <p><a href="#ochrana-udajov">Ochrana osobných údajov</a> · <a href="#cookies">Cookies</a></p>
+  <a class="pz" href="https://umd.universal.sk/user/login?destination=oauth2/authorize" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a>
+  <p style="font-size:13px;color:#bdbdbd">Výpočty na tejto stránke sú orientačné a nie sú ponukou ani odporúčaním.</p>
 </div></footer>
 
 <script src="poradcovia.js"></script>
@@ -326,13 +320,21 @@ const PFA = Object.assign({}, window.SPOLOCNE, AG);
 const PROMO = AG.promo || '';
 const LOADER = 'https://api.brokerportal.sk/online/app.js';
 const WIDGETS = AG.kody || {};
+const I = {
+  car:   '<path d="M8 40v-9l7-3 8-10h26l11 11h10a5 5 0 0 1 5 5v6z"/><path d="M26 21l-5 7h33l-7-7z"/><circle cx="22" cy="42" r="6"/><circle cx="62" cy="42" r="6"/>',
+  beach: '<circle cx="20" cy="16" r="6"/><path d="M20 4v3M20 25v3M8 16h3M29 16h3M11 7l2 2M27 23l2 2M11 25l2-2M27 9l2-2"/><path d="M58 8l-1 30M57 10l-13 26h13M60 14l10 22H59"/><path d="M38 44q4-3 8 0t8 0 8 0 8 0 8 0M38 50q4-3 8 0t8 0 8 0 8 0 8 0"/>',
+  crash: '<path d="M18 40v-9l7-3 8-10h26l11 11h10a5 5 0 0 1 5 5v6z"/><circle cx="32" cy="42" r="6"/><circle cx="72" cy="42" r="6"/><path d="M12 6l3 9M4 14l9 4M14 2c8 2 6 10 0 12"/>',
+  house: '<path d="M46 52V28L66 12l20 16v24z" transform="translate(-6 0)"/><path d="M52 52V38h10v14"/><circle cx="24" cy="26" r="10"/><path d="M24 36v16M18 52h40"/>',
+  burst: '<path d="M50 30l18-16-10 20 26-2-24 8 20 14-24-8 4 18-10-16-10 16 2-18-22 8 18-14-24-8 26 2-10-20z"/>',
+  more:  '<path d="M30 20l18 18 18-18"/>'
+};
 const TABS = [
-  ['pzp','PZP','Povinné zmluvné poistenie vozidla'],
-  ['kasko','Kasko','Havarijné poistenie vozidla'],
-  ['dbd','DBD','Poistenie domu, bytu a domácnosti'],
-  ['cp','CP','Cestovné poistenie'],
-  ['pzz','PZZ','Poistenie zodpovednosti zamestnanca za škodu'],
-  ['vse','Ďalšie','Všetky druhy poistenia na jednom mieste']
+  ['pzp',  'Povinné zmluvné poistenie', 'Povinné zmluvné poistenie vozidla', '#283a8f', '#4a5fae', 'car'],
+  ['cp',   'Cestovné poistenie',        'Cestovné poistenie',                '#b0811f', '#d3a548', 'beach'],
+  ['kasko','Havarijné poistenie',       'Havarijné poistenie vozidla',       '#1e7682', '#3c98a4', 'crash'],
+  ['dbd',  'Dom – byt – domácnosť',     'Poistenie domu, bytu a domácnosti', '#367f3d', '#59a45e', 'house'],
+  ['pzz',  'Zodpovednosť za škodu',     'Poistenie zodpovednosti za škodu',  '#b23128', '#d65a4e', 'burst'],
+  ['vse',  'Iné druhy poistenia',       'Ďalšie druhy poistenia',            '#283a8f', '#4a5fae', 'more']
 ];
 const $ = id => document.getElementById(id);
 const eur = (n, d=0) => new Intl.NumberFormat('sk-SK',{style:'currency',currency:'EUR',maximumFractionDigits:d,minimumFractionDigits:d}).format(isFinite(n)?n:0);
@@ -378,7 +380,7 @@ function build(){
 }
 function tab(k){
   cur = k;
-  $('tabs').innerHTML = TABS.map(([id,l]) => `<button role="tab" id="t-${id}" aria-selected="${id===k}" data-k="${id}">${l}</button>`).join('');
+  $('tabs').innerHTML = TABS.map(([id,l,,c,c2,ic]) => `<button class="tile" type="button" id="t-${id}" aria-pressed="${id===k}" data-k="${id}" style="--c:${c};--c2:${c2}"><span>${l}</span><svg viewBox="0 0 90 56" aria-hidden="true">${I[ic]}</svg></button>`).join('');
   const t = TABS.find(x=>x[0]===k), id = WIDGETS[k];
   build();
   const slot = $('slot');
@@ -396,11 +398,11 @@ function tab(k){
     ph.innerHTML = `<b>Kalkulačka ${t[1]}</b><p>${t[2]}. Tu sa zobrazí kalkulačka s porovnaním ponúk a online uzatvorením zmluvy.</p><p class="note">${id ? 'Kalkulačka sa zobrazí na zverejnenom webe, v náhľade v Claude ju nevidno.' : 'Chýba kód kalkulačky.'}</p>`;
   }
 }
-$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tab(b.dataset.k); $('t-'+b.dataset.k).focus(); } });
-$('tabs').addEventListener('keydown', e => {
-  const i = TABS.findIndex(x=>x[0]===cur);
-  if (e.key==='ArrowRight'||e.key==='ArrowLeft') { const n = TABS[(i + (e.key==='ArrowRight'?1:-1) + TABS.length) % TABS.length][0]; tab(n); $('t-'+n).focus(); }
-});
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tab(b.dataset.k); $('t-'+b.dataset.k).focus({preventScroll:true}); $('slotwrap').scrollIntoView({block:'start'}); } });
+/* menu */
+$('burger').addEventListener('click', () => { const on = $('menu').classList.toggle('on'); $('burger').setAttribute('aria-expanded', on); });
+$('menu').addEventListener('click', e => { if (e.target.closest('a')) { $('menu').classList.remove('on'); $('burger').setAttribute('aria-expanded', false); } });
+document.querySelectorAll('[data-tel]').forEach(a => { if (PFA.telefon) a.href = 'tel:' + PFA.telefon.replace(/\s/g,''); });
 tab('pzp');
 if (!consent) $('cb').classList.add('on');
 
