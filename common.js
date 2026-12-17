@@ -13,7 +13,20 @@ const tel = AG.telefon || S.telefon || '';
 const mail = AG.email || S.email || '';
 const page = document.body.dataset.page || '';
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const badge = isAdv ? `<span class="adv" title="Stránka poradcu">${esc(AG.inicialy || '')}<small>${esc(slug)}</small></span>` : '';
+const badge = isAdv ? `<span class="adv" id="adv" title="Stránka poradcu ${esc(slug)}"><b>${esc(AG.inicialy || '')}</b><small>${esc(slug)}</small></span>` : '';
+/* iniciály a kód v písme loga: rovnaká výška a rozloženie ako VSG / ONLINE.SK */
+const mark = (top, bot) => {
+  const G = window.VSG_GLYPHS; if (!G) return '';
+  const run = (f, txt, size, tr) => { const k = size / G[f].upm; let x = 0, p = '';
+    for (const ch of txt) { const g = G[f].g[ch]; if (!g) continue; p += `<path transform="translate(${x.toFixed(1)} 0) scale(${k.toFixed(4)})" d="${g[1]}"/>`; x += g[0] * k + tr; }
+    return {p, w: x - tr}; };
+  top = String(top).toUpperCase(); bot = String(bot).toUpperCase();
+  const capT = G.b.cap * 100 / G.b.upm, capB = G.x.cap * 27 / G.x.upm, H = capT + 12 + capB + 4;
+  const t = run('b', top, 100, -4); let b = run('x', bot, 27, 6);
+  if (b.w < t.w && bot.length > 1) b = run('x', bot, 27, 6 + (t.w - b.w) / (bot.length - 1));
+  const W = Math.max(t.w, b.w);
+  return `<svg viewBox="0 0 ${(W + 4).toFixed(1)} ${H.toFixed(1)}" aria-hidden="true"><g fill="#fff" transform="translate(${(2 + (W - t.w) / 2).toFixed(1)} ${(capT + 2).toFixed(1)})">${t.p}</g><g fill="#7fd9cc" transform="translate(${(2 + (W - b.w) / 2).toFixed(1)} ${(H - 2).toFixed(1)})">${b.p}</g></svg>`;
+};
 const telHref = v => 'tel:' + String(v).replace(/\s/g, '');
 const $ = id => document.getElementById(id);
 
@@ -44,9 +57,7 @@ if (ftr) ftr.outerHTML = `
   <a href="cookies.html">Cookies</a>
   <a href="spolupraca.html">Spolupráca</a>
   <a class="pz" href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a>
-  <form class="advf" id="advf">${isMe
-    ? `<span>Poradca <b>${esc(AG.inicialy || '')} · ${esc(slug)}</b></span><button type="button" id="advOut">Odhlásiť</button>`
-    : `<label for="advc">Som poradca</label><input id="advc" placeholder="Váš kód, napr. V0009" maxlength="20" autocomplete="off"><button type="submit">Otvoriť</button><span id="advm" role="status"></span>`}</form>
+  <button class="pz pa" type="button" id="advBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/><path d="M1 21l6.5-6.5 2.5 2.5L3.5 23H1z"/></svg>${isMe ? esc(AG.inicialy || '') + ' · ' + esc(slug) : 'Pre poradcov'}</button>
   <p class="law">${isAdv && AG.meno
     ? `${esc(AG.meno)}, finančný agent${AG.nbs ? ', registrácia NBS č. ' + esc(AG.nbs) : ''}. Finančné sprostredkovanie vykonáva v mene samostatného finančného agenta ${esc(S.sfa)}`.replace(/\.?$/, '.')
     : `${esc(S.firma)}, ${esc(S.adresa)}. Podriadený finančný agent samostatného finančného agenta ${esc(S.sfa)}${S.nbsFirmy ? ', registrácia NBS č. ' + esc(S.nbsFirmy) : ''}`.replace(/\.?$/, '.')}
@@ -56,7 +67,30 @@ if (ftr) ftr.outerHTML = `
   <p>Web používa nevyhnutné cookies. Kalkulačky poistenia od partnera môžu ukladať vlastné cookies, preto ich načítame len s vaším súhlasom. <a href="cookies.html">Viac o cookies</a></p>
   <div class="opts"><label><input type="checkbox" checked disabled> Nevyhnutné</label><label><input type="checkbox" id="cF"> Kalkulačky partnera</label></div>
   <div class="bt"><button class="btn t" type="button" id="cAll">Prijať všetko</button><button class="btn s" type="button" id="cSave">Uložiť výber</button><button class="btn s" type="button" id="cNec">Len nevyhnutné</button></div>
-</div>`;
+</div>
+<dialog id="advD" aria-labelledby="advT">
+  <button class="x" type="button" id="advX" aria-label="Zavrieť">×</button>
+  <img src="vsg-logo-biele.svg" alt="" width="212" height="108">
+  ${isMe ? `
+  <h2 id="advT">Ste prihlásený</h2>
+  <p class="kod">${esc(AG.inicialy || '')} <span>${esc(slug)}</span></p>
+  <p>Kalkulačky na tejto stránke uzatvárajú zmluvy na váš kód. Pri každom poistení nájdete tlačidlo <b>Kopírovať odkaz</b> pre klienta.</p>
+  <a class="btn t" href="poistenie.html?p=${encodeURIComponent(slug)}">Kalkulačky poistenia</a>
+  <button class="lnk" type="button" id="advOut">Odhlásiť sa z tohto zariadenia</button>` : `
+  <h2 id="advT">Vstup pre poradcov</h2>
+  <p>Zadajte svoj kód poradcu. Otvorí sa vaša stránka s vašimi kalkulačkami a odkazmi pre klientov.</p>
+  <form id="advf" novalidate>
+    <input id="advc" placeholder="V0000" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Kód poradcu">
+    <button class="btn t" type="submit">Otvoriť moju stránku →</button>
+    <p id="advm" role="status"></p>
+  </form>`}
+  <a class="pzl" href="${esc(S.partnerskaZona)}" rel="noopener">Hľadáte zmluvy a provízie? Partnerská zóna UMD →</a>
+</dialog>`;
+
+/* badge v písme loga (znak.js sa načíta len na stránke poradcu) */
+if (isAdv) { const z = document.createElement('script'); z.src = 'znak.js';
+  z.onload = () => { const svg = mark(AG.inicialy || '', slug); const a = $('adv'); if (svg && a) { a.innerHTML = svg + `<span class="sr">${esc(AG.inicialy || '')} ${esc(slug)}</span>`; a.classList.add('svg'); } };
+  document.head.appendChild(z); }
 
 /* keep ?p= on internal links */
 if (slug) document.querySelectorAll('a[href]').forEach(a => {
@@ -79,10 +113,17 @@ document.querySelectorAll('[data-firm]').forEach(e => e.hidden = showAdv);
 $('advf')?.addEventListener('submit', e => {
   e.preventDefault();
   const k = findKey($('advc').value);
-  if (!k) { $('advm').textContent = 'Kód sme nenašli.'; return; }
+  if (!k) { $('advm').textContent = 'Tento kód nepoznáme. Skontrolujte ho, prosím.'; $('advc').classList.add('bad'); return; }
   try { localStorage.setItem('vsgPoradca', k); } catch(_) {}
   location.href = 'index.html?p=' + encodeURIComponent(k);
 });
+const advOpen = () => { const d = $('advD'); if (!d.open) d.showModal(); setTimeout(() => $('advc')?.focus(), 50); };
+$('advBtn').addEventListener('click', advOpen);
+$('advX').addEventListener('click', () => $('advD').close());
+$('advD').addEventListener('click', e => { if (e.target === $('advD')) $('advD').close(); });
+$('advc')?.addEventListener('input', () => { $('advc').classList.remove('bad'); $('advm').textContent = ''; });
+if (location.hash === '#poradca') advOpen();
+addEventListener('hashchange', () => { if (location.hash === '#poradca') advOpen(); });
 $('advOut')?.addEventListener('click', () => { try { localStorage.removeItem('vsgPoradca'); } catch(_) {} location.reload(); });
 
 /* menu */
