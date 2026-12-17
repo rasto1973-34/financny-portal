@@ -12,6 +12,11 @@ const isMe = isAdv && me === slug;              // poradca prihlásený na svoje
 const tel = AG.telefon || S.telefon || '';
 const mail = AG.email || S.email || '';
 const page = document.body.dataset.page || '';
+/* stránka poradcu = len kalkulačky poistenia (okrem právnych stránok) */
+if (isAdv && !['poistenie','ochrana','cookies'].includes(page)) {
+  const h = location.hash === '#kontakt' ? '' : location.hash;
+  location.replace('poistenie.html?p=' + encodeURIComponent(slug) + h);
+}
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const badge = isAdv ? `<span class="adv" id="adv" title="Stránka poradcu ${esc(slug)}"><b>${esc(AG.inicialy || '')}</b><small>${esc(slug)}</small></span>` : '';
 /* iniciály a kód v písme loga: rovnaká výška a rozloženie ako VSG / ONLINE.SK */
@@ -31,14 +36,14 @@ const telHref = v => 'tel:' + String(v).replace(/\s/g, '');
 const $ = id => document.getElementById(id);
 
 const NAV = [['poistenie.html','Poistenie','poistenie'],['investicie.html','Investície','investicie'],['hypoteka.html','Hypotéka','hypoteka'],['spolupraca.html','Spolupráca','spolupraca'],['index.html#kontakt','Kontakt','']];
-const navHtml = NAV.map(([h,l,k]) => `<a href="${h}"${k===page?' aria-current="page"':''}>${l}</a>`).join('');
+const navHtml = isAdv ? '' : NAV.map(([h,l,k]) => `<a href="${h}"${k===page?' aria-current="page"':''}>${l}</a>`).join('');
 
 /* header */
 const hdr = $('hdr');
 if (hdr) hdr.outerHTML = `
 <div id="test"${S.test ? '' : ' hidden'}>Testovacia verzia webu.</div>
-<header class="top"><div class="w hd">
-  <a class="lg" href="index.html"><img src="vsg-logo-biele.svg" alt="VSG online.sk" width="212" height="108"></a>
+<header class="top${isAdv ? ' am' : ''}"><div class="w hd">
+  <a class="lg" href="${isAdv ? 'poistenie.html' : 'index.html'}"><img src="vsg-logo-biele.svg" alt="VSG online.sk" width="212" height="108"></a>
   ${badge}
   <nav aria-label="Hlavné menu">${navHtml}</nav>
   <a class="tel" href="${telHref(tel)}">${esc(tel)}</a>
@@ -55,7 +60,7 @@ if (ftr) ftr.outerHTML = `
   <span>© ${new Date().getFullYear()} ${esc(S.firma)}</span>
   <a href="ochrana-udajov.html">Ochrana osobných údajov</a>
   <a href="cookies.html">Cookies</a>
-  <a href="spolupraca.html">Spolupráca</a>
+  ${isAdv ? '' : '<a href="spolupraca.html">Spolupráca</a>'}
   <a class="pz" href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a>
   <button class="pz pa" type="button" id="advBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/><path d="M1 21l6.5-6.5 2.5 2.5L3.5 23H1z"/></svg>${isMe ? esc(AG.inicialy || '') + ' · ' + esc(slug) : 'Pre poradcov'}</button>
   <p class="law">${isAdv && AG.meno
@@ -115,7 +120,7 @@ $('advf')?.addEventListener('submit', e => {
   const k = findKey($('advc').value);
   if (!k) { $('advm').textContent = 'Tento kód nepoznáme. Skontrolujte ho, prosím.'; $('advc').classList.add('bad'); return; }
   try { localStorage.setItem('vsgPoradca', k); } catch(_) {}
-  location.href = 'index.html?p=' + encodeURIComponent(k);
+  location.href = 'poistenie.html?p=' + encodeURIComponent(k);
 });
 const advOpen = () => { const d = $('advD'); if (!d.open) d.showModal(); setTimeout(() => $('advc')?.focus(), 50); };
 $('advBtn').addEventListener('click', advOpen);

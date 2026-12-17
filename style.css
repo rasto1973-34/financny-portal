@@ -232,3 +232,8 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05}
   .frm label.chk{padding:10px 14px;font-size:12px;border-bottom-width:1px}
   .frm .btn{min-height:50px}
 }
+
+/* stránka poradcu: bez menu, telefón viditeľný aj na mobile */
+.am .hd>.tel{margin-left:auto}
+.am #burger,.am #menu{display:none!important}
+@media(max-width:960px){.am .hd>.tel{display:inline-block;font-size:0;padding:11px 13px}.am .hd>.tel::before{content:"✆";font-size:20px;line-height:1}}
