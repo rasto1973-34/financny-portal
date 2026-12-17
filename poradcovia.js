@@ -1,18 +1,48 @@
 /*
-  ZOZNAM PORADCOV (PFA)
-  Každý poradca má vlastný záznam. Web daného poradcu sa otvorí na adrese:
-    https://rasto1973-34.github.io/financny-portal/?p=SKRATKA   (napr. ?p=andrea-lackovicova)
-  Bez ?p=... sa zobrazí prvý poradca v zozname.
+  ÚDAJE FIRMY A PORADCOV
 
-  Nový poradca: skopírujte celý blok { ... } a zmeňte skratku, meno a kódy.
+  Firemná verzia webu:      https://.../                       (prvý záznam, 'vsg')
+  Verzia poradcu:           https://.../?p=SKRATKA             (napr. ?p=andrea-lackovicova)
+  Konkrétne poistenie:      https://.../poistenie.html?p=SKRATKA#pzp
+                            (#pzp, #kasko, #cp, #dbd, #pzz)
+
+  Nový poradca: skopírujte celý blok { ... }, zmeňte skratku, meno, kontakty a kódy.
   Kódy kalkulačiek (dlhé id) a promo kód sú v brokerportáli pri každej kalkulačke.
-  Prázdny kód ('') = kalkulačka sa nezobrazí, ukáže sa len informácia.
+  Prázdny kód ('') = kalkulačka sa nezobrazí.
 */
+window.SPOLOCNE = {
+  firma:   'VSG – ÚVERY s.r.o.',
+  adresa:  'Hurbanovo nám. 61/68, 972 01 Bojnice',
+  telefon: '+421 948 166 000',
+  email:   'podpora@vsg-slovakia.sk',
+  nbsFirmy:'',                                   // registračné číslo firmy v NBS
+  sfa:     'Universal maklérsky dom a.s.',
+  partnerskaZona: 'https://umd.universal.sk/user/login?destination=oauth2/authorize',
+  test:    true                                  // false = skryje žltý pruh „Testovacia verzia“
+};
+
 window.PORADCOVIA = {
 
+  // FIRMA – predvolená verzia webu
+  'vsg': {
+    firma:   true,
+    meno:    'VSG – ÚVERY s.r.o.',
+    telefon: '+421 948 166 000',
+    email:   'podpora@vsg-slovakia.sk',
+    promo:   '3407-P3659',
+    kody: {
+      pzp:   '853ce8103a733efab4c864717ba76ab20012031d',
+      kasko: '555ca537833bc4767dcb5e66c525e7920751a35b',
+      cp:    'a334e117a0c7948cad619957d25f57ace65758a9',
+      dbd:   '683435e95ed2eb1a14a47fc5a53a80d44dc91b8d',
+      pzz:   'eb250bf756a5dd5d1306343fc90d13804d605d62'
+    }
+  },
+
+  // UKÁŽKOVÁ PORADKYŇA – zatiaľ s firemnými kódmi
   'andrea-lackovicova': {
     meno:    'Andrea Lackovičová',
-    rola:    'Finančný agent pre poistenie',
+    rola:    'Finančná agentka',
     telefon: '+421 915 337 323',
     email:   'andrea.lackovicova@universal.sk',
     nbs:     '',
@@ -20,27 +50,10 @@ window.PORADCOVIA = {
     kody: {
       pzp:   '853ce8103a733efab4c864717ba76ab20012031d',
       kasko: '555ca537833bc4767dcb5e66c525e7920751a35b',
-      dbd:   '683435e95ed2eb1a14a47fc5a53a80d44dc91b8d',
       cp:    'a334e117a0c7948cad619957d25f57ace65758a9',
-      pzz:   'eb250bf756a5dd5d1306343fc90d13804d605d62',
-      vse:   'd37e3e8e5900efd05481eef3a5aa4512772910ed'
+      dbd:   '683435e95ed2eb1a14a47fc5a53a80d44dc91b8d',
+      pzz:   'eb250bf756a5dd5d1306343fc90d13804d605d62'
     }
-  },
-
-  'novy-poradca': {
-    meno:    'Nový Poradca',
-    rola:    'Finančný agent pre poistenie',
-    telefon: '',
-    email:   '',
-    nbs:     '',
-    promo:   '',
-    kody: { pzp: '', kasko: '', dbd: '', cp: '', pzz: '', vse: '' }
   }
 
-};
-
-/* Spoločné pre všetkých */
-window.SPOLOCNE = {
-  sfa:  'Universal maklérsky dom a.s.',
-  test: true   // false = skryje žltý pruh „Testovacia verzia“
 };

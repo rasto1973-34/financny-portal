@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hypotekárna kalkulačka</title>
+<meta name="claude:search" content="Hypotekárna kalkulačka s mimoriadnymi splátkami. Zadáte výšku úveru, úrok, dobu splácania a ročnú mimoriadnu splátku a uvidíte mesačnú splátku, o koľko skôr splatíte hypotéku a koľko ušetríte na úrokoch, s grafom zostatku dlhu.">
+<meta name="description" content="Spočítajte si splátku hypotéky a o koľko skôr ju splatíte s mimoriadnymi splátkami. Úspora na úrokoch a graf zostatku.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="hypoteka">
+<div id="hdr"></div>
+
+<section class="ph" style="background:var(--gold);color:var(--ink)"><div class="w">
+  <small>Kalkulačka</small>
+  <h1>Hypotéka</h1>
+  <p>Spočítajte si mesačnú splátku a o koľko skôr budete bez dlhu, keď budete splácať navyše.</p>
+</div></section>
+
+<div class="w calc">
+  <div class="fields">
+    <label>Výška úveru<div class="inp"><input id="hA" type="number" inputmode="decimal" min="1000" step="1000" value="150000"><span>€</span></div></label>
+    <label>Úroková sadzba<div class="inp"><input id="hR" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="3.9"><span>% ročne</span></div></label>
+    <label>Doba splácania: <b id="hYo"></b><input id="hY" type="range" min="5" max="40" step="1" value="30"></label>
+    <label>Mimoriadna splátka raz ročne<small>Suma, ktorú každý rok vložíte do hypotéky navyše. Mesačná splátka ostáva rovnaká, skracuje sa doba splácania.</small><div class="inp"><input id="hE" type="number" inputmode="decimal" min="0" step="100" value="2000"><span>€ ročne</span></div></label>
+    <p class="note" id="hWarn" style="margin:0"></p>
+  </div>
+  <div class="res">
+    <span class="lbl">Mesačná splátka</span>
+    <div class="bignum" id="hPay"></div>
+    <div class="hl" id="hSave"></div>
+    <div class="kpis">
+      <div><span>Úroky bez mimoriadnych splátok</span><b id="hI0"></b></div>
+      <div><span>Úroky s mimoriadnymi splátkami</span><b id="hI1" style="color:var(--teal)"></b></div>
+      <div><span>Splatené za</span><b id="hT1"></b></div>
+    </div>
+    <svg class="chart" id="ch" role="img" aria-label="Graf zostatku hypotéky bez a s mimoriadnymi splátkami"></svg>
+    <div class="leg"><span><i style="background:#9aa1b5"></i>Zostatok bez mimoriadnych splátok</span><span><i style="background:var(--gold)"></i>Zostatok s mimoriadnymi splátkami</span></div>
+    <p class="note" style="margin:18px 0 0">Výpočet je orientačný a počíta s rovnakou sadzbou počas celej doby. Pri úveroch na bývanie sa spravidla dá raz za 12 mesiacov splatiť bez poplatku až 20 % istiny. Presné podmienky nájdete vo svojej úverovej zmluve.</p>
+    <a class="btn t" href="index.html#kontakt" style="margin-top:18px">Chcem to prebrať s poradcom</a>
+  </div>
+</div>
+
+<div id="ftr"></div>
+<script src="poradcovia.js"></script>
+<script src="common.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const eur = (n, d=0) => new Intl.NumberFormat('sk-SK',{style:'currency',currency:'EUR',maximumFractionDigits:d,minimumFractionDigits:d}).format(isFinite(n)?n:0);
+const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+const yrs = n => n + (n===1?' rok':n<5?' roky':' rokov');
+const dur = m => { const y = Math.floor(m/12), r = m % 12; return [y ? yrs(y) : '', r ? r + (r===1?' mesiac':r<5?' mesiace':' mesiacov') : ''].filter(Boolean).join(' a ') || '0 mesiacov'; };
+let A0 = [], A1 = [];
+function sim(B, r, P, E){
+  let m = 0, int = 0; const bal = [[0, B]];
+  while (B > 0.005 && m < 1200) {
+    m++; const i = B * r; int += i; B = B + i - P;
+    if (B < 0) { B = 0; }
+    if (E > 0 && m % 12 === 0 && B > 0) B = Math.max(0, B - E);
+    if (m % 12 === 0 || B === 0) bal.push([m/12, B]);
+  }
+  return {m, int, bal};
+}
+function calc(){
+  const A = num('hA'), R = num('hR'), Y = num('hY'), E = num('hE');
+  $('hYo').textContent = yrs(Y);
+  const r = R/100/12, n = Y*12, P = r ? A*r/(1-(1+r)**-n) : A/n;
+  const s0 = sim(A, r, P, 0), s1 = sim(A, r, P, E);
+  A0 = s0.bal; A1 = s1.bal;
+  $('hPay').textContent = eur(P, 2);
+  $('hI0').textContent = eur(s0.int);
+  $('hI1').textContent = eur(s1.int);
+  $('hT1').textContent = dur(s1.m);
+  const sm = s0.m - s1.m;
+  $('hSave').innerHTML = E > 0 && sm > 0
+    ? `Budete bez hypotéky o <b>${dur(sm)}</b> skôr a ušetríte <b>${eur(s0.int - s1.int)}</b> na úrokoch.`
+    : 'Zadajte mimoriadnu splátku a uvidíte, o koľko skôr budete bez hypotéky.';
+  $('hWarn').textContent = E > A*0.2 ? 'Pozor: mimoriadna splátka je vyššia ako 20 % úveru. Nad tento limit môže banka účtovať poplatok.' : '';
+  draw();
+}
+function draw(){
+  const svg = $('ch'), W = svg.clientWidth || 600, H = 270, pl = 70, pb = 26, pt = 10;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const last = Math.max(1, A0[A0.length-1][0]), maxV = Math.max(1, A0[0][1]);
+  const x = t => pl + (W-pl-12) * t / last, y = v => pt + (H-pt-pb) * (1 - v/maxV);
+  const line = a => a.map((p,i) => (i?'L':'M') + x(p[0]) + ',' + y(p[1])).join(' ');
+  const step = Math.max(1, Math.ceil(last / Math.max(2, Math.floor((W-pl)/70))));
+  const xt = []; for (let t = 0; t <= last; t += step) xt.push(t);
+  svg.innerHTML = [0,.5,1].map(f => `<line x1="${pl}" x2="${W-12}" y1="${y(maxV*f)}" y2="${y(maxV*f)}" stroke="#dfe2ec"/><text x="${pl-8}" y="${y(maxV*f)+4}" text-anchor="end" font-size="12" fill="#555c72">${eur(maxV*f)}</text>`).join('')
+    + `<path d="${line(A0)}" fill="none" stroke="#9aa1b5" stroke-width="3"/><path d="${line(A1)}" fill="none" stroke="#e4a637" stroke-width="4"/>`
+    + xt.map(t => `<text x="${x(t)}" y="${H-6}" text-anchor="${t===0?'start':t+step>last?'end':'middle'}" font-size="12" fill="#555c72">${t}. rok</text>`).join('');
+}
+['hA','hR','hY','hE'].forEach(id => $(id).addEventListener('input', calc));
+const ro = new ResizeObserver(draw); ro.observe($('ch'));
+calc();
+}
+</script>
+<script type="module" src="hot.js"></script>
+</body>
+</html>

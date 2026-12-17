@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investičná kalkulačka</title>
+<meta name="claude:search" content="Investičná kalkulačka pre jednorazovú, pravidelnú alebo kombinovanú investíciu. Zadáte vklad, mesačnú sumu, dobu, výnos, poplatky a infláciu a uvidíte konečnú hodnotu, zisk a graf rastu peňazí v čase.">
+<meta name="description" content="Spočítajte si, ako môže rásť jednorazová aj pravidelná investícia. Vplyv poplatkov a inflácie, graf rastu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="investicie">
+<div id="hdr"></div>
+
+<section class="ph" style="background:var(--navy)"><div class="w">
+  <small>Kalkulačka</small>
+  <h1>Investície</h1>
+  <p>Pozrite sa, ako môžu rásť vaše úspory pri jednorazovom vklade aj pri pravidelnom investovaní.</p>
+</div></section>
+
+<div class="w calc">
+  <div class="fields">
+    <div class="seg" id="mode" role="group" aria-label="Typ investície">
+      <button type="button" data-m="one">Jednorazová</button><button type="button" data-m="reg">Pravidelná</button><button type="button" data-m="both" aria-pressed="true">Obe naraz</button>
+    </div>
+    <label id="lS">Jednorazový vklad<div class="inp"><input id="iS" type="number" inputmode="decimal" min="0" step="100" value="5000"><span>€</span></div></label>
+    <label id="lM">Mesačný vklad<div class="inp"><input id="iM" type="number" inputmode="decimal" min="0" step="10" value="100"><span>€</span></div></label>
+    <label>Doba investovania: <b id="iYo"></b><input id="iY" type="range" min="1" max="40" step="1" value="20"></label>
+    <label>Očakávaný ročný výnos<small>Výnos nie je zaručený, hodnota investície môže aj klesnúť.</small><div class="inp"><input id="iR" type="number" inputmode="decimal" min="-10" max="20" step="0.1" value="6"><span>% ročne</span></div></label>
+    <label>Ročné poplatky<div class="inp"><input id="iF" type="number" inputmode="decimal" min="0" max="5" step="0.05" value="1"><span>% ročne</span></div></label>
+    <label>Inflácia<div class="inp"><input id="iN" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="3"><span>% ročne</span></div></label>
+  </div>
+  <div class="res">
+    <span class="lbl">Odhadovaná hodnota na konci</span>
+    <div class="bignum" id="iEnd" style="color:var(--navy)"></div>
+    <div class="kpis">
+      <div><span>Vložíte spolu</span><b id="iDep"></b></div>
+      <div><span>Zisk</span><b id="iGain" style="color:var(--teal)"></b></div>
+      <div><span>V dnešných cenách</span><b id="iReal"></b></div>
+    </div>
+    <svg class="chart" id="ch" role="img" aria-label="Graf rastu investície po rokoch"></svg>
+    <div class="leg"><span><i style="background:#c9cfe3"></i>Vložené peniaze</span><span><i style="background:var(--navy)"></i>Hodnota investície</span></div>
+    <p class="note" style="margin:18px 0 0">Výpočet je orientačný a predpokladá rovnaký výnos každý rok. Skutočné výnosy kolíšu. Nejde o ponuku ani odporúčanie.</p>
+    <a class="btn t" href="index.html#kontakt" style="margin-top:18px">Chcem to prebrať s poradcom</a>
+  </div>
+</div>
+
+<div id="ftr"></div>
+<script src="poradcovia.js"></script>
+<script src="common.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const eur = n => new Intl.NumberFormat('sk-SK',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(isFinite(n)?n:0);
+const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+const yrs = n => n + (n===1?' rok':n<5?' roky':' rokov');
+let mode = 'both', series = [];
+function setMode(m){
+  mode = m;
+  document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  $('lS').hidden = m === 'reg'; $('lM').hidden = m === 'one';
+  calc();
+}
+function calc(){
+  const S = mode==='reg' ? 0 : num('iS'), M = mode==='one' ? 0 : num('iM'), Y = num('iY'), R = num('iR'), F = num('iF'), N = num('iN');
+  $('iYo').textContent = yrs(Y);
+  const r = (R - F) / 100 / 12;
+  let v = S, d = S; series = [[0, S, S]];
+  for (let m = 1; m <= Y*12; m++) { v = v*(1+r) + M; d += M; if (m % 12 === 0) series.push([m/12, d, v]); }
+  $('iEnd').textContent = eur(v);
+  $('iDep').textContent = eur(d);
+  $('iGain').textContent = eur(v - d);
+  $('iReal').textContent = eur(v / (1 + N/100) ** Y);
+  draw();
+}
+function draw(){
+  const svg = $('ch'), W = svg.clientWidth || 600, H = 270, pl = 70, pb = 26, pt = 10;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const last = series[series.length-1][0];
+  const maxV = Math.max(1, ...series.map(s => Math.max(s[1], s[2])));
+  const x = t => pl + (W-pl-12) * t / last, y = v => pt + (H-pt-pb) * (1 - v/maxV);
+  const area = k => `M${x(0)},${y(0)} ` + series.map(s => `L${x(s[0])},${y(s[k])}`).join(' ') + ` L${x(last)},${y(0)}Z`;
+  const step = Math.max(1, Math.ceil(last / Math.max(2, Math.floor((W-pl)/70))));
+  svg.innerHTML = [0,.5,1].map(f => `<line x1="${pl}" x2="${W-12}" y1="${y(maxV*f)}" y2="${y(maxV*f)}" stroke="#dfe2ec"/><text x="${pl-8}" y="${y(maxV*f)+4}" text-anchor="end" font-size="12" fill="#555c72">${eur(maxV*f)}</text>`).join('')
+    + `<path d="${area(2)}" fill="#1c2c78"/><path d="${area(1)}" fill="#c9cfe3"/>`
+    + series.filter(s => s[0] % step === 0 || s[0] === last).map(s => `<text x="${x(s[0])}" y="${H-6}" text-anchor="${s[0]===last?'end':s[0]===0?'start':'middle'}" font-size="12" fill="#555c72">${s[0]}. rok</text>`).join('');
+}
+$('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); });
+['iS','iM','iY','iR','iF','iN'].forEach(id => $(id).addEventListener('input', calc));
+const ro = new ResizeObserver(draw); ro.observe($('ch'));
+setMode('both');
+}
+</script>
+<script type="module" src="hot.js"></script>
+</body>
+</html>
