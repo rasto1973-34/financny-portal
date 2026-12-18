@@ -24,6 +24,7 @@ if (isAdv && !['poistenie','investicie','hypoteka','ochrana','cookies'].includes
 }
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const NM = (AG.meno || '').trim().split(/\s+/);
+const advLbl = isMe ? 'Prihlásený: ' + esc(slug) : 'Pre poradcov';   // rovnaký text v pätičke aj v menu
 const badge = !isAdv ? '' : isTip
   ? (RAW.vzor ? `<span class="adv vzt" id="adv" title="Vzorová stránka tipéra ${esc(slug)}"><em class="vz">VZOR</em><small>${esc(slug)}</small></span>`
      : isMe ? `<span class="adv vzt" id="adv" title="Prihlásený tipér ${esc(slug)}"><small>${esc(slug)}</small></span>` : '')   // tipér: kód vidí len on sám (prihlásený); vzor so štítkom
@@ -61,7 +62,7 @@ if (hdr) hdr.outerHTML = `
   <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </div>
 <div id="menu">${navHtml}<a class="tel" href="${telHref(tel)}">${isAdv ? 'Zavolať' : 'Infolinka'} ${esc(tel)}</a>
-  <div class="mz"><button type="button" id="advMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>Pre poradcov</button><a href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a></div>
+  <div class="mz"><button type="button" id="advMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>${advLbl}</button><a href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a></div>
 </div>
 </header>
 ${isMe ? '<div class="pgs" id="pgS" hidden><div class="w"><div id="pgSb"></div></div></div>' : ''}`;
@@ -78,7 +79,7 @@ if (ftr) ftr.outerHTML = back + `
   <a href="ochrana-udajov.html">Ochrana osobných údajov</a>
   <a href="cookies.html">Cookies</a>
   ${isAdv ? '' : '<a href="spolupraca.html">Spolupráca</a>'}
-  <div class="fbt"><button class="pz pa" type="button" id="advBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>${isMe ? (isTip ? 'Prihlásený: ' : esc(AG.inicialy || '') + ' · ') + esc(slug) : 'Pre poradcov'}</button>
+  <div class="fbt"><button class="pz pa" type="button" id="advBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>${advLbl}</button>
   <a class="pz" href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a></div>
   ${(S.fakturacne || []).length ? `<details class="fak" id="fak"><summary>Fakturačné údaje</summary><p>${S.fakturacne.filter(Boolean).map(esc).join('<br>')}</p><button class="btn s fakc" type="button" id="fakC">Kopírovať všetko</button><span class="fako" role="status"></span></details>` : ''}
   <p class="law">${isAdv && AG.meno && AG.nbs
@@ -179,8 +180,10 @@ box.forEach((b, i) => {
   b.addEventListener('focus', () => b.select());
 });
 if (location.hash === '#poradca') advOpen();
-addEventListener('hashchange', () => { if (location.hash === '#poradca') advOpen(); });
-$('advOut')?.addEventListener('click', () => { try { localStorage.removeItem('vsgPoradca'); } catch(_) {} location.href = 'index.html'; });
+if (location.hash === '#odhlaseny') { history.replaceState(null, '', location.pathname); addEventListener('load', () => { scrollTo({top: document.body.scrollHeight, behavior: 'instant'}); advOpen(); }); }
+addEventListener('hashchange', () => { if (location.hash === '#poradca') advOpen();
+if (location.hash === '#odhlaseny') { history.replaceState(null, '', location.pathname); addEventListener('load', () => { scrollTo({top: document.body.scrollHeight, behavior: 'instant'}); advOpen(); }); } });
+$('advOut')?.addEventListener('click', () => { try { localStorage.removeItem('vsgPoradca'); } catch(_) {} location.href = 'index.html#odhlaseny'; });   // po odhlásení: dole pri pätičke a hneď okno na prihlásenie iným kódom
 
 /* menu */
 $('burger').addEventListener('click', () => { const on = $('menu').classList.toggle('on'); $('burger').setAttribute('aria-expanded', on); });
