@@ -378,3 +378,4 @@ footer .fl{display:flex;gap:10px 24px;flex-wrap:wrap;width:100%}
 .act .share{justify-content:space-between}
 .act .more .btn{width:100%}
 .share .ok:empty{display:none}
+.pzr .w,.pzr.in>div{justify-content:center}.pzr ul{justify-content:center;text-align:center}
