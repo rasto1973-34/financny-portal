@@ -214,13 +214,13 @@ const plain = t => t.replace(/[*_]/g, '');
 const tidy = t => t.replace(/(\d)[ \u00a0](\d{3})/g, '$1\u202f$2');
 /* kontakt do správ: PFA s vlastným číslom → jeho číslo, inak infolinka firmy (tá neprijíma SMS) */
 const loc = t => (t || '').replace(/^\+421\s?/, '0');
-/* tipér posiela simuláciu hypotéky/investície kamarátsky (tykanie), kontakt na firmu */
+/* tipér posiela simuláciu hypotéky/investície kamarátsky (tykanie), bez kontaktu na firmu */
 const TIPS = isTip && isMe && {
   hypoteka: 'Ahoj 👋\n\nPýtal si sa, koľko by sa platilo za hypotéku. Našiel som stránku, kde si to vieš spočítať sám – tu je príklad:\n\n',
   investicie: 'Ahoj 👋\n\nBavili sme sa o investovaní. Našiel som stránku, kde si vieš spočítať, ako by ti rástli peniaze – tu je príklad:\n\n'
 }[page];
 const ASK = () => TIPS
-  ? 'Ak budeš chcieť, ozvi sa mi. Alebo ich kontaktuj priamo: ' + loc(S.telefon) + (S.emailSpravy ? ', ' + S.emailSpravy : '') + '.'
+  ? 'Ak budeš chcieť, kľudne mi zavolaj.'   // tipér nedáva kontakt na firmu; kontakt klient uvidí na stránke
   : isAdv && !isTip && !isMe
   ? 'Máte otázky? Váš poradca ' + (AG.meno || '') + ': ' + loc(tel) + '.'
   : isAdv && !isTip
