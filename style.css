@@ -304,7 +304,7 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05}
 .share .em,.share .sh{background:#dfe5ef}
 .share .em:hover,.share .sh:hover{background:#d0d8e6}
 .res .share{flex-wrap:wrap}
-@media(max-width:420px){.res .share .lbl{flex-basis:100%}}
+
 
 /* investície: polia s rýchlou voľbou; skryté polia naozaj skryť */
 .fields [hidden]{display:none!important}
@@ -368,3 +368,8 @@ footer .fkb small{display:block;font-size:12px;letter-spacing:.06em;text-transfo
 footer .fkb p{margin:8px 0 12px}
 footer .fl{display:flex;gap:10px 24px;flex-wrap:wrap;width:100%}
 @media(min-width:701px){footer .fbt{justify-content:flex-end}}
+/* poistenie: WhatsApp vpravo vedľa názvu */
+.sth{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.sth h2{margin:0 0 6px}
+.sth .share{margin:0;flex:none}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
