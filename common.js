@@ -18,7 +18,7 @@ const tel = AG.telefon || S.telefon || '';
 const mail = AG.email || S.email || '';
 const page = document.body.dataset.page || '';
 /* stránka poradcu aj tipéra = poistenie, investície, hypotéka (+ právne stránky) */
-if (isAdv && !['poistenie','investicie','hypoteka','ochrana','cookies'].includes(page)) {   // poradca aj tipér: poistenie, investície, hypotéka
+if (isAdv && !['poistenie','investicie','hypoteka','pu','ochrana','cookies'].includes(page)) {   // poradca aj tipér: poistenie, investície, hypotéka
   const h = location.hash === '#kontakt' ? '' : location.hash;
   location.replace('poistenie.html?p=' + encodeURIComponent(slug) + h);
 }
@@ -47,8 +47,8 @@ const mark = (top, bot) => {
 const telHref = v => 'tel:' + String(v).replace(/\s/g, '');
 const $ = id => document.getElementById(id);
 
-const NAV = [['poistenie.html','Poistenie','poistenie'],['investicie.html','Investície','investicie'],['hypoteka.html','Hypotéka','hypoteka'],['index.html#kontakt','Kontakt','']];
-const navHtml = (isAdv ? NAV.slice(0, 3) : NAV).map(([h,l,k]) => `<a href="${h}"${k===page?' aria-current="page"':''}>${l}</a>`).join('');
+const NAV = [['poistenie.html','Poistenie','poistenie'],['investicie.html','Investície','investicie'],['hypoteka.html','Hypotéka','hypoteka'],['poistna-udalost.html','Poistná udalosť','pu'],['index.html#kontakt','Kontakt','']];
+const navHtml = (isAdv ? NAV.slice(0, 4) : NAV).map(([h,l,k]) => `<a href="${h}"${k===page?' aria-current="page"':''}>${l}</a>`).join('');
 
 /* header */
 const hdr = $('hdr');

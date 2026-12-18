@@ -466,3 +466,29 @@ footer .thm:hover{color:#fff}
   .pil .p ul{flex:none;align-content:start;margin-bottom:28px}
   .pil .p .btn{margin-top:auto}
 }
+/* poistná udalosť */
+.sosbar{display:block;background:#c8102e;color:#fff;text-decoration:none;font-size:16px}
+.sosbar .w{display:flex;gap:8px;align-items:center;padding-top:12px;padding-bottom:12px}
+.sosbar b{font-weight:700}.sosbar i{font-style:normal;margin-left:auto;font-size:20px}
+.sosbar:hover{background:#a90d26}
+.pu-ph{background:linear-gradient(135deg,#8f0c22,#c8102e)}
+.pu{max-width:720px;padding-top:24px;padding-bottom:40px}
+.pu112{background:#fff1f2;border-left:4px solid #c8102e;padding:12px 16px;border-radius:6px;margin:0 0 20px}
+.pu112 a{color:#c8102e;font-weight:800}
+.pu-seg{width:100%}.pu-seg button{flex:1}
+.pu-l{font-weight:600;margin:22px 0 6px}
+.pu-list{list-style:none;margin:0;padding:0}
+.pu-list button{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;border-bottom:1px solid var(--rule);padding:15px 4px;font:600 17px Archivo,sans-serif;color:inherit;cursor:pointer;text-align:left}
+.pu-list button:hover{color:var(--teal)}.pu-list i{font-style:normal;color:var(--mut);font-size:22px}
+.pu-n{margin-top:22px}
+#puD{border:0;border-radius:14px;padding:26px 22px 20px;width:min(420px,calc(100% - 24px));box-shadow:0 30px 80px rgba(0,0,0,.4)}
+#puD::backdrop{background:#0b1230b3}
+#puD h2{font-size:26px;margin:0}#puD .pu-s{color:var(--mut);margin:4px 0 14px}
+#puD .x{position:absolute;top:8px;right:12px;background:none;border:0;font-size:28px;cursor:pointer;color:inherit}
+#puD .btn{display:flex;flex-direction:column;width:100%;margin-top:10px;min-height:60px;text-decoration:none;line-height:1.2}
+#puD .btn small{font-weight:500;font-size:14px;opacity:.9;margin-top:3px}
+#puD .pu-b1{background:#c8102e;color:#fff}#puD .pu-b2{background:var(--navy);color:#fff}
+#puD .pu-b3{background:none;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+html.dark #puD{background:#171c30;color:#e6e9f2}html.dark #puD .pu-b3{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+html.dark .pu112{background:#2a1218}
+#puD .btn{align-items:center;justify-content:center;text-align:center;padding:10px 16px;gap:0}
