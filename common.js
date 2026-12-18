@@ -3,7 +3,8 @@
 const S = window.SPOLOCNE || {};
 const ALL = window.PORADCOVIA || {};
 const q = new URLSearchParams(location.search);
-const findKey = v => { v = String(v || '').trim().toLowerCase(); return Object.keys(ALL).find(k => k.toLowerCase() === v && !ALL[k].firma) || null; };
+const findAny = v => { v = String(v || '').trim().toLowerCase(); return Object.keys(ALL).find(k => k.toLowerCase() === v && !ALL[k].firma) || null; };
+const findKey = v => { const k = findAny(v); return k && ALL[k].aktivny !== false ? k : null; };   // neaktívny kód = zatiaľ nefunguje
 const slug = findKey(q.get('p'));
 const RAW = ALL[slug] || ALL.vsg || Object.values(ALL)[0] || {kody:{}};
 const isTip = !!slug && RAW.rola === 'tiper';
@@ -135,6 +136,7 @@ $('advf')?.addEventListener('submit', e => {
   e.preventDefault();
   const k = findKey($('advc').value);
   if (!/^[A-Z]\d{4}$/i.test($('advc').value)) { $('advm').textContent = 'Zadajte písmeno a 4 číslice, napríklad V0009.'; $('otp').classList.add('bad'); return; }
+  if (!k && findAny($('advc').value)) { $('advm').textContent = 'Váš kód ešte nie je aktivovaný. Ozveme sa vám, keď bude registrácia hotová.'; $('otp').classList.add('bad'); return; }
   if (!k) { $('advm').textContent = 'Tento kód nepoznáme. Skontrolujte ho, prosím.'; $('otp').classList.add('bad'); return; }
   try { localStorage.setItem('vsgPoradca', k); } catch(_) {}
   location.href = 'poistenie.html?p=' + encodeURIComponent(k);
