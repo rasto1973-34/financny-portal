@@ -516,3 +516,4 @@ footer .fbt{border-top:1px solid #ffffff1f;padding-top:16px}
 #menu .msos b{display:block;font-size:18px}#menu .msos span{display:block;font-size:13px;font-weight:400;opacity:.9;margin-top:2px}
 #puD .pu-b4{background:none;color:#c8102e;box-shadow:inset 0 0 0 2px #c8102e;min-height:52px}
 html.dark #puD .pu-b4{color:#ff8a9a;box-shadow:inset 0 0 0 2px #ff8a9a}
+.ct{grid-template-columns:1fr!important;padding-bottom:40px}
