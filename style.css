@@ -366,3 +366,4 @@ footer .fakt:hover b{text-decoration:underline}
 /* vzorový tipér: len štítok VZOR + kód */
 .adv.vzt{gap:3px}.adv.vzt .vz{margin-left:0;font-size:12px;padding:2px 8px}
 @media(max-width:960px){.adv.vzt{padding-left:12px}}
+.adv.vzt small:only-child{font-size:14px}

@@ -25,7 +25,8 @@ if (isAdv && !['poistenie','investicie','hypoteka','ochrana','cookies'].includes
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const NM = (AG.meno || '').trim().split(/\s+/);
 const badge = !isAdv ? '' : isTip
-  ? (RAW.vzor ? `<span class="adv vzt" id="adv" title="Vzorová stránka tipéra ${esc(slug)}"><em class="vz">VZOR</em><small>${esc(slug)}</small></span>` : '')   // vzorový tipér: len žltý štítok
+  ? (RAW.vzor ? `<span class="adv vzt" id="adv" title="Vzorová stránka tipéra ${esc(slug)}"><em class="vz">VZOR</em><small>${esc(slug)}</small></span>`
+     : isMe ? `<span class="adv vzt" id="adv" title="Prihlásený tipér ${esc(slug)}"><small>${esc(slug)}</small></span>` : '')   // tipér: kód vidí len on sám (prihlásený); vzor so štítkom
   : AG.meno
   ? `<span class="adv nm" id="adv"><b>${esc(NM[0])}</b><b>${esc(NM.slice(1).join(' '))}</b><small>${esc(slug)}${AG.vzor ? ' <em class="vz">VZOR</em>' : ''}</small></span>`
   : `<span class="adv" id="adv" title="Stránka poradcu ${esc(slug)}"><b>${esc(AG.inicialy || '')}</b><small>${esc(slug)}</small></span>`;
