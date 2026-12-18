@@ -53,7 +53,9 @@ if (hdr) hdr.outerHTML = `
   <a class="tel" href="${telHref(tel)}">${esc(tel)}</a>
   <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </div>
-<div id="menu">${navHtml}<a class="tel" href="${telHref(tel)}">Infolinka ${esc(tel)}</a></div>
+<div id="menu">${navHtml}<a class="tel" href="${telHref(tel)}">Infolinka ${esc(tel)}</a>
+  <div class="mz"><a href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a><button type="button" id="advMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>Pre poradcov</button></div>
+</div>
 </header>
 ${isMe && !isTip ? `<div class="me"><div class="w">Ste na svojej stránke <b>${esc(AG.inicialy || '')} · ${esc(slug)}</b>. Pri kalkulačkách poistenia môžete kopírovať odkaz pre klienta.</div></div>` : ''}`;
 
@@ -136,6 +138,7 @@ $('advf')?.addEventListener('submit', e => {
 });
 const advOpen = () => { const d = $('advD'); if (!d.open) d.showModal(); setTimeout(() => (box.find(b => !b.value) || box[0])?.focus(), 50); };
 $('advBtn').addEventListener('click', advOpen);
+$('advMenu')?.addEventListener('click', () => { $('menu').classList.remove('on'); $('burger').setAttribute('aria-expanded', false); advOpen(); });
 $('advX').addEventListener('click', () => $('advD').close());
 $('advD').addEventListener('click', e => { if (e.target === $('advD')) $('advD').close(); });
 /* 5 okienok: písmeno + 4 číslice, posun kurzora, vloženie celého kódu */
