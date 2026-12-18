@@ -72,7 +72,7 @@ const ftr = $('ftr');
 /* pás „späť" pred pätičkou: verejne → hlavná stránka, na stránke poradcu → jeho poistenie */
 const homeH = isAdv ? 'poistenie.html' : 'index.html';
 const back = page && !(isAdv && page === 'poistenie')
-  ? `<div class="bk"><div class="w"><a class="btn bkh" href="${homeH}">← ${isAdv ? 'Späť na poistenie' : 'Späť na hlavnú stránku'}</a><button class="bku" type="button" onclick="scrollTo({top:0})">↑ Hore</button></div></div>` : '';
+  ? `<div class="bk"><div class="w"><a class="btn bkh" href="${homeH}">← ${isAdv ? 'Späť na poistenie' : 'Späť na hlavnú stránku'}</a><button class="bku" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Hore</button></div></div>` : '';
 if (ftr) ftr.outerHTML = back + `
 <footer><div class="w">
   <div class="fbt"><button class="pz pa" type="button" id="advBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>${advLbl}</button>
