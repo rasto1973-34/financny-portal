@@ -17,8 +17,8 @@ const isMe = isAdv && me === slug;              // poradca prihlásený na svoje
 const tel = AG.telefon || S.telefon || '';
 const mail = AG.email || S.email || '';
 const page = document.body.dataset.page || '';
-/* stránka poradcu = len kalkulačky poistenia (okrem právnych stránok) */
-if (isAdv && !['poistenie','ochrana','cookies'].concat(isTip ? [] : ['investicie','hypoteka']).includes(page)) {   // PFA má aj investície a hypotéku, tipér len poistenie
+/* stránka poradcu aj tipéra = poistenie, investície, hypotéka (+ právne stránky) */
+if (isAdv && !['poistenie','investicie','hypoteka','ochrana','cookies'].includes(page)) {   // poradca aj tipér: poistenie, investície, hypotéka
   const h = location.hash === '#kontakt' ? '' : location.hash;
   location.replace('poistenie.html?p=' + encodeURIComponent(slug) + h);
 }
@@ -44,7 +44,7 @@ const telHref = v => 'tel:' + String(v).replace(/\s/g, '');
 const $ = id => document.getElementById(id);
 
 const NAV = [['poistenie.html','Poistenie','poistenie'],['investicie.html','Investície','investicie'],['hypoteka.html','Hypotéka','hypoteka'],['spolupraca.html','Spolupráca','spolupraca'],['index.html#kontakt','Kontakt','']];
-const navHtml = (isAdv ? (isTip ? [] : NAV.slice(0, 3)) : NAV).map(([h,l,k]) => `<a href="${h}"${k===page?' aria-current="page"':''}>${l}</a>`).join('');
+const navHtml = (isAdv ? NAV.slice(0, 3) : NAV).map(([h,l,k]) => `<a href="${h}"${k===page?' aria-current="page"':''}>${l}</a>`).join('');
 
 /* header */
 const hdr = $('hdr');
@@ -214,12 +214,20 @@ const plain = t => t.replace(/[*_]/g, '');
 const tidy = t => t.replace(/(\d)[ \u00a0](\d{3})/g, '$1\u202f$2');
 /* kontakt do správ: PFA s vlastným číslom → jeho číslo, inak infolinka firmy (tá neprijíma SMS) */
 const loc = t => (t || '').replace(/^\+421\s?/, '0');
-const ASK = () => isAdv && !isTip && !isMe
+/* tipér posiela simuláciu hypotéky/investície kamarátsky (tykanie), kontakt na firmu */
+const TIPS = isTip && isMe && {
+  hypoteka: 'Ahoj 👋\n\nPýtal si sa, koľko by sa platilo za hypotéku. Našiel som stránku, kde si to vieš spočítať sám – tu je príklad:\n\n',
+  investicie: 'Ahoj 👋\n\nBavili sme sa o investovaní. Našiel som stránku, kde si vieš spočítať, ako by ti rástli peniaze – tu je príklad:\n\n'
+}[page];
+const ASK = () => TIPS
+  ? 'Ak budeš chcieť, ozvi sa mi. Alebo ich kontaktuj priamo: ' + loc(S.telefon) + (S.emailSpravy ? ', ' + S.emailSpravy : '') + '.'
+  : isAdv && !isTip && !isMe
   ? 'Máte otázky? Váš poradca ' + (AG.meno || '') + ': ' + loc(tel) + '.'
   : isAdv && !isTip
   ? 'Neváhajte ma kontaktovať – zavolajte mi na ' + (RAW.telefon ? loc(RAW.telefon) : '(telefón doplníme)') + ' alebo napíšte na ' + (RAW.email || '(e-mail doplníme)') + '.'
   : 'Máte otázky? Kontaktujte nás: ' + loc(S.telefon) + (S.emailSpravy ? ' alebo ' + S.emailSpravy : '') + '.';
-const msg = (d, md) => { const t = tidy(d.text) + '\n\n👉 ' + (d.cta ?? 'Celá simulácia aj s grafom:\n') + d.url + '\n\n' + ASK(); return md ? t : plain(t); };
+const tyk = t => TIPS ? t.replace(/splatíte/g, 'splatíš').replace(/ušetríte/g, 'ušetríš') : t;   // tipér tyká
+const msg = (d, md) => { const t = (TIPS || '') + tyk(tidy(d.text)) + '\n\n👉 ' + (TIPS ? 'Pozri si to celé aj s grafom:\n' : d.cta ?? 'Celá simulácia aj s grafom:\n') + d.url + '\n\n' + ASK(); return md ? t : plain(t); };
 function shareBox(el, label, get){
   el.className = 'share'; el.hidden = false;
   el.innerHTML = `<span class="lbl">${label}</span>
@@ -240,7 +248,7 @@ function shareBox(el, label, get){
     q('.ok').textContent = 'Skopírované'; q('.cp').classList.add('done'); clearTimeout(el._t);
     el._t = setTimeout(() => { q('.cp').classList.remove('done'); q('.ok').textContent = ''; }, 2000);
   });
-  q('.sh')?.addEventListener('click', () => { const d = get(); navigator.share({ title: d.subject, text: plain(tidy(d.text)) + '\n\n' + ASK() + (d.cta ?? '\n\n👉 Celá simulácia aj s grafom:'), url: d.url }).catch(() => {}); });
+  q('.sh')?.addEventListener('click', () => { const d = get(); navigator.share({ title: d.subject, text: plain((TIPS || '') + tyk(tidy(d.text))) + '\n\n' + ASK() + (TIPS ? '\n\n👉 Pozri si to celé aj s grafom:' : d.cta ?? '\n\n👉 Celá simulácia aj s grafom:'), url: d.url }).catch(() => {}); });
   return upd;
 }
 
