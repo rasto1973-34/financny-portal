@@ -335,3 +335,9 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05}
 @media(max-width:380px){.adv.nm{font-size:14.5px}}
 .adv .vz{font-style:normal;margin-left:6px;padding:1px 6px;border-radius:3px;background:var(--gold);color:#1c2c78;font-size:10px;letter-spacing:.06em}
 .hero h1 a{color:inherit;text-decoration:none;text-decoration-thickness:4px;text-underline-offset:8px}.hero h1 a:hover,.hero h1 a:focus-visible{text-decoration:underline}
+footer .fak{width:100%;border-top:1px solid #ffffff1f;padding-top:12px}
+footer .fak summary{cursor:pointer;color:#dde;font-weight:700;list-style:none}footer .fak summary::-webkit-details-marker{display:none}
+footer .fak summary::after{content:" ▾"}footer .fak[open] summary::after{content:" ▴"}
+footer .fak p{margin:10px 0 12px;color:#dde;line-height:1.6}
+footer .fakc{min-height:40px;padding:0 16px;font-size:14px;background:none;color:#fff;border:1.5px solid #fff}
+footer .fako{margin-left:10px;color:var(--teal2);font-weight:700}

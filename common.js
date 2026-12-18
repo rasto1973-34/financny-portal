@@ -73,6 +73,7 @@ if (ftr) ftr.outerHTML = `
   ${isAdv ? '' : '<a href="spolupraca.html">Spolupráca</a>'}
   <div class="fbt"><button class="pz pa" type="button" id="advBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>${isMe ? (isTip ? 'Prihlásený: ' : esc(AG.inicialy || '') + ' · ') + esc(slug) : 'Pre poradcov'}</button>
   <a class="pz" href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a></div>
+  ${(S.fakturacne || []).length ? `<details class="fak"><summary>Fakturačné údaje</summary><p>${S.fakturacne.filter(Boolean).map(esc).join('<br>')}</p><button class="btn s fakc" type="button" id="fakC">Kopírovať všetko</button><span class="fako" role="status"></span></details>` : ''}
   <p class="law">${isAdv && AG.meno && AG.nbs
     ? `${esc(AG.meno)}, finančný agent${AG.nbs ? ', registrácia NBS č. ' + esc(AG.nbs) : ''}. Finančné sprostredkovanie vykonáva v mene samostatného finančného agenta ${esc(S.sfa)}`.replace(/\.?$/, '.')
     : `${esc(S.firma)}, ${esc(S.adresa)}. Podriadený finančný agent samostatného finančného agenta ${esc(S.sfa)}${S.nbsFirmy ? ', registrácia NBS č. ' + esc(S.nbsFirmy) : ''}`.replace(/\.?$/, '.')}
@@ -272,6 +273,13 @@ if ($('pgB')) {
     if (phone) { navigator.share({ title: 'Poistenie online', text: plain(PG().text) + '\n\n' + ASK() + '\n\n👉', url: PG().url }).catch(() => {}); return; }
     const o = $('pgS').hidden; $('pgS').hidden = !o; $('pgB').setAttribute('aria-expanded', o); });
 }
+/* fakturačné údaje: kopírovať všetko */
+$('fakC')?.addEventListener('click', async () => {
+  const v = (S.fakturacne || []).filter(Boolean).join('\n');
+  try { await navigator.clipboard.writeText(v); }
+  catch(_) { const t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  document.querySelector('.fako').textContent = '✓ Skopírované'; setTimeout(() => { document.querySelector('.fako').textContent = ''; }, 2000);
+});
 window.VSG = {ASK,
   AG, S, slug, isAdv, isMe, isTip, link, tel, esc, shareBox, moreInfo,
   consent: () => consent,

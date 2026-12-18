@@ -20,6 +20,15 @@ window.SPOLOCNE = {
   telefon: '+421 948 166 000',
   email:   'podpora@vsg-slovakia.sk',
   emailSpravy: 'vsg@universal.sk',   // e-mail do správ pri zdieľaní z hlavnej stránky
+  // fakturačné údaje (verejné, z obchodného registra) – v päte s tlačidlom Kopírovať všetko; prázdne riadky sa nezobrazia
+  fakturacne: [
+    'VSG - ÚVERY s.r.o.',
+    'Hurbanovo námestie 61/68',
+    '972 01 Bojnice',
+    'IČO: 50160087',
+    'DIČ: 2120192833',
+    'IČ DPH: SK2120192833',
+  ],
   nbsFirmy:'',                                   // registračné číslo firmy v NBS
   sfa:     'Universal maklérsky dom a.s.',
   kalkulacka: 'https://mojakalkulacka.universal.sk/',   // oficiálne odkazy Universal
