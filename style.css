@@ -568,3 +568,11 @@ footer .nbsl{background:none;border:0;padding:0;font:inherit;color:#dde;text-dec
 #menu > a:not(.msk):not(.tel){display:block;margin:10px max(4vw,16px) 0;padding:12px 18px;border:1.5px solid rgba(255,255,255,.35);border-radius:8px;font-size:18px;font-weight:700;text-align:center;line-height:1.2}
 #menu > a:not(.msk):not(.tel)[aria-current]{border-color:var(--teal2);color:var(--teal2)}
 #menu{padding-top:14px}
+/* mobil: úvod bez bodiek; slová sú odkazy na podstránky (šípka), bloky pod úvodom skryté */
+.hero h1 .har{display:none}
+@media(max-width:900px){
+  .pil{display:none}
+  .hero h1 .har{display:inline-block;margin-left:10px;font-weight:400;opacity:.55;font-size:.8em;transform:translateY(-.04em)}
+  .hero h1 a{display:inline-block;padding:4px 0}
+  .heroimg .hero{padding-block:44px 52px}
+}
