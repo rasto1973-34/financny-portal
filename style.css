@@ -349,10 +349,10 @@ footer .fako{margin-left:10px;color:var(--teal2);font-weight:700}
 .bk .bku:hover{color:var(--ink);text-decoration:underline}
 
 /* riadok poisťovní (len názvy, bez log) */
-.pzr{padding:26px 0;border-bottom:1px solid var(--rule)}
+.pzr{padding:20px 0;border-bottom:1px solid var(--rule)}
 .pzr .w,.pzr.in>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px}
-.pzr b{font-size:15px;color:var(--mut);font-weight:600}
-.pzr ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 20px}
-.pzr li{font-weight:800;font-size:18px;color:var(--navy);letter-spacing:-.01em}
+.pzr b{font-size:13px;color:#9aa0b2;font-weight:400}
+.pzr ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.pzr li{font-weight:400;font-size:15px;color:#a9aebd;letter-spacing:.01em}
 .pzr.in{padding:18px 0 4px;border:0}
-@media(max-width:600px){.pzr .w,.pzr.in>div{flex-direction:column;gap:8px}.pzr ul{gap:4px 16px}.pzr li{font-size:16px}}
+@media(max-width:600px){.pzr .w,.pzr.in>div{flex-direction:column;gap:4px}.pzr ul{gap:2px 14px}.pzr li{font-size:14px}}
