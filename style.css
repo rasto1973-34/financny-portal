@@ -257,14 +257,21 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05}
 #menu .mz button{border-color:var(--teal2);color:var(--teal2)}
 #menu .mz svg{width:17px;height:17px;fill:currentColor;flex:none}
 
-.btn.wa{background:#25d366;color:#fff;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-.btn.wa:hover{background:#1ebe5b}
-.btn.wa svg{width:20px;height:20px;fill:#fff}
-@media(max-width:700px){
-  .share{flex-wrap:nowrap}
-  .share .btn{flex:1 1 0;justify-content:center;text-align:center;font-size:15px;padding:12px 10px;line-height:1.25;min-height:52px}
-  .share #shC{flex-grow:1.6}
-  .share{flex-wrap:wrap;align-items:stretch}
-  .share .ok{flex-basis:100%;font-size:15px}
-  .share .ok:empty{display:none}
-}
+
+/* odkaz pre klienta: ikony kopírovať a WhatsApp */
+.share{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;margin:14px 0 0;padding:0;border:0;background:none}
+.share .lbl{font-weight:700;font-size:15px;color:var(--mut);margin-right:2px}
+.share .ic{width:46px;height:46px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;border:0;cursor:pointer;padding:0;text-decoration:none}
+.share .ic svg{width:24px;height:24px}
+.share .cp{background:#e7f3f1;color:var(--teal)}
+.share .cp:hover{background:#d3ebe7}
+.share .cp svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.share .cp .i-ok{display:none}
+.share .cp.done{background:var(--teal);color:#fff}
+.share .cp.done .i-cp{display:none}.share .cp.done .i-ok{display:block;stroke-width:2.6}
+.share .wa{background:#25d366}
+.share .wa:hover{background:#1ebe5b}
+.share .wa svg{fill:#fff;width:26px;height:26px}
+.share .ok{color:var(--teal);font-weight:700;font-size:14px}
+.share .lbl{white-space:nowrap}
+@media(max-width:480px){.share .ok{display:none}}
