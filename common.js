@@ -76,9 +76,9 @@ const back = page && !(isAdv && page === 'poistenie')
 if (ftr) ftr.outerHTML = back + `
 <footer><div class="w">
   ${(S.fakturacne || []).length
-    ? `<button class="fakt" type="button" id="fakT" aria-haspopup="dialog">© ${Math.max(2027, new Date().getFullYear())} <b>${esc(S.firma)}</b><i aria-hidden="true">›</i></button>
+    ? `<button class="fakt" type="button" id="fakT" aria-haspopup="dialog">© 2007–${new Date().getFullYear()} <b>${esc(S.firma)}</b><i aria-hidden="true">›</i></button>
   <dialog id="fakD" aria-labelledby="fakH"><button class="x" type="button" id="fakX" aria-label="Zavrieť">×</button><small id="fakH">Fakturačné údaje</small><p>${S.fakturacne.filter(Boolean).map(esc).join('<br>')}</p><button class="btn t fakc" type="button" id="fakC">Kopírovať všetko</button><span class="fako" role="status"></span></dialog>`
-    : `<span class="cpy">© ${Math.max(2027, new Date().getFullYear())} ${esc(S.firma)}</span>`}
+    : `<span class="cpy">© 2007–${new Date().getFullYear()} ${esc(S.firma)}</span>`}
   <nav class="fl" aria-label="Pätička"><a href="ochrana-udajov.html">Ochrana osobných údajov</a><a href="cookies.html">Cookies</a>${isAdv ? '' : '<a href="spolupraca.html">Spolupráca</a>'}<button class="thm" type="button" id="thm"></button></nav>
   <div class="fbt"><button class="pz pa" type="button" id="advBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>${advLbl}</button>
   <a class="pz" href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a></div>
@@ -240,7 +240,7 @@ const ASK = () => ({
           investicie: 'Dá sa s tým pohrať – nastavíš si vklad aj výnos a hneď vidíš graf. Fakt pecka.',
           poistenie: 'Porovnáš si ponuky poisťovní a vyberieš si podľa seba, kľudne aj tú najlacnejšiu. Nikam nemusíš chodiť, spravíš to aj cez telefón – zadáš pár údajov a máš to.' })[PK] + '\n\nPotom mi daj vedieť, čo na to hovoríš.',
   pfa: 'Ak budete mať otázky, kľudne mi odpíšte.',
-  host: PK === 'poistenie' ? 'Pozri sa na to sám.' : 'Pozri sa na to sám, dá sa s tým pohrať.'
+  host: PK === 'poistenie' ? 'Pozri sa na to.' : 'Pozri sa na to sám, dá sa s tým pohrať.'
 })[SEG];
 const tyk = t => SEG === 'pfa' ? t : t.replace(/splatíte/g, 'splatíš').replace(/ušetríte/g, 'ušetríš');   // tipér aj návštevník tykajú
 const msg = (d, md) => { const sim = !d.page;   // d.page = celá stránka (bez úvodu k simulácii)
@@ -273,7 +273,7 @@ if ($('pgB')) {
   const TPG = {
     investicie: 'Ahoj,\n\nNašiel som stránku, kde si vieš spočítať, ako by ti rástli peniaze.',
     hypoteka: 'Ahoj,\n\nNašiel som stránku, kde si vieš spočítať hypotéku.'
-  }[page] || 'Ahoj,\n\nNašiel som stránku na poistenie online – PZP, havarijné, cestovné aj domácnosť.';
+  }[page] || 'Ahoj,\n\nposielam ti odkaz na rýchle poistenie online – PZP, havarijné, cestovné aj domácnosť:';
   const PG = () => ({ subject: PGT[0], cta: '', page: true,
     text: isTip ? TPG : 'Dobrý deň,\n\n' + PGT[2],
     url: isTip && PGT[1] === 'poistenie' ? link('rozcestnik') : new URL(PGT[1] + '.html?p=' + encodeURIComponent(slug), location.href).href });

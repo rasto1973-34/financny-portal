@@ -4,23 +4,27 @@
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Poistenie online</title>
-<meta name="claude:search" content="Stránka poistenia online s piatimi farebnými blokmi: povinné zmluvné poistenie, havarijné, cestovné, dom byt domácnosť a zodpovednosť za škodu. Po kliknutí sa otvorí kalkulačka partnera s porovnaním poisťovní a uzatvorením zmluvy online.">
+<title>Poistenie online – rýchlo | VSG online.sk</title>
 <meta name="description" content="PZP, havarijné, cestovné poistenie, poistenie domu, bytu a domácnosti a zodpovednosti. Porovnajte poisťovne a uzatvorte poistku online.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Poistenie online – rýchlo">
+<!-- doplniť: <meta property="og:description" content="…"> -->
+<!-- doplniť: <meta property="og:image" content="https://…/obrazok.jpg"> (1200 × 630 px) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612182012">
+<link rel="stylesheet" href="style.css?v=202612182129">
 </head>
 <body data-page="poistenie">
 <div id="hdr"></div>
 
 <section class="ph f-poist" style="--img:url(img/auto-jazda.jpg);padding-bottom:70px"><div class="w">
   <h1>Poistenie online</h1>
+  <p>Porovnajte ponuky poisťovní a uzavrite PZP, havarijné, cestovné aj poistenie domácnosti online za pár minút.</p>
 </div></section>
 
 <div class="w">
   <div class="tiles" id="tiles"></div>
-  <div class="pzr in"><div><ul><li><a href="https://www.allianzsp.sk" target="_blank" rel="noopener">Allianz</a></li><li><a href="https://www.axa-assistance.sk" target="_blank" rel="noopener">AXA Assistance</a></li><li><a href="https://www.colonnade.sk" target="_blank" rel="noopener">Colonnade</a></li><li><a href="https://www.csob.sk" target="_blank" rel="noopener">ČSOB Poisťovňa</a></li><li><a href="https://www.generali.sk" target="_blank" rel="noopener">Generali</a></li><li><a href="https://www.kpas.sk" target="_blank" rel="noopener">Komunálna poisťovňa</a></li><li><a href="https://www.koop.sk" target="_blank" rel="noopener">Kooperativa</a></li><li><a href="https://www.pillow.sk" target="_blank" rel="noopener">Pillow</a></li><li><a href="https://www.premium-ic.sk" target="_blank" rel="noopener">Premium</a></li><li><a href="https://www.union.sk" target="_blank" rel="noopener">Union</a></li><li><a href="https://www.uniqa.sk" target="_blank" rel="noopener">UNIQA</a></li><li><a href="https://www.wuestenrot.sk" target="_blank" rel="noopener">Wüstenrot</a></li></ul></div></div>
   <section id="slotwrap">
     <div class="sth">
   <h2 id="sT"></h2>
@@ -40,8 +44,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612182012"></script>
-<script src="common.js?v=202612182012"></script>
+<script src="poradcovia.js?v=202612182129"></script>
+<script src="common.js?v=202612182129"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -104,9 +108,9 @@ function tab(k){
       : t[2] + '. Porovnajte ponuky poisťovní a uzavrite poistenie online za pár minút.';
     // tipér píše kamarátsky (tyká), PFA a verejnosť vykajú
     const AKU = {pzp:'povinné zmluvné poistenie (PZP)', kasko:'havarijné poistenie', cp:'cestovné poistenie', dbd:'poistenie domu, bytu aj domácnosti', pzz:'poistenie zodpovednosti'};
-    const msg = TIP ? 'Ahoj,\n\nNašiel som stránku na poistenie online – PZP, havarijné, cestovné aj domácnosť.\n\n'
+    const msg = TIP ? 'Ahoj,\n\nposielam ti odkaz na rýchle poistenie online – PZP, havarijné, cestovné aj domácnosť:\n\n'
       : VSG.isMe ? 'Dobrý deň,\n\n' + head + '\n' + body + '\n\n'
-      : 'Ahoj,\n\nNašiel som stránku, kde si vieš porovnať a uzavrieť ' + (AKU[k] || 'poistenie') + ' online – za pár minút, aj z telefónu.\n\n';
+      : 'Ahoj,\n\nposielam ti odkaz na rýchle poistenie online – ' + (AKU[k] || 'poistenie') + ', za pár minút aj z telefónu:\n\n';
     const plain = x => x.replace(/\*/g, '');
     $('shW').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(msg + $('shU').value + '\n\n' + VSG.ASK());
 

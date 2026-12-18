@@ -510,3 +510,5 @@ footer .fbt{border-top:1px solid #ffffff1f;padding-top:16px}
 .ph.f-inv{background:linear-gradient(90deg,#0b4f48 0%,#0e8577e6 45%,#0e857755 100%),url(img/investicie.jpg)}
 .p.f-poist,.p.f-inv,.ph.f-poist,.ph.f-inv{background-size:cover!important;background-position:center!important}
 .pil .p.f-poist h2{color:#8ff0df}
+/* kalkulačka pred súhlasom s cookies – menší rámček */
+.slot:not(.live){min-height:0;padding:18px 16px}.slot:not(.live) .phd b{font-size:19px}
