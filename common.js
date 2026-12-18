@@ -186,8 +186,41 @@ $('cNec').addEventListener('click', () => setC(false));
 $('cSave').addEventListener('click', () => setC($('cF').checked));
 if (!consent) $('cb').classList.add('on');
 
+
+/* zdieľanie výpočtu: Kopírovať, WhatsApp, Zdieľať (telefón) / E-mail (počítač) */
+const ICO = {
+  cp: '<svg class="i-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>',
+  em: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>',
+  sh: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>'
+};
+const phone = matchMedia('(pointer:coarse)').matches && !!navigator.share;
+function shareBox(el, label, get){
+  el.className = 'share'; el.hidden = false;
+  el.innerHTML = `<span class="lbl">${label}</span>
+    <button class="ic cp" type="button" title="Kopírovať" aria-label="Kopírovať">${ICO.cp}</button>
+    <a class="ic wa" target="_blank" rel="noopener" title="Poslať cez WhatsApp" aria-label="Poslať cez WhatsApp">${ICO.wa}</a>
+    ${phone ? `<button class="ic sh" type="button" title="Zdieľať" aria-label="Zdieľať">${ICO.sh}</button>`
+            : `<a class="ic em" title="Poslať e-mailom" aria-label="Poslať e-mailom">${ICO.em}</a>`}
+    <span class="ok" role="status"></span>`;
+  const q = c => el.querySelector(c), full = () => { const d = get(); return d.text + '\n' + d.url; };
+  const upd = () => { const d = get();
+    q('.wa').href = 'https://wa.me/?text=' + encodeURIComponent(full());
+    if (q('.em')) q('.em').href = 'mailto:?subject=' + encodeURIComponent(d.subject) + '&body=' + encodeURIComponent(full() + '\n'); };
+  el.addEventListener('pointerdown', upd); el.addEventListener('focusin', upd); upd();
+  q('.cp').addEventListener('click', async () => {
+    const v = full();
+    try { await navigator.clipboard.writeText(v); }
+    catch(_) { const t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+    q('.ok').textContent = 'Skopírované'; q('.cp').classList.add('done'); clearTimeout(el._t);
+    el._t = setTimeout(() => { q('.cp').classList.remove('done'); q('.ok').textContent = ''; }, 2000);
+  });
+  q('.sh')?.addEventListener('click', () => { const d = get(); navigator.share({ title: d.subject, text: d.text, url: d.url }).catch(() => {}); });
+  return upd;
+}
+
 window.VSG = {
-  AG, S, slug, isAdv, isMe, isTip, link, tel, esc,
+  AG, S, slug, isAdv, isMe, isTip, link, tel, esc, shareBox,
   consent: () => consent,
   setConsent: setC,
   onConsent: fn => subs.push(fn),

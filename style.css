@@ -284,3 +284,8 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05}
 .share .sh{background:#eef1f6;color:var(--navy)}.share .sh:hover{background:#e0e5ee}
 .share .sh circle{fill:currentColor;stroke:none}
 @media(max-width:560px){.share .ic{width:50px;height:50px}}
+.res .share{margin-top:20px}
+.share .em,.share .sh{background:#dfe5ef}
+.share .em:hover,.share .sh:hover{background:#d0d8e6}
+.res .share{flex-wrap:wrap}
+@media(max-width:420px){.res .share .lbl{flex-basis:100%}}

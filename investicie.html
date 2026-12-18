@@ -44,6 +44,7 @@
     <svg class="chart" id="ch" role="img" aria-label="Graf rastu investície po rokoch"></svg>
     <div class="leg"><span><i style="background:#c9cfe3"></i>Vložené peniaze</span><span><i style="background:var(--navy)"></i>Hodnota investície</span></div>
     <p class="note" style="margin:18px 0 0">Výpočet je orientačný a predpokladá rovnaký výnos každý rok. Skutočné výnosy kolíšu. Nejde o ponuku ani odporúčanie.</p>
+    <div id="shr" hidden></div>
     <a class="btn t" href="index.html#kontakt" style="margin-top:18px">Chcem to prebrať s poradcom</a>
   </div>
 </div>
@@ -94,7 +95,22 @@ const rqMark = () => $('rQ').querySelectorAll('button').forEach(b => b.setAttrib
 $('rQ').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('iR').value = b.dataset.r; calc(); rqMark(); });
 $('iR').addEventListener('input', rqMark); rqMark();
 const ro = new ResizeObserver(draw); ro.observe($('ch'));
-setMode('both');
+/* simulácia z odkazu: investicie.html?m=both&s=5000&mm=100&y=20&r=7&f=1&n=3 */
+const Q = new URLSearchParams(location.search), F = {s:'iS', mm:'iM', y:'iY', r:'iR', f:'iF', n:'iN'};
+for (const [k, id] of Object.entries(F)) { const v = parseFloat(Q.get(k)); if (isFinite(v)) $(id).value = v; }
+rqMark();
+setMode(['one','reg','both'].includes(Q.get('m')) ? Q.get('m') : 'both');
+const fmt = (n, d=0) => new Intl.NumberFormat('sk-SK',{maximumFractionDigits:d}).format(n);
+VSG.shareBox($('shr'), 'Poslať simuláciu', () => {
+  const u = new URL('investicie.html', location.href);
+  u.search = new URLSearchParams({m:mode, s:num('iS'), mm:num('iM'), y:num('iY'), r:num('iR'), f:num('iF'), n:num('iN')});
+  const vk = [mode !== 'reg' ? 'jednorazovo ' + eur(num('iS')) : '', mode !== 'one' ? 'mesačne ' + eur(num('iM')) : ''].filter(Boolean).join(' + ');
+  const lines = ['Simulácia investície', 'Vklad: ' + vk + ', doba ' + yrs(num('iY')),
+    'Očakávaný výnos: ' + fmt(num('iR'), 2) + ' % ročne, poplatky ' + fmt(num('iF'), 2) + ' % ročne',
+    'Odhadovaná hodnota na konci: ' + $('iEnd').textContent + ' (vložené ' + $('iDep').textContent + ', zisk ' + $('iGain').textContent + ')',
+    'Výpočet je orientačný, výnos nie je zaručený.'];
+  return { subject: 'Simulácia investície', text: lines.join('\n'), url: u.href };
+});
 }
 </script>
 <script type="module" src="hot.js"></script>

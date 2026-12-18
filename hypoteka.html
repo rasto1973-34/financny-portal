@@ -39,6 +39,7 @@
     <svg class="chart" id="ch" role="img" aria-label="Graf zostatku hypotéky bez a s mimoriadnymi splátkami"></svg>
     <div class="leg"><span><i style="background:#9aa1b5"></i>Zostatok bez mimoriadnych splátok</span><span><i style="background:var(--gold)"></i>Zostatok s mimoriadnymi splátkami</span></div>
     <p class="note" style="margin:18px 0 0">Výpočet je orientačný a počíta s rovnakou sadzbou počas celej doby. Pri úveroch na bývanie sa spravidla dá raz za 12 mesiacov splatiť bez poplatku až 20 % istiny. Presné podmienky nájdete vo svojej úverovej zmluve.</p>
+    <div id="shr" hidden></div>
     <a class="btn t" href="index.html#kontakt" style="margin-top:18px">Chcem to prebrať s poradcom</a>
   </div>
 </div>
@@ -93,7 +94,19 @@ function draw(){
     + `<path d="${line(A0)}" fill="none" stroke="#9aa1b5" stroke-width="3"/><path d="${line(A1)}" fill="none" stroke="#e4a637" stroke-width="4"/>`
     + xt.map(t => `<text x="${x(t)}" y="${H-6}" text-anchor="${t===0?'start':t+step>last?'end':'middle'}" font-size="12" fill="#555c72">${t}. rok</text>`).join('');
 }
+/* simulácia z odkazu: hypoteka.html?a=90000&r=3.9&y=30&e=2000 */
+const Q = new URLSearchParams(location.search), F = {a:'hA', r:'hR', y:'hY', e:'hE'};
+for (const [k, id] of Object.entries(F)) { const v = parseFloat(Q.get(k)); if (isFinite(v)) $(id).value = v; }
 ['hA','hR','hY','hE'].forEach(id => $(id).addEventListener('input', calc));
+const fmt = (n, d=0) => new Intl.NumberFormat('sk-SK',{maximumFractionDigits:d}).format(n);
+VSG.shareBox($('shr'), 'Poslať simuláciu', () => {
+  const A = num('hA'), R = num('hR'), Y = num('hY'), E = num('hE');
+  const u = new URL('hypoteka.html', location.href); u.search = new URLSearchParams({a:A, r:R, y:Y, e:E});
+  const lines = ['Simulácia hypotéky', 'Výška úveru: ' + eur(A), 'Úrok: ' + fmt(R, 2) + ' % ročne, splatnosť ' + yrs(Y), 'Mesačná splátka: ' + $('hPay').textContent];
+  const sv = $('hSave').textContent; if (E > 0 && /skôr/.test(sv)) lines.push('Mimoriadna splátka ' + eur(E) + ' ročne: ' + sv.replace(/^Budete/, 'budete'));
+  lines.push('Výpočet je orientačný, presné podmienky závisia od banky.');
+  return { subject: 'Simulácia hypotéky', text: lines.join('\n'), url: u.href };
+});
 const ro = new ResizeObserver(draw); ro.observe($('ch'));
 calc();
 }
