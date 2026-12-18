@@ -21,10 +21,18 @@
 
 <div class="w calc">
   <div class="fields">
-    <label>Výška úveru<div class="inp"><input id="hA" type="number" inputmode="decimal" min="1000" step="1000" value="90000"><span>€</span></div></label>
-    <label>Úroková sadzba<div class="inp"><input id="hR" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="3.9"><span>% ročne</span></div></label>
-    <label>Doba splácania: <b id="hYo"></b><input id="hY" type="range" min="5" max="40" step="1" value="30"></label>
-    <label>Mimoriadna splátka raz ročne<small>Suma, ktorú každý rok vložíte do hypotéky navyše. Mesačná splátka ostáva rovnaká, skracuje sa doba splácania.</small><div class="inp"><input id="hE" type="number" inputmode="decimal" min="0" step="100" value="2000"><span>€ ročne</span></div></label>
+    <div class="fld"><label for="hA">Výška úveru</label>
+      <div class="seg qv" data-for="hA" role="group" aria-label="Rýchla voľba: výška úveru"><button type="button" data-v="90000">90 000 €</button><button type="button" data-v="140000">140 000 €</button><button type="button" data-v="190000">190 000 €</button></div>
+      <div class="inp"><input id="hA" type="number" inputmode="decimal" min="1000" step="1000" value="90000"><span>€</span></div></div>
+    <div class="fld"><label for="hR">Úroková sadzba</label>
+      <div class="seg qv" data-for="hR" role="group" aria-label="Rýchla voľba: úroková sadzba"><button type="button" data-v="3.9">3,9 %</button><button type="button" data-v="4.4">4,4 %</button><button type="button" data-v="4.9">4,9 %</button></div>
+      <div class="inp"><input id="hR" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="3.9"><span>% ročne</span></div></div>
+    <div class="fld"><label for="hY">Doba splácania: <b id="hYo"></b></label>
+      <div class="seg qv" data-for="hY" role="group" aria-label="Rýchla voľba: doba splácania"><button type="button" data-v="20">20 rokov</button><button type="button" data-v="25">25 rokov</button><button type="button" data-v="30">30 rokov</button></div>
+      <input id="hY" type="range" min="5" max="40" step="1" value="30"></div>
+    <div class="fld"><label for="hE">Mimoriadna splátka raz ročne<small>Suma, ktorú každý rok vložíte do hypotéky navyše. Mesačná splátka ostáva rovnaká, skracuje sa doba splácania.</small></label>
+      <div class="seg qv" data-for="hE" role="group" aria-label="Rýchla voľba: mimoriadna splátka"><button type="button" data-v="0">0 €</button><button type="button" data-v="2000">2 000 €</button><button type="button" data-v="4000">4 000 €</button></div>
+      <div class="inp"><input id="hE" type="number" inputmode="decimal" min="0" step="100" value="2000"><span>€ ročne</span></div></div>
     <p class="note" id="hWarn" style="margin:0"></p>
   </div>
   <div class="res">
@@ -98,6 +106,13 @@ function draw(){
 const Q = new URLSearchParams(location.search), F = {a:'hA', r:'hR', y:'hY', e:'hE'};
 for (const [k, id] of Object.entries(F)) { const v = parseFloat(Q.get(k)); if (isFinite(v)) $(id).value = v; }
 ['hA','hR','hY','hE'].forEach(id => $(id).addEventListener('input', calc));
+/* rýchle voľby */
+const rqMark = () => document.querySelectorAll('.qv').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === num(g.dataset.for))));
+document.querySelectorAll('.qv').forEach(g => {
+  g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $(g.dataset.for).value = b.dataset.v; calc(); rqMark(); });
+  $(g.dataset.for).addEventListener('input', rqMark);
+});
+rqMark();
 const fmt = (n, d=0) => new Intl.NumberFormat('sk-SK',{maximumFractionDigits:d}).format(n);
 const getSim = () => {
   const A = num('hA'), R = num('hR'), Y = num('hY'), E = num('hE');
