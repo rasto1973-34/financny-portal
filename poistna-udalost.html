@@ -9,7 +9,7 @@
 <meta name="description" content="Kam volať a kde nahlásiť škodu – auto, domácnosť aj cestovné poistenie. Kontakty na poisťovne na jednom mieste.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612182007">
+<link rel="stylesheet" href="style.css?v=202612182010">
 </head>
 <body data-page="pu">
 <div id="hdr"></div>
@@ -23,7 +23,7 @@
   </div>
   <p class="pu-l">Vyberte svoju poisťovňu:</p>
   <ul class="pu-list" id="puL"></ul>
-  <p class="note pu-n">Kontakty sme prevzali z oficiálnych stránok poisťovní (december 2026). Ak si nie ste istí, pozrite si svoju poistnú zmluvu alebo nám zavolajte.</p>
+  <p class="note pu-n">Kontakty sme prevzali z oficiálnych stránok poisťovní (december 2026). Ak sa nedovoláte na škodovú linku, skúste infolinku poisťovne alebo online hlásenie. Kontakty nájdete aj vo svojej poistnej zmluve.</p>
 </div>
 
 <dialog id="puD" aria-labelledby="puH">
@@ -34,25 +34,25 @@
 </dialog>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612182007"></script>
-<script src="common.js?v=202612182007"></script>
+<script src="poradcovia.js?v=202612182010"></script>
+<script src="common.js?v=202612182010"></script>
 <script>
 /* údaje z oficiálnych webov poisťovní (18.12.2026) – pred zmenou vždy overiť */
 const P = {
-  allianz:   {n:'Allianz', web:'https://www.allianz.sk/sk/hlasenia-poistnych-udalosti.html', tel:'+421 2 50 122 222', t:['auto','dom','cp']},
+  allianz:   {n:'Allianz', web:'https://www.allianz.sk/sk/hlasenia-poistnych-udalosti.html', tel:'+421 2 50 122 222', info:'+421 2 50 122 222', t:['auto','dom','cp']},
   axa:       {n:'AXA Assistance', web:'https://www.axa-assistance.sk/hlasenie-udalosti/', tel:'+421 220 664 228', as:{cp:'+421 220 664 229'}, t:['cp']},
-  colonnade: {n:'Colonnade', web:'https://www.colonnade.sk/hlasenie-skod', tel:'+421 55 6826 222', as:{dom:'+421 911 801 500', cp:'+421 911 803 500'}, t:['dom','cp']},
+  colonnade: {n:'Colonnade', web:'https://www.colonnade.sk/hlasenie-skod', tel:'+421 55 6826 222', info:'+421 55 6826 222', as:{dom:'+421 911 801 500', cp:'+421 911 803 500'}, t:['dom','cp']},
   csob:      {n:'ČSOB Poisťovňa', web:'https://www.csob.sk/nahlasenie-poistnej-udalosti', tel:'0850 311 312', telZ:'+421 2 5966 6997', as:{cp:'+421 2 4445 0050'}, t:['auto','dom','cp']},
-  europska:  {n:'Európska cestovná poisťovňa', web:'https://www.europska.sk/', tel:'+421 2 544 177 04', as:{cp:'+421 2 544 177 11'}, t:['cp']},
-  generali:  {n:'Generali', web:'https://www.generali.sk/poistna-udalost/', as:{auto:'0800 121 122', dom:'0800 121 122', cp:'0800 121 122'}, asZ:'+421 2 58 57 22 66', t:['auto','dom','cp']},
-  genertel:  {n:'Genertel', web:'https://www.genertel.sk/pre-klientov/nahlasit-poistnu-udalost/', tel:'0850 555 555', as:{auto:'0800 121 122'}, asZ:'+421 2 58 572 266', t:['auto']},
-  kpas:      {n:'Komunálna poisťovňa', web:'https://www.kpas.sk/stranka/nahlasit-poistnu-udalost', tel:'0850 111 566', telP:'pracovné dni 7:00–19:00', as:{auto:'+421 2 6820 2060', dom:'+421 2 6820 2060', cp:'+421 2 6820 2060'}, t:['auto','dom','cp']},
-  koop:      {n:'Kooperativa', web:'https://kooperativa.sk/poistna-udalost-fo', tel:'+421 2 5729 9999', t:['auto','dom','cp']},
+  europska:  {n:'Európska cestovná poisťovňa', web:'https://www.europska.sk/', info:'+421 2 544 177 04', as:{cp:'+421 2 544 177 11'}, t:['cp']},
+  generali:  {n:'Generali', web:'https://www.generali.sk/poistna-udalost/', info:'02/38 11 11 17', as:{auto:'0800 121 122', dom:'0800 121 122', cp:'0800 121 122'}, asZ:'+421 2 58 57 22 66', t:['auto','dom','cp']},
+  genertel:  {n:'Genertel', web:'https://www.genertel.sk/pre-klientov/nahlasit-poistnu-udalost/', tel:'0850 555 555', info:'0850 555 555', as:{auto:'0800 121 122'}, asZ:'+421 2 58 572 266', t:['auto']},
+  kpas:      {n:'Komunálna poisťovňa', web:'https://www.kpas.sk/stranka/nahlasit-poistnu-udalost', tel:'0850 111 566', info:'0850 111 566', telP:'pracovné dni 7:00–19:00', as:{auto:'+421 2 6820 2060', dom:'+421 2 6820 2060', cp:'+421 2 6820 2060'}, t:['auto','dom','cp']},
+  koop:      {n:'Kooperativa', web:'https://kooperativa.sk/poistna-udalost-fo', tel:'+421 2 5729 9999', info:'+421 2 5729 9999', t:['auto','dom','cp']},
   pillow:    {n:'Pillow', web:'https://www.pillow.sk/', t:['auto']},
-  premium:   {n:'Premium', web:'https://likvidacia.premium-ic.sk/claims-svk/portal/home', tel:'0850 888 988', as:{dom:'+421 2 2051 0837'}, t:['dom']},
+  premium:   {n:'Premium', web:'https://likvidacia.premium-ic.sk/claims-svk/portal/home', tel:'0850 888 988', info:'0850 888 988', as:{dom:'+421 2 2051 0837'}, t:['dom']},
   union:     {n:'Union', web:'https://www.union.sk/hlasenie-poistnej-udalosti/', tel:'0850 00 33 33', as:{auto:'+420 2 9633 9644', dom:'+420 2 9633 9644', cp:'+420 2 9633 9644'}, t:['auto','dom','cp']},
-  uniqa:     {n:'UNIQA', web:'https://skody.uniqa.sk/', tel:'+421 2 32 600 100', as:{auto:'+421 220 839 888', dom:'+421 220 839 888', cp:'+421 220 839 888'}, t:['auto','dom','cp']},
-  wust:      {n:'Wüstenrot', web:'https://online.wuestenrot.sk/hlasenia-poistnych-udalosti/#/start', tel:'0850 60 60 60', as:{auto:'+421 2 57 88 93 33', dom:'+421 2 57 88 97 89', cp:'+421 2 20 51 08 23'}, t:['auto','dom','cp']},
+  uniqa:     {n:'UNIQA', web:'https://skody.uniqa.sk/', tel:'+421 2 32 600 100', info:'+421 2 32 600 100', as:{auto:'+421 220 839 888', dom:'+421 220 839 888', cp:'+421 220 839 888'}, t:['auto','dom','cp']},
+  wust:      {n:'Wüstenrot', web:'https://online.wuestenrot.sk/hlasenia-poistnych-udalosti/#/start', tel:'0850 60 60 60', info:'0850 60 60 60', as:{auto:'+421 2 57 88 93 33', dom:'+421 2 57 88 97 89', cp:'+421 2 20 51 08 23'}, t:['auto','dom','cp']},
 };
 const TN = {auto:'Auto – PZP a havarijné', dom:'Dom, byt, domácnosť', cp:'Cestovné poistenie'};
 const AS = {auto:'Asistencia na ceste – odťah', dom:'Domáca asistencia', cp:'Asistencia v zahraničí'};
@@ -68,9 +68,10 @@ $('puT').addEventListener('click', e => { const b = e.target.closest('button'); 
 $('puL').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const p = P[b.dataset.k];
   $('puH').textContent = p.n; $('puS').textContent = TN[T];
   const as = p.as && p.as[T], h = [];
-  if (p.tel) h.push(`<a class="btn pu-b1" href="${tel(p.tel)}">Nahlásiť škodu telefonicky<small>${esc(p.tel)}${p.telP ? ' · ' + esc(p.telP) : ''}</small></a>`);
+  if (p.tel) h.push(`<a class="btn pu-b1" href="${tel(p.tel)}">Nahlásiť škodu telefonicky<small>${esc(p.tel)}${p.info === p.tel ? ' · infolinka poisťovne' : ''}${p.telP ? ' · ' + esc(p.telP) : ''}</small></a>`);
   if (as) h.push(`<a class="btn pu-b2" href="${tel(as)}">${AS[T]}<small>${esc(as)} · nonstop</small></a>`);
-  h.push(`<a class="btn pu-b3" href="${p.web}" target="_blank" rel="noopener">${p.tel || as ? 'Nahlásiť online' : 'Kontakty na webe poisťovne'} ↗</a>`);
+  if (p.info && p.info !== p.tel) h.push(`<a class="btn pu-b3" href="${tel(p.info)}">Infolinka poisťovne<small>${esc(p.info)}</small></a>`);
+  h.push(`<a class="btn pu-b3" href="${p.web}" target="_blank" rel="noopener">${p.tel || as || p.info ? 'Nahlásiť online' : 'Kontakty na webe poisťovne'} ↗</a>`);
   $('puB').innerHTML = h.join('');
   $('puN').textContent = [p.telZ ? 'Zo zahraničia: ' + p.telZ + '.' : '', p.asZ && as ? 'Asistencia zo zahraničia: ' + p.asZ + '.' : '', 'Zo zahraničia volajte čísla s predvoľbou +421.'].filter(Boolean).join(' ');
   $('puD').showModal(); });
