@@ -379,3 +379,4 @@ footer .fl{display:flex;gap:10px 24px;flex-wrap:wrap;width:100%}
 .act .more .btn{width:100%}
 .share .ok:empty{display:none}
 .pzr .w,.pzr.in>div{justify-content:center}.pzr ul{justify-content:center;text-align:center}
+.pzr li a{color:inherit;text-decoration:none}.pzr li a:hover{color:var(--navy);text-decoration:underline}
