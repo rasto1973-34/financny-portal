@@ -194,10 +194,12 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05}
 #advD p{margin:0 0 18px;font-size:15px;line-height:1.5}
 #advD .x{position:absolute;top:10px;right:12px;background:none;border:0;color:#fff;font-size:30px;line-height:1;cursor:pointer;opacity:.7}
 #advD .x:hover{opacity:1}
-#advc{width:100%;text-align:center;font:800 34px/1 Inter,Archivo,sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:14px 10px;border:2px solid rgba(255,255,255,.3);border-radius:8px;background:rgba(255,255,255,.07);color:#fff;margin-bottom:12px}
-#advc::placeholder{color:rgba(255,255,255,.25)}
-#advc:focus{outline:0;border-color:var(--teal2);background:rgba(255,255,255,.12)}
-#advc.bad{border-color:#f3a493;animation:shk .3s}
+.otp{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.otp input{width:56px;height:68px;text-align:center;font:800 34px/1 Inter,Archivo,sans-serif;text-transform:uppercase;border:2px solid rgba(255,255,255,.3);border-radius:8px;background:rgba(255,255,255,.07);color:#fff;padding:0;caret-color:var(--teal2)}
+.otp input:first-child{margin-right:8px;border-color:rgba(127,217,204,.55)}
+.otp input:focus{outline:0;border-color:var(--teal2);background:rgba(255,255,255,.14)}
+.otp.bad input{border-color:#f3a493}.otp.bad{animation:shk .3s}
+@media(max-width:380px){.otp{gap:6px}.otp input{width:48px;height:60px;font-size:28px}}
 @keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 #advD .btn{width:100%;display:block;font-size:17px;padding:14px}
 #advm{color:#f7b9a9;margin:10px 0 0!important;min-height:1.2em;font-weight:600}

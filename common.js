@@ -85,7 +85,14 @@ if (ftr) ftr.outerHTML = `
   <h2 id="advT">Vstup pre poradcov</h2>
   <p>Zadajte svoj kód poradcu. Otvorí sa vaša stránka s vašimi kalkulačkami a odkazmi pre klientov.</p>
   <form id="advf" novalidate>
-    <input id="advc" placeholder="V0000" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Kód poradcu">
+    <div class="otp" id="otp" role="group" aria-label="Kód poradcu: písmeno a 4 číslice">
+      <input maxlength="1" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Písmeno">
+      <input maxlength="1" inputmode="numeric" autocomplete="off" aria-label="1. číslica">
+      <input maxlength="1" inputmode="numeric" autocomplete="off" aria-label="2. číslica">
+      <input maxlength="1" inputmode="numeric" autocomplete="off" aria-label="3. číslica">
+      <input maxlength="1" inputmode="numeric" autocomplete="off" aria-label="4. číslica">
+    </div>
+    <input type="hidden" id="advc">
     <button class="btn t" type="submit">Otvoriť moju stránku →</button>
     <p id="advm" role="status"></p>
   </form>`}
@@ -118,15 +125,35 @@ document.querySelectorAll('[data-firm]').forEach(e => e.hidden = showAdv);
 $('advf')?.addEventListener('submit', e => {
   e.preventDefault();
   const k = findKey($('advc').value);
-  if (!k) { $('advm').textContent = 'Tento kód nepoznáme. Skontrolujte ho, prosím.'; $('advc').classList.add('bad'); return; }
+  if (!/^[A-Z]\d{4}$/i.test($('advc').value)) { $('advm').textContent = 'Zadajte písmeno a 4 číslice, napríklad V0009.'; $('otp').classList.add('bad'); return; }
+  if (!k) { $('advm').textContent = 'Tento kód nepoznáme. Skontrolujte ho, prosím.'; $('otp').classList.add('bad'); return; }
   try { localStorage.setItem('vsgPoradca', k); } catch(_) {}
   location.href = 'poistenie.html?p=' + encodeURIComponent(k);
 });
-const advOpen = () => { const d = $('advD'); if (!d.open) d.showModal(); setTimeout(() => $('advc')?.focus(), 50); };
+const advOpen = () => { const d = $('advD'); if (!d.open) d.showModal(); setTimeout(() => (box.find(b => !b.value) || box[0])?.focus(), 50); };
 $('advBtn').addEventListener('click', advOpen);
 $('advX').addEventListener('click', () => $('advD').close());
 $('advD').addEventListener('click', e => { if (e.target === $('advD')) $('advD').close(); });
-$('advc')?.addEventListener('input', () => { $('advc').classList.remove('bad'); $('advm').textContent = ''; });
+/* 5 okienok: písmeno + 4 číslice, posun kurzora, vloženie celého kódu */
+const box = [...document.querySelectorAll('#otp input')];
+const ok = (i, c) => i === 0 ? /^[a-zA-ZÀ-ž]$/.test(c) : /^\d$/.test(c);
+const sync = () => { $('advc').value = box.map(b => b.value).join(''); $('otp').classList.remove('bad'); $('advm').textContent = ''; };
+const fill = (from, txt) => {
+  let i = from;
+  for (const c of String(txt).replace(/\s/g, '')) { if (i >= box.length) break; if (ok(i, c)) box[i++].value = c.toUpperCase(); }
+  sync(); box[Math.min(i, box.length - 1)].focus();
+  if (box.every(b => b.value)) $('advf').requestSubmit();
+};
+box.forEach((b, i) => {
+  b.addEventListener('input', () => { const v = b.value; b.value = ''; fill(i, v); });
+  b.addEventListener('keydown', e => {
+    if (e.key === 'Backspace' && !b.value && i) { box[i - 1].value = ''; box[i - 1].focus(); sync(); e.preventDefault(); }
+    if (e.key === 'ArrowLeft' && i) box[i - 1].focus();
+    if (e.key === 'ArrowRight' && i < box.length - 1) box[i + 1].focus();
+  });
+  b.addEventListener('paste', e => { e.preventDefault(); fill(i, e.clipboardData.getData('text')); });
+  b.addEventListener('focus', () => b.select());
+});
 if (location.hash === '#poradca') advOpen();
 addEventListener('hashchange', () => { if (location.hash === '#poradca') advOpen(); });
 $('advOut')?.addEventListener('click', () => { try { localStorage.removeItem('vsgPoradca'); } catch(_) {} location.reload(); });
