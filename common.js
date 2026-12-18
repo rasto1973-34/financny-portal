@@ -75,13 +75,12 @@ const back = page && !(isAdv && page === 'poistenie')
   ? `<div class="bk"><div class="w"><a class="btn bkh" href="${homeH}">← ${isAdv ? 'Späť na poistenie' : 'Späť na hlavnú stránku'}</a><button class="bku" type="button" onclick="scrollTo({top:0})">↑ Hore</button></div></div>` : '';
 if (ftr) ftr.outerHTML = back + `
 <footer><div class="w">
-  <span>© ${Math.max(2027, new Date().getFullYear())} ${(S.fakturacne || []).length ? `<button class="fakt" type="button" id="fakT" aria-controls="fak" aria-expanded="false"><b>${esc(S.firma)}</b><i>▾</i></button>` : esc(S.firma)}</span>
-  <a href="ochrana-udajov.html">Ochrana osobných údajov</a>
-  <a href="cookies.html">Cookies</a>
-  ${isAdv ? '' : '<a href="spolupraca.html">Spolupráca</a>'}
   <div class="fbt"><button class="pz pa" type="button" id="advBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>${advLbl}</button>
   <a class="pz" href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a></div>
-  ${(S.fakturacne || []).length ? `<details class="fak" id="fak"><summary>Fakturačné údaje</summary><p>${S.fakturacne.filter(Boolean).map(esc).join('<br>')}</p><button class="btn s fakc" type="button" id="fakC">Kopírovať všetko</button><span class="fako" role="status"></span></details>` : ''}
+  ${(S.fakturacne || []).length
+    ? `<details class="fak" id="fak"><summary>© ${Math.max(2027, new Date().getFullYear())} <b>${esc(S.firma)}</b><i aria-hidden="true">▾</i></summary><div class="fkb"><small>Fakturačné údaje</small><p>${S.fakturacne.filter(Boolean).map(esc).join('<br>')}</p><button class="btn s fakc" type="button" id="fakC">Kopírovať všetko</button><span class="fako" role="status"></span></div></details>`
+    : `<span class="cpy">© ${Math.max(2027, new Date().getFullYear())} ${esc(S.firma)}</span>`}
+  <nav class="fl" aria-label="Pätička"><a href="ochrana-udajov.html">Ochrana osobných údajov</a><a href="cookies.html">Cookies</a>${isAdv ? '' : '<a href="spolupraca.html">Spolupráca</a>'}</nav>
   <p class="law">${isAdv && AG.meno && AG.nbs
     ? `${esc(AG.meno)}, finančný agent${AG.nbs ? ', registrácia NBS č. ' + esc(AG.nbs) : ''}. Finančné sprostredkovanie vykonáva v mene samostatného finančného agenta ${esc(S.sfa)}`.replace(/\.?$/, '.')
     : `${esc(S.firma)}, ${esc(S.adresa)}. Podriadený finančný agent samostatného finančného agenta ${esc(S.sfa)}${S.nbsFirmy ? ', registrácia NBS č. ' + esc(S.nbsFirmy) : ''}`.replace(/\.?$/, '.')}
@@ -288,13 +287,6 @@ if ($('pgB')) {
     const o = $('pgS').hidden; $('pgS').hidden = !o; $('pgB').setAttribute('aria-expanded', o); });
 }
 /* fakturačné údaje: kopírovať všetko */
-/* klik na názov firmy v pätičke otvorí fakturačné údaje */
-const fakD = $('fak');
-if (fakD && $('fakT')) {
-  const fs = () => { $('fakT').setAttribute('aria-expanded', fakD.open); $('fakT').querySelector('i').textContent = fakD.open ? '▴' : '▾'; };
-  $('fakT').addEventListener('click', () => { fakD.open = !fakD.open; if (fakD.open) fakD.scrollIntoView({block: 'nearest', behavior: 'smooth'}); });
-  fakD.addEventListener('toggle', fs);
-}
 $('fakC')?.addEventListener('click', async () => {
   const v = (S.fakturacne || []).filter(Boolean).join('\n');
   try { await navigator.clipboard.writeText(v); }

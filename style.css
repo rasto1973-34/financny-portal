@@ -335,9 +335,8 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05}
 @media(max-width:380px){.adv.nm{font-size:14.5px}}
 .adv .vz{font-style:normal;margin-left:6px;padding:1px 6px;border-radius:3px;background:var(--gold);color:#1c2c78;font-size:10px;letter-spacing:.06em}
 .hero h1 a{color:inherit;text-decoration:none;text-decoration-thickness:4px;text-underline-offset:8px}.hero h1 a:hover,.hero h1 a:focus-visible{text-decoration:underline}
-footer .fak{width:100%;border-top:1px solid #ffffff1f;padding-top:12px}
-footer .fak summary{cursor:pointer;color:#dde;font-weight:700;list-style:none}footer .fak summary::-webkit-details-marker{display:none}
-footer .fak summary::after{content:" ▾"}footer .fak[open] summary::after{content:" ▴"}
+footer .fak{width:100%;border-top:1px solid #ffffff1f;padding-top:16px}
+footer .fak summary{cursor:pointer;color:#aab;font-weight:400;list-style:none;font-size:15px}footer .fak summary b{color:#fff;font-weight:800}footer .fak summary i{font-style:normal;margin-left:6px;color:var(--teal2);display:inline-block;transition:transform .2s}footer .fak[open] summary i{transform:rotate(180deg)}footer .fak summary:hover b{text-decoration:underline}footer .fak summary::-webkit-details-marker{display:none}
 footer .fak p{margin:10px 0 12px;color:#dde;line-height:1.6}
 footer .fakc{min-height:40px;padding:0 16px;font-size:14px;background:none;color:#fff;border:1.5px solid #fff}
 footer .fako{margin-left:10px;color:var(--teal2);font-weight:700}
@@ -357,13 +356,14 @@ footer .fako{margin-left:10px;color:var(--teal2);font-weight:700}
 .pzr.in{padding:18px 0 4px;border:0}
 @media(max-width:600px){.pzr .w,.pzr.in>div{flex-direction:column;gap:4px}.pzr ul{gap:2px 14px}.pzr li{font-size:14px}}
 
-/* názov firmy v pätičke = prepínač fakturačných údajov */
-footer .fakt{background:none;border:0;padding:0;font:inherit;color:#fff;cursor:pointer}
-footer .fakt b{font-weight:800}
-footer .fakt i{font-style:normal;margin-left:6px;color:var(--teal2)}
-footer .fakt:hover b{text-decoration:underline}
 
 /* vzorový tipér: len štítok VZOR + kód */
 .adv.vzt{gap:3px}.adv.vzt .vz{margin-left:0;font-size:12px;padding:2px 8px}
 @media(max-width:960px){.adv.vzt{padding-left:12px}}
 .adv.vzt small:only-child{font-size:14px}
+/* pätička: prihlásenie hore, pod ním © firma (rozbalí fakturačné údaje), potom odkazy */
+footer .fbt{margin-left:0;width:100%}
+footer .fkb{margin-top:12px;padding:14px 16px;border-left:2px solid var(--teal2);background:#ffffff08}
+footer .fkb small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal2);font-weight:700}
+footer .fkb p{margin:8px 0 12px}
+footer .fl{display:flex;gap:10px 24px;flex-wrap:wrap;width:100%}
