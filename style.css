@@ -593,3 +593,12 @@ header.top{box-shadow:0 2px 8px rgba(0,0,0,.18)}
   .sn a[aria-current]{color:#8ff0df;text-shadow:0 2px 14px rgba(0,30,25,.5)}
   .sn .har{display:inline-block;margin-left:10px;font-weight:400;opacity:.55;font-size:.8em;transform:translateY(-.04em)}
 }
+/* mobil: všetky tri podstránky v modrom filtri (ako Poistenie), mení sa len fotka; zelená čiara pod hlavičkou */
+@media(max-width:700px){
+  body[data-page=poistenie] .ph{background:linear-gradient(90deg,#1a2757 0%,#1a2757e6 45%,#1a275755 100%),url(img/auto-jazda.jpg)!important}
+  body[data-page=investicie] .ph{background:linear-gradient(90deg,#1a2757 0%,#1a2757e6 45%,#1a275755 100%),url(img/investicie.jpg)!important}
+  body[data-page=hypoteka] .ph{background:linear-gradient(90deg,#1a2757 0%,#1a2757e6 45%,#1a275755 100%),url(img/hypoteka.jpg)!important}
+  body[data-page=poistenie] .ph,body[data-page=investicie] .ph,body[data-page=hypoteka] .ph{background-size:cover!important;background-position:center!important}
+  .sn a[aria-current]{color:var(--teal2);text-shadow:none}
+  body[data-page=poistenie] header.top,body[data-page=investicie] header.top,body[data-page=hypoteka] header.top{border-bottom-color:var(--teal2)}
+}
