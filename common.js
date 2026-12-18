@@ -71,7 +71,7 @@ const back = page && !(isAdv && page === 'poistenie')
   ? `<div class="bk"><div class="w"><a class="btn bkh" href="${homeH}">← ${isAdv ? 'Späť na poistenie' : 'Späť na hlavnú stránku'}</a><button class="bku" type="button" onclick="scrollTo({top:0})">↑ Hore</button></div></div>` : '';
 if (ftr) ftr.outerHTML = back + `
 <footer><div class="w">
-  <span>© ${new Date().getFullYear()} ${(S.fakturacne || []).length ? `<button class="fakt" type="button" id="fakT" aria-controls="fak" aria-expanded="false"><b>${esc(S.firma)}</b><i>▾</i></button>` : esc(S.firma)}</span>
+  <span>© ${Math.max(2027, new Date().getFullYear())} ${(S.fakturacne || []).length ? `<button class="fakt" type="button" id="fakT" aria-controls="fak" aria-expanded="false"><b>${esc(S.firma)}</b><i>▾</i></button>` : esc(S.firma)}</span>
   <a href="ochrana-udajov.html">Ochrana osobných údajov</a>
   <a href="cookies.html">Cookies</a>
   ${isAdv ? '' : '<a href="spolupraca.html">Spolupráca</a>'}
