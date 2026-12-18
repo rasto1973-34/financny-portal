@@ -63,7 +63,7 @@ if (hdr) hdr.outerHTML = `
   <button class="thb" type="button" id="thm" aria-label="Prepnúť tmavý / svetlý režim"></button>
   <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </div>
-<div id="menu">${navHtml.replace('href="poistna-udalost.html"', 'class="msk" href="poistna-udalost.html"').replace('>Poistná udalosť<', '><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.5l9.5 16.5h-19z\"/><path d=\"M12 10v4.5M12 17.4v.1\"/></svg>Stala sa vám škoda?<')}<a class="tel" href="${telHref(tel)}">${isAdv ? 'Zavolať' : 'Infolinka'} ${esc(telL)}</a>
+<div id="menu">${navHtml.replace('href="poistna-udalost.html"', 'class="msk" href="poistna-udalost.html"').replace('>Poistná udalosť<', '>Stala sa vám škoda?<')}
   <div class="mz"><button type="button" id="advMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>${advLbl}</button><a href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a></div>
 </div>
 </header>
