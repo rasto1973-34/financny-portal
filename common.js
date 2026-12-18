@@ -205,8 +205,8 @@ const tidy = t => t.replace(/(\d)[ \u00a0](\d{3})/g, '$1\u202f$2');
 /* kontakt do správ: PFA s vlastným číslom → jeho číslo, inak infolinka firmy (tá neprijíma SMS) */
 const loc = t => (t || '').replace(/^\+421\s?/, '0');
 const ASK = () => isAdv && !isTip && RAW.telefon
-  ? 'Neváhajte ma kontaktovať – napíšte mi alebo zavolajte: ' + loc(RAW.telefon)
-  : 'Máte otázky? Kontaktujte nás: ' + loc(S.telefon) + (S.emailSpravy ? ' alebo ' + S.emailSpravy : '');
+  ? 'Neváhajte ma kontaktovať – zavolajte mi na ' + loc(RAW.telefon) + (RAW.email ? ' alebo napíšte na ' + RAW.email : '') + '.'
+  : 'Máte otázky? Kontaktujte nás: ' + loc(S.telefon) + (S.emailSpravy ? ' alebo ' + S.emailSpravy : '') + '.';
 const msg = (d, md) => { const t = tidy(d.text) + '\n\n👉 Celá simulácia aj s grafom:\n' + d.url + '\n\n' + ASK(); return md ? t : plain(t); };
 function shareBox(el, label, get){
   el.className = 'share'; el.hidden = false;
