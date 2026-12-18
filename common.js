@@ -262,10 +262,13 @@ function moreInfo(el, topic, get){
 
 /* PFA: poslať celú stránku s kalkulačkami poistenia */
 if ($('pgB')) {
-  shareBox($('pgSb'), 'Poslať celú stránku', () => ({ subject: 'Poistenie online', cta: '',
+  const PG = () => ({ subject: 'Poistenie online', cta: '',
     text: 'Dobrý deň 👋\n\n*Poistenie online* 🛡️\nPZP, havarijné, cestovné, domácnosť aj zodpovednosť – porovnajte ponuky poisťovní a uzavrite poistenie online za pár minút.',
-    url: new URL('poistenie.html?p=' + encodeURIComponent(slug), location.href).href }));
-  $('pgB').addEventListener('click', () => { const o = $('pgS').hidden; $('pgS').hidden = !o; $('pgB').setAttribute('aria-expanded', o); });
+    url: new URL('poistenie.html?p=' + encodeURIComponent(slug), location.href).href });
+  shareBox($('pgSb'), 'Poslať celú stránku', PG);
+  $('pgB').addEventListener('click', () => {
+    if (phone) { navigator.share({ title: 'Poistenie online', text: plain(PG().text) + '\n\n' + ASK() + '\n\n👉', url: PG().url }).catch(() => {}); return; }
+    const o = $('pgS').hidden; $('pgS').hidden = !o; $('pgB').setAttribute('aria-expanded', o); });
 }
 window.VSG = {ASK,
   AG, S, slug, isAdv, isMe, isTip, link, tel, esc, shareBox, moreInfo,

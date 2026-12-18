@@ -56,17 +56,17 @@ window.PORADCOVIA = {
   // Keď poradca dodá svoje kódy, nahraďte KODY_VSG jeho kódmi: kody: { pzp:'...', kasko:'...', cp:'...', dbd:'...', pzz:'...' }
   'V0002': { rola: 'PFA', inicialy: 'RU', meno: 'Rastislav Uhlíř', telefon: '0905 910 910', email: 'rastislav.uhlir@universal.sk', promo: '3711-P3659', kody: KODY_VSG },
   'V0001': { rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
-  'V1172': { rola: 'PFA', inicialy: 'AL', promo: '3713-P3659', kody: KODY_VSG },
-  'V0009': { rola: 'PFA', inicialy: 'RC', promo: '3710-P3659', kody: KODY_VSG },
-  'V0015': { rola: 'PFA', inicialy: 'JŠ', promo: '3714-P3659', kody: KODY_VSG },
-  'V0022': { rola: 'PFA', inicialy: 'JT', promo: '3715-P3659', kody: KODY_VSG },
-  'V1111': { rola: 'PFA', inicialy: 'RH', promo: '3716-P3659', kody: KODY_VSG },
-  'V0018': { rola: 'PFA', inicialy: 'VM', promo: '3717-P3659', kody: KODY_VSG },
-  'V1601': { rola: 'PFA', inicialy: 'RB', promo: '3718-P3659', kody: KODY_VSG },
+  'V1172': { rola: 'PFA', inicialy: 'AL', meno: 'Andrea Lackovičová', promo: '3713-P3659', kody: KODY_VSG },
+  'V0009': { rola: 'PFA', inicialy: 'RC', meno: 'Roman Chilý', promo: '3710-P3659', kody: KODY_VSG },
+  'V0015': { rola: 'PFA', inicialy: 'JŠ', meno: 'Jaroslav Švantner', promo: '3714-P3659', kody: KODY_VSG },
+  'V0022': { rola: 'PFA', inicialy: 'JT', meno: 'Jaroslav Tunák', promo: '3715-P3659', kody: KODY_VSG },
+  'V1111': { rola: 'PFA', inicialy: 'RH', meno: 'Richard Hudec', promo: '3716-P3659', kody: KODY_VSG },
+  'V0018': { rola: 'PFA', inicialy: 'VM', meno: 'Vladimír Mulík', promo: '3717-P3659', kody: KODY_VSG },
+  'V1601': { rola: 'PFA', inicialy: 'RB', meno: 'Richard Buzinkai', promo: '3718-P3659', kody: KODY_VSG },
   'V1679': { rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
   'V2022': { rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
-  'V1198': { rola: 'PFA', inicialy: 'MV', promo: '3721-P3659', kody: KODY_VSG },
-  'V1194': { rola: 'PFA', inicialy: 'LC', promo: '3722-P3659', kody: KODY_VSG },
-  'V1792': { rola: 'PFA', inicialy: 'AP', promo: '3723-P3659', kody: KODY_VSG },
+  'V1198': { rola: 'PFA', inicialy: 'MV', meno: 'Miloš Vágner', promo: '3721-P3659', kody: KODY_VSG },
+  'V1194': { rola: 'PFA', inicialy: 'LC', meno: 'Lívia Csóka', promo: '3722-P3659', kody: KODY_VSG },
+  'V1792': { rola: 'PFA', inicialy: 'AP', meno: 'Andrii Poida', promo: '3723-P3659', kody: KODY_VSG },
 
 };
