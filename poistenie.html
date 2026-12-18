@@ -79,7 +79,9 @@ function tab(k){
   $('sT').textContent = t[1];
   $('sD').textContent = t[2] + '.';
   if (VSG.isMe) {
-    $('shU').value = VSG.isTip ? VSG.link('rozcestnik') : VSG.link(k);
+    // PFA: odkaz na náš web (po presune na doménu bude vsgonline.sk); tipér: oficiálny rozcestník Universal
+    const own = new URL('poistenie.html?p=' + encodeURIComponent(VSG.slug) + '#' + k, location.href).href;
+    $('shU').value = VSG.isTip ? VSG.link('rozcestnik') : own;
     $('shC').textContent = VSG.isTip ? 'Kopírovať rozcestník pre klienta' : 'Kopírovať odkaz pre klienta';
     $('shM').textContent = ''; $('share').hidden = false;
   }
