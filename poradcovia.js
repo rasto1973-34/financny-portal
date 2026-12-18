@@ -17,6 +17,7 @@ window.SPOLOCNE = {
   adresa:  'Hurbanovo nám. 61/68, 972 01 Bojnice',
   telefon: '+421 948 166 000',
   email:   'podpora@vsg-slovakia.sk',
+  emailSpravy: 'vsg@universal.sk',   // e-mail do správ pri zdieľaní z hlavnej stránky
   nbsFirmy:'',                                   // registračné číslo firmy v NBS
   sfa:     'Universal maklérsky dom a.s.',
   kalkulacka: 'https://mojakalkulacka.universal.sk/',   // oficiálne odkazy Universal
