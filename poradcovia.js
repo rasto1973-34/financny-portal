@@ -28,6 +28,7 @@ window.SPOLOCNE = {
     'IČO: 50160087',
     'DIČ: 2120192833',
     'IČ DPH: SK2120192833',
+    'IBAN: SK22 1100 0000 0029 4901 7000',
   ],
   nbsFirmy:'',                                   // registračné číslo firmy v NBS
   sfa:     'Universal maklérsky dom a.s.',
