@@ -8,7 +8,7 @@
 <meta name="description" content="Spočítajte si splátku hypotéky a o koľko skôr ju splatíte s mimoriadnymi splátkami. Úspora na úrokoch a graf zostatku.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612181926">
+<link rel="stylesheet" href="style.css?v=202612181929">
 </head>
 <body data-page="hypoteka">
 <div id="hdr"></div>
@@ -35,7 +35,7 @@
       <div class="inp"><input id="hE" type="number" inputmode="decimal" min="0" step="100" value="2000"><span>€ ročne</span></div></div>
     <p class="note" id="hWarn" style="margin:0"></p>
   </div>
-  <div class="res">
+  <div class="res" id="hRes">
     <span class="lbl">Mesačná splátka</span>
     <div class="bignum" id="hPay"></div>
     <div class="hl" id="hSave"></div>
@@ -55,8 +55,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612181926"></script>
-<script src="common.js?v=202612181926"></script>
+<script src="poradcovia.js?v=202612181929"></script>
+<script src="common.js?v=202612181929"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
