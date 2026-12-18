@@ -81,7 +81,7 @@ window.PORADCOVIA = {
   'V1792': { rola: 'PFA', inicialy: 'AP', meno: 'Andrii Poida', promo: '3723-P3659', kody: KODY_VSG },
 
   // VZOROVÝ PORADCA na skúšanie (napr. pre tých, čo čakajú na registráciu) – firemný promo kód, zmluvy idú firme
-  'V9998': { rola: 'tiper', pod: 'vsg', vzor: true },   // vzorový tipér – na ukážku, ako stránka vyzerá pre tipéra
-  'V9999': { rola: 'PFA', vzor: true, meno: 'Janko Mrkvička', telefon: '+421 948 166 000', email: 'vsg@universal.sk', promo: '3407-P3659', kody: KODY_VSG },
+  'V9999': { rola: 'tiper', pod: 'vsg', vzor: true },   // vzorový tipér – na ukážku, ako stránka vyzerá pre tipéra
+  'V7777': { rola: 'PFA', vzor: true, meno: 'Janko Mrkvička', telefon: '+421 948 166 000', email: 'vsg@universal.sk', promo: '3407-P3659', kody: KODY_VSG },
 
 };
