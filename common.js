@@ -219,7 +219,7 @@ const TIPS = isTip && isMe && {
   hypoteka: 'Ahoj 👋\n\nPýtal si sa, koľko by sa platilo za hypotéku. Našiel som stránku, kde si to vieš spočítať sám – tu je príklad:\n\n',
   investicie: 'Ahoj 👋\n\nBavili sme sa o investovaní. Našiel som stránku, kde si vieš spočítať, ako by ti rástli peniaze – tu je príklad:\n\n'
 }[page];
-const ASK = () => TIPS
+const ASK = () => isTip && isMe   // tipér (prihlásený) píše kamarátom – bez kontaktu na firmu
   ? 'Ak budeš chcieť, kľudne mi zavolaj.'   // tipér nedáva kontakt na firmu; kontakt klient uvidí na stránke
   : isAdv && !isTip && !isMe
   ? 'Máte otázky? Váš poradca ' + (AG.meno || '') + ': ' + loc(tel) + '.'
