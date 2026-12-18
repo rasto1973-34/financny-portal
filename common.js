@@ -86,7 +86,7 @@ if (ftr) ftr.outerHTML = back + `
   <a class="pz" href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a></div>
   <p class="law">${isAdv && AG.meno && AG.nbs
     ? `${esc(AG.meno)}, finančný agent${AG.nbs ? ', registrácia NBS č. ' + esc(AG.nbs) : ''}. Finančné sprostredkovanie vykonáva v mene samostatného finančného agenta ${esc(S.sfa)}`.replace(/\.?$/, '.')
-    : `${esc(S.firma)}, ${esc(S.adresa)}, IČO 50 160 087. ${S.orZapis ? esc(S.orZapis) + ' ' : ''}Podriadený finančný agent samostatného finančného agenta ${esc(S.sfa)}${S.nbsFirmy ? ', registrácia NBS č. ' + esc(S.nbsFirmy) : ''}`.replace(/\.?$/, '.')}
+    : `Podriadený finančný agent ${esc(S.sfa)}${S.nbsFirmy ? ', NBS č. ' + esc(S.nbsFirmy) : ''}`.replace(/\.?$/, '.')}
     Výpočty na tomto webe sú orientačné a nie sú ponukou ani odporúčaním.</p>
 </div></footer>
 <div id="cb" role="dialog" aria-label="Nastavenia cookies">
