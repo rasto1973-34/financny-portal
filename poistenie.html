@@ -8,7 +8,7 @@
 <meta name="description" content="PZP, havarijné, cestovné poistenie, poistenie domu, bytu a domácnosti a zodpovednosti. Porovnajte poisťovne a uzatvorte poistku online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612180848">
+<link rel="stylesheet" href="style.css?v=202612180849">
 </head>
 <body data-page="poistenie">
 <div id="hdr"></div>
@@ -39,8 +39,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612180848"></script>
-<script src="common.js?v=202612180848"></script>
+<script src="poradcovia.js?v=202612180849"></script>
+<script src="common.js?v=202612180849"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -97,11 +97,12 @@ function tab(k){
       ? 'Porovnajte ponuky poisťovní a uzavrite poistenie online – PZP, havarijné, cestovné, domácnosť aj zodpovednosť.'
       : t[2] + '. Porovnajte ponuky poisťovní a uzavrite poistenie online za pár minút.';
     // tipér píše kamarátsky (tyká), PFA a verejnosť vykajú
-    const msg = TIP ? 'Ahoj 👋\n\nNašiel som stránku na poistenie online – PZP, havarijné, cestovné aj domácnosť.\n\n👉 ' : 'Dobrý deň,\n\n' + head + '\n' + body + '\n\n👉 ';
+    const AKU = {pzp:'povinné zmluvné poistenie (PZP)', kasko:'havarijné poistenie', cp:'cestovné poistenie', dbd:'poistenie domu, bytu aj domácnosti', pzz:'poistenie zodpovednosti'};
+    const msg = TIP ? 'Ahoj 👋\n\nNašiel som stránku na poistenie online – PZP, havarijné, cestovné aj domácnosť.\n\n👉 '
+      : VSG.isMe ? 'Dobrý deň,\n\n' + head + '\n' + body + '\n\n👉 '
+      : 'Ahoj 👋\n\nNašiel som stránku, kde si vieš porovnať a uzavrieť ' + (AKU[k] || 'poistenie') + ' online ' + (EM[k] || '🛡️') + ' – za pár minút, aj z telefónu.\n\n👉 ';
     const plain = x => x.replace(/\*/g, '');
     $('shW').href = 'https://wa.me/?text=' + encodeURIComponent(msg + $('shU').value + '\n\n' + VSG.ASK());
-    $('shE').href = 'mailto:?subject=' + encodeURIComponent(TIP ? 'Online poistenie' : t[1] + ' online') + '&body=' + encodeURIComponent(plain(msg + $('shU').value + '\n\n' + VSG.ASK()) + '\n\n');
-    $('shX').dataset.text = plain(msg.replace(/\n\n👉 $/, '') + '\n\n' + VSG.ASK());
 
     $('shM').textContent = ''; $('share').hidden = false;
   }
@@ -129,11 +130,9 @@ $('tiles').addEventListener('click', e => {
   $('slotwrap').scrollIntoView({block:'start'});
 });
 VSG.onConsent(() => tab(cur));
-// telefón: Kopírovať, WhatsApp, Zdieľať (v ňom SMS, e-mail, Viber...); počítač: Kopírovať, WhatsApp, E-mail
-const phone = matchMedia('(pointer:coarse)').matches && !!navigator.share;
-$('shX').hidden = !phone;
-$('shE').hidden = phone;
-$('shX').addEventListener('click', () => navigator.share({ text: $('shX').dataset.text, url: $('shU').value }).catch(() => {}));
+// len WhatsApp a Kopírovať (e-mail a Zdieľať odstránené)
+$('shX').hidden = true;
+$('shE').hidden = true;
 $('shC').addEventListener('click', async () => {
   const v = $('shU').value;
   try { await navigator.clipboard.writeText(v); }

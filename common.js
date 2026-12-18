@@ -220,44 +220,46 @@ const plain = t => t.replace(/[*_]/g, '');
 const tidy = t => t.replace(/(\d)[ \u00a0](\d{3})/g, '$1\u202f$2');
 /* kontakt do správ: PFA s vlastným číslom → jeho číslo, inak infolinka firmy (tá neprijíma SMS) */
 const loc = t => (t || '').replace(/^\+421\s?/, '0');
-/* tipér posiela simuláciu hypotéky/investície kamarátsky (tykanie), bez kontaktu na firmu */
-const TIPS = isTip && isMe && {
-  hypoteka: 'Ahoj 👋\n\nPýtal si sa, koľko by sa platilo za hypotéku. Našiel som stránku, kde si to vieš spočítať sám – tu je príklad:\n\n',
-  investicie: 'Ahoj 👋\n\nBavili sme sa o investovaní. Našiel som stránku, kde si vieš spočítať, ako by ti rástli peniaze – tu je príklad:\n\n'
-}[page];
-const ASK = () => isTip && isMe   // tipér (prihlásený) píše kamarátom – bez kontaktu na firmu
-  ? ({ hypoteka: 'Majú to dobre urobené – nastavíš si, koľko potrebuješ, a hneď vidíš splátku.',
-       investicie: 'Dá sa s tým pohrať – nastavíš si vklad aj výnos a hneď vidíš graf. Fakt pecka.'
-     }[page] || 'Porovnáš si ponuky poisťovní a vyberieš si podľa seba, kľudne aj tú najlacnejšiu. Nikam nemusíš chodiť, spravíš to aj cez telefón – zadáš pár údajov a máš to.') + '\n\nPotom mi daj vedieť, čo na to hovoríš.'   // tipér nedáva kontakt na firmu
-  : isAdv && !isTip && !isMe
-  ? 'Máte otázky? Váš poradca ' + (AG.meno || '') + ': ' + loc(tel) + '.'
-  : isAdv && !isTip
-  ? 'Neváhajte ma kontaktovať – zavolajte mi na ' + (RAW.telefon ? loc(RAW.telefon) : '(telefón doplníme)') + ' alebo napíšte na ' + (RAW.email || '(e-mail doplníme)') + '.'
-  : 'Máte otázky? Kontaktujte nás: ' + loc(S.telefon) + (S.emailSpravy ? ' alebo ' + S.emailSpravy : '') + '.';
-const tyk = t => TIPS ? t.replace(/splatíte/g, 'splatíš').replace(/ušetríte/g, 'ušetríš') : t;   // tipér tyká
-const msg = (d, md) => { const sim = TIPS && !d.page;   // d.page = celá stránka (bez úvodu k simulácii)
-  const t = (sim ? TIPS : '') + tyk(tidy(d.text)) + '\n\n👉 ' + (sim ? 'Pozri si to celé aj s grafom:\n' : d.cta ?? 'Celá simulácia aj s grafom:\n') + d.url + '\n\n' + ASK(); return md ? t : plain(t); };
+/* tri štýly správ podľa toho, kto posiela (WhatsApp – je jasné od koho, preto bez telefónov):
+   tip  = prihlásený tipér: kamarátsky, tyká
+   pfa  = prihlásený PFA: zdvorilo, vyká
+   host = ktokoľvek iný (klient, návštevník): kamarátsky, tyká, „pozri sa na to sám" */
+const SEG = isMe ? (isTip ? 'tip' : 'pfa') : 'host';
+const PK = page === 'hypoteka' || page === 'investicie' ? page : 'poistenie';
+const INTRO = {
+  tip:  { hypoteka: 'Ahoj 👋\n\nPýtal si sa, koľko by sa platilo za hypotéku. Našiel som stránku, kde si to vieš spočítať sám – tu je príklad:\n\n',
+          investicie: 'Ahoj 👋\n\nBavili sme sa o investovaní. Našiel som stránku, kde si vieš spočítať, ako by ti rástli peniaze – tu je príklad:\n\n' },
+  pfa:  { hypoteka: 'Dobrý deň,\n\nposielam vám simuláciu hypotéky:\n\n', investicie: 'Dobrý deň,\n\nposielam vám simuláciu investície:\n\n' },
+  host: { hypoteka: 'Ahoj 👋\n\nNašiel som stránku, kde si vieš spočítať hypotéku – tu je môj príklad:\n\n',
+          investicie: 'Ahoj 👋\n\nNašiel som stránku, kde si vieš spočítať, ako by ti rástli peniaze – tu je môj príklad:\n\n' }
+}[SEG][PK] || '';
+const ASK = () => ({
+  tip: ({ hypoteka: 'Majú to dobre urobené – nastavíš si, koľko potrebuješ, a hneď vidíš splátku.',
+          investicie: 'Dá sa s tým pohrať – nastavíš si vklad aj výnos a hneď vidíš graf. Fakt pecka.',
+          poistenie: 'Porovnáš si ponuky poisťovní a vyberieš si podľa seba, kľudne aj tú najlacnejšiu. Nikam nemusíš chodiť, spravíš to aj cez telefón – zadáš pár údajov a máš to.' })[PK] + '\n\nPotom mi daj vedieť, čo na to hovoríš.',
+  pfa: 'Ak budete mať otázky, kľudne mi odpíšte.',
+  host: PK === 'poistenie' ? 'Pozri sa na to sám.' : 'Pozri sa na to sám, dá sa s tým pohrať.'
+})[SEG];
+const tyk = t => SEG === 'pfa' ? t : t.replace(/splatíte/g, 'splatíš').replace(/ušetríte/g, 'ušetríš');   // tipér aj návštevník tykajú
+const msg = (d, md) => { const sim = !d.page;   // d.page = celá stránka (bez úvodu k simulácii)
+  const t = (sim ? INTRO : '') + tyk(tidy(d.text)) + '\n\n👉 ' + (sim ? (SEG === 'pfa' ? 'Celá simulácia aj s grafom:\n' : 'Pozri si to celé aj s grafom:\n') : '') + d.url + '\n\n' + ASK(); return md ? t : plain(t); };
 function shareBox(el, label, get){
   el.className = 'share'; el.hidden = false;
   el.innerHTML = `<span class="lbl">${label}</span>
     <button class="ic cp" type="button" title="Kopírovať" aria-label="Kopírovať">${ICO.cp}</button>
     <a class="ic wa" target="_blank" rel="noopener" title="Poslať cez WhatsApp" aria-label="Poslať cez WhatsApp">${ICO.wa}</a>
-    ${phone ? `<button class="ic sh" type="button" title="Zdieľať" aria-label="Zdieľať">${ICO.sh}</button>`
-            : `<a class="ic em" title="Poslať e-mailom" aria-label="Poslať e-mailom">${ICO.em}</a>`}
     <span class="ok" role="status"></span>`;
   const q = c => el.querySelector(c), full = (md = true) => msg(get(), md);
   const upd = () => { const d = get();
-    q('.wa').href = 'https://wa.me/?text=' + encodeURIComponent(full());
-    if (q('.em')) q('.em').href = 'mailto:?subject=' + encodeURIComponent(d.subject) + '&body=' + encodeURIComponent(full(false) + '\n'); };
+    q('.wa').href = 'https://wa.me/?text=' + encodeURIComponent(full()); };
   el.addEventListener('pointerdown', upd); el.addEventListener('focusin', upd); upd();
   q('.cp').addEventListener('click', async () => {
-    const v = full();
+    const v = full(false);   // kopírovanie pre SMS, Messenger, e-mail – bez *hviezdičiek*
     try { await navigator.clipboard.writeText(v); }
     catch(_) { const t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
     q('.ok').textContent = 'Skopírované'; q('.cp').classList.add('done'); clearTimeout(el._t);
     el._t = setTimeout(() => { q('.cp').classList.remove('done'); q('.ok').textContent = ''; }, 2000);
   });
-  q('.sh')?.addEventListener('click', () => { const d = get(); navigator.share({ title: d.subject, text: plain((TIPS && !d.page ? TIPS : '') + tyk(tidy(d.text))) + '\n\n' + ASK() + (TIPS && !d.page ? '\n\n👉 Pozri si to celé aj s grafom:' : d.cta ?? '\n\n👉 Celá simulácia aj s grafom:'), url: d.url }).catch(() => {}); });
   return upd;
 }
 
@@ -283,7 +285,6 @@ if ($('pgB')) {
     url: isTip && PGT[1] === 'poistenie' ? link('rozcestnik') : new URL(PGT[1] + '.html?p=' + encodeURIComponent(slug), location.href).href });
   shareBox($('pgSb'), 'Poslať celú stránku', PG);
   $('pgB').addEventListener('click', () => {
-    if (phone) { navigator.share({ title: PGT[0], text: plain(PG().text) + '\n\n' + ASK() + '\n\n👉', url: PG().url }).catch(() => {}); return; }
     const o = $('pgS').hidden; $('pgS').hidden = !o; $('pgB').setAttribute('aria-expanded', o); });
 }
 /* fakturačné údaje: kopírovať všetko */
