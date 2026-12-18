@@ -256,3 +256,15 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05}
 #menu .mz a,#menu .mz button{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 8px;font:700 15px Archivo,sans-serif;border-radius:4px;border:1.5px solid #fff;color:#fff;background:none;cursor:pointer;text-decoration:none;white-space:nowrap}
 #menu .mz button{border-color:var(--teal2);color:var(--teal2)}
 #menu .mz svg{width:17px;height:17px;fill:currentColor;flex:none}
+
+.btn.wa{background:#25d366;color:#fff;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.wa:hover{background:#1ebe5b}
+.btn.wa svg{width:20px;height:20px;fill:#fff}
+@media(max-width:700px){
+  .share{flex-wrap:nowrap}
+  .share .btn{flex:1 1 0;justify-content:center;text-align:center;font-size:15px;padding:12px 10px;line-height:1.25;min-height:52px}
+  .share #shC{flex-grow:1.6}
+  .share{flex-wrap:wrap;align-items:stretch}
+  .share .ok{flex-basis:100%;font-size:15px}
+  .share .ok:empty{display:none}
+}
