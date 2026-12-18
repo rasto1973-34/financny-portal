@@ -15,6 +15,7 @@ const link = (k, promo) => (S.kalkulacka || '') + ((window.ODKAZY || {})[k] || k
 let me = null; try { me = localStorage.getItem('vsgPoradca'); } catch(_) {}
 const isMe = isAdv && me === slug;              // poradca prihlásený na svojej stránke
 const tel = AG.telefon || S.telefon || '';
+const telL = String(tel).replace(/^\+421\s?/, '0');   // zobrazenie: 0948 166 000 (volá sa zo Slovenska)
 const mail = AG.email || S.email || '';
 const page = document.body.dataset.page || '';
 /* stránka poradcu aj tipéra = poistenie, investície, hypotéka (+ právne stránky) */
@@ -47,7 +48,7 @@ const mark = (top, bot) => {
 const telHref = v => 'tel:' + String(v).replace(/\s/g, '');
 const $ = id => document.getElementById(id);
 
-const NAV = [['poistenie.html','Poistenie','poistenie'],['investicie.html','Investície','investicie'],['hypoteka.html','Hypotéka','hypoteka'],['poistna-udalost.html','Poistná udalosť','pu'],['index.html#kontakt','Kontakt','']];
+const NAV = [['poistenie.html','Poistenie','poistenie'],['investicie.html','Investície','investicie'],['hypoteka.html','Hypotéka','hypoteka'],['poistna-udalost.html','Poistná udalosť','pu']];
 const navHtml = (isAdv ? NAV.slice(0, 4) : NAV).map(([h,l,k]) => `<a href="${h}"${k===page?' aria-current="page"':''}>${l}</a>`).join('');
 
 /* header */
@@ -58,10 +59,10 @@ if (hdr) hdr.outerHTML = `
   <a class="lg" href="${isAdv ? 'poistenie.html' : 'index.html'}"><img src="vsg-logo-biele.svg" alt="VSG online.sk" width="212" height="108"></a>
   ${badge}
   <nav aria-label="Hlavné menu">${navHtml}</nav>
-  ${isMe ? `<button class="pgb" type="button" id="pgB" title="Poslať stránku cez WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Poslať stránku</span></button>` : `<a class="tel" href="${telHref(tel)}">${esc(tel)}</a>`}
+  ${isMe ? `<button class="pgb" type="button" id="pgB" title="Poslať stránku cez WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Poslať stránku</span></button>` : `<a class="tel" href="${telHref(tel)}">${esc(telL)}</a>`}
   <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </div>
-<div id="menu">${navHtml.replace('href="poistna-udalost.html"', 'class="msk" href="poistna-udalost.html"').replace('>Poistná udalosť<', '>Stala sa vám škoda?<')}<a class="tel" href="${telHref(tel)}">${isAdv ? 'Zavolať' : 'Infolinka'} ${esc(tel)}</a>
+<div id="menu">${navHtml.replace('href="poistna-udalost.html"', 'class="msk" href="poistna-udalost.html"').replace('>Poistná udalosť<', '>Stala sa vám škoda?<')}<a class="tel" href="${telHref(tel)}">${isAdv ? 'Zavolať' : 'Infolinka'} ${esc(telL)}</a>
   <div class="mz"><button type="button" id="advMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>${advLbl}</button><a href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a></div>
 </div>
 </header>
@@ -130,7 +131,7 @@ if (slug) document.querySelectorAll('a[href]').forEach(a => {
 });
 
 /* fill contact data */
-const F = {meno: AG.meno, firma: S.firma, adresa: S.adresa, telefon: tel, email: mail, rola: AG.rola || ''};
+const F = {meno: AG.meno, firma: S.firma, adresa: S.adresa, telefon: telL, email: mail, rola: AG.rola || ''};
 document.querySelectorAll('[data-f]').forEach(e => {
   const v = F[e.dataset.f] || '';
   e.textContent = v;
