@@ -87,13 +87,19 @@ function tab(k){
     const own = new URL('poistenie.html?p=' + encodeURIComponent(VSG.slug) + '#' + k, location.href).href;
     $('shU').value = VSG.isTip ? VSG.link('rozcestnik') : own;
     $('shL').textContent = VSG.isTip ? 'Poslať rozcestník' : 'Poslať odkaz';
-    const msg = VSG.isTip
-      ? 'Dobrý deň, tu si môžete porovnať ponuky poisťovní a online uzavrieť poistenie: '
-      : 'Dobrý deň, tu si môžete online porovnať a uzavrieť ' + t[1].toLowerCase().replace('pzp', 'PZP') + ': ';
-    $('shW').href = 'https://wa.me/?text=' + encodeURIComponent(msg + $('shU').value);
-    const full = msg + $('shU').value;
-    $('shE').href = 'mailto:?subject=' + encodeURIComponent(VSG.isTip ? 'Online poistenie' : t[1] + ' online') + '&body=' + encodeURIComponent(full + '\n\n');
-    $('shX').dataset.text = msg; 
+    // správa: *tučné* pre WhatsApp, pre e-mail a iné appky bez hviezdičiek
+    const EM = {pzp:'🚗', kasko:'🚙', cp:'✈️', dbd:'🏠', pzz:'🤝'};
+    const head = VSG.isTip ? '*Poistenie online* 🛡️' : '*' + t[1] + '* ' + (EM[k] || '🛡️');
+    const body = VSG.isTip
+      ? 'Porovnajte ponuky poisťovní a uzavrite poistenie online – PZP, havarijné, cestovné, domácnosť aj zodpovednosť.'
+      : t[2] + '. Porovnajte ponuky poisťovní a uzavrite poistenie online za pár minút.';
+    const ask = VSG.isTip ? 'Máte otázky? Napíšte mi a dám vám kontakt na človeka, ktorý vám s tým pomôže.' : 'Ak budete mať otázky, pokojne mi napíšte.';
+    const msg = 'Dobrý deň 👋\n\n' + head + '\n' + body + '\n\n👉 ';
+    const plain = x => x.replace(/\*/g, '');
+    $('shW').href = 'https://wa.me/?text=' + encodeURIComponent(msg + $('shU').value + '\n\n' + ask);
+    $('shE').href = 'mailto:?subject=' + encodeURIComponent(VSG.isTip ? 'Online poistenie' : t[1] + ' online') + '&body=' + encodeURIComponent(plain(msg + $('shU').value + '\n\n' + ask) + '\n\n');
+    $('shX').dataset.text = plain('Dobrý deň 👋\n\n' + head + '\n' + body + '\n\n' + ask);
+
     $('shM').textContent = ''; $('share').hidden = false;
   }
   build();
