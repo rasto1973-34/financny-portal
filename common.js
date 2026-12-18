@@ -57,14 +57,14 @@ if (hdr) hdr.outerHTML = `
   <a class="lg" href="${isAdv ? 'poistenie.html' : 'index.html'}"><img src="vsg-logo-biele.svg" alt="VSG online.sk" width="212" height="108"></a>
   ${badge}
   <nav aria-label="Hlavné menu">${navHtml}</nav>
-  ${isMe && !isTip ? `<button class="pgb" type="button" id="pgB" aria-expanded="false" aria-controls="pgS" title="Poslať stránku"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Poslať stránku</span></button>` : `<a class="tel" href="${telHref(tel)}">${esc(tel)}</a>`}
+  ${isMe ? `<button class="pgb" type="button" id="pgB" aria-expanded="false" aria-controls="pgS" title="Poslať stránku"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Poslať stránku</span></button>` : `<a class="tel" href="${telHref(tel)}">${esc(tel)}</a>`}
   <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </div>
 <div id="menu">${navHtml}<a class="tel" href="${telHref(tel)}">${isAdv ? 'Zavolať' : 'Infolinka'} ${esc(tel)}</a>
   <div class="mz"><button type="button" id="advMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>Pre poradcov</button><a href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a></div>
 </div>
 </header>
-${isMe && !isTip ? '<div class="pgs" id="pgS" hidden><div class="w"><div id="pgSb"></div></div></div>' : ''}`;
+${isMe ? '<div class="pgs" id="pgS" hidden><div class="w"><div id="pgSb"></div></div></div>' : ''}`;
 
 /* footer */
 const ftr = $('ftr');
@@ -232,7 +232,8 @@ const ASK = () => isTip && isMe   // tipér (prihlásený) píše kamarátom –
   ? 'Neváhajte ma kontaktovať – zavolajte mi na ' + (RAW.telefon ? loc(RAW.telefon) : '(telefón doplníme)') + ' alebo napíšte na ' + (RAW.email || '(e-mail doplníme)') + '.'
   : 'Máte otázky? Kontaktujte nás: ' + loc(S.telefon) + (S.emailSpravy ? ' alebo ' + S.emailSpravy : '') + '.';
 const tyk = t => TIPS ? t.replace(/splatíte/g, 'splatíš').replace(/ušetríte/g, 'ušetríš') : t;   // tipér tyká
-const msg = (d, md) => { const t = (TIPS || '') + tyk(tidy(d.text)) + '\n\n👉 ' + (TIPS ? 'Pozri si to celé aj s grafom:\n' : d.cta ?? 'Celá simulácia aj s grafom:\n') + d.url + '\n\n' + ASK(); return md ? t : plain(t); };
+const msg = (d, md) => { const sim = TIPS && !d.page;   // d.page = celá stránka (bez úvodu k simulácii)
+  const t = (sim ? TIPS : '') + tyk(tidy(d.text)) + '\n\n👉 ' + (sim ? 'Pozri si to celé aj s grafom:\n' : d.cta ?? 'Celá simulácia aj s grafom:\n') + d.url + '\n\n' + ASK(); return md ? t : plain(t); };
 function shareBox(el, label, get){
   el.className = 'share'; el.hidden = false;
   el.innerHTML = `<span class="lbl">${label}</span>
@@ -253,7 +254,7 @@ function shareBox(el, label, get){
     q('.ok').textContent = 'Skopírované'; q('.cp').classList.add('done'); clearTimeout(el._t);
     el._t = setTimeout(() => { q('.cp').classList.remove('done'); q('.ok').textContent = ''; }, 2000);
   });
-  q('.sh')?.addEventListener('click', () => { const d = get(); navigator.share({ title: d.subject, text: plain((TIPS || '') + tyk(tidy(d.text))) + '\n\n' + ASK() + (TIPS ? '\n\n👉 Pozri si to celé aj s grafom:' : d.cta ?? '\n\n👉 Celá simulácia aj s grafom:'), url: d.url }).catch(() => {}); });
+  q('.sh')?.addEventListener('click', () => { const d = get(); navigator.share({ title: d.subject, text: plain((TIPS && !d.page ? TIPS : '') + tyk(tidy(d.text))) + '\n\n' + ASK() + (TIPS && !d.page ? '\n\n👉 Pozri si to celé aj s grafom:' : d.cta ?? '\n\n👉 Celá simulácia aj s grafom:'), url: d.url }).catch(() => {}); });
   return upd;
 }
 
@@ -263,16 +264,20 @@ function moreInfo(el){
   el.innerHTML = `<a class="btn t" href="${telHref(tel)}">${isAdv && !isTip && RAW.telefon ? 'Zavolajte mi' : 'Zavolajte nám'}: ${esc(loc(tel))}</a>`;
 }
 
-/* PFA: poslať celú stránku s kalkulačkami poistenia */
+/* prihlásený PFA aj tipér: poslať celú stránku, na ktorej je (tipér kamarátsky, pri poistení rozcestník Universal) */
 if ($('pgB')) {
   /* posiela stránku, na ktorej PFA práve je (poistenie / investície / hypotéka) */
   const PGT = {
     investicie: ['Investície online', 'investicie', '*Investície online* 📈\nPozrite sa, ako môžu rásť vaše úspory – jednorazovo aj pravidelne, s grafom po rokoch.'],
     hypoteka: ['Hypotéka online', 'hypoteka', '*Hypotéka online* 🏠\nSpočítajte si mesačnú splátku a o koľko skôr splatíte úver s mimoriadnymi splátkami.'],
   }[page] || ['Poistenie online', 'poistenie', '*Poistenie online* 🛡️\nPZP, havarijné, cestovné, domácnosť aj zodpovednosť – porovnajte ponuky poisťovní a uzavrite poistenie online za pár minút.'];
-  const PG = () => ({ subject: PGT[0], cta: '',
-    text: 'Dobrý deň,\n\n' + PGT[2],
-    url: new URL(PGT[1] + '.html?p=' + encodeURIComponent(slug), location.href).href });
+  const TPG = {
+    investicie: 'Ahoj 👋\n\nNašiel som stránku, kde si vieš spočítať, ako by ti rástli peniaze.',
+    hypoteka: 'Ahoj 👋\n\nNašiel som stránku, kde si vieš spočítať hypotéku.'
+  }[page] || 'Ahoj 👋\n\nNašiel som stránku na poistenie online – PZP, havarijné, cestovné aj domácnosť.';
+  const PG = () => ({ subject: PGT[0], cta: '', page: true,
+    text: isTip ? TPG : 'Dobrý deň,\n\n' + PGT[2],
+    url: isTip && PGT[1] === 'poistenie' ? link('rozcestnik') : new URL(PGT[1] + '.html?p=' + encodeURIComponent(slug), location.href).href });
   shareBox($('pgSb'), 'Poslať celú stránku', PG);
   $('pgB').addEventListener('click', () => {
     if (phone) { navigator.share({ title: PGT[0], text: plain(PG().text) + '\n\n' + ASK() + '\n\n👉', url: PG().url }).catch(() => {}); return; }
