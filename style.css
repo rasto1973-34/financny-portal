@@ -606,3 +606,6 @@ header.top{box-shadow:0 2px 8px rgba(0,0,0,.18)}
 @media(max-width:700px){body[data-page=""] header.top{border-bottom-color:var(--teal2)}}
 /* hamburger: infolinka v rovnakom rámčeku ako Investície / Poistenie / Hypotéka */
 #menu a.tel{background:none;border:1.5px solid rgba(255,255,255,.35);color:#fff}
+/* hamburger: červené tlačidlo s piktogramom */
+#menu a.msk{display:flex;align-items:center;justify-content:center;gap:10px}
+#menu a.msk svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
