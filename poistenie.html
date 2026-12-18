@@ -8,7 +8,7 @@
 <meta name="description" content="PZP, havarijné, cestovné poistenie, poistenie domu, bytu a domácnosti a zodpovednosti. Porovnajte poisťovne a uzatvorte poistku online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612180737">
+<link rel="stylesheet" href="style.css?v=202612180748">
 </head>
 <body data-page="poistenie">
 <div id="hdr"></div>
@@ -38,8 +38,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612180737"></script>
-<script src="common.js?v=202612180737"></script>
+<script src="poradcovia.js?v=202612180748"></script>
+<script src="common.js?v=202612180748"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -82,21 +82,23 @@ function tab(k){
   $('tiles').innerHTML = TABS.map(([id,l,d,c,tc,ic,im]) => `<button class="tile" type="button" id="t-${id}" data-k="${id}" aria-pressed="${id===k}" style="--c:${c};--img:url(img/${im}.jpg);color:${tc}"><svg viewBox="0 0 66 40" aria-hidden="true" style="stroke:${tc}">${I[ic]}</svg><span>${l}<small>${d}</small></span></button>`).join('');
   $('sT').textContent = t[1];
   $('sD').textContent = t[2] + '.';
-  if (VSG.isMe) {
+  {
+    // odkaz: tipér (prihlásený) → rozcestník Universal; inak náš web (na stránke poradcu s jeho kódom)
     // PFA: odkaz na náš web (po presune na doménu bude vsgonline.sk); tipér: oficiálny rozcestník Universal
-    const own = new URL('poistenie.html?p=' + encodeURIComponent(VSG.slug) + '#' + k, location.href).href;
-    $('shU').value = VSG.isTip ? VSG.link('rozcestnik') : own;
-    $('shL').textContent = VSG.isTip ? 'Poslať rozcestník' : 'Poslať odkaz';
+    const own = new URL('poistenie.html' + (VSG.isAdv ? '?p=' + encodeURIComponent(VSG.slug) : '') + '#' + k, location.href).href;
+    const TIP = VSG.isTip && VSG.isMe;
+    $('shU').value = TIP ? VSG.link('rozcestnik') : own;
+    $('shL').textContent = TIP ? 'Poslať rozcestník' : 'Poslať odkaz';
     // správa: *tučné* pre WhatsApp, pre e-mail a iné appky bez hviezdičiek
     const EM = {pzp:'🚗', kasko:'🚙', cp:'✈️', dbd:'🏠', pzz:'🤝'};
-    const head = VSG.isTip ? '*Poistenie online* 🛡️' : '*' + t[1] + '* ' + (EM[k] || '🛡️');
-    const body = VSG.isTip
+    const head = TIP ? '*Poistenie online* 🛡️' : '*' + t[1] + '* ' + (EM[k] || '🛡️');
+    const body = TIP
       ? 'Porovnajte ponuky poisťovní a uzavrite poistenie online – PZP, havarijné, cestovné, domácnosť aj zodpovednosť.'
       : t[2] + '. Porovnajte ponuky poisťovní a uzavrite poistenie online za pár minút.';
     const msg = 'Dobrý deň 👋\n\n' + head + '\n' + body + '\n\n👉 ';
     const plain = x => x.replace(/\*/g, '');
     $('shW').href = 'https://wa.me/?text=' + encodeURIComponent(msg + $('shU').value + '\n\n' + VSG.ASK());
-    $('shE').href = 'mailto:?subject=' + encodeURIComponent(VSG.isTip ? 'Online poistenie' : t[1] + ' online') + '&body=' + encodeURIComponent(plain(msg + $('shU').value + '\n\n' + VSG.ASK()) + '\n\n');
+    $('shE').href = 'mailto:?subject=' + encodeURIComponent(TIP ? 'Online poistenie' : t[1] + ' online') + '&body=' + encodeURIComponent(plain(msg + $('shU').value + '\n\n' + VSG.ASK()) + '\n\n');
     $('shX').dataset.text = plain('Dobrý deň 👋\n\n' + head + '\n' + body + '\n\n' + VSG.ASK());
 
     $('shM').textContent = ''; $('share').hidden = false;

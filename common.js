@@ -18,7 +18,7 @@ const tel = AG.telefon || S.telefon || '';
 const mail = AG.email || S.email || '';
 const page = document.body.dataset.page || '';
 /* stránka poradcu = len kalkulačky poistenia (okrem právnych stránok) */
-if (isAdv && !['poistenie','ochrana','cookies'].includes(page)) {
+if (isAdv && !['poistenie','ochrana','cookies'].concat(isTip ? [] : ['investicie','hypoteka']).includes(page)) {   // PFA má aj investície a hypotéku, tipér len poistenie
   const h = location.hash === '#kontakt' ? '' : location.hash;
   location.replace('poistenie.html?p=' + encodeURIComponent(slug) + h);
 }
@@ -44,7 +44,7 @@ const telHref = v => 'tel:' + String(v).replace(/\s/g, '');
 const $ = id => document.getElementById(id);
 
 const NAV = [['poistenie.html','Poistenie','poistenie'],['investicie.html','Investície','investicie'],['hypoteka.html','Hypotéka','hypoteka'],['spolupraca.html','Spolupráca','spolupraca'],['index.html#kontakt','Kontakt','']];
-const navHtml = isAdv ? '' : NAV.map(([h,l,k]) => `<a href="${h}"${k===page?' aria-current="page"':''}>${l}</a>`).join('');
+const navHtml = (isAdv ? (isTip ? [] : NAV.slice(0, 3)) : NAV).map(([h,l,k]) => `<a href="${h}"${k===page?' aria-current="page"':''}>${l}</a>`).join('');
 
 /* header */
 const hdr = $('hdr');
@@ -210,7 +210,9 @@ const plain = t => t.replace(/[*_]/g, '');
 const tidy = t => t.replace(/(\d)[ \u00a0](\d{3})/g, '$1\u202f$2');
 /* kontakt do správ: PFA s vlastným číslom → jeho číslo, inak infolinka firmy (tá neprijíma SMS) */
 const loc = t => (t || '').replace(/^\+421\s?/, '0');
-const ASK = () => isAdv && !isTip
+const ASK = () => isAdv && !isTip && !isMe
+  ? 'Máte otázky? Váš poradca ' + (AG.meno || '') + ': ' + loc(tel) + '.'
+  : isAdv && !isTip
   ? 'Neváhajte ma kontaktovať – zavolajte mi na ' + (RAW.telefon ? loc(RAW.telefon) : '(telefón doplníme)') + ' alebo napíšte na ' + (RAW.email || '(e-mail doplníme)') + '.'
   : 'Máte otázky? Kontaktujte nás: ' + loc(S.telefon) + (S.emailSpravy ? ' alebo ' + S.emailSpravy : '') + '.';
 const msg = (d, md) => { const t = tidy(d.text) + '\n\n👉 ' + (d.cta ?? 'Celá simulácia aj s grafom:\n') + d.url + '\n\n' + ASK(); return md ? t : plain(t); };

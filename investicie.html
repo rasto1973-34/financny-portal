@@ -8,7 +8,7 @@
 <meta name="description" content="Spočítajte si, ako môže rásť jednorazová aj pravidelná investícia. Vplyv poplatkov a inflácie, graf rastu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612180737">
+<link rel="stylesheet" href="style.css?v=202612180748">
 </head>
 <body data-page="investicie">
 <div id="hdr"></div>
@@ -58,8 +58,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612180737"></script>
-<script src="common.js?v=202612180737"></script>
+<script src="poradcovia.js?v=202612180748"></script>
+<script src="common.js?v=202612180748"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -115,7 +115,7 @@ setMode(['one','reg','both'].includes(Q.get('m')) ? Q.get('m') : 'one');
 const fmt = (n, d=0) => new Intl.NumberFormat('sk-SK',{maximumFractionDigits:d}).format(n);
 const getSim = () => {
   const u = new URL('investicie.html', location.href);
-  u.search = new URLSearchParams({m:mode, s:num('iS'), mm:num('iM'), y:num('iY'), r:num('iR'), f:num('iF'), n:num('iN')});
+  u.search = new URLSearchParams({m:mode, s:num('iS'), mm:num('iM'), y:num('iY'), r:num('iR'), f:num('iF'), n:num('iN')}); if (VSG.isAdv) u.searchParams.set('p', VSG.slug);
   const F = num('iF'), one = mode !== 'reg', reg = mode !== 'one';
   const vk = (one ? 'Jednorazovo *' + eur(num('iS')) + '*' : '') + (one && reg ? ' + mesačne *' : reg ? 'Mesačne *' : '') + (reg ? eur(num('iM')) + '*' : '');
   const lines = ['*Simulácia investície* 📈', vk, yrs(num('iY')) + ' · výnos ' + fmt(num('iR'), 2) + ' %' + (F > 0 ? ' · poplatky ' + fmt(F, 2) + ' %' : ''),
