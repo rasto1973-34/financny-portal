@@ -126,6 +126,12 @@ if (isAdv && !isTip && !AG.meno) { const z = document.createElement('script'); z
   z.onload = () => { const svg = mark(AG.inicialy || '', slug); const a = $('adv'); if (svg && a) { a.innerHTML = svg + `<span class="sr">${esc(AG.inicialy || '')} ${esc(slug)}</span>`; a.classList.add('svg'); } };
   document.head.appendChild(z); }
 
+/* podstránky (mobil): riadok troch tlačidiel Investície · Poistenie · Hypotéka, aktuálna zelená */
+if (['investicie','poistenie','hypoteka'].includes(page)) {
+  const box = document.querySelector('.ph .w');
+  if (box) box.insertAdjacentHTML('beforeend', '<nav class="sn" aria-label="Sekcie">' + NAV.slice(0, 3).map(([h, l, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${l}</a>`).join('') + '</nav>');
+}
+
 /* keep ?p= on internal links */
 if (slug) document.querySelectorAll('a[href]').forEach(a => {
   const h = a.getAttribute('href');
