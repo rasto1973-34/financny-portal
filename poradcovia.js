@@ -29,9 +29,8 @@ window.SPOLOCNE = {
     'DIČ: 2120192833',
     'IČ DPH: SK2120192833',
     'IBAN: SK22 1100 0000 0029 4901 7000',
-    'Zapísaná v Obchodnom registri Okresného súdu Trenčín, oddiel Sro, vložka č. 32553/R.',
-    'Podriadený finančný agent samostatného finančného agenta Universal maklérsky dom a.s., registrácia NBS č. 213488.',
   ],
+  pfaText: 'Podriadený finančný agent samostatného finančného agenta Universal maklérsky dom a.s., registrácia NBS č. 213488.',
   orZapis: 'Zapísaná v Obchodnom registri Okresného súdu Trenčín, oddiel Sro, vložka č. 32553/R.',
   nbsFirmy:'213488',                                   // registračné číslo firmy v NBS
   sfa:     'Universal maklérsky dom a.s.',

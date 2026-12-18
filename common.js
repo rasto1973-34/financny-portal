@@ -79,7 +79,7 @@ if (ftr) ftr.outerHTML = back + `
 <footer><div class="w">
   ${(S.fakturacne || []).length
     ? `<button class="fakt" type="button" id="fakT" aria-haspopup="dialog">© 2007–${new Date().getFullYear()} <b>${esc(S.firma)}</b><i aria-hidden="true">›</i></button>
-  <dialog id="fakD" aria-labelledby="fakH"><button class="x" type="button" id="fakX" aria-label="Zavrieť">×</button><small id="fakH">Fakturačné údaje</small><p>${S.fakturacne.filter(Boolean).map(esc).join('<br>')}</p><button class="btn t fakc" type="button" id="fakC">Kopírovať všetko</button><span class="fako" role="status"></span></dialog>`
+  <dialog id="fakD" aria-label="Údaje o firme"><button class="x" type="button" id="fakX" aria-label="Zavrieť">×</button><p><b>${esc(S.fakturacne[0])}</b><br>${S.fakturacne.slice(1).filter(Boolean).map(esc).join('<br>')}</p>${S.orZapis ? `<p>${esc(S.orZapis)}</p>` : ''}${S.pfaText ? `<p class="fkpfa">${esc(S.pfaText)}</p>` : ''}<div class="fkcp"><button class="fakc" type="button" id="fakC" title="Kopírovať údaje" aria-label="Kopírovať údaje"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></button><span class="fako" role="status"></span></div></dialog>`
     : `<span class="cpy">© 2007–${new Date().getFullYear()} ${esc(S.firma)}</span>`}
   <nav class="fl" aria-label="Pätička"><a href="ochrana-udajov.html">Ochrana osobných údajov</a><a href="cookies.html">Cookies</a></nav>
   <div class="fbt"><button class="pz pa" type="button" id="advBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>${advLbl}</button>
@@ -292,10 +292,10 @@ $('fakT')?.addEventListener('click', () => $('fakD').showModal());
 $('fakX')?.addEventListener('click', () => $('fakD').close());
 $('fakD')?.addEventListener('click', e => { if (e.target === $('fakD')) $('fakD').close(); });
 $('fakC')?.addEventListener('click', async () => {
-  const v = (S.fakturacne || []).filter(Boolean).join('\n');
+  const v = [...(S.fakturacne || []).filter(Boolean), S.orZapis || ''].filter(Boolean).join('\n');   // bez riadku o finančnom agentovi
   try { await navigator.clipboard.writeText(v); }
   catch(_) { const t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
-  document.querySelector('.fako').textContent = '✓ Skopírované'; setTimeout(() => { document.querySelector('.fako').textContent = ''; }, 2000);
+  document.querySelector('.fako').textContent = 'Skopírované'; setTimeout(() => { document.querySelector('.fako').textContent = ''; }, 2000);
 });
 window.VSG = {ASK,
   AG, S, slug, isAdv, isMe, isTip, link, tel, esc, shareBox, moreInfo,

@@ -551,3 +551,12 @@ footer{border-top:2px solid #fff}
   footer .fl{justify-content:center}
 }
 footer .nbsl{background:none;border:0;padding:0;font:inherit;color:#dde;text-decoration:underline;text-underline-offset:3px;cursor:pointer}footer .nbsl:hover{color:#fff}
+/* okno s údajmi firmy */
+#fakD p{margin:0 0 14px;text-align:left;font-size:15px;line-height:1.6}
+#fakD p b{font-weight:700;font-size:17px}
+#fakD .fkpfa{opacity:.8;font-size:14px}
+#fakD .fkcp{display:flex;align-items:center;gap:10px}
+#fakD .fakc{width:42px;height:42px;min-height:0;padding:0;border-radius:10px;background:#ffffff1a;border:1px solid #ffffff40;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+#fakD .fakc svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fakD .fakc:hover{background:#ffffff33}
+#fakD .fako{display:inline;margin:0;font-size:14px}
