@@ -57,7 +57,7 @@ if (hdr) hdr.outerHTML = `
   <div class="mz"><a href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a><button type="button" id="advMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>Pre poradcov</button></div>
 </div>
 </header>
-${isMe && !isTip ? `<div class="me"><div class="w">Ste na svojej stránke <b>${esc(AG.inicialy || '')} · ${esc(slug)}</b>. Pri kalkulačkách poistenia môžete kopírovať odkaz pre klienta.</div></div>` : ''}`;
+${isMe && !isTip ? `<div class="me"><div class="w">Ste na svojej stránke <b>${esc(AG.inicialy || '')} · ${esc(slug)}</b>. Pri kalkulačkách poistenia môžete odkaz kopírovať alebo rovno poslať.</div></div>` : ''}`;
 
 /* footer */
 const ftr = $('ftr');
@@ -85,11 +85,11 @@ if (ftr) ftr.outerHTML = `
   ${isMe ? `
   <h2 id="advT">Ste prihlásený</h2>
   <p class="kod">${esc(AG.inicialy || '')} <span>${esc(slug)}</span></p>
-  <p>${isTip ? 'Pri kalkulačkách nájdete tlačidlo <b>Kopírovať rozcestník</b>. Klient si v ňom sám vyberie poistenie; zmluva sa uzavrie cez vášho PFA.' : 'Kalkulačky na tejto stránke uzatvárajú zmluvy na váš promo kód. Pri každom poistení nájdete tlačidlo <b>Kopírovať odkaz</b> pre klienta.'}</p>
+  <p>${isTip ? 'Pri kalkulačkách môžete poslať <b>rozcestník</b>, v ktorom si každý sám vyberie poistenie; zmluva sa uzavrie cez vášho PFA.' : 'Kalkulačky na tejto stránke uzatvárajú zmluvy na váš promo kód. Pri každom poistení môžete odkaz <b>kopírovať</b> alebo poslať cez WhatsApp, SMS či e-mail.'}</p>
   <a class="btn t" href="poistenie.html?p=${encodeURIComponent(slug)}">Kalkulačky poistenia</a>
   <button class="lnk" type="button" id="advOut">Odhlásiť sa z tohto zariadenia</button>` : `
   <h2 id="advT">Vstup pre poradcov</h2>
-  <p>Zadajte svoj kód poradcu. Otvorí sa vaša stránka s vašimi kalkulačkami a odkazmi pre klientov.</p>
+  <p>Zadajte svoj kód poradcu. Otvorí sa vaša stránka s kalkulačkami a odkazmi, ktoré môžete posielať.</p>
   <form id="advf" novalidate>
     <div class="otp" id="otp" role="group" aria-label="Kód poradcu: písmeno a 4 číslice">
       <input maxlength="1" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Písmeno">

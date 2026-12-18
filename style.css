@@ -275,3 +275,16 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05}
 .share .ok{color:var(--teal);font-weight:700;font-size:14px}
 .share .lbl{white-space:nowrap}
 @media(max-width:480px){.share .ok{display:none}}
+
+.share .ic[hidden]{display:none}
+.share .sms{background:#34a3f5}.share .sms:hover{background:#1f93e8}
+.share .sms svg{fill:#fff}.share .sms .d{fill:#34a3f5}
+.share .em{background:#eef1f6;color:var(--navy)}.share .em:hover{background:#e0e5ee}
+.share .em svg,.share .sh svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.share .sh{background:#eef1f6;color:var(--navy)}.share .sh:hover{background:#e0e5ee}
+.share .sh circle{fill:currentColor;stroke:none}
+@media(max-width:560px){
+  .share{flex-wrap:wrap;gap:8px}
+  .share .lbl{flex-basis:100%;margin:0 0 2px}
+  .share .ic{width:52px;height:52px}
+}
