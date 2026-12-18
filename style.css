@@ -426,3 +426,33 @@ h1,h2,h3{font-weight:700;letter-spacing:-.02em}
 .frm{border-radius:12px}
 #advD .kod{font-size:24px;font-weight:700}
 @media(max-width:700px){.hero h1{font-size:38px}.ph h1{font-size:32px}.p h2{font-size:28px}.bignum{font-size:40px}}
+/* ===== TMAVÝ REŽIM (html.dark – zapína sa podľa telefónu alebo ručne v pätičke) ===== */
+html.dark{color-scheme:dark}
+html.dark body{background:#0f1220;color:#e6e9f2}
+html.dark{--mut:#a7afc6;--rule:#2a3150;--soft:#171c30}
+html.dark h1,html.dark h2,html.dark h3,html.dark .join h2,html.dark .ct h2,html.dark .doc h2,html.dark #slotwrap h2{color:#f1f3f9}
+html.dark .res,html.dark .bk{background:#171c30}
+html.dark .seg,html.dark .inp{background:#141829;border-color:#2c3350}
+html.dark .seg button{background:#141829;color:#dfe4f0}
+html.dark .seg button+button{border-color:#2c3350}
+html.dark .seg button[aria-pressed=true]{background:#5fe0cd;color:#0f1220}
+html.dark .inp input{color:#fff}
+html.dark input[type=range]{accent-color:#5fe0cd}
+html.dark .bignum{color:#fff!important}
+html.dark .frm{background:#141829;border-color:#2c3350}
+html.dark .frm input,html.dark .frm textarea,html.dark .frm select{background:#141829;color:#fff;border-color:#2c3350}
+html.dark .frm label.chk{border-color:#2c3350}
+html.dark .slot{border-color:#2c3350}
+html.dark .pzr li{color:#7c849c}html.dark .pzr li a:hover{color:#fff}
+html.dark .pzr{border-color:#2a3150}
+html.dark footer{background:#080a14}
+html.dark #cb{background:#171c30;border-color:#2c3350;color:#e6e9f2}
+html.dark #cb .btn.s{background:#171c30;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+html.dark .bk .bku:hover{color:#fff}
+html.dark .ct .ctl a{color:#5fe0cd}
+html.dark .chart text{fill:#a7afc6}
+html.dark .leg{color:#a7afc6}
+html.dark .btn.t,html.dark .btn:not(.w):not(.s){}
+/* prepínač v pätičke */
+footer .thm{background:none;border:0;color:#aab;font:14px Archivo,sans-serif;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+footer .thm:hover{color:#fff}

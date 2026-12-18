@@ -81,7 +81,7 @@ if (ftr) ftr.outerHTML = back + `
     ? `<button class="fakt" type="button" id="fakT" aria-haspopup="dialog">© ${Math.max(2027, new Date().getFullYear())} <b>${esc(S.firma)}</b><i aria-hidden="true">›</i></button>
   <dialog id="fakD" aria-labelledby="fakH"><button class="x" type="button" id="fakX" aria-label="Zavrieť">×</button><small id="fakH">Fakturačné údaje</small><p>${S.fakturacne.filter(Boolean).map(esc).join('<br>')}</p><button class="btn t fakc" type="button" id="fakC">Kopírovať všetko</button><span class="fako" role="status"></span></dialog>`
     : `<span class="cpy">© ${Math.max(2027, new Date().getFullYear())} ${esc(S.firma)}</span>`}
-  <nav class="fl" aria-label="Pätička"><a href="ochrana-udajov.html">Ochrana osobných údajov</a><a href="cookies.html">Cookies</a>${isAdv ? '' : '<a href="spolupraca.html">Spolupráca</a>'}</nav>
+  <nav class="fl" aria-label="Pätička"><a href="ochrana-udajov.html">Ochrana osobných údajov</a><a href="cookies.html">Cookies</a>${isAdv ? '' : '<a href="spolupraca.html">Spolupráca</a>'}<button class="thm" type="button" id="thm"></button></nav>
   <p class="law">${isAdv && AG.meno && AG.nbs
     ? `${esc(AG.meno)}, finančný agent${AG.nbs ? ', registrácia NBS č. ' + esc(AG.nbs) : ''}. Finančné sprostredkovanie vykonáva v mene samostatného finančného agenta ${esc(S.sfa)}`.replace(/\.?$/, '.')
     : `${esc(S.firma)}, ${esc(S.adresa)}, IČO 50 160 087. ${S.orZapis ? esc(S.orZapis) + ' ' : ''}Podriadený finančný agent samostatného finančného agenta ${esc(S.sfa)}${S.nbsFirmy ? ', registrácia NBS č. ' + esc(S.nbsFirmy) : ''}`.replace(/\.?$/, '.')}
@@ -280,6 +280,10 @@ if ($('pgB')) {
   $('pgB').addEventListener('click', () => window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msg(PG(), true)), '_blank', 'noopener'));   // rovno WhatsApp
 }
 /* fakturačné údaje: kopírovať všetko */
+/* tmavý / svetlý režim – ručná voľba sa pamätá */
+const thmL = () => { if ($('thm')) $('thm').textContent = document.documentElement.classList.contains('dark') ? '☀ Svetlý režim' : '☾ Tmavý režim'; };
+$('thm')?.addEventListener('click', () => { const d = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('vsgTema', d ? 'dark' : 'light'); } catch(_) {} thmL(); });
+thmL();
 /* fakturačné údaje: okno uprostred obrazovky (nezroluje stránku) */
 $('fakT')?.addEventListener('click', () => $('fakD').showModal());
 $('fakX')?.addEventListener('click', () => $('fakD').close());
