@@ -405,3 +405,24 @@ footer .fakt b{color:#fff;font-weight:800}footer .fakt i{font-style:normal;margi
 /* mobil: kalkulačka partnera od kraja po kraj, bez nášho rámčeka */
 @media(max-width:700px){.slot.live{border:0;margin-left:calc(-1*max(4vw,16px));margin-right:calc(-1*max(4vw,16px))}}
 #advD .kod{font-size:26px}#advD .kod .vz{font-size:12px;vertical-align:middle}
+/* ===== JEMNEJŠÍ VZHĽAD (18.12.2026): tenšie písmo, menšie nadpisy, mäkké rámiky ===== */
+h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+.hero h1{font-size:clamp(38px,5.2vw,60px);line-height:1.05}
+.ph h1{font-weight:700}
+.p h2{font-size:clamp(28px,3vw,36px)}
+#slotwrap h2{font-size:clamp(24px,3vw,32px)}
+.btn{font-weight:700;border-radius:8px;min-height:48px}
+.bignum{font-weight:700;font-size:clamp(38px,5vw,54px)}
+.tile{font-weight:700}
+.res{border-radius:12px}
+/* kalkulačky: tenké sivé rámiky a zaoblenie namiesto hrubých čiernych */
+.seg{border:1px solid #cdd3e0;border-radius:10px;overflow:hidden;background:#fff}
+.seg button{font-weight:600;color:var(--ink)}
+.seg button+button{border-left:1px solid #e3e7ef}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.inp{border:1px solid #cdd3e0;border-radius:10px;overflow:hidden}
+.inp input{font-weight:500}
+.fld>label{font-weight:600}
+.frm{border-radius:12px}
+#advD .kod{font-size:24px;font-weight:700}
+@media(max-width:700px){.hero h1{font-size:38px}.ph h1{font-size:32px}.p h2{font-size:28px}.bignum{font-size:40px}}
