@@ -535,5 +535,18 @@ html.dark #puD .pu-b4{color:#ff8a9a;box-shadow:inset 0 0 0 2px #ff8a9a}
   body[data-page=poistenie] .tiles{margin-top:16px}
 }
 /* hlavička oddelená od obsahu zelenkastou čiarou */
-header.top{border-bottom:1px solid rgba(255,255,255,.75);box-shadow:0 4px 14px rgba(0,0,0,.35);position:relative;z-index:2}
-footer{border-top:1px solid rgba(255,255,255,.75)}
+header.top{border-bottom:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.35);position:relative;z-index:2}
+footer{border-top:2px solid #fff}
+/* pás dole: len nenápadné „Hore" vpravo */
+.bk{padding:10px 0}.bk .w{justify-content:flex-end}.bk .bku{font-size:15px;font-weight:500}
+@media(max-width:700px){
+  /* poistenie: kocky o 25 % nižšie */
+  .tile{min-height:63px;padding-top:8px;padding-bottom:8px}
+  /* horný obrázok podstránok o 25 % nižší */
+  .ph{padding:20px 0 24px}.ph h1{font-size:32px;margin:0 0 6px}.ph p{font-size:15px}
+  /* pätička na stred, tlačidlá navrchu */
+  footer .w{justify-content:center;text-align:center}
+  footer .fbt{order:-1;border-top:0;padding-top:0;padding-bottom:16px;border-bottom:1px solid #ffffff1f}
+  footer .fakt{text-align:center}
+  footer .fl{justify-content:center}
+}

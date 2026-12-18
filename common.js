@@ -73,8 +73,8 @@ if (hdr) hdr.outerHTML = `
 const ftr = $('ftr');
 /* pás „späť" pred pätičkou: verejne → hlavná stránka, na stránke poradcu → jeho poistenie */
 const homeH = isAdv ? 'poistenie.html' : 'index.html';
-const back = page && !(isAdv && page === 'poistenie')
-  ? `<div class="bk"><div class="w"><a class="btn bkh" href="${homeH}">← ${isAdv ? 'Späť na poistenie' : 'Späť na hlavnú stránku'}</a><button class="bku" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Hore</button></div></div>` : '';
+const back = page   // dole už len nenápadné „Hore"
+  ? `<div class="bk"><div class="w"><button class="bku" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Hore</button></div></div>` : '';
 if (ftr) ftr.outerHTML = back + `
 <footer><div class="w">
   ${(S.fakturacne || []).length
