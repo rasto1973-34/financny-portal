@@ -226,11 +226,11 @@ const loc = t => (t || '').replace(/^\+421\s?/, '0');
 const SEG = isMe ? (isTip ? 'tip' : 'pfa') : 'host';
 const PK = page === 'hypoteka' || page === 'investicie' ? page : 'poistenie';
 const INTRO = {
-  tip:  { hypoteka: 'Ahoj 👋\n\nPýtal si sa, koľko by sa platilo za hypotéku. Našiel som stránku, kde si to vieš spočítať sám – tu je príklad:\n\n',
-          investicie: 'Ahoj 👋\n\nBavili sme sa o investovaní. Našiel som stránku, kde si vieš spočítať, ako by ti rástli peniaze – tu je príklad:\n\n' },
+  tip:  { hypoteka: 'Ahoj,\n\nPýtal si sa, koľko by sa platilo za hypotéku. Našiel som stránku, kde si to vieš spočítať sám – tu je príklad:\n\n',
+          investicie: 'Ahoj,\n\nBavili sme sa o investovaní. Našiel som stránku, kde si vieš spočítať, ako by ti rástli peniaze – tu je príklad:\n\n' },
   pfa:  { hypoteka: 'Dobrý deň,\n\nposielam vám simuláciu hypotéky:\n\n', investicie: 'Dobrý deň,\n\nposielam vám simuláciu investície:\n\n' },
-  host: { hypoteka: 'Ahoj 👋\n\nNašiel som stránku, kde si vieš spočítať hypotéku – tu je môj príklad:\n\n',
-          investicie: 'Ahoj 👋\n\nNašiel som stránku, kde si vieš spočítať, ako by ti rástli peniaze – tu je môj príklad:\n\n' }
+  host: { hypoteka: 'Ahoj,\n\nNašiel som stránku, kde si vieš spočítať hypotéku – tu je môj príklad:\n\n',
+          investicie: 'Ahoj,\n\nNašiel som stránku, kde si vieš spočítať, ako by ti rástli peniaze – tu je môj príklad:\n\n' }
 }[SEG][PK] || '';
 const ASK = () => ({
   tip: ({ hypoteka: 'Majú to dobre urobené – nastavíš si, koľko potrebuješ, a hneď vidíš splátku.',
@@ -241,7 +241,7 @@ const ASK = () => ({
 })[SEG];
 const tyk = t => SEG === 'pfa' ? t : t.replace(/splatíte/g, 'splatíš').replace(/ušetríte/g, 'ušetríš');   // tipér aj návštevník tykajú
 const msg = (d, md) => { const sim = !d.page;   // d.page = celá stránka (bez úvodu k simulácii)
-  const t = (sim ? INTRO : '') + tyk(tidy(d.text)) + '\n\n👉 ' + (sim ? (SEG === 'pfa' ? 'Celá simulácia aj s grafom:\n' : 'Pozri si to celé aj s grafom:\n') : '') + d.url + '\n\n' + ASK(); return md ? t : plain(t); };
+  const t = (sim ? INTRO : '') + tyk(tidy(d.text)) + '\n\n' + (sim ? (SEG === 'pfa' ? 'Celá simulácia aj s grafom:\n' : 'Pozri si to celé aj s grafom:\n') : '') + d.url + '\n\n' + ASK(); return md ? t : plain(t); };
 function shareBox(el, label, get){
   el.className = 'share'; el.hidden = false;
   el.innerHTML = `<span class="lbl">${label}</span>
@@ -264,13 +264,13 @@ function moreInfo(el){
 if ($('pgB')) {
   /* posiela stránku, na ktorej PFA práve je (poistenie / investície / hypotéka) */
   const PGT = {
-    investicie: ['Investície online', 'investicie', '*Investície online* 📈\nPozrite sa, ako môžu rásť vaše úspory – jednorazovo aj pravidelne, s grafom po rokoch.'],
-    hypoteka: ['Hypotéka online', 'hypoteka', '*Hypotéka online* 🏠\nSpočítajte si mesačnú splátku a o koľko skôr splatíte úver s mimoriadnymi splátkami.'],
-  }[page] || ['Poistenie online', 'poistenie', '*Poistenie online* 🛡️\nPZP, havarijné, cestovné, domácnosť aj zodpovednosť – porovnajte ponuky poisťovní a uzavrite poistenie online za pár minút.'];
+    investicie: ['Investície online', 'investicie', '*Investície online*\nPozrite sa, ako môžu rásť vaše úspory – jednorazovo aj pravidelne, s grafom po rokoch.'],
+    hypoteka: ['Hypotéka online', 'hypoteka', '*Hypotéka online*\nSpočítajte si mesačnú splátku a o koľko skôr splatíte úver s mimoriadnymi splátkami.'],
+  }[page] || ['Poistenie online', 'poistenie', '*Poistenie online*\nPZP, havarijné, cestovné, domácnosť aj zodpovednosť – porovnajte ponuky poisťovní a uzavrite poistenie online za pár minút.'];
   const TPG = {
-    investicie: 'Ahoj 👋\n\nNašiel som stránku, kde si vieš spočítať, ako by ti rástli peniaze.',
-    hypoteka: 'Ahoj 👋\n\nNašiel som stránku, kde si vieš spočítať hypotéku.'
-  }[page] || 'Ahoj 👋\n\nNašiel som stránku na poistenie online – PZP, havarijné, cestovné aj domácnosť.';
+    investicie: 'Ahoj,\n\nNašiel som stránku, kde si vieš spočítať, ako by ti rástli peniaze.',
+    hypoteka: 'Ahoj,\n\nNašiel som stránku, kde si vieš spočítať hypotéku.'
+  }[page] || 'Ahoj,\n\nNašiel som stránku na poistenie online – PZP, havarijné, cestovné aj domácnosť.';
   const PG = () => ({ subject: PGT[0], cta: '', page: true,
     text: isTip ? TPG : 'Dobrý deň,\n\n' + PGT[2],
     url: isTip && PGT[1] === 'poistenie' ? link('rozcestnik') : new URL(PGT[1] + '.html?p=' + encodeURIComponent(slug), location.href).href });

@@ -8,7 +8,7 @@
 <meta name="description" content="PZP, havarijné, cestovné poistenie, poistenie domu, bytu a domácnosti a zodpovednosti. Porovnajte poisťovne a uzatvorte poistku online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612181153">
+<link rel="stylesheet" href="style.css?v=202612181154">
 </head>
 <body data-page="poistenie">
 <div id="hdr"></div>
@@ -41,8 +41,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612181153"></script>
-<script src="common.js?v=202612181153"></script>
+<script src="poradcovia.js?v=202612181154"></script>
+<script src="common.js?v=202612181154"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -93,16 +93,16 @@ function tab(k){
     $('shU').value = TIP ? VSG.link('rozcestnik') : own;
     $('shL').textContent = TIP ? 'Poslať rozcestník' : 'Poslať odkaz';
     // správa: *tučné* pre WhatsApp, pre e-mail a iné appky bez hviezdičiek
-    const EM = {pzp:'🚗', kasko:'🚙', cp:'✈️', dbd:'🏠', pzz:'🤝'};
-    const head = TIP ? '*Poistenie online* 🛡️' : '*' + t[1] + '* ' + (EM[k] || '🛡️');
+    // emoji zatiaľ vypnuté (v niektorých telefónoch sa vo WhatsAppe kazia na �)
+    const head = TIP ? '*Poistenie online*' : '*' + t[1] + '*';
     const body = TIP
       ? 'Porovnajte ponuky poisťovní a uzavrite poistenie online – PZP, havarijné, cestovné, domácnosť aj zodpovednosť.'
       : t[2] + '. Porovnajte ponuky poisťovní a uzavrite poistenie online za pár minút.';
     // tipér píše kamarátsky (tyká), PFA a verejnosť vykajú
     const AKU = {pzp:'povinné zmluvné poistenie (PZP)', kasko:'havarijné poistenie', cp:'cestovné poistenie', dbd:'poistenie domu, bytu aj domácnosti', pzz:'poistenie zodpovednosti'};
-    const msg = TIP ? 'Ahoj 👋\n\nNašiel som stránku na poistenie online – PZP, havarijné, cestovné aj domácnosť.\n\n👉 '
-      : VSG.isMe ? 'Dobrý deň,\n\n' + head + '\n' + body + '\n\n👉 '
-      : 'Ahoj 👋\n\nNašiel som stránku, kde si vieš porovnať a uzavrieť ' + (AKU[k] || 'poistenie') + ' online ' + (EM[k] || '🛡️') + ' – za pár minút, aj z telefónu.\n\n👉 ';
+    const msg = TIP ? 'Ahoj,\n\nNašiel som stránku na poistenie online – PZP, havarijné, cestovné aj domácnosť.\n\n'
+      : VSG.isMe ? 'Dobrý deň,\n\n' + head + '\n' + body + '\n\n'
+      : 'Ahoj,\n\nNašiel som stránku, kde si vieš porovnať a uzavrieť ' + (AKU[k] || 'poistenie') + ' online – za pár minút, aj z telefónu.\n\n';
     const plain = x => x.replace(/\*/g, '');
     $('shW').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(msg + $('shU').value + '\n\n' + VSG.ASK());
 
