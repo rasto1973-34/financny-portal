@@ -60,6 +60,7 @@ if (hdr) hdr.outerHTML = `
   ${badge}
   <nav aria-label="Hlavné menu">${navHtml}</nav>
   ${isMe ? `<button class="pgb" type="button" id="pgB" title="Poslať stránku cez WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Poslať stránku</span></button>` : `<a class="tel" href="${telHref(tel)}">${esc(telL)}</a>`}
+  <button class="thb" type="button" id="thm" aria-label="Prepnúť tmavý / svetlý režim"></button>
   <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </div>
 <div id="menu">${navHtml.replace('href="poistna-udalost.html"', 'class="msk" href="poistna-udalost.html"').replace('>Poistná udalosť<', '>Stala sa vám škoda?<')}<a class="tel" href="${telHref(tel)}">${isAdv ? 'Zavolať' : 'Infolinka'} ${esc(telL)}</a>
@@ -80,7 +81,7 @@ if (ftr) ftr.outerHTML = back + `
     ? `<button class="fakt" type="button" id="fakT" aria-haspopup="dialog">© 2007–${new Date().getFullYear()} <b>${esc(S.firma)}</b><i aria-hidden="true">›</i></button>
   <dialog id="fakD" aria-labelledby="fakH"><button class="x" type="button" id="fakX" aria-label="Zavrieť">×</button><small id="fakH">Fakturačné údaje</small><p>${S.fakturacne.filter(Boolean).map(esc).join('<br>')}</p><button class="btn t fakc" type="button" id="fakC">Kopírovať všetko</button><span class="fako" role="status"></span></dialog>`
     : `<span class="cpy">© 2007–${new Date().getFullYear()} ${esc(S.firma)}</span>`}
-  <nav class="fl" aria-label="Pätička"><a href="ochrana-udajov.html">Ochrana osobných údajov</a><a href="cookies.html">Cookies</a><button class="thm" type="button" id="thm"></button></nav>
+  <nav class="fl" aria-label="Pätička"><a href="ochrana-udajov.html">Ochrana osobných údajov</a><a href="cookies.html">Cookies</a></nav>
   <div class="fbt"><button class="pz pa" type="button" id="advBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>${advLbl}</button>
   <a class="pz" href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a></div>
   <p class="law">${isAdv && AG.meno && AG.nbs
@@ -282,7 +283,7 @@ if ($('pgB')) {
 }
 /* fakturačné údaje: kopírovať všetko */
 /* tmavý / svetlý režim – ručná voľba sa pamätá */
-const thmL = () => { if ($('thm')) $('thm').textContent = document.documentElement.classList.contains('dark') ? '☀ Svetlý režim' : '☾ Tmavý režim'; };
+const thmL = () => { const d = document.documentElement.classList.contains('dark'); if ($('thm')) { $('thm').innerHTML = d ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>'; $('thm').title = d ? 'Svetlý režim' : 'Tmavý režim'; } };
 $('thm')?.addEventListener('click', () => { const d = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('vsgTema', d ? 'dark' : 'light'); } catch(_) {} thmL(); });
 thmL();
 /* fakturačné údaje: okno uprostred obrazovky (nezroluje stránku) */
