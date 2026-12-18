@@ -8,7 +8,7 @@ const slug = findKey(q.get('p'));
 const RAW = ALL[slug] || ALL.vsg || Object.values(ALL)[0] || {kody:{}};
 const isTip = !!slug && RAW.rola === 'tiper';
 const PFA = isTip ? (ALL[RAW.pod] || ALL.vsg) : RAW;     // tipér používa promo a kalkulačky svojho PFA
-const AG = isTip ? Object.assign({}, PFA, RAW, {promo: PFA.promo, kody: PFA.kody, inicialy: '', meno: ''}) : RAW;
+const AG = isTip ? Object.assign({}, PFA, RAW, {promo: PFA.promo, kody: PFA.kody, inicialy: '', meno: '', firma: false}) : RAW;
 const isAdv = !!slug && !AG.firma;
 const link = (k, promo) => (S.kalkulacka || '') + ((window.ODKAZY || {})[k] || k) + '?promo_kod=' + encodeURIComponent(promo || AG.promo || '');
 let me = null; try { me = localStorage.getItem('vsgPoradca'); } catch(_) {}

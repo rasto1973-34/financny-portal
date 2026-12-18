@@ -60,8 +60,8 @@ window.PORADCOVIA = {
   'V1111': { rola: 'PFA', inicialy: 'RH', promo: '3716-P3659', kody: KODY_VSG },
   'V0018': { rola: 'PFA', inicialy: 'VM', promo: '3717-P3659', kody: KODY_VSG },
   'V1601': { rola: 'PFA', inicialy: 'RB', promo: '3718-P3659', kody: KODY_VSG },
-  'V1679': { rola: 'PFA', inicialy: 'MP', promo: '3719-P3659', kody: KODY_VSG },
-  'V1071': { rola: 'PFA', inicialy: 'NS', promo: '3720-P3659', kody: KODY_VSG },
+  'V1679': { rola: 'tiper', pod: '' },          // tipér – PFA doplniť (zatiaľ firma VSG)
+  'V2022': { rola: 'tiper', pod: '' },          // tipér – PFA doplniť (zatiaľ firma VSG)
   'V1198': { rola: 'PFA', inicialy: 'MV', promo: '3721-P3659', kody: KODY_VSG },
   'V1194': { rola: 'PFA', inicialy: 'LC', promo: '3722-P3659', kody: KODY_VSG },
   'V1792': { rola: 'PFA', inicialy: 'AP', promo: '3723-P3659', kody: KODY_VSG },
