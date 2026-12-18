@@ -8,7 +8,7 @@
 <meta name="description" content="PZP, havarijné, cestovné poistenie, poistenie domu, bytu a domácnosti a zodpovednosti. Porovnajte poisťovne a uzatvorte poistku online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612181141">
+<link rel="stylesheet" href="style.css?v=202612181153">
 </head>
 <body data-page="poistenie">
 <div id="hdr"></div>
@@ -41,8 +41,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612181141"></script>
-<script src="common.js?v=202612181141"></script>
+<script src="poradcovia.js?v=202612181153"></script>
+<script src="common.js?v=202612181153"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -104,7 +104,7 @@ function tab(k){
       : VSG.isMe ? 'Dobrý deň,\n\n' + head + '\n' + body + '\n\n👉 '
       : 'Ahoj 👋\n\nNašiel som stránku, kde si vieš porovnať a uzavrieť ' + (AKU[k] || 'poistenie') + ' online ' + (EM[k] || '🛡️') + ' – za pár minút, aj z telefónu.\n\n👉 ';
     const plain = x => x.replace(/\*/g, '');
-    $('shW').href = 'https://wa.me/?text=' + encodeURIComponent(msg + $('shU').value + '\n\n' + VSG.ASK());
+    $('shW').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(msg + $('shU').value + '\n\n' + VSG.ASK());
 
     $('shM').textContent = ''; $('share').hidden = false;
   }

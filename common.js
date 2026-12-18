@@ -249,7 +249,7 @@ function shareBox(el, label, get){
     <span class="ok" role="status"></span>`;
   const q = c => el.querySelector(c), full = (md = true) => msg(get(), md);
   const upd = () => { const d = get();
-    q('.wa').href = 'https://wa.me/?text=' + encodeURIComponent(full()); };
+    q('.wa').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(full()); };
   el.addEventListener('pointerdown', upd); el.addEventListener('focusin', upd); upd();
   return upd;
 }
@@ -274,7 +274,7 @@ if ($('pgB')) {
   const PG = () => ({ subject: PGT[0], cta: '', page: true,
     text: isTip ? TPG : 'Dobrý deň,\n\n' + PGT[2],
     url: isTip && PGT[1] === 'poistenie' ? link('rozcestnik') : new URL(PGT[1] + '.html?p=' + encodeURIComponent(slug), location.href).href });
-  $('pgB').addEventListener('click', () => window.open('https://wa.me/?text=' + encodeURIComponent(msg(PG(), true)), '_blank', 'noopener'));   // rovno WhatsApp
+  $('pgB').addEventListener('click', () => window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msg(PG(), true)), '_blank', 'noopener'));   // rovno WhatsApp
 }
 /* fakturačné údaje: kopírovať všetko */
 $('fakC')?.addEventListener('click', async () => {
