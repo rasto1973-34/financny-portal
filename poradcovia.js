@@ -32,7 +32,7 @@ window.SPOLOCNE = {
     'Zapísaná v Obchodnom registri Okresného súdu Trenčín, oddiel Sro, vložka č. 32553/R.',
   ],
   orZapis: 'Zapísaná v Obchodnom registri Okresného súdu Trenčín, oddiel Sro, vložka č. 32553/R.',
-  nbsFirmy:'',                                   // registračné číslo firmy v NBS
+  nbsFirmy:'213488',                                   // registračné číslo firmy v NBS
   sfa:     'Universal maklérsky dom a.s.',
   kalkulacka: 'https://mojakalkulacka.universal.sk/',   // oficiálne odkazy Universal
   partnerskaZona: 'https://umd.universal.sk/user/login?destination=oauth2/authorize',
