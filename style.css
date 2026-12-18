@@ -503,3 +503,10 @@ footer .fl{width:auto;flex:1}
 footer .fbt{border-top:1px solid #ffffff1f;padding-top:16px}
 @media(max-width:700px){footer .fakt{width:100%;text-align:left}footer .fl{width:100%;flex:none;gap:8px 20px}}
 @media(min-width:901px){.pil .p.f-poist h2{color:#8ff0df;text-shadow:0 2px 14px rgba(0,30,25,.55)}}
+/* farby: Poistenie modré (zelenkastý nadpis vynikne), Investície zelené */
+.p.f-poist{background:linear-gradient(180deg,#1a275733 0%,#121c45f2 62%),url(img/auto-jazda.jpg)}
+.p.f-inv{background:linear-gradient(180deg,#0e857733 0%,#0b5a52f2 62%),url(img/investicie.jpg)}
+.ph.f-poist{background:linear-gradient(90deg,#1a2757 0%,#1a2757e6 45%,#1a275755 100%),url(img/auto-jazda.jpg)}
+.ph.f-inv{background:linear-gradient(90deg,#0b4f48 0%,#0e8577e6 45%,#0e857755 100%),url(img/investicie.jpg)}
+.p.f-poist,.p.f-inv,.ph.f-poist,.ph.f-inv{background-size:cover!important;background-position:center!important}
+.pil .p.f-poist h2{color:#8ff0df}
