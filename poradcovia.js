@@ -8,6 +8,7 @@
   Každý riadok = jeden človek:
     rola: 'PFA'   – licencovaný agent; má iniciály a kód v hlavičke a zónu pre PFA
     rola: 'tiper' – tipér; nič v hlavičke, len oznam v päte; kopíruje rozcestník svojho PFA
+    telefon:      – (nepovinné) číslo PFA do správ pri zdieľaní; bez neho sa uvedie infolinka firmy
     pod:          – pri tipérovi kód jeho PFA alebo 'vsg' = priamo pod firmou (promo a kalkulačky sa berú odtiaľ)
     promo:        – promo kód z brokerportálu; z neho sa skladajú všetky odkazy
 */
@@ -51,7 +52,7 @@ window.PORADCOVIA = {
   // Príklad tipéra: 'V0123': { rola: 'tiper', pod: 'V0009' },
   // TEST: promo kódy sú zatiaľ vymyslené (3710, 3711, ...) a kódy kalkulačiek sú firemné.
   // Keď poradca dodá svoje kódy, nahraďte KODY_VSG jeho kódmi: kody: { pzp:'...', kasko:'...', cp:'...', dbd:'...', pzz:'...' }
-  'V0002': { rola: 'PFA', inicialy: 'RU', promo: '3711-P3659', kody: KODY_VSG },
+  'V0002': { rola: 'PFA', inicialy: 'RU', telefon: '0905 910 910', promo: '3711-P3659', kody: KODY_VSG },
   'V0001': { rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
   'V1172': { rola: 'PFA', inicialy: 'AL', promo: '3713-P3659', kody: KODY_VSG },
   'V0009': { rola: 'PFA', inicialy: 'RC', promo: '3710-P3659', kody: KODY_VSG },
