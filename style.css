@@ -583,14 +583,13 @@ header.top{box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .slot{border-radius:12px}
 .slot:not(.live){border-width:1.5px}
 .pz{border-radius:8px!important}
-/* mobil: rovnaká horná lišta na Investíciách, Poistení aj Hypotéke – fotka + riadok troch tlačidiel */
+/* mobil: rovnaká horná časť na Investíciách, Poistení aj Hypotéke – fotka a veľké odkazy v štýle úvodu hlavnej stránky (aktuálna zelená) */
 .sn{display:none}
 @media(max-width:700px){
-  body[data-page=poistenie] .ph,body[data-page=investicie] .ph,body[data-page=hypoteka] .ph{position:relative;padding:78px 0 14px!important;min-height:0;background-size:cover!important;background-position:center!important}
-  body[data-page=poistenie] .ph::before,body[data-page=investicie] .ph::before,body[data-page=hypoteka] .ph::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,48,0) 0%,rgba(8,16,48,.38) 100%);pointer-events:none}
-  body[data-page=poistenie] .ph>.w,body[data-page=investicie] .ph>.w,body[data-page=hypoteka] .ph>.w{position:relative}
+  body[data-page=poistenie] .ph,body[data-page=investicie] .ph,body[data-page=hypoteka] .ph{position:relative;padding:26px 0 18px!important;min-height:0;background-size:cover!important;background-position:center!important}
   body[data-page=poistenie] .ph h1,body[data-page=poistenie] .ph p,body[data-page=investicie] .ph h1,body[data-page=investicie] .ph p,body[data-page=hypoteka] .ph h1,body[data-page=hypoteka] .ph p{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
-  .sn{display:flex;gap:8px}
-  .sn a{flex:1;text-align:center;padding:11px 4px;border:1.5px solid rgba(255,255,255,.45);border-radius:10px;background:rgba(8,16,48,.55);color:#fff;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
-  .sn a[aria-current]{color:#5fe0cd;border-color:#5fe0cd;background:rgba(8,16,48,.62)}
+  .sn{display:block}
+  .sn a{display:block;padding:3px 0;color:#fff;text-decoration:none;font-size:44px;line-height:1.08;font-weight:700;letter-spacing:-.02em}
+  .sn a[aria-current]{color:#8ff0df;text-shadow:0 2px 14px rgba(0,30,25,.5)}
+  .sn .har{display:inline-block;margin-left:10px;font-weight:400;opacity:.55;font-size:.8em;transform:translateY(-.04em)}
 }

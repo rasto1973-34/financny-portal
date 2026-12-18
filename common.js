@@ -129,7 +129,7 @@ if (isAdv && !isTip && !AG.meno) { const z = document.createElement('script'); z
 /* podstránky (mobil): riadok troch tlačidiel Investície · Poistenie · Hypotéka, aktuálna zelená */
 if (['investicie','poistenie','hypoteka'].includes(page)) {
   const box = document.querySelector('.ph .w');
-  if (box) box.insertAdjacentHTML('beforeend', '<nav class="sn" aria-label="Sekcie">' + NAV.slice(0, 3).map(([h, l, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${l}</a>`).join('') + '</nav>');
+  if (box) box.insertAdjacentHTML('beforeend', '<nav class="sn" aria-label="Sekcie">' + NAV.slice(0, 3).map(([h, l, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${l}<span class="har" aria-hidden="true">›</span></a>`).join('') + '</nav>');
 }
 
 /* keep ?p= on internal links */
