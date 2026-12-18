@@ -22,7 +22,7 @@
 <div class="w calc">
   <div class="fields">
     <div class="seg" id="mode" role="group" aria-label="Typ investície">
-      <button type="button" data-m="one">Jednorazová</button><button type="button" data-m="reg">Pravidelná</button><button type="button" data-m="both" aria-pressed="true">Obe naraz</button>
+      <button type="button" data-m="one" aria-pressed="true">Jednorazová</button><button type="button" data-m="reg">Pravidelná</button><button type="button" data-m="both">Obe naraz</button>
     </div>
     <div class="fld" id="lS"><label for="iS">Jednorazový vklad</label>
       <div class="seg qv" data-for="iS" role="group" aria-label="Rýchla voľba: jednorazový vklad"><button type="button" data-v="5000">5 000 €</button><button type="button" data-v="10000">10 000 €</button><button type="button" data-v="20000">20 000 €</button></div>
@@ -66,7 +66,7 @@ const $ = id => document.getElementById(id);
 const eur = n => new Intl.NumberFormat('sk-SK',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(isFinite(n)?n:0);
 const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
 const yrs = n => n + (n===1?' rok':n<5?' roky':' rokov');
-let mode = 'both', series = [];
+let mode = 'one', series = [];
 function setMode(m){
   mode = m;
   document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
@@ -111,7 +111,7 @@ const ro = new ResizeObserver(draw); ro.observe($('ch'));
 const Q = new URLSearchParams(location.search), F = {s:'iS', mm:'iM', y:'iY', r:'iR', f:'iF', n:'iN'};
 for (const [k, id] of Object.entries(F)) { const v = parseFloat(Q.get(k)); if (isFinite(v)) $(id).value = v; }
 rqMark();
-setMode(['one','reg','both'].includes(Q.get('m')) ? Q.get('m') : 'both');
+setMode(['one','reg','both'].includes(Q.get('m')) ? Q.get('m') : 'one');
 const fmt = (n, d=0) => new Intl.NumberFormat('sk-SK',{maximumFractionDigits:d}).format(n);
 const getSim = () => {
   const u = new URL('investicie.html', location.href);
