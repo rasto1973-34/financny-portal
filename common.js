@@ -220,9 +220,9 @@ const TIPS = isTip && isMe && {
   investicie: 'Ahoj 👋\n\nBavili sme sa o investovaní. Našiel som stránku, kde si vieš spočítať, ako by ti rástli peniaze – tu je príklad:\n\n'
 }[page];
 const ASK = () => isTip && isMe   // tipér (prihlásený) píše kamarátom – bez kontaktu na firmu
-  ? ({ hypoteka: 'Dá sa s tým pohrať – nastavíš si sumu, úrok aj roky a hneď vidíš, ako sa mení splátka. Fakt pecka.',
-       investicie: 'Dá sa s tým pohrať – nastavíš si vklad, roky aj výnos a hneď vidíš graf, ako by ti to rástlo. Fakt pecka.'
-     }[page] || 'Zadáš pár údajov a hneď vidíš ponuky viacerých poisťovní. Fakt pecka.') + '\n\nPozri sa na to a daj vedieť, čo hovoríš.'   // tipér nedáva kontakt na firmu
+  ? ({ hypoteka: 'Majú to dobre urobené – nastavíš si, koľko potrebuješ, a hneď vidíš splátku.',
+       investicie: 'Dá sa s tým pohrať – nastavíš si vklad aj výnos a hneď vidíš graf. Fakt pecka.'
+     }[page] || 'Porovnáš si ponuky poisťovní a vyberieš si podľa seba, kľudne aj tú najlacnejšiu. Nikam nemusíš chodiť, spravíš to aj cez telefón – zadáš pár údajov a máš to.') + '\n\nPozri sa na to a daj vedieť, čo hovoríš.'   // tipér nedáva kontakt na firmu
   : isAdv && !isTip && !isMe
   ? 'Máte otázky? Váš poradca ' + (AG.meno || '') + ': ' + loc(tel) + '.'
   : isAdv && !isTip
