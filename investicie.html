@@ -8,7 +8,7 @@
 <meta name="description" content="Spočítajte si, ako môže rásť jednorazová aj pravidelná investícia. Vplyv poplatkov a inflácie, graf rastu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612180752">
+<link rel="stylesheet" href="style.css?v=202612180753">
 </head>
 <body data-page="investicie">
 <div id="hdr"></div>
@@ -30,7 +30,9 @@
     <div class="fld" id="lM"><label for="iM">Mesačný vklad</label>
       <div class="seg qv" data-for="iM" role="group" aria-label="Rýchla voľba: mesačný vklad"><button type="button" data-v="100">100 €</button><button type="button" data-v="200">200 €</button><button type="button" data-v="300">300 €</button></div>
       <div class="inp"><input id="iM" type="number" inputmode="decimal" min="0" step="10" value="200"><span>€</span></div></div>
-    <label>Doba investovania: <b id="iYo"></b><input id="iY" type="range" min="1" max="40" step="1" value="20"></label>
+    <div class="fld"><label for="iY">Doba investovania: <b id="iYo"></b></label>
+      <div class="seg qv" data-for="iY" role="group" aria-label="Rýchla voľba: doba investovania"><button type="button" data-v="10">10 rokov</button><button type="button" data-v="20">20 rokov</button><button type="button" data-v="30">30 rokov</button></div>
+      <input id="iY" type="range" min="1" max="40" step="1" value="20"></div>
     <div class="fld"><label for="iR">Očakávaný ročný výnos<small>Výnos nie je zaručený, hodnota investície môže aj klesnúť.</small></label>
       <div class="seg qv" data-for="iR" role="group" aria-label="Rýchla voľba: výnos"><button type="button" data-v="4">4 %</button><button type="button" data-v="7">7 %</button><button type="button" data-v="12">12 %</button></div>
       <div class="inp"><input id="iR" type="number" inputmode="decimal" min="-10" max="20" step="0.1" value="7"><span>% ročne</span></div></div>
@@ -58,8 +60,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612180752"></script>
-<script src="common.js?v=202612180752"></script>
+<script src="poradcovia.js?v=202612180753"></script>
+<script src="common.js?v=202612180753"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
