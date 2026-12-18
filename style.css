@@ -14,7 +14,13 @@ p{max-width:68ch}
 .btn.t{background:var(--teal);color:#fff}
 .btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--teal2);outline-offset:2px}
 .note{font-size:14px;color:var(--mut)}
-#test{background:#ffd84a;color:#111;text-align:center;font-size:14px;padding:6px 16px}
+#test{background:#c8102e;color:#fff;text-align:center;font-size:15px;line-height:1.4;padding:12px 16px}
+#test b{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;animation:tblink 1.2s ease-in-out infinite}
+#test i{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+#test span{display:block;margin-top:3px;font-size:14px}
+#test a{color:#fff;font-weight:700;text-decoration:underline;white-space:nowrap}
+@keyframes tblink{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){#test b{animation:none}}
 
 /* header */
 .top{background:var(--navy);color:#fff}

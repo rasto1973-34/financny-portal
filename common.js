@@ -45,7 +45,7 @@ const navHtml = isAdv ? '' : NAV.map(([h,l,k]) => `<a href="${h}"${k===page?' ar
 /* header */
 const hdr = $('hdr');
 if (hdr) hdr.outerHTML = `
-<div id="test"${S.test ? '' : ' hidden'}>Testovacia verzia webu.</div>
+<div id="test"${S.test ? '' : ' hidden'} role="note"><b><i></i>Stránka je v testovacom režime.</b> <span>Môžete si tu uzavrieť tréningovú zmluvu pre seba, manžela či manželku alebo deti a vyskúšať si celý proces až do konca. Zmluvu nezaplaťte – nezaplatená zmluva nevznikne. Keď bude stránka odladená a bude fungovať na 100 %, presunieme ju na našu doménu vsgonline.sk.</span><span>Postrehy a nápady na zlepšenie stránky posielajte Rastovi na <a href="tel:+421905910910">0905 910 910</a>.</span></div>
 <header class="top${isAdv ? ' am' : ''}"><div class="w hd">
   <a class="lg" href="${isAdv ? 'poistenie.html' : 'index.html'}"><img src="vsg-logo-biele.svg" alt="VSG online.sk" width="212" height="108"></a>
   ${badge}
