@@ -8,7 +8,7 @@
 <meta name="description" content="Poistenie online, investičné a hypotekárne kalkulačky. Porovnajte ponuky poisťovní a uzatvorte poistku za pár minút.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612182203">
+<link rel="stylesheet" href="style.css?v=202612182204">
 </head>
 <body data-page="">
 <div id="hdr"></div>
@@ -22,19 +22,19 @@
 </div></section>
 
 <div class="pil">
-  <div class="p f-poist" data-href="poistenie.html">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 3.5v7c0 5.5-4 9-9 10.5C7 21.5 3 18 3 12.5v-7z"/></svg>
-    <small>Uzatvorenie online</small><h2>Poistenie</h2>
-    <p>Porovnajte ponuky poisťovní a poistku máte hneď.</p>
-    <ul><li><a href="poistenie.html#pzp">Povinné zmluvné poistenie</a></li><li><a href="poistenie.html#kasko">Havarijné poistenie</a></li><li><a href="poistenie.html#cp">Cestovné poistenie</a></li><li><a href="poistenie.html#dbd">Dom, byt, domácnosť</a></li><li><a href="poistenie.html#pzz">Zodpovednosť za škodu</a></li></ul>
-    <a class="btn" style="color:var(--navy)" href="poistenie.html">Poistenie online</a>
-  </div>
   <div class="p f-inv" data-href="investicie.html">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20M4 16l5-5 4 4 7-8"/><path d="M15 7h5v5"/></svg>
     <small>Kalkulačky</small><h2>Investície</h2>
     <p>Pozrite sa, ako môžu rásť vaše úspory v čase.</p>
     <ul><li><a href="investicie.html?m=one#mode">Jednorazová investícia</a></li><li><a href="investicie.html?m=reg#mode">Pravidelná investícia</a></li><li><a href="investicie.html#iF">Vplyv poplatkov a inflácie</a></li></ul>
     <a class="btn" style="color:var(--teal)" href="investicie.html">Spočítať investíciu</a>
+  </div>
+  <div class="p f-poist" data-href="poistenie.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 3.5v7c0 5.5-4 9-9 10.5C7 21.5 3 18 3 12.5v-7z"/></svg>
+    <small>Uzatvorenie online</small><h2>Poistenie</h2>
+    <p>Porovnajte ponuky poisťovní a poistku máte hneď.</p>
+    <ul><li><a href="poistenie.html#pzp">Povinné zmluvné poistenie</a></li><li><a href="poistenie.html#kasko">Havarijné poistenie</a></li><li><a href="poistenie.html#cp">Cestovné poistenie</a></li><li><a href="poistenie.html#dbd">Dom, byt, domácnosť</a></li><li><a href="poistenie.html#pzz">Zodpovednosť za škodu</a></li></ul>
+    <a class="btn" style="color:var(--navy)" href="poistenie.html">Poistenie online</a>
   </div>
   <div class="p f-hypo" data-href="hypoteka.html">
     <svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:#11152633"><path d="M2 11L12 3l10 8"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/></svg>
@@ -47,8 +47,8 @@
 
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612182203"></script>
-<script src="common.js?v=202612182203"></script>
+<script src="poradcovia.js?v=202612182204"></script>
+<script src="common.js?v=202612182204"></script>
 <script type="module" src="hot.js"></script>
 <script>document.querySelectorAll('.p[data-href]').forEach(p => p.addEventListener('click', e => { if (!e.target.closest('a')) location.href = p.dataset.href; }));</script>
 </body>
