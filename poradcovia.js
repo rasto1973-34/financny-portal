@@ -70,4 +70,7 @@ window.PORADCOVIA = {
   'V1194': { aktivny: false, rola: 'PFA', inicialy: 'LC', meno: 'Lívia Csóka', promo: '3722-P3659', kody: KODY_VSG },
   'V1792': { rola: 'PFA', inicialy: 'AP', meno: 'Andrii Poida', promo: '3723-P3659', kody: KODY_VSG },
 
+  // VZOROVÝ PORADCA na skúšanie (napr. pre tých, čo čakajú na registráciu) – firemný promo kód, zmluvy idú firme
+  'V9999': { rola: 'PFA', vzor: true, meno: 'Janko Mrkvička', telefon: '+421 948 166 000', email: 'vsg@universal.sk', promo: '3407-P3659', kody: KODY_VSG },
+
 };

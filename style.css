@@ -325,7 +325,7 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05}
 
 /* stránka poradcu: celé meno, tlačidlo Poslať stránku */
 .adv.nm{align-items:flex-start;letter-spacing:0;font-size:18px;font-weight:600;line-height:1.1}
-.adv.nm b{font-weight:600;white-space:nowrap}.adv.nm small{margin-top:3px;font-size:11px;font-weight:700}
+.adv.nm b{font-weight:600;white-space:nowrap}.adv.nm small{margin-top:3px;font-size:11px;font-weight:700;white-space:nowrap}
 .pgb{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border:0;border-radius:4px;background:var(--teal,#0e8a78);color:#fff;font:700 16px Archivo,sans-serif;cursor:pointer}
 .pgb svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2}.pgb svg circle{fill:#fff}
 .pgs{background:#14215e;padding:12px 0}
@@ -333,3 +333,4 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05}
 .am .hd>.pgb~#burger{margin-left:6px}
 @media(max-width:960px){.pgb{padding:8px;background:none;border:2px solid rgba(255,255,255,.55);border-radius:50%;width:46px;height:46px;justify-content:center}.pgb span{display:none}.adv.nm{font-size:16px;padding-left:12px;min-width:0}.am .hd>.tel{flex:none;width:46px;height:46px;padding:0!important;border-radius:50%;display:inline-flex!important;align-items:center;justify-content:center}.am .hd>.tel{margin-left:auto}#burger{margin-left:6px}}
 @media(max-width:380px){.adv.nm{font-size:14.5px}}
+.adv .vz{font-style:normal;margin-left:6px;padding:1px 6px;border-radius:3px;background:var(--gold);color:#1c2c78;font-size:10px;letter-spacing:.06em}

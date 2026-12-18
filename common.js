@@ -25,7 +25,7 @@ if (isAdv && !['poistenie','ochrana','cookies'].includes(page)) {
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const NM = (AG.meno || '').trim().split(/\s+/);
 const badge = !isAdv || isTip ? '' : AG.meno
-  ? `<span class="adv nm" id="adv"><b>${esc(NM[0])}</b><b>${esc(NM.slice(1).join(' '))}</b><small>${esc(slug)}</small></span>`
+  ? `<span class="adv nm" id="adv"><b>${esc(NM[0])}</b><b>${esc(NM.slice(1).join(' '))}</b><small>${esc(slug)}${AG.vzor ? ' <em class="vz">VZOR</em>' : ''}</small></span>`
   : `<span class="adv" id="adv" title="Stránka poradcu ${esc(slug)}"><b>${esc(AG.inicialy || '')}</b><small>${esc(slug)}</small></span>`;
 /* iniciály a kód v písme loga: rovnaká výška a rozloženie ako VSG / ONLINE.SK */
 const mark = (top, bot) => {
@@ -136,7 +136,7 @@ $('advf')?.addEventListener('submit', e => {
   e.preventDefault();
   const k = findKey($('advc').value);
   if (!/^[A-Z]\d{4}$/i.test($('advc').value)) { $('advm').textContent = 'Zadajte písmeno a 4 číslice, napríklad V0009.'; $('otp').classList.add('bad'); return; }
-  if (!k && findAny($('advc').value)) { $('advm').textContent = 'Váš kód ešte nie je aktivovaný. Ozveme sa vám, keď bude registrácia hotová.'; $('otp').classList.add('bad'); return; }
+  if (!k && findAny($('advc').value)) { $('advm').textContent = 'Váš kód ešte nie je aktivovaný. Medzitým si stránku môžete vyskúšať so vzorovým kódom V9999.'; $('otp').classList.add('bad'); return; }
   if (!k) { $('advm').textContent = 'Tento kód nepoznáme. Skontrolujte ho, prosím.'; $('otp').classList.add('bad'); return; }
   try { localStorage.setItem('vsgPoradca', k); } catch(_) {}
   location.href = 'poistenie.html?p=' + encodeURIComponent(k);
