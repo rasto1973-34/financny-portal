@@ -254,8 +254,7 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05}
 
 /* stránka poradcu: bez menu, telefón viditeľný aj na mobile */
 .am .hd>.tel{margin-left:auto}
-.am #burger,.am #menu{display:none!important}
-@media(max-width:960px){.am .hd>.tel{display:inline-block;font-size:0;padding:11px 13px}.am .hd>.tel::before{content:"✆";font-size:20px;line-height:1}}
+@media(max-width:960px){.am .hd>.tel{display:inline-block;font-size:0;padding:11px 13px}.am .hd>.tel::before{content:"";display:block;width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z'/%3E%3C/svg%3E") center/contain no-repeat}}
 
 /* päta: tlačidlá vedľa seba */
 .fbt{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
@@ -323,3 +322,13 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05}
 .more .mf[hidden]{display:none}
 .more .mf input{font:16px Archivo,sans-serif;padding:12px 14px;border:1px solid #c9d1de;border-radius:6px}
 .more .mf .note{margin:0;font-size:13px}
+
+/* stránka poradcu: celé meno, tlačidlo Poslať stránku */
+.adv.nm{align-items:flex-start;letter-spacing:0;font-size:19px;line-height:1.08}
+.adv.nm small{margin-top:3px;font-size:11px}
+.pgb{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border:0;border-radius:4px;background:var(--teal,#0e8a78);color:#fff;font:700 16px Archivo,sans-serif;cursor:pointer}
+.pgb svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2}.pgb svg circle{fill:#fff}
+.pgs{background:#14215e;padding:12px 0}
+.pgs .share{margin:0}.pgs .share .lbl{color:#fff}.pgs .ic.cp{background:#fff;color:var(--navy)}.pgs .ic.cp svg{stroke:var(--navy)}
+.am .hd>.pgb~#burger{margin-left:6px}
+@media(max-width:960px){.pgb{padding:11px 13px}.pgb span{display:none}.am .hd>.tel{margin-left:auto}#burger{margin-left:6px}}
