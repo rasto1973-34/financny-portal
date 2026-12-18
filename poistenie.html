@@ -41,7 +41,7 @@
 const $ = id => document.getElementById(id);
 const AG = VSG.AG;
 const LOADER = 'https://api.brokerportal.sk/online/app.js';
-const CODES = AG.kody || {};
+const CODES = Object.fromEntries(Object.entries(AG.kody || {}).filter(([k]) => k !== 'rozcestnik'));
 const PROMO = AG.promo || '';
 const I = {
   car:   '<path d="M4 30v-7l5-2 6-8h22l8 8h8a4 4 0 0 1 4 4v5z"/><circle cx="17" cy="31" r="5"/><circle cx="49" cy="31" r="5"/>',
@@ -79,8 +79,9 @@ function tab(k){
   $('sT').textContent = t[1];
   $('sD').textContent = t[2] + '.';
   if (VSG.isMe) {
-    const u = new URL(location.href); u.search = '?p=' + encodeURIComponent(VSG.slug); u.hash = k;
-    $('shU').value = u.href; $('shM').textContent = ''; $('share').hidden = false;
+    $('shU').value = VSG.isTip ? VSG.link('rozcestnik') : VSG.link(k);
+    $('shC').textContent = VSG.isTip ? 'Kopírovať rozcestník pre klienta' : 'Kopírovať odkaz pre klienta';
+    $('shM').textContent = ''; $('share').hidden = false;
   }
   build();
   const slot = $('slot'), id = CODES[k];

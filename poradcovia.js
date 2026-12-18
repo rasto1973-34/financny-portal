@@ -1,18 +1,15 @@
 /*
   ÚDAJE FIRMY A PORADCOV
 
-  Firemná verzia webu:      https://.../                       (prvý záznam, 'vsg')
-  Verzia poradcu:           https://.../?p=KOD                 (napr. ?p=V0009)
-  Konkrétne poistenie:      https://.../poistenie.html?p=V0009#pzp
-                            (#pzp, #kasko, #cp, #dbd, #pzz)
+  Firemná verzia webu:   https://.../                 (záznam 'vsg')
+  Stránka poradcu:       https://.../?p=V0009         (otvorí rovno kalkulačky poistenia)
+  Vstup pre poradcov:    https://.../#poradca         (poradca zadá svoj kód)
 
-  Poradca môže aj dole na stránke kliknúť „Som poradca“ a zadať svoj kód.
-  Potom vidí pri kalkulačkách tlačidlo na skopírovanie odkazu pre klienta.
-
-  Nový poradca: skopírujte celý blok { ... }, zmeňte kód, iniciály a kódy kalkulačiek.
-  Meno poradcu sa na stránke nezobrazuje, len iniciály a kód.
-  Kódy kalkulačiek (dlhé id) a promo kód sú v brokerportáli pri každej kalkulačke.
-  Prázdny kód ('') = kalkulačka sa nezobrazí.
+  Každý riadok = jeden človek:
+    rola: 'PFA'   – licencovaný agent; má iniciály a kód v hlavičke a zónu pre PFA
+    rola: 'tiper' – tipér; nič v hlavičke, len oznam v päte; kopíruje rozcestník svojho PFA
+    pod:          – pri tipérovi kód jeho PFA (promo kód a kalkulačky sa berú od neho)
+    promo:        – promo kód z brokerportálu; z neho sa skladajú všetky odkazy
 */
 window.SPOLOCNE = {
   firma:   'VSG – ÚVERY s.r.o.',
@@ -21,6 +18,7 @@ window.SPOLOCNE = {
   email:   'podpora@vsg-slovakia.sk',
   nbsFirmy:'',                                   // registračné číslo firmy v NBS
   sfa:     'Universal maklérsky dom a.s.',
+  kalkulacka: 'https://mojakalkulacka.universal.sk/',   // oficiálne odkazy Universal
   partnerskaZona: 'https://umd.universal.sk/user/login?destination=oauth2/authorize',
   test:    true                                  // false = skryje žltý pruh „Testovacia verzia“
 };
@@ -30,8 +28,12 @@ const KODY_VSG = {
   kasko: '555ca537833bc4767dcb5e66c525e7920751a35b',
   cp:    'a334e117a0c7948cad619957d25f57ace65758a9',
   dbd:   '683435e95ed2eb1a14a47fc5a53a80d44dc91b8d',
-  pzz:   'eb250bf756a5dd5d1306343fc90d13804d605d62'
+  pzz:   'eb250bf756a5dd5d1306343fc90d13804d605d62',
+  rozcestnik: 'd37e3e8e5900efd05481eef3a5aa4512772910ed'
 };
+
+// časť adresy oficiálneho odkazu pre každú kalkulačku: mojakalkulacka.universal.sk/pzp?promo_kod=...
+window.ODKAZY = { pzp:'pzp', kasko:'kasko', cp:'cp', dbd:'dbd', pzz:'zodp', rozcestnik:'dashboard' };
 
 window.PORADCOVIA = {
 
@@ -45,22 +47,23 @@ window.PORADCOVIA = {
     kody:    KODY_VSG
   },
 
-  // PORADCOVIA – kód = interné číslo UNIVERSAL, na webe sa zobrazia len iniciály a kód.
+  // PORADCOVIA – kód = interné číslo UNIVERSAL. Zatiaľ všetci ako PFA, kým nepríde databáza.
+  // Príklad tipéra: 'V0123': { rola: 'tiper', pod: 'V0009' },
   // TEST: promo kódy sú zatiaľ vymyslené (3710, 3711, ...) a kódy kalkulačiek sú firemné.
   // Keď poradca dodá svoje kódy, nahraďte KODY_VSG jeho kódmi: kody: { pzp:'...', kasko:'...', cp:'...', dbd:'...', pzz:'...' }
-  'V0002': { inicialy: 'RU', promo: '3711-P3659', kody: KODY_VSG },
-  'V0001': { inicialy: 'MB', promo: '3712-P3659', kody: KODY_VSG },
-  'V1172': { inicialy: 'AL', promo: '3713-P3659', kody: KODY_VSG },
-  'V0009': { inicialy: 'RC', promo: '3710-P3659', kody: KODY_VSG },
-  'V0015': { inicialy: 'JŠ', promo: '3714-P3659', kody: KODY_VSG },
-  'V0022': { inicialy: 'JT', promo: '3715-P3659', kody: KODY_VSG },
-  'V1111': { inicialy: 'RH', promo: '3716-P3659', kody: KODY_VSG },
-  'V0018': { inicialy: 'VM', promo: '3717-P3659', kody: KODY_VSG },
-  'V1601': { inicialy: 'RB', promo: '3718-P3659', kody: KODY_VSG },
-  'V1679': { inicialy: 'MP', promo: '3719-P3659', kody: KODY_VSG },
-  'V1071': { inicialy: 'NS', promo: '3720-P3659', kody: KODY_VSG },
-  'V1198': { inicialy: 'MV', promo: '3721-P3659', kody: KODY_VSG },
-  'V1194': { inicialy: 'LC', promo: '3722-P3659', kody: KODY_VSG },
-  'V1792': { inicialy: 'AP', promo: '3723-P3659', kody: KODY_VSG },
+  'V0002': { rola: 'PFA', inicialy: 'RU', promo: '3711-P3659', kody: KODY_VSG },
+  'V0001': { rola: 'PFA', inicialy: 'MB', promo: '3712-P3659', kody: KODY_VSG },
+  'V1172': { rola: 'PFA', inicialy: 'AL', promo: '3713-P3659', kody: KODY_VSG },
+  'V0009': { rola: 'PFA', inicialy: 'RC', promo: '3710-P3659', kody: KODY_VSG },
+  'V0015': { rola: 'PFA', inicialy: 'JŠ', promo: '3714-P3659', kody: KODY_VSG },
+  'V0022': { rola: 'PFA', inicialy: 'JT', promo: '3715-P3659', kody: KODY_VSG },
+  'V1111': { rola: 'PFA', inicialy: 'RH', promo: '3716-P3659', kody: KODY_VSG },
+  'V0018': { rola: 'PFA', inicialy: 'VM', promo: '3717-P3659', kody: KODY_VSG },
+  'V1601': { rola: 'PFA', inicialy: 'RB', promo: '3718-P3659', kody: KODY_VSG },
+  'V1679': { rola: 'PFA', inicialy: 'MP', promo: '3719-P3659', kody: KODY_VSG },
+  'V1071': { rola: 'PFA', inicialy: 'NS', promo: '3720-P3659', kody: KODY_VSG },
+  'V1198': { rola: 'PFA', inicialy: 'MV', promo: '3721-P3659', kody: KODY_VSG },
+  'V1194': { rola: 'PFA', inicialy: 'LC', promo: '3722-P3659', kody: KODY_VSG },
+  'V1792': { rola: 'PFA', inicialy: 'AP', promo: '3723-P3659', kody: KODY_VSG },
 
 };

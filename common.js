@@ -5,8 +5,12 @@ const ALL = window.PORADCOVIA || {};
 const q = new URLSearchParams(location.search);
 const findKey = v => { v = String(v || '').trim().toLowerCase(); return Object.keys(ALL).find(k => k.toLowerCase() === v && !ALL[k].firma) || null; };
 const slug = findKey(q.get('p'));
-const AG = ALL[slug] || ALL.vsg || Object.values(ALL)[0] || {kody:{}};
+const RAW = ALL[slug] || ALL.vsg || Object.values(ALL)[0] || {kody:{}};
+const isTip = !!slug && RAW.rola === 'tiper';
+const PFA = isTip ? (ALL[RAW.pod] || ALL.vsg) : RAW;     // tipér používa promo a kalkulačky svojho PFA
+const AG = isTip ? Object.assign({}, PFA, RAW, {promo: PFA.promo, kody: PFA.kody, inicialy: '', meno: ''}) : RAW;
 const isAdv = !!slug && !AG.firma;
+const link = (k, promo) => (S.kalkulacka || '') + ((window.ODKAZY || {})[k] || k) + '?promo_kod=' + encodeURIComponent(promo || AG.promo || '');
 let me = null; try { me = localStorage.getItem('vsgPoradca'); } catch(_) {}
 const isMe = isAdv && me === slug;              // poradca prihlásený na svojej stránke
 const tel = AG.telefon || S.telefon || '';
@@ -18,7 +22,7 @@ if (isAdv && !['poistenie','ochrana','cookies'].includes(page)) {
   location.replace('poistenie.html?p=' + encodeURIComponent(slug) + h);
 }
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const badge = isAdv ? `<span class="adv" id="adv" title="Stránka poradcu ${esc(slug)}"><b>${esc(AG.inicialy || '')}</b><small>${esc(slug)}</small></span>` : '';
+const badge = isAdv && !isTip ? `<span class="adv" id="adv" title="Stránka poradcu ${esc(slug)}"><b>${esc(AG.inicialy || '')}</b><small>${esc(slug)}</small></span>` : '';
 /* iniciály a kód v písme loga: rovnaká výška a rozloženie ako VSG / ONLINE.SK */
 const mark = (top, bot) => {
   const G = window.VSG_GLYPHS; if (!G) return '';
@@ -51,7 +55,7 @@ if (hdr) hdr.outerHTML = `
 </div>
 <div id="menu">${navHtml}<a class="tel" href="${telHref(tel)}">Infolinka ${esc(tel)}</a></div>
 </header>
-${isMe ? `<div class="me"><div class="w">Ste na svojej stránke <b>${esc(AG.inicialy || '')} · ${esc(slug)}</b>. Pri kalkulačkách poistenia môžete kopírovať odkaz pre klienta.</div></div>` : ''}`;
+${isMe && !isTip ? `<div class="me"><div class="w">Ste na svojej stránke <b>${esc(AG.inicialy || '')} · ${esc(slug)}</b>. Pri kalkulačkách poistenia môžete kopírovať odkaz pre klienta.</div></div>` : ''}`;
 
 /* footer */
 const ftr = $('ftr');
@@ -62,7 +66,7 @@ if (ftr) ftr.outerHTML = `
   <a href="cookies.html">Cookies</a>
   ${isAdv ? '' : '<a href="spolupraca.html">Spolupráca</a>'}
   <div class="fbt"><a class="pz" href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a>
-  <button class="pz pa" type="button" id="advBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>${isMe ? esc(AG.inicialy || '') + ' · ' + esc(slug) : 'Pre poradcov'}</button></div>
+  <button class="pz pa" type="button" id="advBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>${isMe ? (isTip ? 'Prihlásený: ' : esc(AG.inicialy || '') + ' · ') + esc(slug) : 'Pre poradcov'}</button></div>
   <p class="law">${isAdv && AG.meno
     ? `${esc(AG.meno)}, finančný agent${AG.nbs ? ', registrácia NBS č. ' + esc(AG.nbs) : ''}. Finančné sprostredkovanie vykonáva v mene samostatného finančného agenta ${esc(S.sfa)}`.replace(/\.?$/, '.')
     : `${esc(S.firma)}, ${esc(S.adresa)}. Podriadený finančný agent samostatného finančného agenta ${esc(S.sfa)}${S.nbsFirmy ? ', registrácia NBS č. ' + esc(S.nbsFirmy) : ''}`.replace(/\.?$/, '.')}
@@ -79,7 +83,7 @@ if (ftr) ftr.outerHTML = `
   ${isMe ? `
   <h2 id="advT">Ste prihlásený</h2>
   <p class="kod">${esc(AG.inicialy || '')} <span>${esc(slug)}</span></p>
-  <p>Kalkulačky na tejto stránke uzatvárajú zmluvy na váš kód. Pri každom poistení nájdete tlačidlo <b>Kopírovať odkaz</b> pre klienta.</p>
+  <p>${isTip ? 'Pri kalkulačkách nájdete tlačidlo <b>Kopírovať rozcestník</b>. Klient si v ňom sám vyberie poistenie; zmluva sa uzavrie cez vášho PFA.' : 'Kalkulačky na tejto stránke uzatvárajú zmluvy na váš promo kód. Pri každom poistení nájdete tlačidlo <b>Kopírovať odkaz</b> pre klienta.'}</p>
   <a class="btn t" href="poistenie.html?p=${encodeURIComponent(slug)}">Kalkulačky poistenia</a>
   <button class="lnk" type="button" id="advOut">Odhlásiť sa z tohto zariadenia</button>` : `
   <h2 id="advT">Vstup pre poradcov</h2>
@@ -100,7 +104,7 @@ if (ftr) ftr.outerHTML = `
 </dialog>`;
 
 /* badge v písme loga (znak.js sa načíta len na stránke poradcu) */
-if (isAdv) { const z = document.createElement('script'); z.src = 'znak.js';
+if (isAdv && !isTip) { const z = document.createElement('script'); z.src = 'znak.js';
   z.onload = () => { const svg = mark(AG.inicialy || '', slug); const a = $('adv'); if (svg && a) { a.innerHTML = svg + `<span class="sr">${esc(AG.inicialy || '')} ${esc(slug)}</span>`; a.classList.add('svg'); } };
   document.head.appendChild(z); }
 
@@ -180,7 +184,7 @@ $('cSave').addEventListener('click', () => setC($('cF').checked));
 if (!consent) $('cb').classList.add('on');
 
 window.VSG = {
-  AG, S, slug, isAdv, isMe, tel, esc,
+  AG, S, slug, isAdv, isMe, isTip, link, tel, esc,
   consent: () => consent,
   setConsent: setC,
   onConsent: fn => subs.push(fn),
