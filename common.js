@@ -252,12 +252,17 @@ function moreInfo(el){
 
 /* PFA: poslať celú stránku s kalkulačkami poistenia */
 if ($('pgB')) {
-  const PG = () => ({ subject: 'Poistenie online', cta: '',
-    text: 'Dobrý deň 👋\n\n*Poistenie online* 🛡️\nPZP, havarijné, cestovné, domácnosť aj zodpovednosť – porovnajte ponuky poisťovní a uzavrite poistenie online za pár minút.',
-    url: new URL('poistenie.html?p=' + encodeURIComponent(slug), location.href).href });
+  /* posiela stránku, na ktorej PFA práve je (poistenie / investície / hypotéka) */
+  const PGT = {
+    investicie: ['Investície online', 'investicie', '*Investície online* 📈\nPozrite sa, ako môžu rásť vaše úspory – jednorazovo aj pravidelne, s grafom po rokoch.'],
+    hypoteka: ['Hypotéka online', 'hypoteka', '*Hypotéka online* 🏠\nSpočítajte si mesačnú splátku a o koľko skôr splatíte úver s mimoriadnymi splátkami.'],
+  }[page] || ['Poistenie online', 'poistenie', '*Poistenie online* 🛡️\nPZP, havarijné, cestovné, domácnosť aj zodpovednosť – porovnajte ponuky poisťovní a uzavrite poistenie online za pár minút.'];
+  const PG = () => ({ subject: PGT[0], cta: '',
+    text: 'Dobrý deň 👋\n\n' + PGT[2],
+    url: new URL(PGT[1] + '.html?p=' + encodeURIComponent(slug), location.href).href });
   shareBox($('pgSb'), 'Poslať celú stránku', PG);
   $('pgB').addEventListener('click', () => {
-    if (phone) { navigator.share({ title: 'Poistenie online', text: plain(PG().text) + '\n\n' + ASK() + '\n\n👉', url: PG().url }).catch(() => {}); return; }
+    if (phone) { navigator.share({ title: PGT[0], text: plain(PG().text) + '\n\n' + ASK() + '\n\n👉', url: PG().url }).catch(() => {}); return; }
     const o = $('pgS').hidden; $('pgS').hidden = !o; $('pgB').setAttribute('aria-expanded', o); });
 }
 /* fakturačné údaje: kopírovať všetko */
