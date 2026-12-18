@@ -52,7 +52,7 @@ window.PORADCOVIA = {
   // TEST: promo kódy sú zatiaľ vymyslené (3710, 3711, ...) a kódy kalkulačiek sú firemné.
   // Keď poradca dodá svoje kódy, nahraďte KODY_VSG jeho kódmi: kody: { pzp:'...', kasko:'...', cp:'...', dbd:'...', pzz:'...' }
   'V0002': { rola: 'PFA', inicialy: 'RU', promo: '3711-P3659', kody: KODY_VSG },
-  'V0001': { rola: 'PFA', inicialy: 'MB', promo: '3712-P3659', kody: KODY_VSG },
+  'V0001': { rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
   'V1172': { rola: 'PFA', inicialy: 'AL', promo: '3713-P3659', kody: KODY_VSG },
   'V0009': { rola: 'PFA', inicialy: 'RC', promo: '3710-P3659', kody: KODY_VSG },
   'V0015': { rola: 'PFA', inicialy: 'JŠ', promo: '3714-P3659', kody: KODY_VSG },
