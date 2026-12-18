@@ -560,4 +560,4 @@ footer .nbsl{background:none;border:0;padding:0;font:inherit;color:#dde;text-dec
 #fakD .fakc svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #fakD .fakc:hover{background:#ffffff33}
 #fakD .fako{display:inline;margin:0;font-size:14px}
-#fakD .fkcp{justify-content:flex-end;flex-direction:row-reverse}
+#fakD .fkcp{justify-content:flex-start;flex-direction:row-reverse}
