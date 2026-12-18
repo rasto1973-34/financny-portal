@@ -649,3 +649,7 @@ header.top{box-shadow:0 2px 8px rgba(0,0,0,.18)}
 html.dark .share .wa{border-color:#e6e9f2!important}
 html.dark .share .wa svg{fill:#e6e9f2!important}
 html.dark .share .wa:hover{background:rgba(255,255,255,.08)!important}
+/* WhatsApp o ~15 % menší */
+.share .ic{width:31px;height:31px;border-radius:8px}
+.share .wa svg{width:17px;height:17px}
+@media(max-width:560px){.share .ic{width:33px;height:33px}}
