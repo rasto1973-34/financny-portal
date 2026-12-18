@@ -356,3 +356,9 @@ footer .fako{margin-left:10px;color:var(--teal2);font-weight:700}
 .pzr li{font-weight:400;font-size:15px;color:#a9aebd;letter-spacing:.01em}
 .pzr.in{padding:18px 0 4px;border:0}
 @media(max-width:600px){.pzr .w,.pzr.in>div{flex-direction:column;gap:4px}.pzr ul{gap:2px 14px}.pzr li{font-size:14px}}
+
+/* názov firmy v pätičke = prepínač fakturačných údajov */
+footer .fakt{background:none;border:0;padding:0;font:inherit;color:#fff;cursor:pointer}
+footer .fakt b{font-weight:800}
+footer .fakt i{font-style:normal;margin-left:6px;color:var(--teal2)}
+footer .fakt:hover b{text-decoration:underline}

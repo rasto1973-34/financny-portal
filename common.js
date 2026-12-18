@@ -49,7 +49,7 @@ const navHtml = (isAdv ? (isTip ? [] : NAV.slice(0, 3)) : NAV).map(([h,l,k]) => 
 /* header */
 const hdr = $('hdr');
 if (hdr) hdr.outerHTML = `
-<div id="test"${S.test ? '' : ' hidden'} role="note"><button type="button" id="tT" aria-expanded="false" aria-controls="tD"><b><i></i>Testovací režim</b><span class="ts"><span class="td">·</span>Tréningové zmluvy si môžete skúšať na seba.</span><em>Viac ▾</em></button><div id="tD" hidden><p>Uzavrite si tréningovú zmluvu na seba alebo na rodinu a vyskúšajte celý proces. Nezaplatená zmluva nevznikne. Po odladení sa web presunie na vsgonline.sk.</p><p>Ak už máte podpísanú zmluvu a ste odoslaní na registráciu do NBS, prihláste sa svojím ID číslom: <a class="tl" href="#poradca">Pre poradcov</a></p><p class="tk">Postrehy a nápady posielajte Rastovi: <span class="tb"><a class="te" href="mailto:rastislav.uhlir@vsg-slovakia.sk?subject=Postrehy%20k%20webu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>E-mail</a> <a class="tw" href="https://wa.me/421905910910" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>WhatsApp</a></span></p></div></div>
+<div id="test"${S.test ? '' : ' hidden'} role="note"><button type="button" id="tT" aria-expanded="false" aria-controls="tD"><b><i></i>Testovací režim</b><span class="ts"><span class="td">·</span>Tréningové zmluvy si môžete skúšať na seba.</span><em>Viac ▾</em></button><div id="tD" hidden><p>Uzavrite si tréningovú zmluvu na seba alebo na rodinu a vyskúšajte celý proces. Nezaplatená zmluva nevznikne. Po odladení sa web presunie na vsgonline.sk.</p><p>Ak už máte podpísanú zmluvu a ste odoslaní na registráciu do NBS, prihláste sa svojím ID číslom: <a class="tl" href="#poradca">Pre poradcov</a></p><p>Nemáte ešte kód? Pozrite si, ako stránka vyzerá pre poradcu PFA – kód <b>V9999</b>, alebo pre tipéra – kód <b>V9998</b>.</p><p class="tk">Postrehy a nápady posielajte Rastovi: <span class="tb"><a class="te" href="mailto:rastislav.uhlir@vsg-slovakia.sk?subject=Postrehy%20k%20webu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>E-mail</a> <a class="tw" href="https://wa.me/421905910910" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>WhatsApp</a></span></p></div></div>
 <header class="top${isAdv ? ' am' : ''}"><div class="w hd">
   <a class="lg" href="${isAdv ? 'poistenie.html' : 'index.html'}"><img src="vsg-logo-biele.svg" alt="VSG online.sk" width="212" height="108"></a>
   ${badge}
@@ -71,13 +71,13 @@ const back = page && !(isAdv && page === 'poistenie')
   ? `<div class="bk"><div class="w"><a class="btn bkh" href="${homeH}">← ${isAdv ? 'Späť na poistenie' : 'Späť na hlavnú stránku'}</a><button class="bku" type="button" onclick="scrollTo({top:0})">↑ Hore</button></div></div>` : '';
 if (ftr) ftr.outerHTML = back + `
 <footer><div class="w">
-  <span>© ${new Date().getFullYear()} ${esc(S.firma)}</span>
+  <span>© ${new Date().getFullYear()} ${(S.fakturacne || []).length ? `<button class="fakt" type="button" id="fakT" aria-controls="fak" aria-expanded="false"><b>${esc(S.firma)}</b><i>▾</i></button>` : esc(S.firma)}</span>
   <a href="ochrana-udajov.html">Ochrana osobných údajov</a>
   <a href="cookies.html">Cookies</a>
   ${isAdv ? '' : '<a href="spolupraca.html">Spolupráca</a>'}
   <div class="fbt"><button class="pz pa" type="button" id="advBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>${isMe ? (isTip ? 'Prihlásený: ' : esc(AG.inicialy || '') + ' · ') + esc(slug) : 'Pre poradcov'}</button>
   <a class="pz" href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a></div>
-  ${(S.fakturacne || []).length ? `<details class="fak"><summary>Fakturačné údaje</summary><p>${S.fakturacne.filter(Boolean).map(esc).join('<br>')}</p><button class="btn s fakc" type="button" id="fakC">Kopírovať všetko</button><span class="fako" role="status"></span></details>` : ''}
+  ${(S.fakturacne || []).length ? `<details class="fak" id="fak"><summary>Fakturačné údaje</summary><p>${S.fakturacne.filter(Boolean).map(esc).join('<br>')}</p><button class="btn s fakc" type="button" id="fakC">Kopírovať všetko</button><span class="fako" role="status"></span></details>` : ''}
   <p class="law">${isAdv && AG.meno && AG.nbs
     ? `${esc(AG.meno)}, finančný agent${AG.nbs ? ', registrácia NBS č. ' + esc(AG.nbs) : ''}. Finančné sprostredkovanie vykonáva v mene samostatného finančného agenta ${esc(S.sfa)}`.replace(/\.?$/, '.')
     : `${esc(S.firma)}, ${esc(S.adresa)}. Podriadený finančný agent samostatného finančného agenta ${esc(S.sfa)}${S.nbsFirmy ? ', registrácia NBS č. ' + esc(S.nbsFirmy) : ''}`.replace(/\.?$/, '.')}
@@ -141,7 +141,7 @@ $('advf')?.addEventListener('submit', e => {
   e.preventDefault();
   const k = findKey($('advc').value);
   if (!/^[A-Z]\d{4}$/i.test($('advc').value)) { $('advm').textContent = 'Zadajte písmeno a 4 číslice, napríklad V0009.'; $('otp').classList.add('bad'); return; }
-  if (!k && findAny($('advc').value)) { $('advm').textContent = 'Váš kód ešte nie je aktivovaný. Medzitým si stránku môžete vyskúšať so vzorovým kódom V9999.'; $('otp').classList.add('bad'); return; }
+  if (!k && findAny($('advc').value)) { $('advm').textContent = 'Váš kód ešte nie je aktivovaný. Medzitým si stránku môžete vyskúšať so vzorovým kódom V9999 (PFA) alebo V9998 (tipér).'; $('otp').classList.add('bad'); return; }
   if (!k) { $('advm').textContent = 'Tento kód nepoznáme. Skontrolujte ho, prosím.'; $('otp').classList.add('bad'); return; }
   try { localStorage.setItem('vsgPoradca', k); } catch(_) {}
   location.href = 'poistenie.html?p=' + encodeURIComponent(k);
@@ -280,6 +280,13 @@ if ($('pgB')) {
     const o = $('pgS').hidden; $('pgS').hidden = !o; $('pgB').setAttribute('aria-expanded', o); });
 }
 /* fakturačné údaje: kopírovať všetko */
+/* klik na názov firmy v pätičke otvorí fakturačné údaje */
+const fakD = $('fak');
+if (fakD && $('fakT')) {
+  const fs = () => { $('fakT').setAttribute('aria-expanded', fakD.open); $('fakT').querySelector('i').textContent = fakD.open ? '▴' : '▾'; };
+  $('fakT').addEventListener('click', () => { fakD.open = !fakD.open; if (fakD.open) fakD.scrollIntoView({block: 'nearest', behavior: 'smooth'}); });
+  fakD.addEventListener('toggle', fs);
+}
 $('fakC')?.addEventListener('click', async () => {
   const v = (S.fakturacne || []).filter(Boolean).join('\n');
   try { await navigator.clipboard.writeText(v); }
