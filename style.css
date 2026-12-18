@@ -456,3 +456,13 @@ html.dark .btn.t,html.dark .btn:not(.w):not(.s){}
 /* prepínač v pätičke */
 footer .thm{background:none;border:0;color:#aab;font:14px Archivo,sans-serif;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
 footer .thm:hover{color:#fff}
+/* počítač: hlavná stránka bez úvodnej fotky – tri stĺpce s veľkými nadpismi hore */
+@media(min-width:901px){
+  .heroimg{display:none}
+  .pil .p{justify-content:flex-start;min-height:520px;padding-top:60px}
+  .pil .p small{display:none}
+  .pil .p h2{font-size:clamp(44px,4.6vw,64px);line-height:1.02;margin:0 0 18px}
+  .pil .p>p{font-size:18px;margin-bottom:22px}
+  .pil .p ul{flex:none;align-content:start;margin-bottom:28px}
+  .pil .p .btn{margin-top:auto}
+}
