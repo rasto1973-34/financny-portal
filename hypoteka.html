@@ -8,7 +8,7 @@
 <meta name="description" content="Spočítajte si splátku hypotéky a o koľko skôr ju splatíte s mimoriadnymi splátkami. Úspora na úrokoch a graf zostatku.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612180700">
+<link rel="stylesheet" href="style.css?v=202612180704">
 </head>
 <body data-page="hypoteka">
 <div id="hdr"></div>
@@ -53,8 +53,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612180700"></script>
-<script src="common.js?v=202612180700"></script>
+<script src="poradcovia.js?v=202612180704"></script>
+<script src="common.js?v=202612180704"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -117,11 +117,14 @@ const fmt = (n, d=0) => new Intl.NumberFormat('sk-SK',{maximumFractionDigits:d})
 const getSim = () => {
   const A = num('hA'), R = num('hR'), Y = num('hY'), E = num('hE');
   const u = new URL('hypoteka.html', location.href); u.search = new URLSearchParams({a:A, r:R, y:Y, e:E});
-  const tis = n => n >= 10000 && n % 1000 === 0 ? fmt(n / 1000) + ' tis. €' : eur(n);
-  const lines = ['*Simulácia hypotéky* 🏠', 'Úver ' + tis(A) + ' · ' + fmt(R, 2) + ' % · ' + yrs(Y), 'Mesačná splátka: *' + $('hPay').textContent + '*'];
-  const sv = $('hSave').textContent, m = sv.match(/o (.+?) skôr a ušetríte (.+?) na/);
-  if (E > 0 && m) lines.push('S mimoriadnou splátkou ' + eur(E) + ' ročne splatíte o ' + m[1] + ' skôr a ušetríte *' + m[2] + '* na úrokoch.');
-  lines.push('_Orientačný výpočet, podmienky závisia od banky._');
+  const r = R/100/12, n = Y*12, P = r ? A*r/(1-(1+r)**-n) : A/n, s0 = sim(A, r, P, 0);
+  const lines = ['*Simulácia hypotéky* 🏠', 'Hypotéka *' + eur(A) + '*', 'Úrok ' + fmt(R, 2) + ' % · ' + yrs(Y), 'Mesačná splátka: *' + eur(P, 2) + '*'];
+  const ex = [...new Set([E, 2000, 4000])].filter(v => v > 0).sort((x, y) => x - y).map(v => {
+    const s1 = sim(A, r, P, v), sm = s0.m - s1.m;
+    return sm > 0 ? 'S mimoriadnou splátkou ' + eur(v) + ' ročne splatíte úver o ' + dur(sm) + ' skôr a na úrokoch ušetríte *' + eur(s0.int - s1.int) + '*.' : '';
+  }).filter(Boolean);
+  if (ex.length) lines.push('', ...ex);
+  lines.push('', '_Orientačný výpočet, podmienky závisia od banky._');
   return { subject: 'Simulácia hypotéky', text: lines.join('\n'), url: u.href };
 };
 VSG.shareBox($('shr'), 'Poslať simuláciu', getSim);

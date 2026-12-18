@@ -8,7 +8,7 @@
 <meta name="description" content="Spočítajte si, ako môže rásť jednorazová aj pravidelná investícia. Vplyv poplatkov a inflácie, graf rastu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612180700">
+<link rel="stylesheet" href="style.css?v=202612180704">
 </head>
 <body data-page="investicie">
 <div id="hdr"></div>
@@ -58,8 +58,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612180700"></script>
-<script src="common.js?v=202612180700"></script>
+<script src="poradcovia.js?v=202612180704"></script>
+<script src="common.js?v=202612180704"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -116,13 +116,11 @@ const fmt = (n, d=0) => new Intl.NumberFormat('sk-SK',{maximumFractionDigits:d})
 const getSim = () => {
   const u = new URL('investicie.html', location.href);
   u.search = new URLSearchParams({m:mode, s:num('iS'), mm:num('iM'), y:num('iY'), r:num('iR'), f:num('iF'), n:num('iN')});
-  const tis = n => n >= 10000 && n % 1000 === 0 ? fmt(n / 1000) + ' tis. €' : eur(n);
-  const vk = [mode !== 'reg' ? 'Jednorazovo ' + tis(num('iS')) : '', mode !== 'one' ? (mode === 'reg' ? 'Mesačne ' : 'mesačne ') + eur(num('iM')) : ''].filter(Boolean).join(' + ');
-  const F = num('iF');
-  const lines = ['*Simulácia investície* 📈', vk + ' · ' + yrs(num('iY')) + ' · výnos ' + fmt(num('iR'), 2) + ' % ročne' + (F > 0 ? ', poplatky ' + fmt(F, 2) + ' %' : ''),
-    'Odhadovaná hodnota: *' + $('iEnd').textContent + '*',
-    'Vložené ' + $('iDep').textContent + ', zisk ' + $('iGain').textContent,
-    '_Orientačný výpočet, výnos nie je zaručený._'];
+  const F = num('iF'), one = mode !== 'reg', reg = mode !== 'one';
+  const vk = (one ? 'Jednorazovo *' + eur(num('iS')) + '*' : '') + (one && reg ? ' + mesačne *' : reg ? 'Mesačne *' : '') + (reg ? eur(num('iM')) + '*' : '');
+  const lines = ['*Simulácia investície* 📈', vk, yrs(num('iY')) + ' · výnos ' + fmt(num('iR'), 2) + ' %' + (F > 0 ? ' · poplatky ' + fmt(F, 2) + ' %' : ''),
+    'Odhadovaná hodnota investície: *' + $('iEnd').textContent + '*',
+    '', '_Orientačný výpočet, výnos nie je zaručený._'];
   return { subject: 'Simulácia investície', text: lines.join('\n'), url: u.href };
 };
 VSG.shareBox($('shr'), 'Poslať simuláciu', getSim);
