@@ -247,7 +247,7 @@ function shareBox(el, label, get){
 /* Chcem viac informácií: priamo zavolať (formulár „Napíšte mi" odstránený – kontakt je v správe aj na stránke) */
 function moreInfo(el){
   el.className = 'more';
-  el.innerHTML = `<a class="btn t" href="${telHref(tel)}">Chcem viac informácií – zavolať ${esc(loc(tel))}</a>`;
+  el.innerHTML = `<a class="btn t" href="${telHref(tel)}">${isAdv && !isTip && RAW.telefon ? 'Zavolajte mi' : 'Zavolajte nám'}: ${esc(loc(tel))}</a>`;
 }
 
 /* PFA: poslať celú stránku s kalkulačkami poistenia */
