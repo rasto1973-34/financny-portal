@@ -244,29 +244,10 @@ function shareBox(el, label, get){
   return upd;
 }
 
-/* Chcem viac informácií: Zavolať / Napíšte mi (správa so simuláciou) */
-function moreInfo(el, topic, get){
+/* Chcem viac informácií: priamo zavolať (formulár „Napíšte mi" odstránený – kontakt je v správe aj na stránke) */
+function moreInfo(el){
   el.className = 'more';
-  el.innerHTML = `<button class="btn t" type="button" aria-expanded="false">Chcem viac informácií</button>
-    <div class="mo" hidden>
-      <a class="btn s" href="${telHref(tel)}">Zavolať ${esc(tel)}</a>
-      <button class="btn s" type="button" data-w>Napíšte mi</button>
-      <form class="mf" hidden>
-        <input name="n" placeholder="Meno" autocomplete="name" required aria-label="Meno">
-        <input name="c" placeholder="Telefón alebo e-mail" required aria-label="Telefón alebo e-mail">
-        <button class="btn t" type="submit">Odoslať</button>
-        <p class="note">Správa sa pripraví v e-maile aj s vašou simuláciou. Údaje použijeme len na odpoveď (<a href="ochrana-udajov.html">ochrana údajov</a>).</p>
-      </form>
-    </div>`;
-  const q = c => el.querySelector(c);
-  q('.btn.t').addEventListener('click', e => { const o = q('.mo').hidden; q('.mo').hidden = !o; e.currentTarget.setAttribute('aria-expanded', o); });
-  q('[data-w]').addEventListener('click', () => { q('.mf').hidden = false; q('.mf input').focus(); });
-  q('.mf').addEventListener('submit', e => {
-    e.preventDefault();
-    const f = e.target, d = get();
-    const body = `Mám záujem o ${topic}.\n\nMeno: ${f.n.value}\nKontakt: ${f.c.value}${slug ? '\nPoradca: ' + slug : ''}\n\n${plain(tidy(d.text))}\n${d.url}\n`;
-    location.href = 'mailto:' + mail + '?subject=' + encodeURIComponent('Záujem o ' + topic + ' – web') + '&body=' + encodeURIComponent(body);
-  });
+  el.innerHTML = `<a class="btn t" href="${telHref(tel)}">Chcem viac informácií – zavolať ${esc(loc(tel))}</a>`;
 }
 
 /* PFA: poslať celú stránku s kalkulačkami poistenia */
