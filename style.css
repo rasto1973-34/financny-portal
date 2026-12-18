@@ -494,3 +494,11 @@ html.dark .pu112{background:#2a1218}
 #puD .btn{align-items:center;justify-content:center;text-align:center;padding:10px 16px;gap:0}
 /* počítač: poisťovne rovnomerne v riadkoch (vyvážené zalomenie) */
 @media(min-width:701px){.pzr ul{display:block;text-align:center;text-wrap:balance}.pzr li{display:inline-block;margin:3px 11px}}
+/* menšia ikona WhatsApp všade */
+.share .ic{width:36px;height:36px;border-radius:9px}.share .wa svg{width:20px;height:20px}
+@media(max-width:560px){.share .ic{width:38px;height:38px}}
+/* pätička: © firma hore, pod ňou odkazy, potom tlačidlá */
+footer .fakt{width:auto;border-top:0;padding:0}
+footer .fl{width:auto;flex:1}
+footer .fbt{border-top:1px solid #ffffff1f;padding-top:16px}
+@media(max-width:700px){footer .fakt{width:100%;text-align:left}footer .fl{width:100%;flex:none;gap:8px 20px}}
