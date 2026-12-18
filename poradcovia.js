@@ -82,6 +82,6 @@ window.PORADCOVIA = {
 
   // VZOROVÝ PORADCA na skúšanie (napr. pre tých, čo čakajú na registráciu) – firemný promo kód, zmluvy idú firme
   'V9999': { rola: 'tiper', pod: 'vsg', vzor: true },   // vzorový tipér – na ukážku, ako stránka vyzerá pre tipéra
-  'V7777': { rola: 'PFA', vzor: true, meno: 'Janko Mrkvička', telefon: '+421 948 166 000', email: 'vsg@universal.sk', promo: '3407-P3659', kody: KODY_VSG },
+  'V7777': { rola: 'PFA', vzor: true, meno: 'Janko Mrkvička', telefon: '0999 123 456', email: 'vsg@universal.sk', promo: '3407-P3659', kody: KODY_VSG },
 
 };
