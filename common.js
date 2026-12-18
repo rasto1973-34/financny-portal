@@ -97,9 +97,9 @@ if (ftr) ftr.outerHTML = back + `
   <img src="vsg-logo-biele.svg" alt="" width="212" height="108">
   ${isMe ? `
   <h2 id="advT">Ste prihlásený</h2>
-  <p class="kod">${esc(AG.inicialy || '')} <span>${esc(slug)}</span></p>
-  <p>${isTip ? 'Pri kalkulačkách môžete poslať <b>rozcestník</b>, v ktorom si každý sám vyberie poistenie; zmluva sa uzavrie cez vášho PFA.' : 'Kalkulačky na tejto stránke uzatvárajú zmluvy na váš promo kód. Pri každom poistení môžete odkaz <b>kopírovať</b> alebo poslať cez WhatsApp, SMS či e-mail.'}</p>
-  <a class="btn t" href="poistenie.html?p=${encodeURIComponent(slug)}">Kalkulačky poistenia</a>
+  <p class="kod">${AG.meno ? esc(AG.meno) + ' ' : ''}<span>${esc(slug)}</span>${AG.vzor || RAW.vzor ? ' <em class="vz">VZOR</em>' : ''}</p>
+  <p>${isTip ? 'Odkazy na poistenie, hypotéku aj investície posielate kamarátom cez <b>WhatsApp</b>. Zmluvy sa uzatvárajú cez vášho PFA.' : 'Odkazy a simulácie posielate klientom cez <b>WhatsApp</b>. Zmluvy z kalkulačiek sa uzatvárajú na váš promo kód.'}</p>
+  <button class="btn t" type="button" id="advSw">Prihlásiť sa iným kódom</button>
   <button class="lnk" type="button" id="advOut">Odhlásiť sa z tohto zariadenia</button>` : `
   <h2 id="advT">Vstup pre poradcov</h2>
   <p>Zadajte svoj kód poradcu. Otvorí sa vaša stránka s kalkulačkami a odkazmi, ktoré môžete posielať.</p>
@@ -183,6 +183,8 @@ if (location.hash === '#poradca') advOpen();
 if (location.hash === '#odhlaseny') { history.replaceState(null, '', location.pathname); addEventListener('load', () => { scrollTo({top: document.body.scrollHeight, behavior: 'instant'}); advOpen(); }); }
 addEventListener('hashchange', () => { if (location.hash === '#poradca') advOpen();
 if (location.hash === '#odhlaseny') { history.replaceState(null, '', location.pathname); addEventListener('load', () => { scrollTo({top: document.body.scrollHeight, behavior: 'instant'}); advOpen(); }); } });
+/* prepnúť kód: odhlási a hneď ukáže prázdne políčka na nový kód */
+$('advSw')?.addEventListener('click', () => { try { localStorage.removeItem('vsgPoradca'); } catch(_) {} location.href = 'index.html#poradca'; });
 $('advOut')?.addEventListener('click', () => { try { localStorage.removeItem('vsgPoradca'); } catch(_) {} location.href = 'index.html#odhlaseny'; });   // po odhlásení: dole pri pätičke a hneď okno na prihlásenie iným kódom
 
 /* menu */

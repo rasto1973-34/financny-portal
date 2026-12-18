@@ -404,3 +404,4 @@ footer .fakt b{color:#fff;font-weight:800}footer .fakt i{font-style:normal;margi
 .ct .ctl{font-size:18px;color:var(--mut);margin:6px 0 0;line-height:1.5}.ct .ctl a{color:var(--teal);font-weight:800;text-decoration:none;white-space:nowrap}
 /* mobil: kalkulačka partnera od kraja po kraj, bez nášho rámčeka */
 @media(max-width:700px){.slot.live{border:0;margin-left:calc(-1*max(4vw,16px));margin-right:calc(-1*max(4vw,16px))}}
+#advD .kod{font-size:26px}#advD .kod .vz{font-size:12px;vertical-align:middle}
