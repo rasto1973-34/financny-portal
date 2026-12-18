@@ -266,7 +266,7 @@ if ($('pgB')) {
     hypoteka: ['Hypotéka online', 'hypoteka', '*Hypotéka online* 🏠\nSpočítajte si mesačnú splátku a o koľko skôr splatíte úver s mimoriadnymi splátkami.'],
   }[page] || ['Poistenie online', 'poistenie', '*Poistenie online* 🛡️\nPZP, havarijné, cestovné, domácnosť aj zodpovednosť – porovnajte ponuky poisťovní a uzavrite poistenie online za pár minút.'];
   const PG = () => ({ subject: PGT[0], cta: '',
-    text: 'Dobrý deň 👋\n\n' + PGT[2],
+    text: 'Dobrý deň,\n\n' + PGT[2],
     url: new URL(PGT[1] + '.html?p=' + encodeURIComponent(slug), location.href).href });
   shareBox($('pgSb'), 'Poslať celú stránku', PG);
   $('pgB').addEventListener('click', () => {
