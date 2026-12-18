@@ -367,3 +367,4 @@ footer .fkb{margin-top:12px;padding:14px 16px;border-left:2px solid var(--teal2)
 footer .fkb small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal2);font-weight:700}
 footer .fkb p{margin:8px 0 12px}
 footer .fl{display:flex;gap:10px 24px;flex-wrap:wrap;width:100%}
+@media(min-width:701px){footer .fbt{justify-content:flex-end}}
