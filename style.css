@@ -502,3 +502,4 @@ footer .fakt{width:auto;border-top:0;padding:0}
 footer .fl{width:auto;flex:1}
 footer .fbt{border-top:1px solid #ffffff1f;padding-top:16px}
 @media(max-width:700px){footer .fakt{width:100%;text-align:left}footer .fl{width:100%;flex:none;gap:8px 20px}}
+@media(min-width:901px){.pil .p.f-poist h2{color:#8ff0df;text-shadow:0 2px 14px rgba(0,30,25,.55)}}
