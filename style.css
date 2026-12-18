@@ -527,4 +527,4 @@ html.dark #puD .pu-b4{color:#ff8a9a;box-shadow:inset 0 0 0 2px #ff8a9a}
 .thb:hover{border-color:#fff}
 @media(max-width:960px){.thb{margin-left:auto}.hd>.tel,.hd>.pgb{margin-left:8px!important}.hd{gap:0}}
 .thb + #burger{margin-left:12px!important}
-.hero p .hl{color:var(--teal2);font-weight:700}
+.hero p .hpz{color:var(--teal2);font-weight:700}
