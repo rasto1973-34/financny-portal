@@ -18,7 +18,10 @@ p{max-width:68ch}
 #test b{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;animation:tblink 1.2s ease-in-out infinite}
 #test i{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
 #test span{display:block;margin-top:3px;font-size:14px}
-#test a{color:#fff;font-weight:700;text-decoration:underline;white-space:nowrap}
+#test .tk a{display:inline-flex;align-items:center;gap:6px;margin:6px 3px 0;padding:5px 12px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;vertical-align:middle}
+#test .tk svg{width:18px;height:18px}
+#test .tw{background:#25d366;color:#fff}#test .tw svg{fill:#fff}
+#test .te{background:#fff;color:#c8102e}#test .te svg{fill:none;stroke:#c8102e;stroke-width:2}
 @keyframes tblink{0%,100%{opacity:1}50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){#test b{animation:none}}
 
