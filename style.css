@@ -362,3 +362,7 @@ footer .fakt{background:none;border:0;padding:0;font:inherit;color:#fff;cursor:p
 footer .fakt b{font-weight:800}
 footer .fakt i{font-style:normal;margin-left:6px;color:var(--teal2)}
 footer .fakt:hover b{text-decoration:underline}
+
+/* vzorový tipér: len štítok VZOR + kód */
+.adv.vzt{gap:3px}.adv.vzt .vz{margin-left:0;font-size:12px;padding:2px 8px}
+@media(max-width:960px){.adv.vzt{padding-left:12px}}
