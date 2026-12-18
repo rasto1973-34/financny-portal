@@ -642,3 +642,10 @@ header.top{box-shadow:0 2px 8px rgba(0,0,0,.18)}
 /* pásik vždy zelený a o 50 % širší */
 @media(max-width:700px){.tile[aria-pressed=true]::before{background:var(--teal2);width:11px}}
 @media(max-width:700px){.tile[aria-pressed=true]::before{width:9px}}
+/* WhatsApp: obrysové tlačidlo bez zelenej výplne (tmavý obrys a ikona, v tmavom režime biele) */
+.share .wa{background:transparent!important;border:1.5px solid var(--ink)!important;color:var(--ink)}
+.share .wa svg{fill:var(--ink)!important}
+.share .wa:hover{background:rgba(17,21,38,.06)!important}
+html.dark .share .wa{border-color:#e6e9f2!important}
+html.dark .share .wa svg{fill:#e6e9f2!important}
+html.dark .share .wa:hover{background:rgba(255,255,255,.08)!important}
