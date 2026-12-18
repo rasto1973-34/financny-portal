@@ -641,3 +641,4 @@ header.top{box-shadow:0 2px 8px rgba(0,0,0,.18)}
 @media(prefers-reduced-motion:reduce){.tile[aria-pressed=true],.tile[aria-pressed=true]::before,.tile[aria-pressed=true]::after{animation:none!important}}
 /* pásik vždy zelený a o 50 % širší */
 @media(max-width:700px){.tile[aria-pressed=true]::before{background:var(--teal2);width:11px}}
+@media(max-width:700px){.tile[aria-pressed=true]::before{width:9px}}
