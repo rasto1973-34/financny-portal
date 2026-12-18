@@ -78,7 +78,8 @@ if (ftr) ftr.outerHTML = back + `
   <div class="fbt"><button class="pz pa" type="button" id="advBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>${advLbl}</button>
   <a class="pz" href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a></div>
   ${(S.fakturacne || []).length
-    ? `<details class="fak" id="fak"><summary>© ${Math.max(2027, new Date().getFullYear())} <b>${esc(S.firma)}</b><i aria-hidden="true">▾</i></summary><div class="fkb"><small>Fakturačné údaje</small><p>${S.fakturacne.filter(Boolean).map(esc).join('<br>')}</p><button class="btn s fakc" type="button" id="fakC">Kopírovať všetko</button><span class="fako" role="status"></span></div></details>`
+    ? `<button class="fakt" type="button" id="fakT" aria-haspopup="dialog">© ${Math.max(2027, new Date().getFullYear())} <b>${esc(S.firma)}</b><i aria-hidden="true">›</i></button>
+  <dialog id="fakD" aria-labelledby="fakH"><button class="x" type="button" id="fakX" aria-label="Zavrieť">×</button><small id="fakH">Fakturačné údaje</small><p>${S.fakturacne.filter(Boolean).map(esc).join('<br>')}</p><button class="btn t fakc" type="button" id="fakC">Kopírovať všetko</button><span class="fako" role="status"></span></dialog>`
     : `<span class="cpy">© ${Math.max(2027, new Date().getFullYear())} ${esc(S.firma)}</span>`}
   <nav class="fl" aria-label="Pätička"><a href="ochrana-udajov.html">Ochrana osobných údajov</a><a href="cookies.html">Cookies</a>${isAdv ? '' : '<a href="spolupraca.html">Spolupráca</a>'}</nav>
   <p class="law">${isAdv && AG.meno && AG.nbs
@@ -277,6 +278,10 @@ if ($('pgB')) {
   $('pgB').addEventListener('click', () => window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msg(PG(), true)), '_blank', 'noopener'));   // rovno WhatsApp
 }
 /* fakturačné údaje: kopírovať všetko */
+/* fakturačné údaje: okno uprostred obrazovky (nezroluje stránku) */
+$('fakT')?.addEventListener('click', () => $('fakD').showModal());
+$('fakX')?.addEventListener('click', () => $('fakD').close());
+$('fakD')?.addEventListener('click', e => { if (e.target === $('fakD')) $('fakD').close(); });
 $('fakC')?.addEventListener('click', async () => {
   const v = (S.fakturacne || []).filter(Boolean).join('\n');
   try { await navigator.clipboard.writeText(v); }

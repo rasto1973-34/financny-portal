@@ -392,3 +392,12 @@ footer .fl{display:flex;gap:10px 24px;flex-wrap:wrap;width:100%}
 }
 /* počítač: nižšie úvodné bloky podstránok */
 @media(min-width:701px){.ph{padding:36px 0 42px}.ph h1{font-size:clamp(40px,4.6vw,56px);margin:6px 0 10px}.ph p{font-size:18px}}
+/* pätička: © firma → okno s fakturačnými údajmi */
+footer .fakt{width:100%;text-align:left;background:none;border:0;border-top:1px solid #ffffff1f;padding:16px 0 0;font:15px Archivo,sans-serif;color:#aab;cursor:pointer}
+footer .fakt b{color:#fff;font-weight:800}footer .fakt i{font-style:normal;margin-left:6px;color:var(--teal2);font-weight:800}footer .fakt:hover b{text-decoration:underline}
+#fakD{border:0;border-radius:12px;padding:30px 28px 24px;width:min(400px,calc(100% - 32px));background:linear-gradient(160deg,#1a2757 0%,#0f1a40 70%);color:#dfe5f7;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#fakD::backdrop{background:#0b1230b3}
+#fakD small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal2);font-weight:700}
+#fakD p{margin:10px 0 18px;line-height:1.65;font-size:16px;color:#fff}
+#fakD .x{position:absolute;top:10px;right:12px;background:none;border:0;color:#fff;font-size:28px;cursor:pointer;line-height:1}
+#fakD .fakc{width:100%}#fakD .fako{display:block;margin-top:10px;color:var(--teal2);font-weight:700;text-align:center}
