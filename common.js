@@ -61,7 +61,7 @@ if (hdr) hdr.outerHTML = `
   ${isMe ? `<button class="pgb" type="button" id="pgB" title="Poslať stránku cez WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Poslať stránku</span></button>` : `<a class="tel" href="${telHref(tel)}">${esc(tel)}</a>`}
   <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </div>
-<div id="menu">${navHtml}<a class="tel" href="${telHref(tel)}">${isAdv ? 'Zavolať' : 'Infolinka'} ${esc(tel)}</a>
+<div id="menu">${navHtml}<a class="msos" href="poistna-udalost.html"><b>Stala sa vám škoda?</b><span>Nahlásenie, odťah, infolinky poisťovní · zo SR aj zo zahraničia</span></a><a class="tel" href="${telHref(tel)}">${isAdv ? 'Zavolať' : 'Infolinka'} ${esc(tel)}</a>
   <div class="mz"><button type="button" id="advMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>${advLbl}</button><a href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a></div>
 </div>
 </header>
