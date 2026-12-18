@@ -550,3 +550,4 @@ footer{border-top:2px solid #fff}
   footer .fakt{text-align:center}
   footer .fl{justify-content:center}
 }
+footer .nbsl{background:none;border:0;padding:0;font:inherit;color:#dde;text-decoration:underline;text-underline-offset:3px;cursor:pointer}footer .nbsl:hover{color:#fff}
