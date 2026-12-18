@@ -8,7 +8,7 @@
 <meta name="description" content="Spočítajte si, ako môže rásť jednorazová aj pravidelná investícia. Vplyv poplatkov a inflácie, graf rastu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612180704">
+<link rel="stylesheet" href="style.css?v=202612180708">
 </head>
 <body data-page="investicie">
 <div id="hdr"></div>
@@ -58,8 +58,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612180704"></script>
-<script src="common.js?v=202612180704"></script>
+<script src="poradcovia.js?v=202612180708"></script>
+<script src="common.js?v=202612180708"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -119,7 +119,7 @@ const getSim = () => {
   const F = num('iF'), one = mode !== 'reg', reg = mode !== 'one';
   const vk = (one ? 'Jednorazovo *' + eur(num('iS')) + '*' : '') + (one && reg ? ' + mesačne *' : reg ? 'Mesačne *' : '') + (reg ? eur(num('iM')) + '*' : '');
   const lines = ['*Simulácia investície* 📈', vk, yrs(num('iY')) + ' · výnos ' + fmt(num('iR'), 2) + ' %' + (F > 0 ? ' · poplatky ' + fmt(F, 2) + ' %' : ''),
-    'Odhadovaná hodnota investície: *' + $('iEnd').textContent + '*',
+    'Odhadovaná hodnota: *' + $('iEnd').textContent + '*',
     '', '_Orientačný výpočet, výnos nie je zaručený._'];
   return { subject: 'Simulácia investície', text: lines.join('\n'), url: u.href };
 };

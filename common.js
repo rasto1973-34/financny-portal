@@ -202,8 +202,9 @@ const phone = matchMedia('(pointer:coarse)').matches && !!navigator.share;
 /* správa pre WhatsApp: *tučné*, _kurzíva_; pre e-mail a iné appky sa značky odstránia */
 const plain = t => t.replace(/[*_]/g, '');
 const tidy = t => t.replace(/(\d)[ \u00a0](\d{3})/g, '$1\u202f$2');
-const ASK = 'Máte otázky? Napíšte mi a dám vám kontakt na človeka, ktorý vám s tým pomôže.';
-const msg = (d, md) => { const t = tidy(d.text) + '\n\n👉 Celá simulácia aj s grafom:\n' + d.url + '\n\n' + ASK; return md ? t : plain(t); };
+/* kontakt na firmu – simulácie zdieľa ktokoľvek z verejného webu */
+const ASK = () => 'Máte otázky? Zavolajte nám na ' + (S.telefon || '').replace(/^\+421\s?/, '0') + ' alebo napíšte na ' + (S.email || '') + '.';
+const msg = (d, md) => { const t = tidy(d.text) + '\n\n👉 Celá simulácia aj s grafom:\n' + d.url + '\n\n' + ASK(); return md ? t : plain(t); };
 function shareBox(el, label, get){
   el.className = 'share'; el.hidden = false;
   el.innerHTML = `<span class="lbl">${label}</span>
@@ -224,7 +225,7 @@ function shareBox(el, label, get){
     q('.ok').textContent = 'Skopírované'; q('.cp').classList.add('done'); clearTimeout(el._t);
     el._t = setTimeout(() => { q('.cp').classList.remove('done'); q('.ok').textContent = ''; }, 2000);
   });
-  q('.sh')?.addEventListener('click', () => { const d = get(); navigator.share({ title: d.subject, text: plain(tidy(d.text)) + '\n\n' + ASK + '\n\n👉 Celá simulácia aj s grafom:', url: d.url }).catch(() => {}); });
+  q('.sh')?.addEventListener('click', () => { const d = get(); navigator.share({ title: d.subject, text: plain(tidy(d.text)) + '\n\n' + ASK() + '\n\n👉 Celá simulácia aj s grafom:', url: d.url }).catch(() => {}); });
   return upd;
 }
 

@@ -8,7 +8,7 @@
 <meta name="description" content="PZP, havarijné, cestovné poistenie, poistenie domu, bytu a domácnosti a zodpovednosti. Porovnajte poisťovne a uzatvorte poistku online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612180704">
+<link rel="stylesheet" href="style.css?v=202612180708">
 </head>
 <body data-page="poistenie">
 <div id="hdr"></div>
@@ -38,8 +38,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612180704"></script>
-<script src="common.js?v=202612180704"></script>
+<script src="poradcovia.js?v=202612180708"></script>
+<script src="common.js?v=202612180708"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -93,12 +93,11 @@ function tab(k){
     const body = VSG.isTip
       ? 'Porovnajte ponuky poisťovní a uzavrite poistenie online – PZP, havarijné, cestovné, domácnosť aj zodpovednosť.'
       : t[2] + '. Porovnajte ponuky poisťovní a uzavrite poistenie online za pár minút.';
-    const ask = VSG.isTip ? 'Máte otázky? Napíšte mi a dám vám kontakt na človeka, ktorý vám s tým pomôže.' : 'Ak budete mať otázky, pokojne mi napíšte.';
     const msg = 'Dobrý deň 👋\n\n' + head + '\n' + body + '\n\n👉 ';
     const plain = x => x.replace(/\*/g, '');
-    $('shW').href = 'https://wa.me/?text=' + encodeURIComponent(msg + $('shU').value + '\n\n' + ask);
-    $('shE').href = 'mailto:?subject=' + encodeURIComponent(VSG.isTip ? 'Online poistenie' : t[1] + ' online') + '&body=' + encodeURIComponent(plain(msg + $('shU').value + '\n\n' + ask) + '\n\n');
-    $('shX').dataset.text = plain('Dobrý deň 👋\n\n' + head + '\n' + body + '\n\n' + ask);
+    $('shW').href = 'https://wa.me/?text=' + encodeURIComponent(msg + $('shU').value);
+    $('shE').href = 'mailto:?subject=' + encodeURIComponent(VSG.isTip ? 'Online poistenie' : t[1] + ' online') + '&body=' + encodeURIComponent(plain(msg + $('shU').value) + '\n\n');
+    $('shX').dataset.text = plain('Dobrý deň 👋\n\n' + head + '\n' + body);
 
     $('shM').textContent = ''; $('share').hidden = false;
   }
