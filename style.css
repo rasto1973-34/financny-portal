@@ -564,3 +564,7 @@ footer .nbsl{background:none;border:0;padding:0;font:inherit;color:#dde;text-dec
 /* hamburger: „Stala sa vám škoda?" a infolinka ako dve rovnaké tlačidlá pod sebou */
 #menu a.msk,#menu a.tel{display:block;width:auto;margin:10px max(4vw,16px) 0;padding:13px 18px;border-radius:8px;font-size:18px;font-weight:700;text-align:center;line-height:1.2}
 #menu a.msk{background:#c8102e;margin-top:16px}
+/* hamburger: aj hlavné položky v rámčekoch */
+#menu > a:not(.msk):not(.tel){display:block;margin:10px max(4vw,16px) 0;padding:12px 18px;border:1.5px solid rgba(255,255,255,.35);border-radius:8px;font-size:18px;font-weight:700;text-align:center;line-height:1.2}
+#menu > a:not(.msk):not(.tel)[aria-current]{border-color:var(--teal2);color:var(--teal2)}
+#menu{padding-top:14px}
