@@ -199,6 +199,10 @@ const ICO = {
   sh: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>'
 };
 const phone = matchMedia('(pointer:coarse)').matches && !!navigator.share;
+/* správa pre WhatsApp: *tučné*, _kurzíva_; pre e-mail a iné appky sa značky odstránia */
+const plain = t => t.replace(/[*_]/g, '');
+const tidy = t => t.replace(/(\d)[ \u00a0](\d{3})/g, '$1\u202f$2');
+const msg = (d, md) => { const t = tidy(d.text) + '\n\n👉 Celá simulácia aj s grafom:\n' + d.url; return md ? t : plain(t); };
 function shareBox(el, label, get){
   el.className = 'share'; el.hidden = false;
   el.innerHTML = `<span class="lbl">${label}</span>
@@ -207,10 +211,10 @@ function shareBox(el, label, get){
     ${phone ? `<button class="ic sh" type="button" title="Zdieľať" aria-label="Zdieľať">${ICO.sh}</button>`
             : `<a class="ic em" title="Poslať e-mailom" aria-label="Poslať e-mailom">${ICO.em}</a>`}
     <span class="ok" role="status"></span>`;
-  const q = c => el.querySelector(c), full = () => { const d = get(); return d.text + '\n' + d.url; };
+  const q = c => el.querySelector(c), full = (md = true) => msg(get(), md);
   const upd = () => { const d = get();
     q('.wa').href = 'https://wa.me/?text=' + encodeURIComponent(full());
-    if (q('.em')) q('.em').href = 'mailto:?subject=' + encodeURIComponent(d.subject) + '&body=' + encodeURIComponent(full() + '\n'); };
+    if (q('.em')) q('.em').href = 'mailto:?subject=' + encodeURIComponent(d.subject) + '&body=' + encodeURIComponent(full(false) + '\n'); };
   el.addEventListener('pointerdown', upd); el.addEventListener('focusin', upd); upd();
   q('.cp').addEventListener('click', async () => {
     const v = full();
@@ -219,7 +223,7 @@ function shareBox(el, label, get){
     q('.ok').textContent = 'Skopírované'; q('.cp').classList.add('done'); clearTimeout(el._t);
     el._t = setTimeout(() => { q('.cp').classList.remove('done'); q('.ok').textContent = ''; }, 2000);
   });
-  q('.sh')?.addEventListener('click', () => { const d = get(); navigator.share({ title: d.subject, text: d.text, url: d.url }).catch(() => {}); });
+  q('.sh')?.addEventListener('click', () => { const d = get(); navigator.share({ title: d.subject, text: plain(tidy(d.text)) + '\n\n👉 Celá simulácia aj s grafom:', url: d.url }).catch(() => {}); });
   return upd;
 }
 
@@ -243,7 +247,7 @@ function moreInfo(el, topic, get){
   q('.mf').addEventListener('submit', e => {
     e.preventDefault();
     const f = e.target, d = get();
-    const body = `Mám záujem o ${topic}.\n\nMeno: ${f.n.value}\nKontakt: ${f.c.value}${slug ? '\nPoradca: ' + slug : ''}\n\n${d.text}\n${d.url}\n`;
+    const body = `Mám záujem o ${topic}.\n\nMeno: ${f.n.value}\nKontakt: ${f.c.value}${slug ? '\nPoradca: ' + slug : ''}\n\n${msg(d, false)}\n`;
     location.href = 'mailto:' + mail + '?subject=' + encodeURIComponent('Záujem o ' + topic + ' – web') + '&body=' + encodeURIComponent(body);
   });
 }

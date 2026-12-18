@@ -8,7 +8,7 @@
 <meta name="description" content="Spočítajte si splátku hypotéky a o koľko skôr ju splatíte s mimoriadnymi splátkami. Úspora na úrokoch a graf zostatku.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=202612180700">
 </head>
 <body data-page="hypoteka">
 <div id="hdr"></div>
@@ -53,8 +53,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js"></script>
-<script src="common.js"></script>
+<script src="poradcovia.js?v=202612180700"></script>
+<script src="common.js?v=202612180700"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -117,9 +117,11 @@ const fmt = (n, d=0) => new Intl.NumberFormat('sk-SK',{maximumFractionDigits:d})
 const getSim = () => {
   const A = num('hA'), R = num('hR'), Y = num('hY'), E = num('hE');
   const u = new URL('hypoteka.html', location.href); u.search = new URLSearchParams({a:A, r:R, y:Y, e:E});
-  const lines = ['Simulácia hypotéky', 'Výška úveru: ' + eur(A), 'Úrok: ' + fmt(R, 2) + ' % ročne, splatnosť ' + yrs(Y), 'Mesačná splátka: ' + $('hPay').textContent];
-  const sv = $('hSave').textContent; if (E > 0 && /skôr/.test(sv)) lines.push('Mimoriadna splátka ' + eur(E) + ' ročne: ' + sv.replace(/^Budete/, 'budete'));
-  lines.push('Výpočet je orientačný, presné podmienky závisia od banky.');
+  const tis = n => n >= 10000 && n % 1000 === 0 ? fmt(n / 1000) + ' tis. €' : eur(n);
+  const lines = ['*Simulácia hypotéky* 🏠', 'Úver ' + tis(A) + ' · ' + fmt(R, 2) + ' % · ' + yrs(Y), 'Mesačná splátka: *' + $('hPay').textContent + '*'];
+  const sv = $('hSave').textContent, m = sv.match(/o (.+?) skôr a ušetríte (.+?) na/);
+  if (E > 0 && m) lines.push('S mimoriadnou splátkou ' + eur(E) + ' ročne splatíte o ' + m[1] + ' skôr a ušetríte *' + m[2] + '* na úrokoch.');
+  lines.push('_Orientačný výpočet, podmienky závisia od banky._');
   return { subject: 'Simulácia hypotéky', text: lines.join('\n'), url: u.href };
 };
 VSG.shareBox($('shr'), 'Poslať simuláciu', getSim);
