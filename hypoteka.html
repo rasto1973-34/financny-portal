@@ -40,7 +40,7 @@
     <div class="leg"><span><i style="background:#9aa1b5"></i>Zostatok bez mimoriadnych splátok</span><span><i style="background:var(--gold)"></i>Zostatok s mimoriadnymi splátkami</span></div>
     <p class="note" style="margin:18px 0 0">Výpočet je orientačný a počíta s rovnakou sadzbou počas celej doby. Pri úveroch na bývanie sa spravidla dá raz za 12 mesiacov splatiť bez poplatku až 20 % istiny. Presné podmienky nájdete vo svojej úverovej zmluve.</p>
     <div id="shr" hidden></div>
-    <a class="btn t" href="index.html#kontakt" style="margin-top:18px">Chcem to prebrať s poradcom</a>
+    <div id="more"></div>
   </div>
 </div>
 
@@ -99,14 +99,16 @@ const Q = new URLSearchParams(location.search), F = {a:'hA', r:'hR', y:'hY', e:'
 for (const [k, id] of Object.entries(F)) { const v = parseFloat(Q.get(k)); if (isFinite(v)) $(id).value = v; }
 ['hA','hR','hY','hE'].forEach(id => $(id).addEventListener('input', calc));
 const fmt = (n, d=0) => new Intl.NumberFormat('sk-SK',{maximumFractionDigits:d}).format(n);
-VSG.shareBox($('shr'), 'Poslať simuláciu', () => {
+const getSim = () => {
   const A = num('hA'), R = num('hR'), Y = num('hY'), E = num('hE');
   const u = new URL('hypoteka.html', location.href); u.search = new URLSearchParams({a:A, r:R, y:Y, e:E});
   const lines = ['Simulácia hypotéky', 'Výška úveru: ' + eur(A), 'Úrok: ' + fmt(R, 2) + ' % ročne, splatnosť ' + yrs(Y), 'Mesačná splátka: ' + $('hPay').textContent];
   const sv = $('hSave').textContent; if (E > 0 && /skôr/.test(sv)) lines.push('Mimoriadna splátka ' + eur(E) + ' ročne: ' + sv.replace(/^Budete/, 'budete'));
   lines.push('Výpočet je orientačný, presné podmienky závisia od banky.');
   return { subject: 'Simulácia hypotéky', text: lines.join('\n'), url: u.href };
-});
+};
+VSG.shareBox($('shr'), 'Poslať simuláciu', getSim);
+VSG.moreInfo($('more'), 'hypotéku', getSim);
 const ro = new ResizeObserver(draw); ro.observe($('ch'));
 calc();
 }
