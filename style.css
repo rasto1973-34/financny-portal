@@ -602,3 +602,5 @@ header.top{box-shadow:0 2px 8px rgba(0,0,0,.18)}
   .sn a[aria-current]{color:var(--teal2);text-shadow:none}
   body[data-page=poistenie] header.top,body[data-page=investicie] header.top,body[data-page=hypoteka] header.top{border-bottom-color:var(--teal2)}
 }
+/* zelená čiara pod hlavičkou aj na hlavnej stránke (mobil) */
+@media(max-width:700px){body[data-page=""] header.top{border-bottom-color:var(--teal2)}}
