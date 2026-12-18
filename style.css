@@ -604,3 +604,5 @@ header.top{box-shadow:0 2px 8px rgba(0,0,0,.18)}
 }
 /* zelená čiara pod hlavičkou aj na hlavnej stránke (mobil) */
 @media(max-width:700px){body[data-page=""] header.top{border-bottom-color:var(--teal2)}}
+/* hamburger: infolinka v rovnakom rámčeku ako Investície / Poistenie / Hypotéka */
+#menu a.tel{background:none;border:1.5px solid rgba(255,255,255,.35);color:#fff}
