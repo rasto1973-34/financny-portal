@@ -84,7 +84,7 @@ if (ftr) ftr.outerHTML = back + `
   <nav class="fl" aria-label="Pätička"><a href="ochrana-udajov.html">Ochrana osobných údajov</a><a href="cookies.html">Cookies</a>${isAdv ? '' : '<a href="spolupraca.html">Spolupráca</a>'}</nav>
   <p class="law">${isAdv && AG.meno && AG.nbs
     ? `${esc(AG.meno)}, finančný agent${AG.nbs ? ', registrácia NBS č. ' + esc(AG.nbs) : ''}. Finančné sprostredkovanie vykonáva v mene samostatného finančného agenta ${esc(S.sfa)}`.replace(/\.?$/, '.')
-    : `${esc(S.firma)}, ${esc(S.adresa)}. Podriadený finančný agent samostatného finančného agenta ${esc(S.sfa)}${S.nbsFirmy ? ', registrácia NBS č. ' + esc(S.nbsFirmy) : ''}`.replace(/\.?$/, '.')}
+    : `${esc(S.firma)}, ${esc(S.adresa)}, IČO 50 160 087. ${S.orZapis ? esc(S.orZapis) + ' ' : ''}Podriadený finančný agent samostatného finančného agenta ${esc(S.sfa)}${S.nbsFirmy ? ', registrácia NBS č. ' + esc(S.nbsFirmy) : ''}`.replace(/\.?$/, '.')}
     Výpočty na tomto webe sú orientačné a nie sú ponukou ani odporúčaním.</p>
 </div></footer>
 <div id="cb" role="dialog" aria-label="Nastavenia cookies">
