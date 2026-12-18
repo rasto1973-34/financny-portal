@@ -341,3 +341,9 @@ footer .fak summary::after{content:" ▾"}footer .fak[open] summary::after{conte
 footer .fak p{margin:10px 0 12px;color:#dde;line-height:1.6}
 footer .fakc{min-height:40px;padding:0 16px;font-size:14px;background:none;color:#fff;border:1.5px solid #fff}
 footer .fako{margin-left:10px;color:var(--teal2);font-weight:700}
+
+/* pás späť pred pätičkou */
+.bk{background:var(--soft);border-top:1px solid var(--rule);padding:22px 0}
+.bk .w{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bk .bku{background:none;border:0;color:var(--mut);font:600 16px Archivo,sans-serif;cursor:pointer;padding:12px 4px}
+.bk .bku:hover{color:var(--ink);text-decoration:underline}

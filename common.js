@@ -65,7 +65,11 @@ ${isMe && !isTip ? '<div class="pgs" id="pgS" hidden><div class="w"><div id="pgS
 
 /* footer */
 const ftr = $('ftr');
-if (ftr) ftr.outerHTML = `
+/* pás „späť" pred pätičkou: verejne → hlavná stránka, na stránke poradcu → jeho poistenie */
+const homeH = isAdv ? 'poistenie.html' : 'index.html';
+const back = page && !(isAdv && page === 'poistenie')
+  ? `<div class="bk"><div class="w"><a class="btn bkh" href="${homeH}">← ${isAdv ? 'Späť na poistenie' : 'Späť na hlavnú stránku'}</a><button class="bku" type="button" onclick="scrollTo({top:0})">↑ Hore</button></div></div>` : '';
+if (ftr) ftr.outerHTML = back + `
 <footer><div class="w">
   <span>© ${new Date().getFullYear()} ${esc(S.firma)}</span>
   <a href="ochrana-udajov.html">Ochrana osobných údajov</a>
