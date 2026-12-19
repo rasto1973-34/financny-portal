@@ -918,10 +918,11 @@ footer .fco .ftel:hover{color:#fff!important}
 @media(prefers-reduced-motion:reduce){.tl .tb i{transition:none}}
 .tl .t2{background:color-mix(in srgb,var(--ac) 45%,#8993a8)}
 /* počítač: koláč a pruhy v ľavom stĺpci ako samostatná karta */
-.fx{margin-top:10px;padding:22px 24px;border-radius:14px;background:var(--crd)}
+.fx{margin-top:0;padding:22px 24px;border-radius:14px;background:var(--crd)}
 .fx .pie{margin-top:0;border-top:0;padding-top:0}
 .fx .tl{margin-bottom:0;padding-bottom:0;border-bottom:0}
 /* väčšie medzery medzi riadkami zadávania údajov */
 .calc .fields{gap:30px!important}
 @media(min-width:861px){.calc .fields{gap:34px!important}}
 .calc .fld{gap:10px}
+.fx .pie:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
