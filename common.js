@@ -77,7 +77,7 @@ const ftr = $('ftr');
 /* pás „späť" pred pätičkou: verejne → hlavná stránka, na stránke poradcu → jeho poistenie */
 const homeH = isAdv ? 'poistenie.html' : 'index.html';
 const back = page   // dole už len nenápadné „Hore"
-  ? `<div class="bk"><div class="w"><button class="bku" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Hore</button></div></div>` : '';
+  ? `<div class="bk"><div class="w">${page === 'pu' || page === 'vp' ? '<a class="bkl" href="poistenie.html">‹ Poistenie online</a>' : ''}<button class="bku" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Hore</button></div></div>` : '';
 if (ftr) ftr.outerHTML = back + `
 <footer><div class="w">
   ${(S.fakturacne || []).length

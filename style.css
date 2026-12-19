@@ -1163,3 +1163,6 @@ select.vp-in{appearance:auto}
   body[data-page=pu] .ph h1{font-size:24px!important;line-height:1.15!important;margin:0!important;color:var(--ac)}
   body[data-page=pu] .ph p{display:none}
 }
+.bk .w{justify-content:space-between!important}
+.bk .bkl{color:var(--ac);font-weight:700;font-size:15px;text-decoration:none;padding:12px 4px}
+.bk .bku{margin-left:auto}
