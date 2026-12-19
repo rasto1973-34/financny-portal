@@ -51,6 +51,10 @@ $('vpG').addEventListener('click', () => {
 });
 addEventListener('afterprint', () => { document.getElementById('prr')?.remove(); document.documentElement.classList.remove('prn'); });
 
+/* miesto podpisu sa doplní samo z poľa „PSČ a obec" (kým ho klient neprepíše) */
+let vpMman = false;
+$('vpM').addEventListener('input', () => { vpMman = !!$('vpM').value.trim(); });
+$('vpC').addEventListener('input', () => { if (!vpMman) $('vpM').value = $('vpC').value.replace(/^\s*\d{3}\s?\d{2}\s*,?\s*/, '').trim(); });
 $('vpF').addEventListener('input', draw);
 $('vpR').addEventListener('change', () => { extra(); draw(); });
 extra(); draw();
