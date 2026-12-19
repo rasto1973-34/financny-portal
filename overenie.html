@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
+<script src="paleta.js?v=202612190257"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overenie PZP a diaľničnej známky</title>
+<meta name="description" content="Skontrolujte platnosť PZP a diaľničnej známky na oficiálnych stránkach a nastavte si pripomienku pred skončením platnosti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=202612190257">
+<style>
+.ov-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin:28px 0}
+.ov-card{border:1px solid var(--rule);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.ov-card h2{margin:0;font-size:22px}
+.ov-card p{margin:0}
+.ov-card .btn{margin-top:auto;align-self:flex-start}
+.ov-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:16px 0}
+.ov-f label{display:flex;flex-direction:column;gap:6px;font-weight:700}
+.ov-f select,.ov-f input{min-height:48px;padding:0 12px;border:1px solid var(--rule);border-radius:4px;font:500 16px Archivo,sans-serif;background:transparent;color:inherit}
+#ovM{min-height:1.4em}
+</style>
+</head>
+<body data-page="overenie">
+<div id="hdr"></div>
+
+<section class="ph"><div class="w"><h1>Overenie PZP a diaľničnej známky</h1><p>Skontrolujte platnosť na oficiálnych stránkach a nastavte si pripomienku, aby vám nič neušlo.</p></div></section>
+
+<div class="w doc">
+  <div class="ov-cards">
+    <section class="ov-card">
+      <h2>Povinné zmluvné poistenie (PZP)</h2>
+      <p>Oficiálne overenie poisťovacej komory (SKP). Zadáte EČV alebo VIN a dátum a zistíte, či bolo vozidlo poistené a v ktorej poisťovni.</p>
+      <a class="btn" href="https://nepoistenevozidlo.sk" target="_blank" rel="noopener">Overiť PZP</a>
+    </section>
+    <section class="ov-card">
+      <h2>Diaľničná známka</h2>
+      <p>Kontrola platnosti elektronickej známky na oficiálnom webe eznamka.sk.</p>
+      <a class="btn" href="https://eznamka.sk/selfcare/modification/select/select-vignettes/?operation=Check" target="_blank" rel="noopener">Overiť známku</a>
+    </section>
+  </div>
+  <p class="note">Overenie prebieha na stránkach ich prevádzkovateľov. My žiadne údaje o vozidle nezískavame ani neukladáme.</p>
+
+  <h2>Pripomienka pred koncom platnosti</h2>
+  <p>Zadajte dátum, dokedy platí poistenie alebo známka. Stiahnete si súbor do kalendára s upozornením 14 a 3 dni vopred. Údaje sa spracujú iba vo vašom prehliadači, nikam sa neodosielajú ani neukladajú.</p>
+  <form class="ov-f" id="ovF">
+    <label>Čo pripomenúť
+      <select id="ovT"><option value="PZP">Koniec platnosti PZP</option><option value="Diaľničná známka">Koniec platnosti diaľničnej známky</option></select>
+    </label>
+    <label>Platí do
+      <input type="date" id="ovD" required>
+    </label>
+  </form>
+  <button class="btn t" type="submit" form="ovF">Stiahnuť pripomienku (.ics)</button>
+  <p class="note" id="ovM" role="status"></p>
+
+  <h2>Chcete lepšiu cenu PZP?</h2>
+  <p>Pred koncom platnosti sa oplatí porovnať ponuky poisťovní.</p>
+  <a class="btn" href="poistenie.html#pzp">Porovnať PZP online</a>
+</div>
+
+<div id="ftr"></div>
+<script src="poradcovia.js?v=202612190257"></script>
+<script src="common.js?v=202612190257"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+$('ovD').min = new Date().toISOString().slice(0, 10);
+$('ovF').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = $('ovD').value, name = $('ovT').value;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+  if (!m) { $('ovM').textContent = 'Zadajte platný dátum.'; return; }
+  const d = new Date(+m[1], +m[2] - 1, +m[3]), n = new Date(d); n.setDate(n.getDate() + 1);
+  const alarm = (t, days) => ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + t + ' – o ' + days + ' dní', 'TRIGGER:-P' + (days - 1) + 'DT15H', 'END:VALARM'];
+  const title = name + ' – koniec platnosti';
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//VSG online.sk//Pripomienka//SK', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+    'UID:' + Date.now() + '-' + Math.random().toString(36).slice(2) + '@vsgonline.sk',
+    'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
+    'DTSTART;VALUE=DATE:' + ymd(d), 'DTEND;VALUE=DATE:' + ymd(n), 'SUMMARY:' + title,
+    ...alarm(title, 14), ...alarm(title, 3), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n') + '\r\n';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], {type: 'text/calendar;charset=utf-8'}));
+  a.download = 'pripomienka-' + (name === 'PZP' ? 'pzp' : 'znamka') + '.ics';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  $('ovM').textContent = 'Súbor je stiahnutý. Otvorte ho a pridajte do kalendára.';
+});
+}
+</script>
+</body>
+</html>
