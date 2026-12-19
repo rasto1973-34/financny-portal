@@ -795,50 +795,36 @@ footer .palb svg circle{fill:currentColor;stroke:none}
 .share .ic.pdf svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 body[data-page=hypoteka] .share .lbl,body[data-page=investicie] .share .lbl{display:none}
 body[data-page=hypoteka] .share,body[data-page=investicie] .share{justify-content:flex-end;gap:14px}
-#prh{display:none}
+#prh,#prr{display:none}
 @media print{
-  @page{margin:14mm}
-  .res{break-inside:avoid}
-  html,html.dark body{background:#fff!important;color:#111!important}
-  #test,header.top,footer,#ftr,.bk,.share,.sn,.sosbar,#cb,#palD,#advD,dialog,.tiles,.mode,.ph p,.qv,input[type=range]{display:none!important}
-  body[data-page] .ph,body[data-page] .ph.ph{background:none!important;padding:0!important;min-height:0!important}
-  body,body *:not(svg):not(svg *){color:#111!important;-webkit-text-fill-color:#111!important}
-  body[data-page] .ph h1{display:block!important}
-  .ph h1{font-size:26px!important;color:#111!important;margin:8px 0 12px!important;position:static!important;width:auto!important;height:auto!important;clip:auto!important}
-  #prh{display:block;border-bottom:2px solid #111;padding-bottom:8px;font-size:11px;line-height:1.5;color:#111}
+  @page{size:A4;margin:14mm}
+  html,body{background:#fff!important;color:#111!important}
+  body>*:not(#prh):not(#prr){display:none!important}
+  #prh{display:block;border-bottom:2px solid #111;padding-bottom:6px;margin-bottom:10px;font-size:10.5px;line-height:1.5;color:#111}
   #prh span{font-weight:700}
-  *{box-shadow:none!important;text-shadow:none!important;animation:none!important}
-  .res,.hl,.cols div,.inp,.seg button{background:#fff!important;color:#111!important;border-color:#999!important}
-  .hl b,.bignum,.res b,.res span,.res h2,label,small,.leg,.note,.cols *,p{color:#111!important}
-  svg text{fill:#333!important}
-  svg line{stroke:#ccc!important}
-  .seg button[aria-pressed=true],.seg button.on{background:#e9e9e9!important;font-weight:700}
-  .rv{opacity:1!important;transform:none!important}
-  main,.w,.ct{max-width:none!important}
-  /* všetko na jednu A4: dva stĺpce, zmenšené písmo a graf */
-  body{font-size:11px!important;line-height:1.35!important}
-  .w.calc{display:grid!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;gap:14px!important;padding:0!important;margin:0!important;width:auto!important}
-  .calc .fields{gap:6px!important;min-width:0}
-  .calc .seg,.calc .qv{display:none!important}
-  .calc .inp{max-width:100%}.calc .inp input{width:100%!important;min-width:0}
-  .calc .fld{margin:0 0 6px!important}
-  .calc label,.calc small{font-size:10.5px!important;margin:0 0 2px!important}
-  .calc .inp input{font-size:12px!important;padding:5px 8px!important;height:auto!important;min-height:0!important}
-  .calc .res{padding:0!important;margin:0!important}
-  .bignum{font-size:30px!important;margin:2px 0 6px!important}
-  .hl{font-size:12px!important;padding:8px 10px!important;margin:0 0 8px!important}
-  .hl b{font-size:14px!important}
-  .kpis b{font-size:13px!important}.kpis span{font-size:9.5px!important}
-  .chart,svg.chart{height:200px!important;width:100%!important}
-  .note{font-size:9.5px!important;margin:6px 0 0!important}
-  .leg{font-size:9.5px!important;margin:4px 0!important}
-  h1,.ph h1{font-size:20px!important}
-  section.ph,.ph .w{padding:0!important;margin:0!important}
-
+  #prr{display:block;color:#111;font:13px/1.45 Archivo,Arial,sans-serif}
+  #prr,#prr *{color:#111}
+  #prr h2{font-size:26px;margin:4px 0 12px;color:#111}
+  #prr table{width:100%;border-collapse:collapse;margin:0 0 14px}
+  #prr td{padding:7px 4px;border-bottom:1px solid #ccc;font-size:14px}
+  #prr td:last-child{text-align:right;font-weight:700}
+  #prr .big{font-size:15px;color:#444;margin-top:6px}
+  #prr .num{font-size:46px;font-weight:800;line-height:1.1;margin:0 0 10px}
+  #prr .sav{border-left:5px solid #111;background:#f1f1f1;padding:9px 12px;font-size:16px;font-weight:700;margin:0 0 12px}
+  #prr .k{display:flex;gap:14px;margin:0 0 12px}
+  #prr .k div{flex:1;border-top:2px solid #111;padding-top:6px;font-size:12px;color:#444}
+  #prr .k b{display:block;font-size:19px;color:#111;margin-top:3px}
+  #prr svg{width:100%;height:96mm;display:block;margin:6px 0}
+  #prr svg text{fill:#333!important}
+  #prr .leg{font-size:12px;color:#333;margin:2px 0 10px}
+  #prr .leg span{margin-right:16px}
+  #prr .leg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+  #prr .nt{font-size:11px;color:#555;margin-top:8px}
+  *{animation:none!important;box-shadow:none!important}
+}
 }
 @media(min-width:701px){.hd>.pgb{background:var(--ac)!important;color:var(--nv)!important}.hd>.pgb svg{stroke:var(--nv)!important}.hd>.pgb svg circle{fill:var(--nv)!important}}
 body[data-page=hypoteka] #shr.share,body[data-page=investicie] #shr.share{width:100%;box-sizing:border-box;border:0;background:none;padding:6px 0 0}
-@media print{.w.calc{padding-right:4mm!important;box-sizing:border-box!important}}
 body[data-page=hypoteka] .act,body[data-page=investicie] .act{display:flex;width:100%}
 body[data-page=hypoteka] .act .share,body[data-page=investicie] .act .share{justify-content:flex-end}
 body[data-page=hypoteka] .share .ic.pdf,body[data-page=investicie] .share .ic.pdf{order:-1}

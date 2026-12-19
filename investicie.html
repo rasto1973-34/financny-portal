@@ -98,7 +98,7 @@ function draw(){
   const step = Math.max(1, Math.ceil(last / Math.max(2, Math.floor((W-pl)/70))));
   svg.innerHTML = [0,.5,1].map(f => `<line x1="${pl}" x2="${W-12}" y1="${y(maxV*f)}" y2="${y(maxV*f)}" stroke="#dfe2ec"/><text x="${pl-8}" y="${y(maxV*f)+4}" text-anchor="end" font-size="12" fill="#555c72">${eur(maxV*f)}</text>`).join('')
     + `<path d="${area(2)}" style="fill:var(--ac)"/><path d="${area(1)}" fill="#c9cfe3"/>`
-    + series.filter(s => s[0] % step === 0 || s[0] === last).map(s => `<text x="${x(s[0])}" y="${H-6}" text-anchor="${s[0]===last?'end':s[0]===0?'start':'middle'}" font-size="12" fill="#555c72">${s[0]}. rok</text>`).join('');
+    + series.filter(s => (s[0] % step === 0 && last - s[0] >= step * 0.9) || s[0] === last).map(s => `<text x="${x(s[0])}" y="${H-6}" text-anchor="${s[0]===last?'end':s[0]===0?'start':'middle'}" font-size="12" fill="#555c72">${s[0]}. rok</text>`).join('');
 }
 $('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); });
 ['iS','iM','iY','iR','iF','iN'].forEach(id => $(id).addEventListener('input', calc));
