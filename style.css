@@ -1156,3 +1156,10 @@ select.vp-in{appearance:auto}
 @media(max-width:420px){.pu2-c h2{font-size:14.5px!important;letter-spacing:0;white-space:nowrap;gap:8px}.pu2-c h2 svg{width:20px;height:20px}}
 .pu2-c h2{font-size:13.2px!important}
 @media(max-width:420px){.pu2-c h2{font-size:11.6px!important}}
+/* Poistná udalosť na mobile: hore odkazy na podstránky (ako inde), pod nimi menší nadpis */
+@media(max-width:700px){
+  body[data-page=pu] .ph .sn{display:block;margin:0 0 12px}
+  body[data-page=pu] .ph .sn a{font-size:30px}
+  body[data-page=pu] .ph h1{font-size:24px!important;line-height:1.15!important;margin:0!important;color:var(--ac)}
+  body[data-page=pu] .ph p{display:none}
+}
