@@ -470,4 +470,14 @@ addEventListener('afterprint', () => { document.getElementById('prh')?.remove();
   const cw = () => document.querySelectorAll('.bignum').forEach(el => { if (el.dataset.cn) return; el.dataset.cn = 1; cio.observe(el); });
   cw(); new MutationObserver(cw).observe(document.body, {childList: true, subtree: true});
 })();
+
+// štatistika návštev: Cloudflare Web Analytics (bez cookies, bez osobných údajov) – zapne sa vyplnením S.statistika
+if (S.statistika) {
+  const b = document.createElement('script');
+  b.defer = true; b.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  b.dataset.cfBeacon = JSON.stringify({token: S.statistika});
+  document.head.appendChild(b);
+  const at = document.getElementById('anaTxt');
+  if (at) at.innerHTML = '<b>Analytické:</b> anonymná štatistika návštev (Cloudflare Web Analytics). Nepoužíva cookies ani neukladá osobné údaje, preto nevyžaduje súhlas.';
+}
 }
