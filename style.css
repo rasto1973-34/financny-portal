@@ -1260,3 +1260,8 @@ footer .fbt .pzw svg{width:18px;height:18px;fill:currentColor}
 #advD .btn{padding:12px!important;font-size:16px!important}
 #advD .btn.sr{padding:0!important}#advD form{margin-bottom:4px}
 #advD{padding-bottom:18px!important}#advD #advm:empty{display:none}#advD #advm{margin:10px 0 0!important}#advD .otp{margin-bottom:0!important}
+/* okienko ID: políčka hore, „Zadajte svoje ID" pod nimi (ako popisy dlaždíc v Partnerskej zóne) */
+#advD:has(#advf){display:none;flex-direction:column;align-items:center}
+#advD[open]:has(#advf){display:flex}
+#advD:has(#advf) #advf{order:2;width:100%}
+#advD:has(#advf) h2{order:3;font-size:14px!important;font-weight:500!important;color:var(--mut,#a7afc6)!important;margin:12px 0 0!important;letter-spacing:0}
