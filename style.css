@@ -776,8 +776,8 @@ footer .palb svg circle{fill:currentColor;stroke:none}
 /* počítač: telefón v hlavičke preč, Poistná udalosť ako výrazné tlačidlo (ako v hamburgeri na mobile) */
 @media(min-width:961px){
   .hd>.tel{display:none!important}
-  .hd nav a[href="poistna-udalost.html"]{background:var(--ac);color:var(--nv)!important;padding:9px 16px;border-radius:8px;border-bottom:0!important;text-shadow:none!important;font-weight:700;box-shadow:0 0 14px color-mix(in srgb,var(--ac) 45%,transparent)}
-  .hd nav a[href="poistna-udalost.html"][aria-current]{box-shadow:0 0 0 2px var(--nv),0 0 0 4px var(--ac)}
+  .hd nav a[href^="poistna-udalost.html"]{background:var(--ac);color:var(--nv)!important;padding:9px 16px;border-radius:8px;border-bottom:0!important;text-shadow:none!important;font-weight:700;box-shadow:0 0 14px color-mix(in srgb,var(--ac) 45%,transparent)}
+  .hd nav a[href^="poistna-udalost.html"][aria-current]{box-shadow:0 0 0 2px var(--nv),0 0 0 4px var(--ac)}
 }
 /* výsledkový box a grafy v palete (mobil aj počítač) */
 .hl{background:color-mix(in srgb,var(--ac) 18%,var(--crd));color:#fff;border-left:5px solid var(--ac);border-radius:8px}
@@ -959,4 +959,13 @@ body[data-page=investicie] .pie ul{font-size:15px;row-gap:9px}
   footer .fco,footer .fl{justify-content:flex-start!important}
   footer .fbt{justify-content:flex-end!important;width:auto!important;padding-bottom:0!important;border-bottom:0!important}
   footer .law{text-align:center!important;border-top:1px solid #ffffff1f!important;padding-top:10px!important;margin-top:8px!important}
+}
+/* hlavička poradcu na užšom monitore: odkazy v jednom riadku, „Poslať stránku" len ako ikona */
+@media(min-width:961px){.hd nav a{white-space:nowrap}}
+@media(min-width:961px) and (max-width:1240px){
+  .am .hd nav{gap:16px!important}
+  .am .hd nav a{font-size:15px}
+  .am .hd>.pgb{width:44px;height:44px;padding:0!important;justify-content:center;border-radius:50%!important}
+  .am .hd>.pgb span{display:none}
+  .am .adv.nm{font-size:15px}
 }
