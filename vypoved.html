@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612190803"></script>
+<script src="paleta.js?v=202612190807"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Výpoveď PZP</title>
 <meta name="description" content="Výpoveď povinného zmluvného poistenia (PZP) – vyplňte údaje a stiahnite si hotovú výpoveď na podpis. Údaje zostanú len vo vašom zariadení.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612190803">
+<link rel="stylesheet" href="style.css?v=202612190807">
 </head>
 <body data-page="vp">
 <div id="hdr"></div>
@@ -26,7 +26,7 @@
     <input id="vpN" class="vp-in" autocomplete="name" placeholder="Janko Mrkvička">
     <div class="vp-2">
       <div><label for="vpA">Ulica a číslo</label><input id="vpA" class="vp-in" autocomplete="address-line1" placeholder="Hlavná 1"></div>
-      <div><label for="vpC">PSČ a obec</label><input id="vpC" class="vp-in" autocomplete="off" placeholder="971 01 Prievidza"></div>
+      <div class="vp-pc"><div><label for="vpS">PSČ</label><input id="vpS" class="vp-in" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="971 01"></div><div><label for="vpC">Obec</label><input id="vpC" class="vp-in" autocomplete="address-level2" placeholder="Prievidza"></div></div>
     </div>
     <div class="vp-2">
       <div><label for="vpZ">Číslo poistnej zmluvy</label><input id="vpZ" class="vp-in" inputmode="numeric" placeholder="napr. 1234567890"></div>
@@ -35,10 +35,7 @@
     <label>Dôvod výpovede</label>
     <div class="vp-r" id="vpR"></div>
     <div class="vp-x" id="vpX"></div>
-    <div class="vp-2">
-      <div><label for="vpM">Miesto podpisu</label><input id="vpM" class="vp-in" placeholder="Prievidza"></div>
-      <div><label for="vpD">Dátum</label><input id="vpD" class="vp-in" type="date"></div>
-    </div>
+    <div class="vp-dt1"><label for="vpD">Dátum</label><input id="vpD" class="vp-in" type="date"></div>
     <p class="vp-tip" id="vpT" hidden></p>
   </form>
   <section class="vp-p">
@@ -52,9 +49,9 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612190803"></script>
-<script src="common.js?v=202612190803"></script>
-<script src="vypoved-data.js?v=202612190803"></script>
-<script src="vypoved.js?v=202612190803"></script>
+<script src="poradcovia.js?v=202612190807"></script>
+<script src="common.js?v=202612190807"></script>
+<script src="vypoved-data.js?v=202612190807"></script>
+<script src="vypoved.js?v=202612190807"></script>
 </body>
 </html>

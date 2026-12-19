@@ -47,9 +47,9 @@ function draw(){
   $('vpT').hidden = !tip; $('vpT').innerHTML = tip;
   const body = d ? d.text({ecv: v('vpE').toUpperCase(), x: fmtD(x)}) : '';
   $('vpL').innerHTML = `
-    <div class="vl-od">${ph(v('vpN'), 'Meno a priezvisko')}<br>${ph(v('vpA'), 'Ulica a číslo')}<br>${ph(v('vpC'), 'PSČ a obec')}</div>
+    <div class="vl-od">${ph(v('vpN'), 'Meno a priezvisko')}<br>${ph(v('vpA'), 'Ulica a číslo')}<br>${ph(v('vpS'), 'PSČ')} ${ph(v('vpC'), 'Obec')}</div>
     <div class="vl-pre">${p ? [(p.l || [p.n])[0].replace(/,$/, '')].concat(p.a).map(esc).join('<br>') : '<span class="vp-ph">Poisťovňa a jej adresa</span>'}</div>
-    <p class="vl-dt">${ph(v('vpM'), 'Miesto')}, ${fmtD(dt)}</p>
+    <p class="vl-dt">${ph(v('vpC'), 'Obec')}, ${fmtD(dt)}</p>
     <h3 class="vl-h">Vec: ${d && d.t.startsWith("Predaj") ? "Oznámenie o zániku poistenia" : "Výpoveď poistnej zmluvy"} č. ${ph(v("vpZ"), "číslo zmluvy")} – povinné zmluvné poistenie</h3>
     <p>Dobrý deň,</p>
     <p>${body.replace(/\{ecv\}/g, ph(v('vpE').toUpperCase(), 'EČV'))}</p>
@@ -68,10 +68,8 @@ $('vpG').addEventListener('click', () => {
 });
 addEventListener('afterprint', () => { document.getElementById('prr')?.remove(); document.documentElement.classList.remove('prn'); });
 
-/* miesto podpisu sa doplní samo z poľa „PSČ a obec" (kým ho klient neprepíše) */
-let vpMman = false;
-$('vpM').addEventListener('input', () => { vpMman = !!$('vpM').value.trim(); });
-$('vpC').addEventListener('input', () => { if (!vpMman) $('vpM').value = $('vpC').value.replace(/^\s*\d{3}\s?\d{2}\s*,?\s*/, '').trim(); });
+/* PSČ v tvare 971 01; miesto podpisu = obec z adresy (nepýtame sa dvakrát) */
+$('vpS').addEventListener('input', () => { const d = $('vpS').value.replace(/\D/g, '').slice(0, 5); $('vpS').value = d.length > 3 ? d.slice(0, 3) + ' ' + d.slice(3) : d; });
 $('vpF').addEventListener('input', draw);
 $('vpR').addEventListener('change', () => { extra(); draw(); });
 extra(); draw();

@@ -1176,3 +1176,8 @@ select.vp-in{appearance:auto}
   body[data-page=vp] .ph p{display:none}
 }
 body[data-page=vp] .pu2-ar.l{background:linear-gradient(90deg,var(--crd) 55%,transparent)}body[data-page=vp] .pu2-ar.r{background:linear-gradient(270deg,var(--crd) 55%,transparent)}
+.vp-pc{display:grid;grid-template-columns:96px 1fr;gap:10px}
+.vp-dt1{max-width:220px}
+.vp-pc{display:grid;grid-template-columns:96px 1fr;gap:10px}
+.vp-dt1{max-width:220px}
+.vp-2:has(.vp-pc){grid-template-columns:1fr;gap:0}.vp-pc{grid-template-columns:110px 1fr}
