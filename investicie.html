@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612190216"></script>
+<script src="paleta.js?v=202612190219"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Investičná kalkulačka</title>
 <meta name="description" content="Spočítajte si, ako môže rásť jednorazová aj pravidelná investícia. Vplyv poplatkov a inflácie, graf rastu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612190216">
+<link rel="stylesheet" href="style.css?v=202612190219">
 </head>
 <body data-page="investicie">
 <div id="hdr"></div>
@@ -51,8 +51,18 @@
       <div><span>Zisk</span><b id="iGain" style="color:var(--ac)"></b></div>
       <div><span>V dnešných cenách</span><b id="iReal"></b></div>
     </div>
+    <div class="pie" id="iPie">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" class="pb"/><circle cx="60" cy="60" r="46" class="pf" id="iPf" transform="rotate(-90 60 60)"/><text x="60" y="67" text-anchor="middle" id="iPp"></text></svg>
+      <div class="pt"><span class="lbl">Hodnota na konci</span><b class="pn" id="iTot"></b>
+        <ul><li><i class="c1"></i>Vložené<b id="iPA"></b></li><li><i class="c2"></i>Zisk<b id="iPI"></b></li></ul></div>
+    </div>
+    <div class="tl" id="iTl">
+      <div class="tr"><span>Vložíte spolu</span><b id="iTl0"></b></div><div class="tb"><i class="t0" id="iTb0"></i></div>
+      <div class="tr"><span>Hodnota na konci</span><b id="iTl1"></b></div><div class="tb"><i class="t1" id="iTb1"></i></div>
+      <div class="tr"><span>V dnešných cenách (po inflácii)</span><b id="iTl2"></b></div><div class="tb"><i class="t2" id="iTb2"></i></div>
+    </div>
     <svg class="chart" id="ch" role="img" aria-label="Graf rastu investície po rokoch"></svg>
-    <div class="leg"><span><i style="background:#c9cfe3"></i>Vložené peniaze</span><span><i style="background:var(--ac)"></i>Hodnota investície</span></div>
+    <div class="leg"><span><i style="background:#8993a8"></i>Vložené peniaze</span><span><i style="background:var(--ac)"></i>Hodnota investície</span></div>
     <p class="note" style="margin:18px 0 0">Výpočet je orientačný a predpokladá rovnaký výnos každý rok. Skutočné výnosy kolíšu. Nejde o ponuku ani odporúčanie.</p>
     <div class="act">
     <div id="shr" hidden></div>
@@ -61,8 +71,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612190216"></script>
-<script src="common.js?v=202612190216"></script>
+<script src="poradcovia.js?v=202612190219"></script>
+<script src="common.js?v=202612190219"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -86,6 +96,11 @@ function calc(){
   $('iDep').textContent = eur(d);
   $('iGain').textContent = eur(v - d);
   $('iReal').textContent = eur(v / (1 + N/100) ** Y);
+  { const real = v / (1 + N/100) ** Y, g = Math.max(0, v - d), f = v > 0 ? g / v : 0, C = 2 * Math.PI * 46, mx = Math.max(1, v, d, real);   // koláč a pruhy
+    $('iPf').setAttribute('stroke-dasharray', (C * f).toFixed(1) + ' ' + C.toFixed(1));
+    $('iPp').textContent = Math.round(f * 100) + ' %';
+    $('iTot').textContent = eur(v); $('iPA').textContent = eur(d); $('iPI').textContent = eur(v - d);
+    [[d, 0], [v, 1], [real, 2]].forEach(([val, k]) => { $('iTl' + k).textContent = eur(val); $('iTb' + k).style.width = (val / mx * 100).toFixed(1) + '%'; }); }
   draw();
 }
 window.VSGdraw = (w, h) => draw(w, h);   // pre PDF: graf v pevnej veľkosti
@@ -96,10 +111,11 @@ function draw(fw, fh){
   const last = series[series.length-1][0];
   const maxV = Math.max(1, ...series.map(s => Math.max(s[1], s[2])));
   const x = t => pl + (W-pl-12) * t / last, y = v => pt + (H-pt-pb) * (1 - v/maxV);
+  const line = k => series.map((s, i) => (i ? 'L' : 'M') + x(s[0]) + ',' + y(s[k])).join(' ');
   const area = k => `M${x(0)},${y(0)} ` + series.map(s => `L${x(s[0])},${y(s[k])}`).join(' ') + ` L${x(last)},${y(0)}Z`;
   const step = Math.max(1, Math.ceil(last / Math.max(2, Math.floor((W-pl)/(fw ? 125 : 70)))));
   svg.innerHTML = [0,.5,1].map(f => `<line x1="${pl}" x2="${W-12}" y1="${y(maxV*f)}" y2="${y(maxV*f)}" stroke="#dfe2ec"/><text x="${pl-8}" y="${y(maxV*f)+4}" text-anchor="end" font-size="12" fill="#555c72">${eur(maxV*f)}</text>`).join('')
-    + `<path d="${area(2)}" style="fill:var(--ac)"/><path d="${area(1)}" fill="#c9cfe3"/>`
+    + `<path d="${area(2)}" style="fill:var(--ac)" fill-opacity=".8"/><path d="${area(1)}" fill="#8993a8" fill-opacity=".9"/><path d="${line(2)}" fill="none" style="stroke:var(--ac)" stroke-width="2.5"/>`
     + series.filter(s => (s[0] % step === 0 && last - s[0] >= step * 0.9) || s[0] === last).map(s => `<text x="${x(s[0])}" y="${H-6}" text-anchor="${s[0]===last?'end':s[0]===0?'start':'middle'}" font-size="12" fill="#555c72">${s[0]}. rok</text>`).join('');
 }
 $('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); });

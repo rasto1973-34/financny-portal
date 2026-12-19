@@ -916,3 +916,4 @@ footer .fco .ftel:hover{color:#fff!important}
 .tl .tf{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#a7afc6;margin-top:7px}
 .tl .tf span:nth-child(2){text-align:center;color:var(--ac);font-weight:600}
 @media(prefers-reduced-motion:reduce){.tl .tb i{transition:none}}
+.tl .t2{background:color-mix(in srgb,var(--ac) 45%,#8993a8)}
