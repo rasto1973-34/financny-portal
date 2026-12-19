@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612190801"></script>
+<script src="paleta.js?v=202612190802"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Výpoveď PZP</title>
 <meta name="description" content="Výpoveď povinného zmluvného poistenia (PZP) – vyplňte údaje a stiahnite si hotovú výpoveď na podpis. Údaje zostanú len vo vašom zariadení.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612190801">
+<link rel="stylesheet" href="style.css?v=202612190802">
 </head>
 <body data-page="vp">
 <div id="hdr"></div>
 
-<section class="ph"><div class="w"><h1>Výpoveď PZP</h1><p>Vzor výpovede si vyplníte sami a vytlačíte. Nič sa neodosiela – údaje zostanú len vo vašom zariadení.</p></div></section>
+<section class="ph"><div class="w"><h1>Výpoveď PZP</h1><p>Vzor výpovede si vyplníte sami. Nič sa neodosiela – údaje zostanú len vo vašom zariadení.</p></div></section>
 
 <div class="w vp">
   <form class="vp-f card" id="vpF" autocomplete="on" onsubmit="return false">
     <span class="vp-k">Krok 1 z 2</span>
     <h2>Údaje do výpovede</h2>
-    <label for="vpP">Poisťovňa</label>
-    <select id="vpP" class="vp-in"></select>
+    <span class="vp-lb" id="vpPl">Poisťovňa</span>
+    <div class="pu2-sx"><button type="button" class="pu2-ar l" id="vpAl" aria-label="Posunúť doľava" hidden>‹</button><div class="pu2-sw" id="vpW" role="group" aria-labelledby="vpPl"></div><button type="button" class="pu2-ar r" id="vpAr" aria-label="Posunúť doprava" hidden>›</button></div>
     <label for="vpN">Meno a priezvisko (alebo názov firmy)</label>
     <input id="vpN" class="vp-in" autocomplete="name" placeholder="Janko Mrkvička">
     <div class="vp-2">
@@ -52,9 +52,9 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612190801"></script>
-<script src="common.js?v=202612190801"></script>
-<script src="vypoved-data.js?v=202612190801"></script>
-<script src="vypoved.js?v=202612190801"></script>
+<script src="poradcovia.js?v=202612190802"></script>
+<script src="common.js?v=202612190802"></script>
+<script src="vypoved-data.js?v=202612190802"></script>
+<script src="vypoved.js?v=202612190802"></script>
 </body>
 </html>

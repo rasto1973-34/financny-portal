@@ -1168,3 +1168,11 @@ select.vp-in{appearance:auto}
 .bk .bku{margin-left:auto}
 .bk .bkl{color:#aab;font-weight:500}
 .bk .bkl:hover{color:#fff}
+.vp-lb{display:block;font-weight:600;font-size:14px;margin:16px 0 7px}
+@media(max-width:700px){
+  body[data-page=vp] .ph .sn{display:block;margin:0 0 12px}
+  body[data-page=vp] .ph .sn a{font-size:30px}
+  body[data-page=vp] .ph h1{font-size:24px!important;line-height:1.15!important;margin:0!important;color:var(--ac)}
+  body[data-page=vp] .ph p{display:none}
+}
+body[data-page=vp] .pu2-ar.l{background:linear-gradient(90deg,var(--crd) 55%,transparent)}body[data-page=vp] .pu2-ar.r{background:linear-gradient(270deg,var(--crd) 55%,transparent)}

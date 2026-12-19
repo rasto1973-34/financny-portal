@@ -12,7 +12,24 @@ const fmtD = d => d ? d.toLocaleDateString('sk-SK', {day: 'numeric', month: 'num
 const parseD = v => { if (!v) return null; const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d); };
 const today = new Date(); $('vpD').value = today.toISOString().slice(0, 10);
 
-$('vpP').innerHTML = '<option value="">– vyberte poisťovňu –</option>' + P.map((p, i) => `<option value="${i}">${esc(p.n)}</option>`).join('');
+/* výber poisťovne ako na Poistnej udalosti: na mobile kolotoč so šípkami, na webe všetky naraz */
+let pSel = -1;
+const one = P.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="false">${esc(p.k || p.n)}</button>`).join('');
+const loop = () => matchMedia('(max-width:860px)').matches;
+$('vpW').innerHTML = loop() ? `<span class="pu2-set" aria-hidden="true">${one}</span><span class="pu2-set">${one}</span><span class="pu2-set" aria-hidden="true">${one}</span>` : `<span class="pu2-set">${one}</span>`;
+const setW = () => $('vpW').querySelector('.pu2-set').offsetWidth;
+const wrap = () => { if (!loop()) return; const w = $('vpW'), sw = setW(); if (!sw) return;
+  if (w.scrollLeft < sw * .5) w.scrollLeft += sw; else if (w.scrollLeft > sw * 1.5) w.scrollLeft -= sw; };
+const center = (i, smooth) => { const b = $('vpW').querySelectorAll('.pu2-set')[loop() ? 1 : 0]?.querySelector(`[data-i="${i}"]`);
+  if (b) { const w = $('vpW'); w.scrollTo({left: b.offsetLeft - (w.clientWidth - b.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto'}); } };
+const pick = i => { pSel = i; $('vpW').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i)); center(i, true); draw(); };
+$('vpW').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i); });
+const arr = () => { const w = $('vpW'), on = loop() && w.scrollWidth > w.clientWidth + 6;
+  $('vpAl').hidden = $('vpAr').hidden = !on; w.classList.toggle('fl', on); w.classList.toggle('fr', on); };
+let wt; $('vpW').addEventListener('scroll', () => { clearTimeout(wt); wt = setTimeout(wrap, 120); }, {passive: true}); addEventListener('resize', arr);
+$('vpAl').addEventListener('click', () => $('vpW').scrollBy({left: -$('vpW').clientWidth * .7, behavior: 'smooth'}));
+$('vpAr').addEventListener('click', () => $('vpW').scrollBy({left: $('vpW').clientWidth * .7, behavior: 'smooth'}));
+setTimeout(() => { center(0, false); arr(); }, 300);
 $('vpR').innerHTML = D.map((d, i) => `<label class="vp-o"><input type="radio" name="vpR" value="${i}"${i ? '' : ' checked'}><span><b>${esc(d.t)}</b><small>${esc(d.s)}</small></span></label>`).join('');
 
 const reason = () => D[+(document.querySelector('input[name=vpR]:checked')?.value || 0)];
@@ -22,7 +39,7 @@ const extra = () => {   // doplňujúce pole podľa dôvodu (napr. výročie zml
 };
 
 function draw(){
-  const p = P[+$('vpP').value], d = reason(), v = id => ($(id)?.value || '').trim();
+  const p = P[pSel], d = reason(), v = id => ($(id)?.value || '').trim();
   const x = parseD(v('vpXv')), dt = parseD(v('vpD')) || today;
   const ph = (val, hint) => val ? esc(val) : `<span class="vp-ph">${esc(hint)}</span>`;
   /* lehota – len informatívne pod formulárom */
