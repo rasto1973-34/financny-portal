@@ -49,6 +49,7 @@ const mark = (top, bot) => {
 const telHref = v => 'tel:' + String(v).replace(/\s/g, '');
 const $ = id => document.getElementById(id);
 
+const SHARE_PAGE = false;   // tlačidlo „Poslať stránku" v hlavičke vypnuté – zdieľajú sa len odkazy (WhatsApp pri kalkulačkách a poisťovniach)
 const NAV = [['investicie.html','Investície','investicie'],['poistenie.html','Poistenie online','poistenie'],['hypoteka.html','Hypotéka','hypoteka'],['poistna-udalost.html','Poistná udalosť','pu']];
 const navHtml = (isAdv ? NAV.slice(0, 4) : NAV).map(([h,l,k]) => `<a href="${h}"${k===page?' aria-current="page"':''}>${l}</a>`).join('');
 
@@ -60,7 +61,7 @@ if (hdr) hdr.outerHTML = `
   <a class="lg" href="${isAdv ? 'poistenie.html' : 'index.html'}">${LOGO}</a>
   ${badge}
   <nav aria-label="Hlavné menu">${navHtml}</nav>
-  ${isMe ? `<button class="pgb" type="button" id="pgB" title="Poslať stránku cez WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Poslať stránku</span></button>` : `<a class="tel" href="${telHref(tel)}">${esc(telL)}</a>`}
+  ${isMe ? (SHARE_PAGE ? `<button class="pgb" type="button" id="pgB" title="Poslať stránku cez WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Poslať stránku</span></button>` : '') : `<a class="tel" href="${telHref(tel)}">${esc(telL)}</a>`}
   <button class="thb" type="button" id="thm" aria-label="Prepnúť tmavý / svetlý režim"></button>
   <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </div>
