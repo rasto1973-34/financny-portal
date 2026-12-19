@@ -773,3 +773,9 @@ footer .palb svg circle{fill:currentColor;stroke:none}
   .tile::before{background:transparent}
   .tile[aria-pressed=true]::before{background:var(--ac)}
 }
+/* počítač: telefón v hlavičke preč, Poistná udalosť ako výrazné tlačidlo (ako v hamburgeri na mobile) */
+@media(min-width:961px){
+  .hd>.tel{display:none!important}
+  .hd nav a[href="poistna-udalost.html"]{background:var(--ac);color:var(--nv)!important;padding:9px 16px;border-radius:8px;border-bottom:0!important;text-shadow:none!important;font-weight:700;box-shadow:0 0 14px color-mix(in srgb,var(--ac) 45%,transparent)}
+  .hd nav a[href="poistna-udalost.html"][aria-current]{box-shadow:0 0 0 2px var(--nv),0 0 0 4px var(--ac)}
+}
