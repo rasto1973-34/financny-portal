@@ -66,8 +66,10 @@ if (hdr) hdr.outerHTML = `
   <button class="thb" type="button" id="thm" aria-label="Prepnúť tmavý / svetlý režim"></button>
   <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </div>
-<div id="menu">${navHtml.replace('href="poistna-udalost.html"', 'class="msk" href="poistna-udalost.html"').replace('>Poistná udalosť<', '><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.5l9.5 16.5h-19z\"/><path d=\"M12 10v4.5M12 17.4v.1\"/></svg>Nahlásiť poistnú udalosť<')}<a class="mvp" href="vypoved.html"${page === 'vp' ? ' aria-current="page"' : ''}>Výpoveď PZP</a>
-  <div class="mz"><button type="button" id="advMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>${advLbl}</button><a href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a></div>
+<div id="menu">
+  <nav class="mnav" aria-label="Menu">${[...NAV.slice(0, 3), ['vypoved.html', 'Výpoveď PZP', 'vp']].map(([h, l, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
+  <div class="msec"><a class="mpu" href="poistna-udalost.html"${page === 'pu' ? ' aria-current="page"' : ''}>Nahlásiť poistnú udalosť</a></div>
+  <div class="msec"><p class="mh">Poradcovia a tipéri</p><button type="button" class="mpz" id="pzMenu">Partnerská zóna${isMe ? ' · ' + esc(slug) : ''}</button></div>
 </div>
 </header>
 `;
@@ -99,6 +101,10 @@ if (ftr) ftr.outerHTML = back + `
   <div class="opts"><label><input type="checkbox" checked disabled> Nevyhnutné</label><label><input type="checkbox" id="cF"> Kalkulačky partnera</label></div>
   <div class="bt"><button class="btn t" type="button" id="cAll">Prijať všetko</button><button class="btn s" type="button" id="cSave">Uložiť výber</button><button class="btn s" type="button" id="cNec">Len nevyhnutné</button></div>
 </div>
+<dialog id="pzD" class="pzd" aria-labelledby="pzT"><button class="x" type="button" id="pzX" aria-label="Zavrieť">×</button><h2 id="pzT">Partnerská zóna</h2>
+  <a class="pzo" href="${esc(S.partnerskaZona)}" rel="noopener"><b>Portos</b><span>Partnerská zóna UMD – zmluvy a provízie</span></a>
+  <button type="button" class="pzo" id="pzW"><b>${isMe ? 'Prihlásený: ' + esc(slug) : 'Prihlásenie na web'}</b><span>${isMe ? 'Zmeniť kód alebo sa odhlásiť' : 'Váš kód poradcu alebo tipéra'}</span></button>
+</dialog>
 <dialog id="advD" aria-labelledby="advT">
   <button class="x" type="button" id="advX" aria-label="Zavrieť">×</button>
   ${LOGO}
@@ -169,6 +175,12 @@ const tSet = o => { $('tD').hidden = !o; $('tT').setAttribute('aria-expanded', o
 try { if (localStorage.getItem('vsgTest') === '1') tSet(true); } catch(_) {}
 $('tT').addEventListener('click', () => tSet($('tD').hidden));
 $('advMenu')?.addEventListener('click', () => { $('menu').classList.remove('on'); $('burger').setAttribute('aria-expanded', false); advOpen(); });
+/* menu: Partnerská zóna – okienko s voľbou Portos / prihlásenie na web */
+const menuClose = () => { $('menu').classList.remove('on'); $('burger').setAttribute('aria-expanded', false); };
+$('pzMenu')?.addEventListener('click', () => { menuClose(); $('pzD').showModal(); });
+$('pzX')?.addEventListener('click', () => $('pzD').close());
+$('pzD')?.addEventListener('click', e => { if (e.target === $('pzD')) $('pzD').close(); });
+$('pzW')?.addEventListener('click', () => { $('pzD').close(); advOpen(); });
 $('advX').addEventListener('click', () => $('advD').close());
 $('advD').addEventListener('click', e => { if (e.target === $('advD')) $('advD').close(); });
 /* 5 okienok: písmeno + 4 číslice, posun kurzora, vloženie celého kódu */

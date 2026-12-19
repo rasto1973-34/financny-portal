@@ -1187,3 +1187,35 @@ body[data-page=vp] .pu2-ar.l{background:linear-gradient(90deg,var(--crd) 55%,tra
 .vp-ob button{background:var(--fld,#141829);border:1px solid var(--fbr,#2c3350);border-radius:16px;padding:5px 11px;color:#fff;font:600 13px Archivo,sans-serif;cursor:pointer}
 .vp-ob button[aria-pressed=true]{border-color:var(--ac);color:var(--ac)}
 .vp-ob[hidden]{display:none}
+/* ===== hamburger menu: zoznam, poistná udalosť, poradcovia ===== */
+#burger i{transition:transform .2s ease,opacity .2s ease}
+#burger[aria-expanded=true] i:nth-child(1){transform:translateY(9px) rotate(45deg)}
+#burger[aria-expanded=true] i:nth-child(2){opacity:0}
+#burger[aria-expanded=true] i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+#menu{padding:14px max(4vw,16px) 20px!important}
+#menu .mnav{display:grid;gap:8px}
+#menu .mnav a{display:block;margin:0!important;padding:13px 18px;border:1.5px solid var(--fbr,#ffffff33);border-radius:10px;font-size:18px;font-weight:700;text-align:center;color:#fff;text-decoration:none;background:none}
+#menu .mnav a[aria-current]{border-color:var(--ac);color:var(--ac)}
+#menu .msec{margin-top:16px;padding-top:16px;border-top:1px solid var(--fbr,#ffffff26)}
+#menu .mpu{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;margin:0!important;padding:9px 16px!important;border:1.5px solid #ff6b6b!important;border-radius:9px!important;background:none!important;box-shadow:none!important;color:#ff8a8a!important;font-size:15px!important;font-weight:700;text-decoration:none}
+#menu .mpu[aria-current]{background:color-mix(in srgb,#ff6b6b 14%,transparent)!important}
+#menu .mh{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut,#a7afc6)}
+#menu .mpz{display:block;width:100%;padding:12px 16px;border:1.5px solid var(--fbr,#ffffff33);border-radius:10px;background:none;color:#fff;font:700 16px Archivo,sans-serif;cursor:pointer}
+/* okienko Partnerská zóna */
+.pzd{border:0;border-radius:16px;padding:22px 20px 20px;background:var(--crd,#171c30);color:#fff;width:min(420px,calc(100vw - 32px))}
+.pzd::backdrop{background:#000a}
+.pzd h2{font-size:20px;margin:0 0 14px}
+.pzd .x{position:absolute;top:10px;right:12px;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+.pzd .pzo{display:block;width:100%;box-sizing:border-box;text-align:left;margin:0 0 10px;padding:13px 15px;border:1.5px solid var(--fbr,#2c3350);border-radius:11px;background:var(--fld,#141829);color:#fff;text-decoration:none;cursor:pointer;font:inherit}
+.pzd .pzo b{display:block;font-size:16px}.pzd .pzo span{display:block;font-size:13px;color:var(--mut,#a7afc6);margin-top:2px}
+@media(hover:hover){.pzd .pzo:hover{border-color:var(--ac)}}
+/* svetlý režim */
+html:not(.dark) #menu .mnav a,html:not(.dark) #menu .mpz{color:#111526;border-color:#cdd3e0}
+html:not(.dark) .pzd{background:#fff;color:#111526}html:not(.dark) .pzd .pzo{background:#f4f6fb;color:#111526;border-color:#cdd3e0}html:not(.dark) .pzd .x{color:#111526}
+/* testovací pásik na mobile v jednom riadku */
+@media(max-width:560px){
+  #tT{flex-wrap:nowrap!important;justify-content:center;gap:10px!important}
+  #tT b{flex:none!important}
+  #tT .ts{display:none!important}
+  #test.op #tT .ts{display:none!important}
+}
