@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612190747"></script>
+<script src="paleta.js?v=202612190748"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nahlásiť poistnú udalosť</title>
 <meta name="description" content="Kam volať a kde nahlásiť škodu – auto, domácnosť aj cestovné poistenie. Kontakty na poisťovne na jednom mieste.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612190747">
+<link rel="stylesheet" href="style.css?v=202612190748">
 </head>
 <body data-page="pu">
 <div id="hdr"></div>
@@ -24,8 +24,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612190747"></script>
-<script src="common.js?v=202612190747"></script>
+<script src="poradcovia.js?v=202612190748"></script>
+<script src="common.js?v=202612190748"></script>
 <script>
 /* kontakty overené na oficiálnych weboch poisťovní 19. 12. 2026 – pred zmenou vždy overiť */
 /* b = tlačidlo: l popis, t telefón alebo u odkaz, s doplnok; prvé tlačidlo je hlavné */
@@ -33,16 +33,16 @@ const P = {
   allianz:   {n:'Allianz', auto:[{l:'Nahlásiť škodu', t:'+421 2 50 122 222'}, {l:'Nahlásiť online', u:'https://www.allianz.sk/sk/FNOL-MOTOR.html'}],
               dom:[{l:'Nahlásiť škodu', t:'+421 2 50 122 222'}, {l:'Nahlásiť online', u:'https://www.allianz.sk/sk/FNOL-HOME.html'}],
               cp:[{l:'Nahlásiť škodu', t:'+421 2 50 122 222'}, {l:'Nahlásiť online', u:'https://www.allianz.sk/sk/hlasenia-poistnych-udalosti.html'}]},
-  csob:      {n:'ČSOB', auto:[{l:'Nahlásiť škodu – zo Slovenska', t:'0850 311 312'}, {l:'Zo zahraničia / EÚ', t:'+421 2 5966 6997'}, {l:'Nahlásiť online', u:'https://www.csob.sk/online-nahlasenie-poistnej-udalosti'}],
-              dom:[{l:'Nahlásiť škodu – zo Slovenska', t:'0850 311 312'}, {l:'Zo zahraničia / EÚ', t:'+421 2 5966 6997'}, {l:'Nahlásiť online', u:'https://www.csob.sk/online-nahlasenie-poistnej-udalosti'}],
+  csob:      {n:'ČSOB', auto:[{l:'Nahlásiť škodu', t:'0850 311 312'}, {l:'Zo zahraničia / EÚ', t:'+421 2 5966 6997'}, {l:'Nahlásiť online', u:'https://www.csob.sk/online-nahlasenie-poistnej-udalosti'}],
+              dom:[{l:'Nahlásiť škodu', t:'0850 311 312'}, {l:'Zo zahraničia / EÚ', t:'+421 2 5966 6997'}, {l:'Nahlásiť online', u:'https://www.csob.sk/online-nahlasenie-poistnej-udalosti'}],
               cp:[{l:'Asistencia – v zahraničí', t:'+421 2 4445 0050', s:'nonstop'}, {l:'Nahlásiť online', u:'https://www.csob.sk/online-nahlasenie-poistnej-udalosti'}]},
-  generali:  {n:'Generali', auto:[{l:'Asistencia – zo Slovenska', t:'0800 121 122', s:'nonstop'}, {l:'Asistencia – zo zahraničia', t:'+421 2 58 57 22 66'}, {l:'Klientsky servis', t:'02/38 11 11 17'}, {l:'Nahlásiť online', u:'https://www.generali.sk/poistna-udalost/'}],
-              dom:[{l:'Asistencia – zo Slovenska', t:'0800 121 122', s:'nonstop'}, {l:'Klientsky servis', t:'02/38 11 11 17'}, {l:'Nahlásiť online', u:'https://www.generali.sk/poistna-udalost/'}],
+  generali:  {n:'Generali', auto:[{l:'Asistencia', t:'0800 121 122', s:'nonstop'}, {l:'Asistencia – zo zahraničia', t:'+421 2 58 57 22 66'}, {l:'Klientsky servis', t:'02/38 11 11 17'}, {l:'Nahlásiť online', u:'https://www.generali.sk/poistna-udalost/'}],
+              dom:[{l:'Asistencia', t:'0800 121 122', s:'nonstop'}, {l:'Klientsky servis', t:'02/38 11 11 17'}, {l:'Nahlásiť online', u:'https://www.generali.sk/poistna-udalost/'}],
               cp:[{l:'Asistencia – v zahraničí', t:'+421 2 58 57 22 66', s:'nonstop'}, {l:'Nahlásiť online', u:'https://www.generali.sk/poistna-udalost/'}]},
-  genertel:  {n:'Genertel', auto:[{l:'Nahlásiť škodu – zo Slovenska', t:'0850 555 555'}, {l:'Zo zahraničia / EÚ', t:'+421 2 32 784 201'}, {l:'Asistencia', t:'0800 121 122', s:'zo zahraničia +421 2 58 572 266'}, {l:'Nahlásiť online', u:'https://www.genertel.sk/pre-klientov/nahlasit-poistnu-udalost/'}],
+  genertel:  {n:'Genertel', auto:[{l:'Nahlásiť škodu', t:'0850 555 555'}, {l:'Zo zahraničia / EÚ', t:'+421 2 32 784 201'}, {l:'Asistencia', t:'0800 121 122', s:'zo zahraničia +421 2 58 572 266'}, {l:'Nahlásiť online', u:'https://www.genertel.sk/pre-klientov/nahlasit-poistnu-udalost/'}],
               no:'Genertel predáva len PZP. Kasko a poistenie majetku sú produkty Generali – vyberte Generali.'},
-  kpas:      {n:'Komunálna', auto:[{l:'Nahlásiť škodu – zo Slovenska', t:'0850 111 566', s:'pracovné dni 7:00–19:00'}, {l:'Zo zahraničia / EÚ', t:'+421 2 5262 7282'}, {l:'Asistencia', t:'+421 2 6820 2060', s:'nonstop'}, {l:'Nahlásiť online', u:'https://www.kpas.sk/stranka/nahlasit-poistnu-udalost'}],
-              dom:[{l:'Nahlásiť škodu – zo Slovenska', t:'0850 111 566', s:'pracovné dni 7:00–19:00'}, {l:'Asistencia', t:'+421 2 6820 2060', s:'nonstop'}, {l:'Nahlásiť online', u:'https://www.kpas.sk/stranka/nahlasit-poistnu-udalost'}],
+  kpas:      {n:'Komunálna', auto:[{l:'Nahlásiť škodu', t:'0850 111 566', s:'pracovné dni 7:00–19:00'}, {l:'Zo zahraničia / EÚ', t:'+421 2 5262 7282'}, {l:'Asistencia', t:'+421 2 6820 2060', s:'nonstop'}, {l:'Nahlásiť online', u:'https://www.kpas.sk/stranka/nahlasit-poistnu-udalost'}],
+              dom:[{l:'Nahlásiť škodu', t:'0850 111 566', s:'pracovné dni 7:00–19:00'}, {l:'Asistencia', t:'+421 2 6820 2060', s:'nonstop'}, {l:'Nahlásiť online', u:'https://www.kpas.sk/stranka/nahlasit-poistnu-udalost'}],
               cp:[{l:'Asistencia – v zahraničí', t:'+421 2 6820 2060', s:'nonstop'}, {l:'Nahlásiť online', u:'https://www.kpas.sk/stranka/nahlasit-poistnu-udalost'}]},
   koop:      {n:'Kooperativa', auto:[{l:'Nahlásiť škodu a asistencia', t:'+421 2 5729 9999', s:'nonstop'}, {l:'Nahlásiť online', u:'https://kooperativa.sk/poistna-udalost-fo'}],
               dom:[{l:'Nahlásiť škodu a asistencia', t:'+421 2 5729 9999', s:'nonstop'}, {l:'Nahlásiť online', u:'https://kooperativa.sk/poistna-udalost-fo'}],
