@@ -1265,3 +1265,9 @@ footer .fbt .pzw svg{width:18px;height:18px;fill:currentColor}
 #advD[open]:has(#advf){display:flex}
 #advD:has(#advf) #advf{order:2;width:100%}
 #advD:has(#advf) h2{order:3;font-size:14px!important;font-weight:500!important;color:var(--mut,#a7afc6)!important;margin:12px 0 0!important;letter-spacing:0}
+/* okienko ID: políčka nižšie, okienko rovnako vysoké ako Partnerská zóna */
+#advD:has(#advf){justify-content:flex-start}
+#advD:has(#advf) #advf{margin-top:auto}
+#advD:has(#advf) h2{margin-bottom:auto!important}
+#advD:has(#advf)>svg,#advD:has(#advf) .lgsvg{margin-bottom:0!important}
+#advD:has(#advf) h2{margin-bottom:6px!important}

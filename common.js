@@ -102,7 +102,7 @@ if (ftr) ftr.outerHTML = back + `
 </div>
 <dialog id="pzD" class="pzd" aria-labelledby="pzT"><button class="x" type="button" id="pzX" aria-label="Zavrieť">×</button><h2 id="pzT">Partnerská zóna</h2>
   <div class="pzg">${S.webmail ? `<a class="pzo" href="${esc(S.webmail)}" rel="noopener">` : '<span class="pzo pzx" aria-disabled="true">'}<i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></i><b>Webmail</b>${S.webmail ? '</a>' : '<span>adresa sa doplní</span></span>'}<a class="pzo" href="${esc(S.partnerskaZona)}" rel="noopener"><svg class="ptl" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" style="fill:var(--ac)"/><g style="fill:var(--nv)"><rect x="16.3" y="24.6" width="37.4" height="8.3" rx="4.15"/><rect x="45.7" y="24.6" width="8.6" height="37.6" rx="4.3"/><rect x="61.7" y="24.6" width="22" height="8.3" rx="4.15"/><path d="M39.1 65.2 50 69.4l10.7-4.4L50 91.3z"/></g></svg><b class="pzt"><em>●</em>Portos<br><em>●</em>Tiport</b></a>
-  <button type="button" class="pzo" id="pzW"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21M17.5 12v3.5M20.5 12v2.5"/></svg></i><b>${isMe ? esc(slug) : 'Web'}</b><span>${isMe ? 'Prihlásený' : 'VSG online'}</span></button></div>
+  <button type="button" class="pzo" id="pzW"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21M17.5 12v3.5M20.5 12v2.5"/></svg></i><b>${isMe ? esc(slug) : 'Web'}</b><span>${isMe ? 'Prihlásený' : 'vsgonline.sk'}</span></button></div>
 </dialog>
 <dialog id="advD" aria-labelledby="advT">
   <button class="x" type="button" id="advX" aria-label="Zavrieť">×</button>
@@ -179,7 +179,7 @@ $('pzMenu')?.addEventListener('click', () => { menuClose(); $('pzD').showModal()
 $('pzFoot')?.addEventListener('click', () => $('pzD').showModal());
 $('pzX')?.addEventListener('click', () => $('pzD').close());
 $('pzD')?.addEventListener('click', e => { if (e.target === $('pzD')) $('pzD').close(); });
-$('pzW')?.addEventListener('click', () => { $('pzD').close(); advOpen(); });
+$('pzW')?.addEventListener('click', () => { const h = $('pzD').offsetHeight; $('pzD').close(); $('advD').style.minHeight = h ? h + 'px' : ''; advOpen(); });   // okienko ID rovnako vysoké ako Partnerská zóna
 $('advX').addEventListener('click', () => $('advD').close());
 $('advD').addEventListener('click', e => { if (e.target === $('advD')) $('advD').close(); });
 /* 5 okienok: písmeno + 4 číslice, posun kurzora, vloženie celého kódu */
