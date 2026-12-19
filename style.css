@@ -684,3 +684,5 @@ html.dark .bk{background:#080a14}
 .bk+footer,html.dark .bk+footer{border-top:0;padding-top:12px}
 .bk .bku,html.dark .bk .bku{color:#aab}
 .bk .bku:hover,html.dark .bk .bku:hover{color:#fff}
+/* spodok (Hore + pätička) má rovnakú modrú ako hlavička, v oboch verziách */
+.bk,html.dark .bk,footer,html.dark footer{background:#1a2757}
