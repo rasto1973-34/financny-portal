@@ -1002,3 +1002,8 @@ html.dark .fld.opt .tg{border-color:var(--fbr)}
 html.dark .fld.opt .tg button[aria-pressed=true]{color:var(--nv)}
 html.dark .kpis>div{border-color:var(--fbr)!important}
 html.dark input[type=range]{background:transparent}
+/* fotky vo farbe palety (návrh B): pod tmavý závoj ide vrstva farby palety v režime „color" */
+body[data-page=poistenie]{--phimg:url(img/auto-jazda.jpg)}body[data-page=investicie]{--phimg:url(img/investicie.jpg)}body[data-page=hypoteka]{--phimg:url(img/hypoteka.jpg)}body[data-page=pu]{--phimg:url(img/havarijne.jpg)}
+body[data-page] section.ph.ph{background-image:linear-gradient(90deg,var(--nv) 0%,color-mix(in srgb,var(--nv) 88%,transparent) 45%,color-mix(in srgb,var(--nv) 30%,transparent) 100%),linear-gradient(var(--ac),var(--ac)),var(--phimg)!important;background-blend-mode:normal,color,normal!important;background-size:cover!important}
+@media(max-width:700px){.tile{background-image:linear-gradient(90deg,var(--nv) 0%,color-mix(in srgb,var(--nv) 85%,transparent) 42%,color-mix(in srgb,var(--nv) 35%,transparent) 100%),linear-gradient(var(--ac),var(--ac)),var(--img)!important;background-blend-mode:normal,color,normal!important;background-size:cover!important;background-position:center!important}}
+@media(min-width:701px){.tile{background-image:linear-gradient(180deg,var(--nv) 0%,color-mix(in srgb,var(--nv) 85%,transparent) 50%,color-mix(in srgb,var(--nv) 45%,transparent) 100%),linear-gradient(var(--ac),var(--ac)),var(--img)!important;background-blend-mode:normal,color,normal!important;background-size:cover!important;background-position:center!important}}
