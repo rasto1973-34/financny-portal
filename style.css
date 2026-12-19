@@ -1166,3 +1166,5 @@ select.vp-in{appearance:auto}
 .bk .w{justify-content:space-between!important}
 .bk .bkl{color:var(--ac);font-weight:700;font-size:15px;text-decoration:none;padding:12px 4px}
 .bk .bku{margin-left:auto}
+.bk .bkl{color:#aab;font-weight:500}
+.bk .bkl:hover{color:#fff}
