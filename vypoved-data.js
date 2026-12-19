@@ -16,10 +16,8 @@ window.VP_POIST = [
 const vpAdd = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const VP_PZP = 'povinné zmluvné poistenie zodpovednosti za škodu spôsobenú prevádzkou motorového vozidla s evidenčným číslom {ecv}';
 window.VP_DOVODY = [
-  {t: 'Ku koncu poistného obdobia', s: 'výpoveď musí byť doručená aspoň 6 týždňov pred koncom poistného obdobia (§ 800 ods. 1 OZ)',
-   f: {l: 'Koniec poistného obdobia (výročie zmluvy)'},
-   tip: (x, f) => `Výpoveď musí byť v poisťovni najneskôr <b>${f(vpAdd(x, -42))}</b> (6 týždňov pred ${f(x)}). Rozhoduje deň doručenia, nie odoslania.`,
-   text: o => `týmto vypovedám ${VP_PZP} ku koncu poistného obdobia${o.x ? ', t. j. k ' + o.x : ''}.`},
+  {t: 'Ku koncu poistného obdobia (výročie zmluvy)', s: 'výpoveď musí byť v poisťovni aspoň 6 týždňov pred výročím zmluvy (§ 800 ods. 1 OZ)',
+   text: () => `týmto vypovedám ${VP_PZP} ku koncu poistného obdobia.`},
   {t: 'Do 2 mesiacov od uzavretia zmluvy', s: 'len ak to umožňuje vaša zmluva; výpovedná lehota je 8 dní (§ 800 ods. 2 OZ)',
    text: () => `týmto vypovedám ${VP_PZP} v lehote do dvoch mesiacov od uzavretia poistnej zmluvy, s osemdňovou výpovednou lehotou.`},
   {t: 'Po poistnej udalosti', s: 'do 1 mesiaca od nahlásenia škodovej udalosti, výpovedná lehota je 1 mesiac (§ 9 ods. 3 zákona o PZP)',
