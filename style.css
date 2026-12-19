@@ -1318,3 +1318,11 @@ dialog#svD{width:min(480px,calc(100vw - 24px))!important;max-width:none!importan
 #svD .svg2{display:grid;grid-template-columns:1fr 1fr!important;gap:10px}
 #svD .pzo{margin:0!important;padding:18px 10px 16px!important;display:flex!important;flex-direction:column;align-items:center;text-decoration:none}
 #svD .pzo b{font-size:15.5px;line-height:1.25}
+#tsD .tsk{font-size:13.5px;color:var(--mut);margin:4px 0 8px}
+#tsD .tsc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#tsD .tsw,#tsD .tsm{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14.5px;padding:9px 16px;border-radius:999px}
+#tsD .tsm{background:none;border:1.5px solid var(--fbr,#ffffff40);color:#fff}
+#tsD .tsm svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2}
+#tvD .pzo span{display:block;font-size:12.5px;line-height:1.4;margin-top:6px;color:var(--mut)}
+#tvD .pzo em{display:inline-block;margin-top:10px;font-style:normal;font-weight:700;font-size:12.5px;color:var(--ac);border:1px solid var(--ac);border-radius:999px;padding:2px 10px}
+#tvD .pzo{padding:16px 10px!important}#tvD .pzo b{font-size:17px!important}
