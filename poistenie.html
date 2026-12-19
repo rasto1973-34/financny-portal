@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612190703"></script>
+<script src="paleta.js?v=202612190704"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poistenie online – rýchlo | VSG online.sk</title>
 <meta name="description" content="PZP, havarijné, cestovné poistenie, poistenie domu, bytu a domácnosti a zodpovednosti. Porovnajte poisťovne a uzatvorte poistku online.">
@@ -14,7 +14,7 @@
 <!-- doplniť: <meta property="og:image" content="https://…/obrazok.jpg"> (1200 × 630 px) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612190703">
+<link rel="stylesheet" href="style.css?v=202612190704">
 </head>
 <body data-page="poistenie">
 <div id="hdr"></div>
@@ -41,13 +41,12 @@
     </div>
     <p class="note" id="sD" style="margin:0"></p>
     <div class="slot" id="slot"></div>
-    <div class="pu-vp" id="vpBox" hidden><div><b>Meníte poisťovňu alebo ste predali auto?</b><span>Vzor výpovede PZP si vyplníte sami.</span></div><a class="vp-lnk" href="vypoved.html">Výpoveď PZP →</a></div>
   </section>
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612190703"></script>
-<script src="common.js?v=202612190703"></script>
+<script src="poradcovia.js?v=202612190704"></script>
+<script src="common.js?v=202612190704"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -94,7 +93,6 @@ function tab(k){
   const t = TABS.find(x => x[0] === k);
   $('tiles').innerHTML = TABS.map(([id,l,d,c,tc,ic,im]) => `<button class="tile" type="button" id="t-${id}" data-k="${id}" aria-pressed="${id===k}" style="--c:${c};--img:url(img/${im}.jpg);color:${tc}"><svg viewBox="0 0 66 40" aria-hidden="true" style="stroke:${tc}">${I[ic]}</svg><span>${l}<small>${d}</small></span></button>`).join('');
   $('sT').textContent = t[1];
-  $('vpBox').hidden = k !== 'pzp';   // odkaz na výpoveď len pri PZP
   $('sD').textContent = t[2] + '.';
   {
     // odkaz: tipér (prihlásený) → rozcestník Universal; inak náš web (na stránke poradcu s jeho kódom)
