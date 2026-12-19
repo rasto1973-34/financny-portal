@@ -1144,3 +1144,4 @@ select.vp-in{appearance:auto}
 .pu2-set{display:flex;gap:8px;flex:none;padding-right:8px}
 @media(min-width:861px){.pu2-set{flex-wrap:wrap;flex:1;padding-right:0}}
 #puPb[hidden]{display:none!important}
+.vp-b[hidden]{display:none!important}

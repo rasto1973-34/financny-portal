@@ -49,7 +49,8 @@ const mark = (top, bot) => {
 const telHref = v => 'tel:' + String(v).replace(/\s/g, '');
 const $ = id => document.getElementById(id);
 
-const SHARE_PAGE = false;   // tlačidlo „Poslať stránku" v hlavičke vypnuté – zdieľajú sa len odkazy (WhatsApp pri kalkulačkách a poisťovniach)
+const SHARE_PAGE = false;
+const PDF_ON = false;   // tlačidlá PDF vypnuté na celom webe (Hypotéka, Investície; Poistná udalosť a Výpoveď majú vlastné)   // tlačidlo „Poslať stránku" v hlavičke vypnuté – zdieľajú sa len odkazy (WhatsApp pri kalkulačkách a poisťovniach)
 const NAV = [['investicie.html','Investície','investicie'],['poistenie.html','Poistenie online','poistenie'],['hypoteka.html','Hypotéka','hypoteka'],['poistna-udalost.html','Poistná udalosť','pu']];
 const navHtml = (isAdv ? NAV.slice(0, 4) : NAV).map(([h,l,k]) => `<a href="${h}"${k===page?' aria-current="page"':''}>${l}</a>`).join('');
 
@@ -272,7 +273,7 @@ function shareBox(el, label, get){
   el.className = 'share'; el.hidden = false;
   el.innerHTML = `<span class="lbl">${label}</span>
     <a class="ic wa" target="_blank" rel="noopener" title="Poslať cez WhatsApp" aria-label="Poslať cez WhatsApp">${ICO.wa}</a>
-    ${PK === 'hypoteka' || PK === 'investicie' ? `<button type="button" class="ic pdf" title="Uložiť simuláciu ako PDF" aria-label="Uložiť simuláciu ako PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><b>PDF</b></button>` : ''}
+    ${PDF_ON && (PK === 'hypoteka' || PK === 'investicie') ? `<button type="button" class="ic pdf" title="Uložiť simuláciu ako PDF" aria-label="Uložiť simuláciu ako PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><b>PDF</b></button>` : ''}
     <span class="ok" role="status"></span>`;
   el.querySelector('.pdf')?.addEventListener('click', () => { buildPrint(); setTimeout(() => window.print(), 60); });
   const q = c => el.querySelector(c), full = (md = true) => msg(get(), md);
