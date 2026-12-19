@@ -5,7 +5,8 @@
     ['Fialová','#3a1646','#ff6ad5','#b0278f','#150a1b','#231030'],
     ['Azúrová','#0d2b52','#4cc3ff','#1573b8','#08142a','#101f3c'],
     ['Slnečná žltá','#1a2757','#ffd24a','#a87500','#0f1220','#171c30'],
-    ['Rubínová','#3b0f18','#ff6577','#b5243a','#150709','#2a0f16']];
+    ['Rubínová','#3b0f18','#ff6577','#b5243a','#150709','#2a0f16'],
+    ['Smaragdová','#0c2a1d','#2ee68a','#0f8a4f','#06120c','#0d1f16']];
   var BASE=['Základná','#1a2757','#5fe0cd','','#0f1220','#171c30'];   /* predvolená, kým si návštevník nič nezvolí */
   function apply(i){
     var p=i<0?BASE:(P[i]||BASE),s=document.documentElement.style;
