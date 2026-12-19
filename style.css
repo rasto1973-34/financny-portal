@@ -866,3 +866,15 @@ body[data-page=hypoteka] .share .ic.pdf,body[data-page=investicie] .share .ic.pd
   footer .law{order:4;flex-basis:100%;font-size:12px!important;margin:4px 0 0!important;padding-top:10px;border-top:1px solid #ffffff1f;text-align:left!important}
 }
 @media(min-width:701px){.res .leg{display:flex;flex-wrap:wrap;gap:6px 22px}.res .leg span{display:inline-flex;align-items:center;margin:0}}
+.hl>div{flex-wrap:wrap;row-gap:2px}.hl>div b{margin-left:auto}
+/* výsledok: štítok hore, číslo pod ním zarovno vľavo; dva bloky vedľa seba */
+.hl{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.hl>div{display:block!important;padding:2px 0!important;border:0!important}
+.hl .hl-l{display:block;font-size:13px;white-space:nowrap;margin:0 0 3px}
+.hl b{display:block!important;margin:0!important;text-align:left!important;white-space:nowrap;font-size:clamp(20px,5.6vw,28px)!important}
+.hl>div+div{border-left:1px solid color-mix(in srgb,var(--ac) 30%,transparent)!important;padding-left:16px!important}
+/* výsledok: bloky pod sebou, číslo vždy celé na jednom riadku */
+.hl{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+.hl>div+div{border-left:0!important;padding-left:0!important;border-top:1px solid color-mix(in srgb,var(--ac) 30%,transparent)!important;margin-top:8px;padding-top:9px!important}
+.hl b{font-size:clamp(22px,6.6vw,28px)!important}
+footer .fakt .fy{margin-right:.55em}
