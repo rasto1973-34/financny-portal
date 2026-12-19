@@ -696,3 +696,8 @@ html.dark .share .wa svg{fill:#5fe0cd!important}
 /* prihlásený poradca / tipér: menšie tlačidlá v hlavičke na mobile */
 @media(max-width:700px){.pgb{width:38px!important;height:38px!important;padding:6px!important;border-width:1.5px!important}.pgb svg{width:17px;height:17px}#thm{width:38px!important;height:38px!important}.hd>.pgb{margin-left:auto!important}.hd>.pgb+.thb{margin-left:6px!important}}
 @media(max-width:700px){.thb + #burger{margin-left:8px!important}}
+/* poistná udalosť a ostatné stránky: zelená čiara pod hlavičkou; čitateľné odkazy v tmavej verzii */
+@media(max-width:700px){header.top{border-bottom-color:var(--teal2)}}
+.pu-list button:hover{color:inherit}
+@media(hover:hover){.pu-list button:hover{color:var(--teal)}html.dark .pu-list button:hover{color:var(--teal2)}}
+html.dark .pu112 a{color:#ff8b98}
