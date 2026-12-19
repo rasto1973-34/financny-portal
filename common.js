@@ -113,8 +113,7 @@ if (ftr) ftr.outerHTML = back + `
   <p>${isTip ? 'Odkazy na poistenie, hypotéku aj investície posielate kamarátom cez <b>WhatsApp</b>. Zmluvy sa uzatvárajú cez vášho PFA.' : 'Odkazy a simulácie posielate klientom cez <b>WhatsApp</b>. Zmluvy z kalkulačiek sa uzatvárajú na váš promo kód.'}</p>
   <button class="btn t" type="button" id="advSw">Prihlásiť sa iným kódom</button>
   <button class="lnk" type="button" id="advOut">Odhlásiť sa z tohto zariadenia</button>` : `
-  <h2 id="advT">Web</h2>
-  <p>Zadajte svoje ID.</p>
+  <h2 id="advT">Zadajte svoje ID</h2>
   <form id="advf" novalidate>
     <div class="otp" id="otp" role="group" aria-label="Kód poradcu: písmeno a 4 číslice">
       <input maxlength="1" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Písmeno">
@@ -124,7 +123,7 @@ if (ftr) ftr.outerHTML = back + `
       <input maxlength="1" inputmode="numeric" autocomplete="off" aria-label="4. číslica">
     </div>
     <input type="hidden" id="advc">
-    <button class="btn t" type="submit">Otvoriť moju stránku →</button>
+    <button class="btn t sr" type="submit">Otvoriť moju stránku</button>
     <p id="advm" role="status"></p>
   </form>`}
 </dialog>`;
