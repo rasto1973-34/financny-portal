@@ -926,3 +926,8 @@ footer .fco .ftel:hover{color:#fff!important}
 @media(min-width:861px){.calc .fields{gap:34px!important}}
 .calc .fld{gap:10px}
 .fx .pie:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
+/* Investície: bez opakovania tých istých čísel – súhrn ukazujú pruhy, koláč len zloženie */
+body[data-page=investicie] .res .kpis{display:none}
+body[data-page=investicie] .pie .pn{display:none}
+body[data-page=investicie] .pie .lbl{margin-bottom:10px}
+body[data-page=investicie] .pie ul{font-size:15px;row-gap:9px}
