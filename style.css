@@ -878,3 +878,8 @@ body[data-page=hypoteka] .share .ic.pdf,body[data-page=investicie] .share .ic.pd
 .hl>div+div{border-left:0!important;padding-left:0!important;border-top:1px solid color-mix(in srgb,var(--ac) 30%,transparent)!important;margin-top:8px;padding-top:9px!important}
 .hl b{font-size:clamp(22px,6.6vw,28px)!important}
 footer .fakt .fy{margin-right:.55em}
+/* pätička: telefón sivý, rovnaká medzera ako medzi rokmi a firmou */
+footer .fco,html footer .fco{gap:0!important}
+footer .fco .ftel{margin-left:.55em;color:#aab!important;font-weight:500!important}
+footer .fco .ftel:hover{color:#fff!important}
+@media(min-width:701px){footer .fco .ftel{font-size:14px}footer .fco + .fl{margin-left:6px}}
