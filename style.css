@@ -1276,3 +1276,31 @@ footer .fbt .pzw svg{width:18px;height:18px;fill:currentColor}
 .pzd .pzn button{background:none;border:0;color:var(--ac);font:700 14px Archivo,sans-serif;cursor:pointer;padding:4px 2px}
 #advD .vzm{font-weight:500;color:var(--mut)}
 #advD .kod span{font:800 22px/1 Archivo,sans-serif!important;letter-spacing:.2em}
+/* všetky tri okienka (Partnerská zóna, ID, Farba stránky) v jednej veľkosti a štýle */
+#pzD,#advD,#palD{width:min(480px,calc(100vw - 24px))!important;max-width:none!important;min-height:300px!important;box-sizing:border-box;background:var(--crd)!important;border:0!important;border-top:5px solid var(--ac)!important;border-radius:16px!important;padding:26px 20px 20px!important;text-align:center!important;color:#fff}
+#pzD::backdrop,#advD::backdrop,#palD::backdrop{background:rgba(5,8,15,.7);backdrop-filter:blur(3px)}
+#palD h2{font-size:21px!important;margin:0 0 6px!important}#palD p{font-size:14px!important;color:var(--mut)!important;margin:0 0 14px!important}
+#palD .x,#advD .x,#pzD .x{top:12px!important;right:12px!important}
+/* okienko ID: logo hore, políčka a popis dole, dostatok miesta medzi nimi */
+#advD:has(#advf)>svg{margin:4px auto 0!important;height:44px!important}
+#advD:has(#advf) #advf{margin-top:auto!important;padding-top:22px}
+/* okno Testovací režim a Vyskúšať vzor – rovnaký štýl ako Partnerská zóna */
+#tsD,#tvD{width:min(480px,calc(100vw - 24px))!important;min-height:300px!important;box-sizing:border-box;background:var(--crd)!important;border:0!important;border-top:5px solid #c8102e!important;border-radius:16px!important;padding:26px 20px 20px!important;text-align:center!important;color:#fff}
+#tvD{border-top-color:var(--ac)!important}
+#tsD h2,#tvD h2{display:flex;align-items:center;justify-content:center;gap:9px;font-size:21px!important;margin:0 0 10px!important}
+#tsD .tsdot{width:10px;height:10px;border-radius:50%;background:#ff4d63;animation:tpulse 1.4s ease-out infinite}
+#tsD>p{font-size:14.5px;color:var(--txs,#dfe4f0);margin:0 0 14px;line-height:1.45}
+#tsD .tsg,#tvD .tsg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+#tsD .pzo,#tvD .pzo{margin:0!important;padding:14px 10px!important;text-align:center}
+#tsD .pzo b,#tvD .pzo b{font-size:16px}#tsD .pzo span,#tvD .pzo span{font-size:12.5px}
+#tsD .tsw{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;padding:9px 16px;border-radius:999px}
+#tsD .tsw svg{width:20px;height:20px;fill:#fff}
+#tsD .tsn{font-size:12px;color:var(--mut);margin:12px 0 0}
+#tsD::backdrop,#tvD::backdrop{background:rgba(5,8,15,.7);backdrop-filter:blur(3px)}
+#tT em{font-style:normal}
+/* všetkých 5 okienok rovnako široké aj vysoké */
+dialog#pzD,dialog#advD,dialog#palD,dialog#tsD,dialog#tvD{width:min(480px,calc(100vw - 24px))!important;max-width:none!important;min-height:350px!important;margin:auto!important}
+#tvD .tsg{width:100%}
+#tvD .pzo{padding:22px 10px!important}#tvD .pzo b{font-size:20px!important}
+dialog .x:focus:not(:focus-visible){outline:none}
+#tvD .pzg{grid-template-columns:1fr 1fr!important}#tsD h2:focus{outline:none}

@@ -100,6 +100,15 @@ if (ftr) ftr.outerHTML = back + `
   <div class="opts"><label><input type="checkbox" checked disabled> Nevyhnutné</label><label><input type="checkbox" id="cF"> Kalkulačky partnera</label></div>
   <div class="bt"><button class="btn t" type="button" id="cAll">Prijať všetko</button><button class="btn s" type="button" id="cSave">Uložiť výber</button><button class="btn s" type="button" id="cNec">Len nevyhnutné</button></div>
 </div>
+<dialog id="tsD" class="pzd" aria-labelledby="tsT"><button class="x" type="button" id="tsX" aria-label="Zavrieť">×</button><h2 id="tsT" tabindex="-1" autofocus><i class="tsdot"></i>Testovací režim</h2>
+  <p>Vyskúšajte celý proces na tréningovej zmluve – na seba alebo na rodinu. Nezaplatená zmluva nevznikne.</p>
+  <div class="tsg"><button type="button" class="pzo" id="tsLogin"><b>Mám ID</b><span>zmluva podpísaná, registrácia v NBS</span></button><button type="button" class="pzo" id="tsVzor"><b>Bez ID</b><span>pozrite vzor: V7777 PFA · V9999 tipér</span></button></div>
+  <a class="tsw" href="https://wa.me/421905910910" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zM16.5 14.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>Postrehy a nápady – Rasto</a>
+  <p class="tsn">Po odladení sa web presunie na vsgonline.sk.</p>
+</dialog>
+<dialog id="tvD" class="pzd" aria-labelledby="tvT"><button class="x" type="button" id="tvX" aria-label="Zavrieť">×</button><h2 id="tvT">Vyskúšať vzor</h2>
+  <div class="pzg tsg"><button type="button" class="pzo" data-vz="V7777"><b>V7777</b><span>poradca PFA</span></button><button type="button" class="pzo" data-vz="V9999"><b>V9999</b><span>tipér</span></button></div>
+</dialog>
 <dialog id="pzD" class="pzd" aria-labelledby="pzT"><button class="x" type="button" id="pzX" aria-label="Zavrieť">×</button><h2 id="pzT">Partnerská zóna</h2>
   <div class="pzg">${S.webmail ? `<a class="pzo" href="${esc(S.webmail)}" rel="noopener">` : '<span class="pzo pzx" aria-disabled="true">'}<i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></i><b>Webmail</b>${S.webmail ? '</a>' : '<span>adresa sa doplní</span></span>'}<a class="pzo" href="${esc(S.partnerskaZona)}" rel="noopener"><svg class="ptl" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" style="fill:var(--ac)"/><g style="fill:var(--nv)"><rect x="16.3" y="24.6" width="37.4" height="8.3" rx="4.15"/><rect x="45.7" y="24.6" width="8.6" height="37.6" rx="4.3"/><rect x="61.7" y="24.6" width="22" height="8.3" rx="4.15"/><path d="M39.1 65.2 50 69.4l10.7-4.4L50 91.3z"/></g></svg><b class="pzt"><em>●</em>Portos<br><em>●</em>Tiport</b></a>
   <button type="button" class="pzo" id="pzW"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21M17.5 12v3.5M20.5 12v2.5"/></svg></i><b>${isMe ? esc(slug) : 'Web'}</b><span>${isMe ? 'Prihlásený' : 'vsgonline.sk'}</span></button></div>
@@ -169,8 +178,17 @@ const advOpen = () => { const d = $('advD'); if (!d.open) d.showModal(); setTime
 $('advBtn')?.addEventListener('click', advOpen);
 /* testovacia lišta: zbalená / rozbalená, voľba sa pamätá */
 const tSet = o => { $('tD').hidden = !o; $('tT').setAttribute('aria-expanded', o); $('test').classList.toggle('op', o); $('tT').querySelector('em').textContent = o ? 'Menej ▴' : 'Viac ▾'; try { localStorage.setItem('vsgTest', o ? '1' : '0'); } catch(_) {} };
-try { if (localStorage.getItem('vsgTest') === '1') tSet(true); } catch(_) {}
-$('tT').addEventListener('click', () => tSet($('tD').hidden));
+
+$('tT').addEventListener('click', () => $('tsD').showModal());   // Viac → okno s textom
+const vzorIn = k => { try { localStorage.setItem('vsgPoradca', k); } catch (_) {} location.href = 'poistenie.html?p=' + k; };
+$('tsX')?.addEventListener('click', () => $('tsD').close());
+$('tsD')?.addEventListener('click', e => { if (e.target === $('tsD')) $('tsD').close(); });
+$('tsLogin')?.addEventListener('click', () => { $('tsD').close(); advOpen(); });
+$('tsVzor')?.addEventListener('click', () => { $('tsD').close(); $('tvD').showModal(); });
+$('tvX')?.addEventListener('click', () => $('tvD').close());
+$('tvD')?.addEventListener('click', e => { if (e.target === $('tvD')) $('tvD').close(); const b = e.target.closest('[data-vz]'); if (b) vzorIn(b.dataset.vz); });
+/* testovací režim: okno sa samo otvorí pri prvej návšteve (na tomto zariadení), kým sa nikto neprihlási */
+if (S.test && !isMe && !location.hash) { let seen = false; try { seen = localStorage.getItem('vsgTestSeen') === '1'; localStorage.setItem('vsgTestSeen', '1'); } catch (_) {} if (!seen) setTimeout(() => { if (!document.querySelector('dialog[open]')) $('tsD').showModal(); }, 700); }
 $('advMenu')?.addEventListener('click', () => { $('menu').classList.remove('on'); $('burger').setAttribute('aria-expanded', false); advOpen(); });
 /* menu: Partnerská zóna – okienko s voľbou Portos / prihlásenie na web */
 const menuClose = () => { $('menu').classList.remove('on'); $('burger').setAttribute('aria-expanded', false); };
@@ -183,7 +201,7 @@ let outK = '';
 const pubUrl = () => location.pathname.split('/').pop() || 'poistenie.html';
 $('pzW')?.addEventListener('click', () => {
   if (outK) { location.href = pubUrl() + '#poradca'; return; }   // po odhlásení: prihlásiť sa znova / iným kódom
-  if (!isMe) { const h = $('pzD').offsetHeight; $('pzD').close(); $('advD').style.minHeight = h ? h + 'px' : ''; advOpen(); return; }
+  if (!isMe) { const h = $('pzD').offsetHeight; $('pzD').close();  advOpen(); return; }
   outK = slug; try { localStorage.removeItem('vsgPoradca'); sessionStorage.removeItem('vsgPalAsk'); } catch (_) {}
   $('pzW').querySelector('b').textContent = 'Web'; $('pzW').querySelector('span').textContent = 'vsgonline.sk';
   const n = document.createElement('p'); n.className = 'pzn'; n.setAttribute('role', 'status');
