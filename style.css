@@ -735,3 +735,7 @@ footer .palb svg circle{fill:currentColor;stroke:none}
 .thb{font:800 15px Archivo,sans-serif;color:#fff;letter-spacing:0}
 .pals{grid-template-columns:1fr 1fr}
 .lg svg{height:46px;width:auto;display:block}#advD svg.lgsvg{display:block;margin:0 auto 18px;height:56px;width:auto}
+/* číselné kolieskom vedľa hamburgera: menšie */
+@media(max-width:700px){#thm.thb,.hd>#thm{width:32px!important;height:32px!important;font-size:13px;border-width:1.5px}.thb + #burger{margin-left:6px!important}}
+/* dvojfarebné palety (biele zvýraznenie): vybraný produkt musí byť vidieť aj na bielej stránke */
+@media(max-width:700px){html.acw:not(.dark) .tile[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff,0 0 0 2.5px var(--nv)!important}}
