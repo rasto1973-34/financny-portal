@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612190211"></script>
+<script src="paleta.js?v=202612190216"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Investičná kalkulačka</title>
 <meta name="description" content="Spočítajte si, ako môže rásť jednorazová aj pravidelná investícia. Vplyv poplatkov a inflácie, graf rastu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612190211">
+<link rel="stylesheet" href="style.css?v=202612190216">
 </head>
 <body data-page="investicie">
 <div id="hdr"></div>
@@ -61,8 +61,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612190211"></script>
-<script src="common.js?v=202612190211"></script>
+<script src="poradcovia.js?v=202612190216"></script>
+<script src="common.js?v=202612190216"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -88,14 +88,16 @@ function calc(){
   $('iReal').textContent = eur(v / (1 + N/100) ** Y);
   draw();
 }
-function draw(){
-  const svg = $('ch'), W = svg.clientWidth || 600, H = 270, pl = 70, pb = 26, pt = 10;
+window.VSGdraw = (w, h) => draw(w, h);   // pre PDF: graf v pevnej veľkosti
+function draw(fw, fh){
+  if (typeof fw !== 'number') fw = 0; if (typeof fh !== 'number') fh = 0;   // volá ho aj ResizeObserver s inými argumentmi
+  const svg = $('ch'), W = fw || svg.clientWidth || 600, H = fh || 270, pl = fw ? 130 : 70, pb = 26, pt = 10;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const last = series[series.length-1][0];
   const maxV = Math.max(1, ...series.map(s => Math.max(s[1], s[2])));
   const x = t => pl + (W-pl-12) * t / last, y = v => pt + (H-pt-pb) * (1 - v/maxV);
   const area = k => `M${x(0)},${y(0)} ` + series.map(s => `L${x(s[0])},${y(s[k])}`).join(' ') + ` L${x(last)},${y(0)}Z`;
-  const step = Math.max(1, Math.ceil(last / Math.max(2, Math.floor((W-pl)/70))));
+  const step = Math.max(1, Math.ceil(last / Math.max(2, Math.floor((W-pl)/(fw ? 125 : 70)))));
   svg.innerHTML = [0,.5,1].map(f => `<line x1="${pl}" x2="${W-12}" y1="${y(maxV*f)}" y2="${y(maxV*f)}" stroke="#dfe2ec"/><text x="${pl-8}" y="${y(maxV*f)+4}" text-anchor="end" font-size="12" fill="#555c72">${eur(maxV*f)}</text>`).join('')
     + `<path d="${area(2)}" style="fill:var(--ac)"/><path d="${area(1)}" fill="#c9cfe3"/>`
     + series.filter(s => (s[0] % step === 0 && last - s[0] >= step * 0.9) || s[0] === last).map(s => `<text x="${x(s[0])}" y="${H-6}" text-anchor="${s[0]===last?'end':s[0]===0?'start':'middle'}" font-size="12" fill="#555c72">${s[0]}. rok</text>`).join('');

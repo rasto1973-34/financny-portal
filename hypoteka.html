@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612190211"></script>
+<script src="paleta.js?v=202612190216"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hypotekárna kalkulačka</title>
 <meta name="description" content="Spočítajte si splátku hypotéky a o koľko skôr ju splatíte s mimoriadnymi splátkami. Úspora na úrokoch a graf zostatku.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612190211">
+<link rel="stylesheet" href="style.css?v=202612190216">
 </head>
 <body data-page="hypoteka">
 <div id="hdr"></div>
@@ -49,6 +49,11 @@
       <div class="pt"><span class="lbl">Celkom zaplatíte</span><b class="pn" id="hTot"></b>
         <ul><li><i class="c1"></i>Pôžička<b id="hPA"></b></li><li><i class="c2"></i>Úroky<b id="hPI"></b></li></ul></div>
     </div>
+    <div class="tl" id="hTl">
+      <div class="tr"><span>Bez mimoriadnych splátok</span><b id="hTl0"></b></div><div class="tb"><i class="t0" id="hTb0"></i></div>
+      <div class="tr"><span>S mimoriadnymi splátkami</span><b id="hTl1"></b></div><div class="tb"><i class="t1" id="hTb1"></i></div>
+      <div class="tf"><span id="hTf0"></span><span id="hTfm"></span><span id="hTf1"></span></div>
+    </div>
     <svg class="chart" id="ch" role="img" aria-label="Graf zostatku hypotéky bez a s mimoriadnymi splátkami"></svg>
     <div class="leg"><span><i style="background:#9aa1b5"></i>Zostatok bez mimoriadnych splátok</span><span><i style="background:var(--ac)"></i>Zostatok s mimoriadnymi splátkami</span></div>
     <p class="note" style="margin:18px 0 0">Výpočet je orientačný a počíta s rovnakou sadzbou počas celej doby. Pri úveroch na bývanie sa spravidla dá raz za 12 mesiacov splatiť bez poplatku až 20 % istiny. Presné podmienky nájdete vo svojej úverovej zmluve.</p>
@@ -59,8 +64,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612190211"></script>
-<script src="common.js?v=202612190211"></script>
+<script src="poradcovia.js?v=202612190216"></script>
+<script src="common.js?v=202612190216"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -89,6 +94,11 @@ function calc(){
   $('hI0').textContent = eur(s0.int);
   $('hI1').textContent = eur(s1.int);
   $('hT1').textContent = dur(s1.m);
+  { const y0 = new Date().getFullYear(), sm2 = s0.m - s1.m;   // časová os: kedy budete bez dlhu
+    $('hTl0').textContent = dur(s0.m); $('hTl1').textContent = dur(s1.m);
+    $('hTb0').style.width = '100%'; $('hTb1').style.width = (s0.m ? s1.m / s0.m * 100 : 100).toFixed(1) + '%';
+    $('hTf0').textContent = 'Dnes'; $('hTf1').textContent = 'rok ' + (y0 + Math.ceil(s0.m / 12));
+    $('hTfm').textContent = sm2 > 0 ? 'bez dlhu o ' + dur(sm2) + ' skôr – rok ' + (y0 + Math.ceil(s1.m / 12)) : ''; }
   { const tot = A + s1.int, f = tot > 0 ? s1.int / tot : 0, C = 2 * Math.PI * 46;   // koláč: pôžička vs. úroky (s mimoriadnymi splátkami)
     $('hPf').setAttribute('stroke-dasharray', (C * f).toFixed(1) + ' ' + C.toFixed(1));
     $('hPp').textContent = Math.round(f * 100) + ' %';
@@ -100,16 +110,19 @@ function calc(){
   $('hWarn').textContent = E > A*0.2 ? 'Pozor: mimoriadna splátka je vyššia ako 20 % úveru. Nad tento limit môže banka účtovať poplatok.' : '';
   draw();
 }
-function draw(){
-  const svg = $('ch'), W = svg.clientWidth || 600, H = 270, pl = 70, pb = 26, pt = 10;
+window.VSGdraw = (w, h) => draw(w, h);   // pre PDF: graf v pevnej veľkosti
+function draw(fw, fh){
+  if (typeof fw !== 'number') fw = 0; if (typeof fh !== 'number') fh = 0;   // volá ho aj ResizeObserver s inými argumentmi
+  const svg = $('ch'), W = fw || svg.clientWidth || 600, H = fh || 270, pl = fw ? 130 : 70, pb = 26, pt = 10;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const last = Math.max(1, A0[A0.length-1][0]), maxV = Math.max(1, A0[0][1]);
   const x = t => pl + (W-pl-12) * t / last, y = v => pt + (H-pt-pb) * (1 - v/maxV);
   const line = a => a.map((p,i) => (i?'L':'M') + x(p[0]) + ',' + y(p[1])).join(' ');
-  const step = Math.max(1, Math.ceil(last / Math.max(2, Math.floor((W-pl)/70))));
+  const area = a => line(a) + ` L${x(a[a.length-1][0])},${y(0)} L${x(0)},${y(0)} Z`;   // vyplnená plocha pod čiarou
+  const step = Math.max(1, Math.ceil(last / Math.max(2, Math.floor((W-pl)/(fw ? 125 : 70)))));
   const xt = []; for (let t = 0; t <= last; t += step) xt.push(t);
   svg.innerHTML = [0,.5,1].map(f => `<line x1="${pl}" x2="${W-12}" y1="${y(maxV*f)}" y2="${y(maxV*f)}" stroke="#dfe2ec"/><text x="${pl-8}" y="${y(maxV*f)+4}" text-anchor="end" font-size="12" fill="#555c72">${eur(maxV*f)}</text>`).join('')
-    + `<path d="${line(A0)}" fill="none" stroke="#9aa1b5" stroke-width="3"/><path d="${line(A1)}" fill="none" style="stroke:var(--ac)" stroke-width="4"/>`
+    + `<path d="${area(A0)}" fill="#8993a8" fill-opacity=".45"/><path d="${area(A1)}" style="fill:var(--ac)" fill-opacity=".8"/><path d="${line(A0)}" fill="none" stroke="#9aa1b5" stroke-width="2"/><path d="${line(A1)}" fill="none" style="stroke:var(--ac)" stroke-width="2.5"/>`
     + xt.map(t => `<text x="${x(t)}" y="${H-6}" text-anchor="${t===0?'start':t+step>last?'end':'middle'}" font-size="12" fill="#555c72">${t}. rok</text>`).join('');
 }
 /* simulácia z odkazu: hypoteka.html?a=90000&r=3.9&y=30&e=2000 */

@@ -346,30 +346,33 @@ window.VSG = {ASK,
 /* tlač / PDF zo simulácie – nezávislé od animácií */
   /* tlač / PDF: záhlavie s údajmi firmy a dátumom */
 function buildPrint(){ document.getElementById('prh')?.remove(); document.getElementById('prr')?.remove();
-    const d = new Date(), dt = d.toLocaleDateString('sk-SK'), who = isMe && AG.meno ? `<br>Poradca: ${esc(AG.meno)}${telL ? ' · ' + esc(telL) : ''}${mail ? ' · ' + esc(mail) : ''}` : (S.telefon ? `<br>${esc(String(S.telefon).replace(/^\+421\s?/, '0'))}` : '');
-    const h = document.createElement('div'); h.id = 'prh';
-    h.innerHTML = `<div><b class="fn">VSG – ÚVERY s.r.o.</b><br>IČO 50160087 · Hurbanovo námestie 61/68, 972 01 Bojnice<br>vsgonline.sk</div><div class="r">Podriadený finančný agent Universal maklérsky dom a.s. (NBS č. 213488)${who}<br><span>Simulácia zo dňa ${dt}</span></div>`;
-    /* záhlavie sa netlačí – PDF je čisté */
-    document.body.prepend(h);
-    /* samostatná tlačová zostava z údajov kalkulačky */
-    const R = document.querySelector('.res'); if (R && document.querySelector('.calc') && (PK === 'hypoteka' || PK === 'investicie')) {
-      const t = e => e ? e.textContent.replace(/\s+/g, ' ').trim() : '';
-      const rows = [...document.querySelectorAll('.calc .fld')].map(f => {
-        const lb = f.querySelector('label'); if (!lb) return ''; const c = lb.cloneNode(true); c.querySelectorAll('small,b').forEach(x => x.remove());
-        const inp = f.querySelector('input[type=number]'), b = lb.querySelector('b');
-        const val = inp ? inp.value + ' ' + t(inp.parentElement.querySelector('span')) : t(b);
-        return `<tr><td>${esc(t(c).replace(/:$/, ''))}</td><td>${esc(val)}</td></tr>`; }).join('');
-      const pick = s => R.querySelector(s);
-      const k = [...R.querySelectorAll('.kpis > div')].map(d => `<div>${esc(t(d.querySelector('span')))}<b>${esc(t(d.querySelector('b')))}</b></div>`).join('');
-      const sv = pick('.chart'), leg = pick('.leg'), hl = pick('.hl');
-      const r = document.createElement('div'); r.id = 'prr';
-      r.innerHTML = `<h2>${PK === 'hypoteka' ? 'Hypotéka – simulácia' : 'Investícia – simulácia'}</h2>
-        <div class="pcols"><div class="pl"><table>${rows}</table>
-          <div class="pbig">${esc(t(pick('.lbl')))}</div><div class="num">${esc(t(pick('.bignum')))}</div>
-          ${hl ? `<div class="sav">${[...hl.children].map(d => esc(t(d.querySelector('.hl-l') || d) + (d.querySelector('b') ? ': ' + t(d.querySelector('b')) : ''))).join(' &nbsp;·&nbsp; ')}</div>` : ''}<div class="k">${k}</div></div>
-          <div class="pr">${sv ? sv.outerHTML : ''}${leg ? `<div class="leg">${leg.innerHTML}</div>` : ''}</div></div>
-        <div class="nt">Ide o orientačný výpočet. Skutočné hodnoty sa môžu líšiť a výpočet nemusí presne zodpovedať podmienkam banky ani zmluvy. Nie je ponukou ani odporúčaním. (${dt})</div>`;
-      document.body.appendChild(r); }
+  const R = document.querySelector('.res'); if (!R || !document.querySelector('.calc') || !(PK === 'hypoteka' || PK === 'investicie')) return;
+  const dt = new Date().toLocaleDateString('sk-SK');
+  const t = e => e ? e.textContent.replace(/\s+/g, ' ').trim() : '';
+  const nf = v => { const n = parseFloat(v); return isFinite(n) ? new Intl.NumberFormat('sk-SK', {maximumFractionDigits: 2}).format(n) : v; };
+  const rows = [...document.querySelectorAll('.calc .fld')].map(f => {
+    const lb = f.querySelector('label'); if (!lb) return ''; const c = lb.cloneNode(true); c.querySelectorAll('small,b').forEach(x => x.remove());
+    const inp = f.querySelector('input[type=number]'), b = lb.querySelector('b');
+    const val = inp ? nf(inp.value) + ' ' + t(inp.parentElement.querySelector('span')) : t(b);
+    return `<tr><td>${esc(t(c).replace(/:$/, ''))}</td><td>${esc(val)}</td></tr>`; }).join('');
+  const pick = s => R.querySelector(s), hl = pick('.hl');
+  const res = [...(hl ? hl.querySelectorAll(':scope > div') : []), ...R.querySelectorAll('.kpis > div')]
+    .map(d => `<tr><td>${esc(t(d.querySelector('span')))}</td><td>${esc(t(d.querySelector('b')))}</td></tr>`).join('');
+  let svg = '';   // graf nakreslený nanovo v pevnej veľkosti, potom vrátený späť
+  if (window.VSGdraw) { window.VSGdraw(1000, document.getElementById('hPie') ? 420 : 560); svg = pick('.chart')?.outerHTML || ''; window.VSGdraw(); }
+  const leg = pick('.leg'), pie = document.getElementById('hPie');
+  const pieH = pie ? `<div class="ppie">${pie.querySelector('svg').outerHTML}<table>
+      <tr><td>Celkom zaplatíte</td><td>${esc(t(document.getElementById('hTot')))}</td></tr>
+      <tr><td><i class="c1"></i>Pôžička</td><td>${esc(t(document.getElementById('hPA')))}</td></tr>
+      <tr><td><i class="c2"></i>Úroky</td><td>${esc(t(document.getElementById('hPI')))}</td></tr></table></div>` : '';
+  const r = document.createElement('div'); r.id = 'prr';
+  r.innerHTML = `<div class="ph1"><h1>${PK === 'hypoteka' ? 'Hypotéka' : 'Investícia'} – orientačná simulácia</h1><span>${dt}</span></div>
+    <div class="pg2"><section><h3>Zadané údaje</h3><table>${rows}</table></section>
+      <section><h3>${esc(t(pick('.lbl')))}</h3><div class="pnum">${esc(t(pick('.bignum')))}</div><table>${res}</table></section></div>
+    <section><h3>${PK === 'hypoteka' ? 'Zostatok úveru v čase' : 'Vývoj hodnoty investície'}</h3>${svg}${leg ? `<div class="pleg">${leg.innerHTML}</div>` : ''}</section>
+    ${pieH ? `<section><h3>Celkové náklady</h3>${pieH}</section>` : ''}
+    <p class="pnt">Ide o orientačný výpočet. Skutočné hodnoty sa môžu líšiť a výpočet nemusí presne zodpovedať podmienkam banky ani zmluvy. Nie je ponukou ani odporúčaním.</p>`;
+  document.body.appendChild(r);
   document.documentElement.classList.add('prn'); }
 addEventListener('beforeprint', buildPrint);
 addEventListener('afterprint', () => { document.getElementById('prh')?.remove(); document.getElementById('prr')?.remove(); document.documentElement.classList.remove('prn'); });

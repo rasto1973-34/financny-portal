@@ -797,34 +797,37 @@ body[data-page=hypoteka] .share .lbl,body[data-page=investicie] .share .lbl{disp
 body[data-page=hypoteka] .share,body[data-page=investicie] .share{justify-content:flex-end;gap:14px}
 #prh,#prr{display:none}
 @media print{
-  @page{size:A4 landscape;margin:22mm 24mm}
-  html,body{background:#fff!important;color:#111!important}
-  html.prn body>*:not(#prh):not(#prr){display:none!important}
-  #prr,#prr *,#prh,#prh *{color:#111}
-  #prh{display:none!important}
-  #prh_{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:2.5px solid #111;padding-bottom:7px;margin-bottom:10px;font-size:11px;line-height:1.5}
-  #prh .fn{font-size:19px;letter-spacing:-.01em}
-  #prh .r{text-align:right}
-  #prh span{font-weight:700}
-  #prr{display:block;font:13px/1.45 Archivo,Arial,sans-serif}
-  #prr h2{font-size:28px;margin:0 0 14px;letter-spacing:-.01em}
-  #prr .pcols{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:10mm;align-items:start}
-  #prr table{width:100%;border-collapse:collapse;margin:0 0 10px}
-  #prr td{padding:9px 4px;border-bottom:1px solid #ccc;font-size:14.5px}
-  #prr td:last-child{text-align:right;font-weight:700;white-space:nowrap}
-  #prr .pbig{font-size:14px;color:#555!important;margin-top:4px}
-  #prr .num{font-size:50px;font-weight:800;line-height:1.1;margin:0 0 8px}
-  #prr .sav{border-left:5px solid #111;background:#f1f1f1;padding:11px 14px;font-size:16px;font-weight:700;margin:0 0 10px}
-  #prr .k{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:12px}
-  #prr .k div{border-top:2px solid #111;padding-top:5px;font-size:11.5px;color:#555!important}
-  #prr .k b{display:block;font-size:19px;color:#111!important;margin-top:2px;white-space:nowrap}
-  #prr svg{width:100%;height:112mm;display:block}
-  #prr svg text{fill:#333!important;font-size:12px}
-  #prr .leg{font-size:12px;margin:6px 0 0}
-  #prr .leg span{margin-right:18px}
-  #prr .leg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
-  #prr .nt{font-size:10.5px;color:#555!important;margin-top:10px;border-top:1px solid #ccc;padding-top:6px}
-  *{animation:none!important;box-shadow:none!important}
+  @page{size:A4 portrait;margin:0}
+  html,body,html.prn,html.prn body,html.dark.prn,html.dark.prn body{background:#fff!important;color:#1a1d24!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html.prn body>*:not(#prr){display:none!important}
+  #prr{display:block;box-sizing:border-box;width:210mm;min-height:296mm;padding:16mm 17mm 14mm;background:#fff;--ac:var(--teal,#109c8c);font:11pt/1.4 Archivo,Arial,sans-serif;color:#1a1d24}
+  #prr *{color:inherit}
+  #prr .ph1{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2pt solid #1a1d24;padding-bottom:3mm;margin-bottom:6mm}
+  #prr h1{font-size:20pt;margin:0;letter-spacing:-.01em}
+  #prr .ph1 span{font-size:10pt;color:#666}
+  #prr h3{font-size:9pt;text-transform:uppercase;letter-spacing:.08em;color:#6b7280!important;margin:0 0 2.5mm;font-weight:700}
+  #prr section{break-inside:avoid;margin:0 0 8mm}
+  #prr .pg2{margin-bottom:9mm}
+  #prr .pg2{display:grid;grid-template-columns:1fr 1fr;gap:10mm}
+  #prr .pg2 section{margin:0}
+  #prr table{width:100%;border-collapse:collapse}
+  #prr td{padding:2.2mm 0;border-bottom:.6pt solid #d9dce3;font-size:10.5pt}
+  #prr td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:4mm}
+  #prr .pnum{font-size:28pt;font-weight:800;line-height:1.1;margin:0 0 2mm;color:var(--ac)!important}
+  #prr svg.chart{width:100%;height:auto;display:block}
+  #prr svg text{font-size:19px!important;fill:#4b5263!important}
+  #prr svg line{stroke:#e3e6ec!important}
+  #prr .pleg{display:flex;gap:8mm;font-size:9.5pt;margin-top:2mm}
+  #prr .pleg i{display:inline-block;width:3mm;height:3mm;border-radius:.6mm;margin-right:1.8mm;vertical-align:-.3mm}
+  #prr .ppie{display:grid;grid-template-columns:38mm 1fr;gap:10mm;align-items:center}
+  #prr .ppie svg{width:38mm;height:38mm}
+  #prr .ppie .pb{fill:none;stroke:#8993a8;stroke-width:22}
+  #prr .ppie .pf{fill:none;stroke:var(--ac);stroke-width:22}
+  #prr .ppie text{fill:#1a1d24!important;font:800 20px Archivo,sans-serif!important}
+  #prr .ppie i{display:inline-block;width:3mm;height:3mm;border-radius:.6mm;margin-right:2mm;vertical-align:-.3mm}
+  #prr .ppie .c1{background:#8993a8}#prr .ppie .c2{background:var(--ac)}
+  #prr .pnt{max-width:none!important;font-size:8.5pt;color:#6b7280!important;border-top:.6pt solid #d9dce3;padding-top:3mm;margin:8mm 0 0}
+  *{animation:none!important;box-shadow:none!important;transition:none!important}
 }
 }
 @media(min-width:701px){.hd>.pgb{background:var(--ac)!important;color:var(--nv)!important}.hd>.pgb svg{stroke:var(--nv)!important}.hd>.pgb svg circle{fill:var(--nv)!important}}
@@ -903,3 +906,13 @@ footer .fco .ftel:hover{color:#fff!important}
 .pie li{display:contents}
 .pie li i{align-self:center}
 .pie li b{margin-left:10px;text-align:right}
+/* Hypotéka: časová os – kedy budete bez dlhu */
+.tl{margin:0 0 22px;padding:0 0 18px;border-bottom:1px solid color-mix(in srgb,#fff 12%,transparent)}
+.tl .tr{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#c9cfdd;margin:10px 0 6px}
+.tl .tr b{color:#fff;white-space:nowrap}
+.tl .tb{height:22px;border-radius:7px;background:color-mix(in srgb,#fff 8%,transparent);overflow:hidden}
+.tl .tb i{display:block;height:100%;border-radius:7px;transition:width .5s ease}
+.tl .t0{background:#8993a8}.tl .t1{background:var(--ac)}
+.tl .tf{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#a7afc6;margin-top:7px}
+.tl .tf span:nth-child(2){text-align:center;color:var(--ac);font-weight:600}
+@media(prefers-reduced-motion:reduce){.tl .tb i{transition:none}}
