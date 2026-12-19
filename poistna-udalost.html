@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612190749"></script>
+<script src="paleta.js?v=202612190751"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nahlásiť poistnú udalosť</title>
 <meta name="description" content="Kam volať a kde nahlásiť škodu – auto, domácnosť aj cestovné poistenie. Kontakty na poisťovne na jednom mieste.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612190749">
+<link rel="stylesheet" href="style.css?v=202612190751">
 </head>
 <body data-page="pu">
 <div id="hdr"></div>
@@ -24,8 +24,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612190749"></script>
-<script src="common.js?v=202612190749"></script>
+<script src="poradcovia.js?v=202612190751"></script>
+<script src="common.js?v=202612190751"></script>
 <script>
 /* kontakty overené na oficiálnych weboch poisťovní 19. 12. 2026 – pred zmenou vždy overiť */
 /* b = tlačidlo: l popis, t telefón alebo u odkaz, s doplnok; prvé tlačidlo je hlavné */
@@ -76,7 +76,7 @@ const wmsg = (k, ty) => { const p = P[k], T = TY.find(x => x[0] === ty);
 const card = (k, [ty, h, sub, ic]) => { const p = P[k], L = p[ty];
   const wa = L ? `<a class="pu-wa2" target="_blank" rel="noopener" title="Poslať cez WhatsApp" aria-label="Poslať kontakty cez WhatsApp" href="https://api.whatsapp.com/send?text=${encodeURIComponent(wmsg(k, ty))}">${WA}</a>` : '';
   return `<section class="pu2-c${L ? '' : ' off'}"><h2><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${h}${wa}</h2>` +
-    (L ? L.map((b, i) => `<a class="pu2-b${i ? '' : ' pm'}" href="${b.t ? tel(b.t) : esc(b.u)}"${b.u ? ' target="_blank" rel="noopener"' : ''}><b>${esc(b.l.split(' – ')[0])}${b.u ? ' ↗' : ''}${[b.l.split(' – ')[1], b.s].filter(Boolean).length ? `<em>${esc([b.l.split(' – ')[1], b.s].filter(Boolean).join(' · '))}</em>` : ''}</b>${b.t ? `<span class="tn">${esc(b.t)}</span>` : ''}</a>`).join('')
+    (L ? [...L.filter(b => b.u), ...L.filter(b => !b.u)].map((b, i) => `<a class="pu2-b${i ? '' : ' pm'}" href="${b.t ? tel(b.t) : esc(b.u)}"${b.u ? ' target="_blank" rel="noopener"' : ''}><b>${esc(b.l.split(' – ')[0])}${b.u ? ' ↗' : ''}${[b.l.split(' – ')[1], b.s].filter(Boolean).length ? `<em>${esc([b.l.split(' – ')[1], b.s].filter(Boolean).join(' · '))}</em>` : ''}</b>${b.t ? `<span class="tn">${esc(b.t)}</span>` : ''}</a>`).join('')
        : `<p class="pu2-na">${esc(p.no || 'Táto poisťovňa toto poistenie neponúka.')}</p>`) + '</section>'; };
 let shown = false;
 const show = k => {
