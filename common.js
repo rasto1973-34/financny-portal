@@ -69,7 +69,7 @@ if (hdr) hdr.outerHTML = `
 <div id="menu">
   <nav class="mnav" aria-label="Menu">${[...NAV.slice(0, 3), ['vypoved.html', 'Výpoveď PZP', 'vp']].map(([h, l, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
   <div class="msec"><a class="mpu" href="poistna-udalost.html"${page === 'pu' ? ' aria-current="page"' : ''}>Nahlásiť poistnú udalosť</a></div>
-  <div class="msec"><p class="mh">Poradcovia a tipéri</p><button type="button" class="mpz" id="pzMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna${isMe ? ' · ' + esc(slug) : ''}</button></div>
+  <div class="msec"><button type="button" class="mpz" id="pzMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna${isMe ? ' · ' + esc(slug) : ''}</button></div>
 </div>
 </header>
 `;
