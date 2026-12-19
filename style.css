@@ -701,3 +701,6 @@ html.dark .share .wa svg{fill:#5fe0cd!important}
 .pu-list button:hover{color:inherit}
 @media(hover:hover){.pu-list button:hover{color:var(--teal)}html.dark .pu-list button:hover{color:var(--teal2)}}
 html.dark .pu112 a{color:#ff8b98}
+/* poistná udalosť: rovnaký modrý pás s fotkou a rovnaké písmo ako Investície / Poistenie / Hypotéka */
+body[data-page=pu] .ph.pu-ph{background:linear-gradient(90deg,#1a2757 0%,#1a2757e6 45%,#1a275755 100%),url(img/havarijne.jpg) center/cover!important}
+@media(max-width:700px){body[data-page=pu] .ph h1{font-size:44px;line-height:1.08;font-weight:700;letter-spacing:-.02em;margin:0 0 10px}body[data-page=pu] .ph p{font-size:16px}body[data-page=pu] header.top{border-bottom-color:var(--teal2)}}
