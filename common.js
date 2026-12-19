@@ -50,9 +50,9 @@ const telHref = v => 'tel:' + String(v).replace(/\s/g, '');
 const $ = id => document.getElementById(id);
 
 const SHARE_PAGE = false;
-const PDF_ON = false;   // tlačidlá PDF vypnuté na celom webe (Hypotéka, Investície; Poistná udalosť a Výpoveď majú vlastné)   // tlačidlo „Poslať stránku" v hlavičke vypnuté – zdieľajú sa len odkazy (WhatsApp pri kalkulačkách a poisťovniach)
+const PDF_ON = isMe;   /* PDF zo simulácie len pre prihláseného poradcu PFA aj tipéra */   // tlačidlá PDF vypnuté na celom webe (Hypotéka, Investície; Poistná udalosť a Výpoveď majú vlastné)   // tlačidlo „Poslať stránku" v hlavičke vypnuté – zdieľajú sa len odkazy (WhatsApp pri kalkulačkách a poisťovniach)
 const NAV = [['investicie.html','Investície','investicie'],['poistenie.html','Poistenie online','poistenie'],['hypoteka.html','Hypotéka','hypoteka'],['poistna-udalost.html','Poistná udalosť','pu']];
-const navHtml = (isAdv ? NAV.slice(0, 4) : NAV).map(([h,l,k]) => `<a href="${h}"${k===page?' aria-current="page"':''}>${l}</a>`).join('');
+const navHtml = NAV.slice(0, 3).map(([h,l,k]) => `<a href="${h}"${k===page?' aria-current="page"':''}>${l}</a>`).join('') + `<a href="poistna-udalost.html" class="nsv" id="svNav"${page === 'pu' || page === 'vp' ? ' aria-current="page"' : ''}>Servis pre klienta</a>`;
 
 /* header */
 const hdr = $('hdr');
@@ -67,8 +67,7 @@ if (hdr) hdr.outerHTML = `
   <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </div>
 <div id="menu">
-  <nav class="mnav" aria-label="Menu">${[...NAV.slice(0, 3), ['vypoved.html', 'Výpoveď PZP', 'vp']].map(([h, l, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
-  <div class="msec"><a class="mpu" href="poistna-udalost.html"${page === 'pu' ? ' aria-current="page"' : ''}>Nahlásiť poistnú udalosť</a></div>
+  <nav class="mnav" aria-label="Menu">${NAV.slice(0, 3).map(([h, l, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${l}</a>`).join('')}<button type="button" class="msv" id="svMenu"${page === 'pu' || page === 'vp' ? ' aria-current="page"' : ''}>Servis pre klienta</button></nav>
   <div class="msec"><button type="button" class="mpz" id="pzMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna${isMe ? ' · ' + esc(slug) : ''}</button></div>
 </div>
 </header>
@@ -108,6 +107,10 @@ if (ftr) ftr.outerHTML = back + `
 </dialog>
 <dialog id="tvD" class="pzd" aria-labelledby="tvT"><button class="x" type="button" id="tvX" aria-label="Zavrieť">×</button><h2 id="tvT">Vyskúšať vzor</h2>
   <div class="pzg tsg"><button type="button" class="pzo" data-vz="V7777"><b>V7777</b><span>poradca PFA</span></button><button type="button" class="pzo" data-vz="V9999"><b>V9999</b><span>tipér</span></button></div>
+</dialog>
+<dialog id="svD" class="pzd" aria-labelledby="svT"><button class="x" type="button" id="svX" aria-label="Zavrieť">×</button><h2 id="svT">Servis pre klienta</h2>
+  <div class="pzg svg2"><a class="pzo" href="poistna-udalost.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.4v.1"/></svg></i><b>Nahlásiť poistnú udalosť</b></a>
+  <a class="pzo" href="vypoved.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></i><b>Výpoveď PZP</b></a></div>
 </dialog>
 <dialog id="pzD" class="pzd" aria-labelledby="pzT"><button class="x" type="button" id="pzX" aria-label="Zavrieť">×</button><h2 id="pzT">Partnerská zóna</h2>
   <div class="pzg">${S.webmail ? `<a class="pzo" href="${esc(S.webmail)}" rel="noopener">` : '<span class="pzo pzx" aria-disabled="true">'}<i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></i><b>Webmail</b>${S.webmail ? '</a>' : '<span>adresa sa doplní</span></span>'}<a class="pzo" href="${esc(S.partnerskaZona)}" rel="noopener"><svg class="ptl" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" style="fill:var(--ac)"/><g style="fill:var(--nv)"><rect x="16.3" y="24.6" width="37.4" height="8.3" rx="4.15"/><rect x="45.7" y="24.6" width="8.6" height="37.6" rx="4.3"/><rect x="61.7" y="24.6" width="22" height="8.3" rx="4.15"/><path d="M39.1 65.2 50 69.4l10.7-4.4L50 91.3z"/></g></svg><b class="pzt"><em>●</em>Portos<br><em>●</em>Tiport</b></a>
@@ -194,6 +197,11 @@ $('advMenu')?.addEventListener('click', () => { $('menu').classList.remove('on')
 const menuClose = () => { $('menu').classList.remove('on'); $('burger').setAttribute('aria-expanded', false); };
 $('pzMenu')?.addEventListener('click', () => { menuClose(); $('pzD').showModal(); });
 $('pzFoot')?.addEventListener('click', () => $('pzD').showModal());
+/* Servis pre klienta: okienko s Nahlásiť poistnú udalosť a Výpoveď PZP */
+$('svMenu')?.addEventListener('click', () => { menuClose(); $('svD').showModal(); });
+$('svNav')?.addEventListener('click', e => { e.preventDefault(); $('svD').showModal(); });
+$('svX')?.addEventListener('click', () => $('svD').close());
+$('svD')?.addEventListener('click', e => { if (e.target === $('svD')) $('svD').close(); });
 $('pzX')?.addEventListener('click', () => $('pzD').close());
 $('pzD')?.addEventListener('click', e => { if (e.target === $('pzD')) $('pzD').close(); });
 /* Web: neprihlásený → okienko na ID; prihlásený → ťuknutie odhlási (s možnosťou Vrátiť) */

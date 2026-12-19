@@ -1308,3 +1308,13 @@ dialog .x:focus:not(:focus-visible){outline:none}
 dialog#advD{min-height:0!important;overflow:hidden}
 #advD:has(#advf) #advf{margin-top:22px!important;padding-top:0!important}
 #advD:has(#advf) h2{margin:12px 0 0!important}
+/* Servis pre klienta */
+@media(min-width:961px){.hd nav a.nsv{background:none!important;color:#fff!important;box-shadow:none!important;border-radius:0!important;padding-left:0!important;padding-right:0!important;font-weight:inherit}.hd nav a.nsv[aria-current]{color:var(--ac)!important}}
+#menu .mnav .msv{display:block;width:100%;margin:0;padding:13px 18px;border:1.5px solid var(--fbr,#ffffff33);border-radius:10px;font:700 18px Archivo,sans-serif;text-align:center;color:#fff;background:none;cursor:pointer}
+#menu .mnav .msv[aria-current]{border-color:var(--ac);color:var(--ac)}
+dialog#svD{width:min(480px,calc(100vw - 24px))!important;max-width:none!important;min-height:0!important;margin:auto!important;box-sizing:border-box;background:var(--crd)!important;border:0!important;border-top:5px solid var(--ac)!important;border-radius:16px!important;padding:26px 20px 20px!important;text-align:center!important;color:#fff}
+#svD::backdrop{background:rgba(5,8,15,.7);backdrop-filter:blur(3px)}
+#svD h2{font-size:21px!important;margin:0 0 14px!important}
+#svD .svg2{display:grid;grid-template-columns:1fr 1fr!important;gap:10px}
+#svD .pzo{margin:0!important;padding:18px 10px 16px!important;display:flex!important;flex-direction:column;align-items:center;text-decoration:none}
+#svD .pzo b{font-size:15.5px;line-height:1.25}
