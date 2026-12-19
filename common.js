@@ -88,8 +88,7 @@ if (ftr) ftr.outerHTML = back + `
     : `<span class="cpy">© 2007–${new Date().getFullYear()} ${esc(S.firma)}</span>`}
   <nav class="fl" aria-label="Pätička"><a href="ochrana-udajov.html">Ochrana osobných údajov</a><a href="cookies.html">Cookies</a><button type="button" id="palB" class="palb" title="Farba stránky" aria-label="Farba stránky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10.5" cy="7.2" r="1.1"/><circle cx="15" cy="7.5" r="1.1"/></svg></button></nav>
   <dialog id="palD" aria-labelledby="palT"><button class="x" type="button" id="palX" aria-label="Zavrieť">×</button><h2 id="palT">Farba stránky</h2><p>Vyberte si farbu, ktorú budete mať na tomto zariadení pri každej návšteve.</p><div class="pals" id="palL"></div><button class="lnk" type="button" id="palN">Neskôr</button></dialog>
-  <div class="fbt"><button class="pz pa" type="button" id="advBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>${advLbl}</button>
-  <a class="pz" href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a></div>
+  <div class="fbt"><button class="pz pzw" type="button" id="pzFoot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna${isMe ? ' · ' + esc(slug) : ''}</button></div>
   <p class="law">${isAdv && AG.meno && AG.nbs
     ? `${esc(AG.meno)}, finančný agent${AG.nbs ? ', registrácia NBS č. ' + esc(AG.nbs) : ''}. Finančné sprostredkovanie vykonáva v mene samostatného finančného agenta ${esc(S.sfa)}`.replace(/\.?$/, '.')
     : `Podriadený finančný agent ${esc(S.sfa)}${S.nbsFirmy ? ', NBS č. <button class="nbsl" type="submit" form="nbsF" title="Overiť v registri NBS">' + esc(S.nbsFirmy) + ' ↗</button>' : ''}`.replace(/\.?$/, '.')}
@@ -169,7 +168,7 @@ $('advf')?.addEventListener('submit', e => {
   location.href = 'poistenie.html?p=' + encodeURIComponent(k);
 });
 const advOpen = () => { const d = $('advD'); if (!d.open) d.showModal(); setTimeout(() => (box.find(b => !b.value) || box[0])?.focus(), 50); };
-$('advBtn').addEventListener('click', advOpen);
+$('advBtn')?.addEventListener('click', advOpen);
 /* testovacia lišta: zbalená / rozbalená, voľba sa pamätá */
 const tSet = o => { $('tD').hidden = !o; $('tT').setAttribute('aria-expanded', o); $('test').classList.toggle('op', o); $('tT').querySelector('em').textContent = o ? 'Menej ▴' : 'Viac ▾'; try { localStorage.setItem('vsgTest', o ? '1' : '0'); } catch(_) {} };
 try { if (localStorage.getItem('vsgTest') === '1') tSet(true); } catch(_) {}
@@ -178,6 +177,7 @@ $('advMenu')?.addEventListener('click', () => { $('menu').classList.remove('on')
 /* menu: Partnerská zóna – okienko s voľbou Portos / prihlásenie na web */
 const menuClose = () => { $('menu').classList.remove('on'); $('burger').setAttribute('aria-expanded', false); };
 $('pzMenu')?.addEventListener('click', () => { menuClose(); $('pzD').showModal(); });
+$('pzFoot')?.addEventListener('click', () => $('pzD').showModal());
 $('pzX')?.addEventListener('click', () => $('pzD').close());
 $('pzD')?.addEventListener('click', e => { if (e.target === $('pzD')) $('pzD').close(); });
 $('pzW')?.addEventListener('click', () => { $('pzD').close(); advOpen(); });
