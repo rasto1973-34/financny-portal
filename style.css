@@ -946,7 +946,10 @@ body[data-page=investicie] .pie ul{font-size:15px;row-gap:9px}
   footer .fl{justify-content:center!important}
   footer .law{text-align:center!important}
 }
+/* užší monitor: rovnaké poradie ako na mobile – tlačidlá hore, pod čiarou firma, odkazy a NBS, všetko na stred */
 @media(min-width:701px) and (max-width:1120px){
-  footer .w{grid-template-columns:1fr auto!important;grid-template-areas:"a c" "b c" "d d"!important}
-  footer .fl{justify-content:flex-start!important}
+  footer .w{grid-template-columns:1fr!important;grid-template-areas:"c" "a" "b" "d"!important;justify-items:center;gap:12px!important}
+  footer .fbt{justify-content:center!important;padding-bottom:14px!important;border-bottom:1px solid #ffffff1f!important;width:100%!important}
+  footer .fco,footer .fl{justify-content:center!important}
+  footer .law{border-top:0!important;padding-top:0!important}
 }
