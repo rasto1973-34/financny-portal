@@ -982,5 +982,6 @@ body[data-page=investicie] .pie ul{font-size:15px;row-gap:9px}
 .fld.opt .tg button{background:none;border:0;color:#c9cfdd;font:600 14px Archivo,sans-serif;padding:7px 16px;cursor:pointer}
 .fld.opt .tg button[aria-pressed=true]{background:var(--ac);color:var(--nv)}
 .fld.opt:not(.on) small,.fld.opt:not(.on) .seg,.fld.opt:not(.on) .inp{display:none!important}
-body.noE #hSave,body.noE #hTl,body.noE .res .kE,body.noE .res .leg span:first-child{display:none!important}
+body.noE #hSave,body.noE #hTl,body.noE .res .kE,body.noE .res .leg{display:none!important}
 .calc .fld:not(.opt) label{display:block!important}
+.fld.opt .rv{opacity:1!important;transform:none!important}
