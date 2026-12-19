@@ -317,7 +317,7 @@ const thmL = () => {
 $('thm')?.addEventListener('click', () => {
   const PV = window.VSGPaleta, N = PV.list.length;
   PV.set((PV.get() + 1) % N);
-  thmShow = true; clearTimeout(thmT); thmT = setTimeout(() => { thmShow = false; thmL(); }, 3000);   // po 3 s bez ťuknutia sa číslo zmení späť na paletu
+  thmShow = true; clearTimeout(thmT); thmT = setTimeout(() => { thmShow = false; thmL(); }, 2000);   // po 2 s bez ťuknutia sa číslo zmení späť na paletu
   thmL();
 });
 thmL();

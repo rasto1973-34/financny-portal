@@ -742,3 +742,4 @@ footer .palb svg circle{fill:currentColor;stroke:none}
 /* tlačidlo vzhľadu: ešte menšie; paleta, po ťuknutí číslo */
 .thb svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.thb svg circle{fill:#fff;stroke:none}
 @media(max-width:700px){#thm.thb,.hd>#thm{width:28px!important;height:28px!important;font-size:12px}.thb svg{width:14px;height:14px}}
+@media(max-width:700px){#thm.thb{position:relative;top:2.5px}}
