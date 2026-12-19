@@ -197,7 +197,7 @@ if (location.hash === '#odhlaseny') { history.replaceState(null, '', location.pa
 /* farba stránky: odkaz v pätičke + pri každom novom prihlásení ponuka poradcovi / tipérovi */
 (() => {
   const PV = window.VSGPaleta, d = $('palD'); if (!PV || !d) return;
-  const draw = () => { $('palL').innerHTML = PV.list.map((p, i) => `<button type="button" class="sw" data-i="${i}" aria-pressed="${PV.get() === i}" style="--a:${p[2]};--b:${p[1]}"><i></i><span>${p[0]}</span></button>`).join(''); };
+  const draw = () => { $('palL').innerHTML = [['Základná', '#1a2757', '#5fe0cd']].concat(PV.list).map((p, i) => `<button type="button" class="sw" data-i="${i - 1}" aria-pressed="${PV.get() === i - 1}" style="--a:${p[2]};--b:${p[1]}"><i></i><span>${p[0]}</span></button>`).join(''); };
   const open = () => { draw(); d.showModal(); };
   $('palB')?.addEventListener('click', open);
   $('palL').addEventListener('click', e => { const b = e.target.closest('.sw'); if (!b) return; PV.set(+b.dataset.i); draw(); });
@@ -308,18 +308,15 @@ const PAL_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 
 let thmT = 0, thmShow = false;
 const thmL = () => {
   const b = $('thm'), PV = window.VSGPaleta; if (!b) return;
-  const dark = document.documentElement.classList.contains('dark'), N = PV.list.length, n = (dark ? 0 : N) + PV.get() + 1;
-  if (thmShow) b.textContent = n; else b.innerHTML = PAL_ICO;
-  b.dataset.n = n; b.classList.toggle('num', thmShow);
-  b.setAttribute('aria-label', 'Vzhľad stránky: možnosť ' + n + ' z ' + N * 2 + '. Ťuknutím prepnete na ďalšiu.');
-  b.title = 'Vzhľad stránky (' + n + '/' + N * 2 + ')';
+  const N = PV.list.length, n = PV.get() + 1;
+  if (thmShow && n > 0) b.textContent = n; else b.innerHTML = PAL_ICO;
+  b.classList.toggle('num', thmShow && n > 0);
+  b.setAttribute('aria-label', 'Vzhľad stránky' + (n > 0 ? ': možnosť ' + n + ' z ' + N : '') + '. Ťuknutím prepnete na ďalšiu.');
+  b.title = 'Vzhľad stránky' + (n > 0 ? ' (' + n + '/' + N + ')' : '');
 };
 $('thm')?.addEventListener('click', () => {
   const PV = window.VSGPaleta, N = PV.list.length;
-  const dark = document.documentElement.classList.contains('dark'), cur = (dark ? 0 : N) + PV.get(), nx = (cur + 1) % (2 * N);
-  const nd = nx < N; document.documentElement.classList.toggle('dark', nd);
-  try { localStorage.setItem('vsgTema', nd ? 'dark' : 'light'); } catch(_) {}
-  PV.set(nx % N);
+  PV.set((PV.get() + 1) % N);
   thmShow = true; clearTimeout(thmT); thmT = setTimeout(() => { thmShow = false; thmL(); }, 3000);   // po 3 s bez ťuknutia sa číslo zmení späť na paletu
   thmL();
 });
