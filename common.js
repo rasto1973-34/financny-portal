@@ -197,7 +197,7 @@ if (location.hash === '#odhlaseny') { history.replaceState(null, '', location.pa
 /* farba stránky: odkaz v pätičke + pri každom novom prihlásení ponuka poradcovi / tipérovi */
 (() => {
   const PV = window.VSGPaleta, d = $('palD'); if (!PV || !d) return;
-  const draw = () => { $('palL').innerHTML = [['Základná', '#1a2757', '#5fe0cd']].concat(PV.list).map((p, i) => `<button type="button" class="sw" data-i="${i - 1}" aria-pressed="${PV.get() === i - 1}" style="--a:${p[2]};--b:${p[1]}"><i></i><span>${p[0]}</span></button>`).join(''); };
+  const draw = () => { $('palL').innerHTML = PV.list.map((p, i) => `<button type="button" class="sw" data-i="${i}" aria-pressed="${PV.get() === i}" style="--a:${p[2]};--b:${p[1]}"><i></i><span>${p[0]}</span></button>`).join(''); };
   const open = () => { draw(); d.showModal(); };
   $('palB')?.addEventListener('click', open);
   $('palL').addEventListener('click', e => { const b = e.target.closest('.sw'); if (!b) return; PV.set(+b.dataset.i); draw(); });
@@ -309,7 +309,7 @@ let thmT = 0, thmShow = false;
 const thmL = () => {
   const b = $('thm'), PV = window.VSGPaleta; if (!b) return;
   const N = PV.list.length, n = PV.get() + 1;
-  if (thmShow && n > 0) b.textContent = n; else b.innerHTML = PAL_ICO;
+  if (thmShow) b.textContent = n; else b.innerHTML = PAL_ICO;
   b.classList.toggle('num', thmShow && n > 0);
   b.setAttribute('aria-label', 'Vzhľad stránky' + (n > 0 ? ': možnosť ' + n + ' z ' + N : '') + '. Ťuknutím prepnete na ďalšiu.');
   b.title = 'Vzhľad stránky' + (n > 0 ? ' (' + n + '/' + N + ')' : '');

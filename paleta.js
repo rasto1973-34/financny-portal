@@ -14,8 +14,8 @@
     s.setProperty('--bgd',p[4]);document.documentElement.classList.toggle('acw',p[2]==='#ffffff');s.setProperty('--crd',p[5]);
   }
   document.documentElement.classList.add('dark');   /* web je len v tmavej verzii */
-  var i=-1;try{var v=localStorage.getItem('vsgPaleta');if(v!==null&&v!=='')i=parseInt(v,10);}catch(e){}
-  if(!(i>=0&&i<P.length))i=-1;
+  var i=0;try{var v=localStorage.getItem('vsgPaleta');if(v!==null&&v!=='')i=parseInt(v,10);}catch(e){}
+  if(!(i>=0&&i<P.length))i=0;   /* predvolená: Tyrkys na čiernej */
   apply(i);
-  window.VSGPaleta={list:P,apply:apply,get:function(){return i},set:function(n){i=n;try{if(n<0)localStorage.removeItem('vsgPaleta');else localStorage.setItem('vsgPaleta',String(n))}catch(e){}apply(n)}};
+  window.VSGPaleta={list:P,apply:apply,get:function(){return i},set:function(n){i=n;try{localStorage.setItem('vsgPaleta',String(n))}catch(e){}apply(n)}};
 })();
