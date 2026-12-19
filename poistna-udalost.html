@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612190713"></script>
+<script src="paleta.js?v=202612190714"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nahlásiť poistnú udalosť</title>
 <meta name="description" content="Kam volať a kde nahlásiť škodu – auto, domácnosť aj cestovné poistenie. Kontakty na poisťovne na jednom mieste.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612190713">
+<link rel="stylesheet" href="style.css?v=202612190714">
 </head>
 <body data-page="pu">
 <div id="hdr"></div>
@@ -31,8 +31,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612190713"></script>
-<script src="common.js?v=202612190713"></script>
+<script src="poradcovia.js?v=202612190714"></script>
+<script src="common.js?v=202612190714"></script>
 <script>
 /* kontakty overené na oficiálnych weboch poisťovní 19. 12. 2026 – pred zmenou vždy overiť */
 /* b = tlačidlo: l popis, t telefón alebo u odkaz, s doplnok; prvé tlačidlo je hlavné */
@@ -97,7 +97,7 @@ $('puDx').addEventListener('click', () => $('puD').close());
 $('puD').addEventListener('click', e => { if (e.target === $('puD')) $('puD').close(); const b = e.target.closest('#puDl button'); if (b) { $('puD').close(); show(b.dataset.k); } });
 /* PDF: jedna poisťovňa = tri okienka; všetky poisťovne = prehľad na jednej A4 */
 const host = u => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '');
-const line = b => `<b>${esc(b.l)}</b> ${esc(b.t || host(b.u))}${b.s ? ' <i>(' + esc(b.s) + ')</i>' : ''}`;
+const line = b => `<b>${esc(b.l)}</b> ${b.t ? `<a href="${tel(b.t)}">${esc(b.t)}</a>` : `<a href="${esc(b.u)}">${esc(host(b.u))}</a>`}${b.s ? ' <i>(' + esc(b.s) + ')</i>' : ''}`;   // odkazy ostanú v PDF klikateľné
 const prr = (cls, html) => { document.getElementById('prr')?.remove(); const r = document.createElement('div'); r.id = 'prr'; r.className = cls; r.innerHTML = html;
   document.body.appendChild(r); document.documentElement.classList.add('prn'); setTimeout(() => window.print(), 60); };
 const dt = () => new Date().toLocaleDateString('sk-SK');

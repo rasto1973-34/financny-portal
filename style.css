@@ -1114,3 +1114,4 @@ select.vp-in{appearance:auto}
   #prr.prr-all th:nth-child(1){width:13%}#prr.prr-all th:nth-child(n+2){width:29%}
   #prr.prr-all table{table-layout:fixed}
 }
+@media print{#prr.prr-pu a{color:#0a5f57!important;text-decoration:underline;text-decoration-thickness:.4pt}}
