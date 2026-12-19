@@ -1141,3 +1141,5 @@ select.vp-in{appearance:auto}
 @media(min-width:861px){.pu2-ar{display:none!important}.pu2-sw,.pu2-sw.fl,.pu2-sw.fr{mask-image:none!important}}
 .pu2-ar.l{background:linear-gradient(90deg,var(--bgd) 55%,transparent);justify-content:flex-start;padding-left:4px}
 .pu2-ar.r{background:linear-gradient(270deg,var(--bgd) 55%,transparent);justify-content:flex-end;padding-right:4px}
+.pu2-set{display:flex;gap:8px;flex:none;padding-right:8px}
+@media(min-width:861px){.pu2-set{flex-wrap:wrap;flex:1;padding-right:0}}

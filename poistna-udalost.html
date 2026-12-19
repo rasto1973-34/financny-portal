@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612190737"></script>
+<script src="paleta.js?v=202612190738"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nahlásiť poistnú udalosť</title>
 <meta name="description" content="Kam volať a kde nahlásiť škodu – auto, domácnosť aj cestovné poistenie. Kontakty na poisťovne na jednom mieste.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612190737">
+<link rel="stylesheet" href="style.css?v=202612190738">
 </head>
 <body data-page="pu">
 <div id="hdr"></div>
@@ -25,8 +25,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612190737"></script>
-<script src="common.js?v=202612190737"></script>
+<script src="poradcovia.js?v=202612190738"></script>
+<script src="common.js?v=202612190738"></script>
 <script>
 /* kontakty overené na oficiálnych weboch poisťovní 19. 12. 2026 – pred zmenou vždy overiť */
 /* b = tlačidlo: l popis, t telefón alebo u odkaz, s doplnok; prvé tlačidlo je hlavné */
@@ -79,20 +79,29 @@ const card = (k, [ty, h, sub, ic]) => { const p = P[k], L = p[ty];
   return `<section class="pu2-c${L ? '' : ' off'}"><h2><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${h}${wa}</h2><p class="s">${sub}</p>` +
     (L ? L.map((b, i) => `<a class="pu2-b${i ? '' : ' pm'}" href="${b.t ? tel(b.t) : esc(b.u)}"${b.u ? ' target="_blank" rel="noopener"' : ''}><b>${esc(b.l)}${b.u ? ' ↗' : ''}</b><small>${esc(b.t || 'web poisťovne')}${b.s ? ' · ' + esc(b.s) : ''}</small></a>`).join('')
        : `<p class="pu2-na">${esc(p.no || 'Táto poisťovňa toto poistenie neponúka.')}</p>`) + '</section>'; };
+let shown = false;
 const show = k => {
   cur = k; $('puP1').hidden = !k;
-  $('puW').querySelectorAll('button').forEach(b => { const on = b.dataset.k === k; b.setAttribute('aria-pressed', on); if (on) b.scrollIntoView({block: 'nearest', inline: 'center', behavior: 'smooth'}); });
+  $('puW').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  const mid = $('puW').querySelectorAll('.pu2-set')[loop() ? 1 : 0]?.querySelector(`[data-k="${k}"]`);
+  if (mid) { const w = $('puW'); w.scrollTo({left: mid.offsetLeft - (w.clientWidth - mid.offsetWidth) / 2, behavior: shown ? 'smooth' : 'auto'}); }
+  shown = true;
   $('puG').innerHTML = k ? TY.map(t => card(k, t)).join('') : '<p class="pu2-e">Vyberte poisťovňu – zobrazia sa kontakty pre auto, domácnosť aj cestovanie.</p>';
   if (k) history.replaceState(null, '', location.pathname + location.search + '#' + k);
 };
 let cur = '';
-$('puW').innerHTML = Object.entries(P).map(([k, p]) => `<button type="button" data-k="${k}" aria-pressed="false">${esc(p.n)}</button>`).join('');
+const one = Object.entries(P).map(([k, p]) => `<button type="button" data-k="${k}" aria-pressed="false">${esc(p.n)}</button>`).join('');
+/* kolotoč: na mobile trikrát za sebou, začína sa v strednej sade – dá sa posúvať doľava aj doprava donekonečna */
+const loop = () => matchMedia('(max-width:860px)').matches;
+$('puW').innerHTML = loop() ? `<span class="pu2-set" aria-hidden="true">${one}</span><span class="pu2-set">${one}</span><span class="pu2-set" aria-hidden="true">${one}</span>` : `<span class="pu2-set">${one}</span>`;
+const setW = () => $('puW').querySelector('.pu2-set').offsetWidth;
+const wrap = () => { if (!loop()) return; const w = $('puW'), sw = setW(); if (!sw) return;
+  if (w.scrollLeft < sw * .5) w.scrollLeft += sw; else if (w.scrollLeft > sw * 1.5) w.scrollLeft -= sw; };
 $('puW').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.k); });
 /* jemné šípky na krajoch pásu – len keď je tým smerom ďalšia poisťovňa */
-const arr = () => { const w = $('puW'), x = w.scrollLeft, m = w.scrollWidth - w.clientWidth;
-  $('puAl').hidden = x < 6; $('puAr').hidden = x > m - 6 || m < 6;
-  w.classList.toggle('fl', x >= 6); w.classList.toggle('fr', x <= m - 6 && m >= 6); };
-$('puW').addEventListener('scroll', arr, {passive: true}); addEventListener('resize', arr);
+const arr = () => { const w = $('puW'), on = loop() && w.scrollWidth > w.clientWidth + 6;
+  $('puAl').hidden = $('puAr').hidden = !on; w.classList.toggle('fl', on); w.classList.toggle('fr', on); };
+let wt; $('puW').addEventListener('scroll', () => { clearTimeout(wt); wt = setTimeout(wrap, 120); }, {passive: true}); addEventListener('resize', arr);
 $('puAl').addEventListener('click', () => $('puW').scrollBy({left: -$('puW').clientWidth * .7, behavior: 'smooth'}));
 $('puAr').addEventListener('click', () => $('puW').scrollBy({left: $('puW').clientWidth * .7, behavior: 'smooth'}));
 /* PDF: jedna poisťovňa = tri okienka; všetky poisťovne = prehľad na jednej A4 */
