@@ -1304,3 +1304,7 @@ dialog#pzD,dialog#advD,dialog#palD,dialog#tsD,dialog#tvD{width:min(480px,calc(10
 #tvD .pzo{padding:22px 10px!important}#tvD .pzo b{font-size:20px!important}
 dialog .x:focus:not(:focus-visible){outline:none}
 #tvD .pzg{grid-template-columns:1fr 1fr!important}#tsD h2:focus{outline:none}
+/* okienko ID kompaktné: logo, primeraná medzera, políčka, popis */
+dialog#advD{min-height:0!important;overflow:hidden}
+#advD:has(#advf) #advf{margin-top:22px!important;padding-top:0!important}
+#advD:has(#advf) h2{margin:12px 0 0!important}
