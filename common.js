@@ -101,7 +101,7 @@ if (ftr) ftr.outerHTML = back + `
   <div class="bt"><button class="btn t" type="button" id="cAll">Prijať všetko</button><button class="btn s" type="button" id="cSave">Uložiť výber</button><button class="btn s" type="button" id="cNec">Len nevyhnutné</button></div>
 </div>
 <dialog id="pzD" class="pzd" aria-labelledby="pzT"><button class="x" type="button" id="pzX" aria-label="Zavrieť">×</button><h2 id="pzT">Partnerská zóna</h2>
-  <div class="pzg"><a class="pzo pzp" href="${esc(S.partnerskaZona)}" rel="noopener" aria-label="Portos – partnerská zóna UMD"><span class="pzl">PORTOS</span></a>
+  <div class="pzg"><a class="pzo" href="${esc(S.partnerskaZona)}" rel="noopener"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></svg></i><b>Portos</b></a>
   <button type="button" class="pzo" id="pzW"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21M17.5 12v3.5M20.5 12v2.5"/></svg></i><b>${isMe ? 'Prihlásený: ' + esc(slug) : 'Prihlásenie na web'}</b><span>${isMe ? 'Zmeniť ID alebo sa odhlásiť' : 'Zadajte svoje ID'}</span></button></div>
 </dialog>
 <dialog id="advD" aria-labelledby="advT">
