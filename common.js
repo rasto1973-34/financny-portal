@@ -273,7 +273,7 @@ function shareBox(el, label, get){
     <a class="ic wa" target="_blank" rel="noopener" title="Poslať cez WhatsApp" aria-label="Poslať cez WhatsApp">${ICO.wa}</a>
     ${PK === 'hypoteka' || PK === 'investicie' ? `<button type="button" class="ic pdf" title="Uložiť simuláciu ako PDF" aria-label="Uložiť simuláciu ako PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><b>PDF</b></button>` : ''}
     <span class="ok" role="status"></span>`;
-  el.querySelector('.pdf')?.addEventListener('click', () => window.print());
+  el.querySelector('.pdf')?.addEventListener('click', () => { buildPrint(); setTimeout(() => window.print(), 60); });
   const q = c => el.querySelector(c), full = (md = true) => msg(get(), md);
   const upd = () => { const d = get();
     q('.wa').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(full()); };
@@ -343,14 +343,9 @@ window.VSG = {ASK,
 };
 
 /* jemný pohyb (vypnutý pri „obmedziť pohyb"): zjavovanie prvkov pri posúvaní a počítadlo čísel */
-(() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  if (!['poistenie', 'investicie', 'hypoteka', 'pu'].includes(page)) return;
-  document.documentElement.classList.add('mo');
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: 0, rootMargin: '0px 0px -6% 0px'});
-  addEventListener('beforeprint', () => document.querySelectorAll('.rv').forEach(e => e.classList.add('in')));
+/* tlač / PDF zo simulácie – nezávislé od animácií */
   /* tlač / PDF: záhlavie s údajmi firmy a dátumom */
-  addEventListener('beforeprint', () => { if (document.getElementById('prh')) return;
+function buildPrint(){ document.getElementById('prh')?.remove(); document.getElementById('prr')?.remove();
     const d = new Date(), dt = d.toLocaleDateString('sk-SK'), who = isMe && AG.meno ? `<br>Poradca: ${esc(AG.meno)}${telL ? ' · ' + esc(telL) : ''}${mail ? ' · ' + esc(mail) : ''}` : (S.telefon ? `<br>${esc(String(S.telefon).replace(/^\+421\s?/, '0'))}` : '');
     const h = document.createElement('div'); h.id = 'prh';
     h.innerHTML = `<div><b class="fn">VSG – ÚVERY s.r.o.</b><br>IČO 50160087 · Hurbanovo námestie 61/68, 972 01 Bojnice<br>vsgonline.sk</div><div class="r">Podriadený finančný agent Universal maklérsky dom a.s. (NBS č. 213488)${who}<br><span>Simulácia zo dňa ${dt}</span></div>`;
@@ -374,8 +369,16 @@ window.VSG = {ASK,
           ${hl ? `<div class="sav">${[...hl.children].map(d => esc(t(d.querySelector('.hl-l') || d) + (d.querySelector('b') ? ': ' + t(d.querySelector('b')) : ''))).join(' &nbsp;·&nbsp; ')}</div>` : ''}<div class="k">${k}</div></div>
           <div class="pr">${sv ? sv.outerHTML : ''}${leg ? `<div class="leg">${leg.innerHTML}</div>` : ''}</div></div>
         <div class="nt">Ide o orientačný výpočet. Skutočné hodnoty sa môžu líšiť a výpočet nemusí presne zodpovedať podmienkam banky ani zmluvy. Nie je ponukou ani odporúčaním. (${dt})</div>`;
-      document.body.appendChild(r); } });
-  addEventListener('afterprint', () => { document.getElementById('prh')?.remove(); document.getElementById('prr')?.remove(); });
+      document.body.appendChild(r); }
+  document.documentElement.classList.add('prn'); }
+addEventListener('beforeprint', buildPrint);
+addEventListener('afterprint', () => { document.getElementById('prh')?.remove(); document.getElementById('prr')?.remove(); document.documentElement.classList.remove('prn'); });
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  if (!['poistenie', 'investicie', 'hypoteka', 'pu'].includes(page)) return;
+  document.documentElement.classList.add('mo');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: 0, rootMargin: '0px 0px -6% 0px'});
+  addEventListener('beforeprint', () => document.querySelectorAll('.rv').forEach(e => e.classList.add('in')));
   const watch = () => document.querySelectorAll('.tile,.res,.pu-list li,.seg,.pz-box,.note').forEach((el, i) => { if (el.dataset.rv) return; el.dataset.rv = 1; el.classList.add('rv'); el.style.setProperty('--d', (i % 6) * 60 + 'ms'); io.observe(el); });
   watch(); new MutationObserver(watch).observe(document.body, {childList: true, subtree: true});
   /* počítadlo: prvé zobrazenie veľkého čísla sa „dopočíta" od nuly; ak ho medzitým prepíše kalkulačka, animácia sa vzdá */

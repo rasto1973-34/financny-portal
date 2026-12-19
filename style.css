@@ -799,7 +799,7 @@ body[data-page=hypoteka] .share,body[data-page=investicie] .share{justify-conten
 @media print{
   @page{size:A4 landscape;margin:22mm 24mm}
   html,body{background:#fff!important;color:#111!important}
-  body>*:not(#prh):not(#prr){display:none!important}
+  html.prn body>*:not(#prh):not(#prr){display:none!important}
   #prr,#prr *,#prh,#prh *{color:#111}
   #prh{display:none!important}
   #prh_{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:2.5px solid #111;padding-bottom:7px;margin-bottom:10px;font-size:11px;line-height:1.5}
