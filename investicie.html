@@ -48,11 +48,11 @@
     <div class="bignum" id="iEnd" style="color:var(--navy)"></div>
     <div class="kpis">
       <div><span>Vložíte spolu</span><b id="iDep"></b></div>
-      <div><span>Zisk</span><b id="iGain" style="color:var(--teal)"></b></div>
+      <div><span>Zisk</span><b id="iGain" style="color:var(--ac)"></b></div>
       <div><span>V dnešných cenách</span><b id="iReal"></b></div>
     </div>
     <svg class="chart" id="ch" role="img" aria-label="Graf rastu investície po rokoch"></svg>
-    <div class="leg"><span><i style="background:#c9cfe3"></i>Vložené peniaze</span><span><i style="background:var(--navy)"></i>Hodnota investície</span></div>
+    <div class="leg"><span><i style="background:#c9cfe3"></i>Vložené peniaze</span><span><i style="background:var(--ac)"></i>Hodnota investície</span></div>
     <p class="note" style="margin:18px 0 0">Výpočet je orientačný a predpokladá rovnaký výnos každý rok. Skutočné výnosy kolíšu. Nejde o ponuku ani odporúčanie.</p>
     <div class="act">
     <div id="shr" hidden></div>
@@ -97,7 +97,7 @@ function draw(){
   const area = k => `M${x(0)},${y(0)} ` + series.map(s => `L${x(s[0])},${y(s[k])}`).join(' ') + ` L${x(last)},${y(0)}Z`;
   const step = Math.max(1, Math.ceil(last / Math.max(2, Math.floor((W-pl)/70))));
   svg.innerHTML = [0,.5,1].map(f => `<line x1="${pl}" x2="${W-12}" y1="${y(maxV*f)}" y2="${y(maxV*f)}" stroke="#dfe2ec"/><text x="${pl-8}" y="${y(maxV*f)+4}" text-anchor="end" font-size="12" fill="#555c72">${eur(maxV*f)}</text>`).join('')
-    + `<path d="${area(2)}" fill="#1c2c78"/><path d="${area(1)}" fill="#c9cfe3"/>`
+    + `<path d="${area(2)}" style="fill:var(--ac)"/><path d="${area(1)}" fill="#c9cfe3"/>`
     + series.filter(s => s[0] % step === 0 || s[0] === last).map(s => `<text x="${x(s[0])}" y="${H-6}" text-anchor="${s[0]===last?'end':s[0]===0?'start':'middle'}" font-size="12" fill="#555c72">${s[0]}. rok</text>`).join('');
 }
 $('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); });

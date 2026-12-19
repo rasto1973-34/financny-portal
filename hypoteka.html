@@ -41,11 +41,11 @@
     <div class="hl" id="hSave"></div>
     <div class="kpis">
       <div><span>Úroky bez mimoriadnych splátok</span><b id="hI0"></b></div>
-      <div><span>Úroky s mimoriadnymi splátkami</span><b id="hI1" style="color:var(--teal)"></b></div>
+      <div><span>Úroky s mimoriadnymi splátkami</span><b id="hI1" style="color:var(--ac)"></b></div>
       <div><span>Splatené za</span><b id="hT1"></b></div>
     </div>
     <svg class="chart" id="ch" role="img" aria-label="Graf zostatku hypotéky bez a s mimoriadnymi splátkami"></svg>
-    <div class="leg"><span><i style="background:#9aa1b5"></i>Zostatok bez mimoriadnych splátok</span><span><i style="background:var(--gold)"></i>Zostatok s mimoriadnymi splátkami</span></div>
+    <div class="leg"><span><i style="background:#9aa1b5"></i>Zostatok bez mimoriadnych splátok</span><span><i style="background:var(--ac)"></i>Zostatok s mimoriadnymi splátkami</span></div>
     <p class="note" style="margin:18px 0 0">Výpočet je orientačný a počíta s rovnakou sadzbou počas celej doby. Pri úveroch na bývanie sa spravidla dá raz za 12 mesiacov splatiť bez poplatku až 20 % istiny. Presné podmienky nájdete vo svojej úverovej zmluve.</p>
     <div class="act">
     <div id="shr" hidden></div>
@@ -100,7 +100,7 @@ function draw(){
   const step = Math.max(1, Math.ceil(last / Math.max(2, Math.floor((W-pl)/70))));
   const xt = []; for (let t = 0; t <= last; t += step) xt.push(t);
   svg.innerHTML = [0,.5,1].map(f => `<line x1="${pl}" x2="${W-12}" y1="${y(maxV*f)}" y2="${y(maxV*f)}" stroke="#dfe2ec"/><text x="${pl-8}" y="${y(maxV*f)+4}" text-anchor="end" font-size="12" fill="#555c72">${eur(maxV*f)}</text>`).join('')
-    + `<path d="${line(A0)}" fill="none" stroke="#9aa1b5" stroke-width="3"/><path d="${line(A1)}" fill="none" stroke="#e4a637" stroke-width="4"/>`
+    + `<path d="${line(A0)}" fill="none" stroke="#9aa1b5" stroke-width="3"/><path d="${line(A1)}" fill="none" style="stroke:var(--ac)" stroke-width="4"/>`
     + xt.map(t => `<text x="${x(t)}" y="${H-6}" text-anchor="${t===0?'start':t+step>last?'end':'middle'}" font-size="12" fill="#555c72">${t}. rok</text>`).join('');
 }
 /* simulácia z odkazu: hypoteka.html?a=90000&r=3.9&y=30&e=2000 */
