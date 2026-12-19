@@ -15,6 +15,31 @@ const isAdv = !!slug && !AG.firma;
 const link = (k, promo) => (S.kalkulacka || '') + ((window.ODKAZY || {})[k] || k) + '?promo_kod=' + encodeURIComponent(promo || AG.promo || '');
 let me = null; try { me = localStorage.getItem('vsgPoradca'); } catch(_) {}
 const isMe = isAdv && me === slug;              // poradca prihlásený na svojej stránke
+// anonymné počítadlo udalostí (Cloudflare Worker): žiadne osobné údaje, len kód poradcu, stránka a názov udalosti
+const statPg = (location.pathname.split('/').pop() || 'index.html').replace('.html', '');
+const statRef = (() => { try { const h = document.referrer ? new URL(document.referrer).hostname : ''; return h && h !== location.hostname ? h : ''; } catch (_) { return ''; } })();
+const stat = (e, x, k) => { try {
+  if (!S.pocitadlo || (location.protocol === 'file:' && !window.__statTest)) return;
+  const kk = k || (isMe ? slug : ''), r = kk ? ((ALL[kk] || {}).vzor ? 'test ' : '') + ((ALL[kk] || {}).rola === 'tiper' ? 'tiper' : 'PFA') : '';
+  const b = JSON.stringify({e, x: x || '', k: kk, r, pg: statPg, p: !isMe && slug ? slug : '', ref: statRef});
+  if (!(navigator.sendBeacon && navigator.sendBeacon(S.pocitadlo, new Blob([b], {type: 'text/plain'})))) fetch(S.pocitadlo, {method: 'POST', body: b, keepalive: true, headers: {'Content-Type': 'text/plain'}}).catch(() => {});
+} catch (_) {} };
+stat('navsteva');
+document.addEventListener('click', ev => { const t = ev.target.closest ? ev.target : ev.target.parentElement; if (!t) return;
+  const txt = el => (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  let m;
+  if (m = t.closest('.tile[data-k]')) stat('produkt', m.dataset.k);
+  else if (m = t.closest('a[href*="api.whatsapp.com/send"]')) stat('zdielanie', 'whatsapp ' + (location.hash || '').slice(1));
+  else if (m = t.closest('#shC')) stat('zdielanie', 'kopia ' + (location.hash || '').slice(1));
+  else if (m = t.closest('.ic.pdf')) stat('pdf');
+  else if (m = t.closest('#puW button[data-k]')) stat('pu-poistovna', m.dataset.k);
+  else if (m = t.closest('#vpW button')) stat('vypoved-poistovna', txt(m));
+  else if (m = t.closest('#vpG')) stat('vypoved-vytvorena', txt(document.querySelector('#vpW [aria-pressed=true]') || {}));
+  else if (m = t.closest('a[href^="tel:"]')) stat('volanie', statPg === 'poistna-udalost' ? txt(m) : 'kontakt');
+  else if (m = t.closest('a[href^="http"]')) { try { const h = new URL(m.href).hostname; if (h !== location.hostname) stat('odkaz-von', h); } catch (_) {} }
+}, true);
+{ let sim = false; document.addEventListener('input', ev => { if (sim || !(statPg === 'hypoteka' || statPg === 'investicie')) return; sim = true; stat('simulacia'); }, true); }
+
 const tel = AG.telefon || S.telefon || '';
 const telL = String(tel).replace(/^\+421\s?/, '0');   // zobrazenie: 0948 166 000 (volá sa zo Slovenska)
 const mail = AG.email || S.email || '';
@@ -176,6 +201,7 @@ $('advf')?.addEventListener('submit', e => {
   if (!k && findAny($('advc').value)) { $('advm').textContent = 'Váš kód ešte nie je aktivovaný. Medzitým si stránku môžete vyskúšať so vzorovým kódom V7777 (PFA) alebo V9999 (tipér).'; $('otp').classList.add('bad'); return; }
   if (!k) { $('advm').textContent = 'Tento kód nepoznáme. Skontrolujte ho, prosím.'; $('otp').classList.add('bad'); return; }
   try { localStorage.setItem('vsgPoradca', k); } catch(_) {}
+  stat('prihlasenie', '', k);
   location.href = 'poistenie.html?p=' + encodeURIComponent(k);
 });
 const advOpen = () => { const d = $('advD'); if (!d.open) d.showModal(); setTimeout(() => (box.find(b => !b.value) || box[0])?.focus(), 50); };
@@ -184,7 +210,7 @@ $('advBtn')?.addEventListener('click', advOpen);
 const tSet = o => { $('tD').hidden = !o; $('tT').setAttribute('aria-expanded', o); $('test').classList.toggle('op', o); $('tT').querySelector('em').textContent = o ? 'Menej ▴' : 'Viac ▾'; try { localStorage.setItem('vsgTest', o ? '1' : '0'); } catch(_) {} };
 
 $('tT').addEventListener('click', () => $('tsD').showModal());   // Viac → okno s textom
-const vzorIn = k => { try { localStorage.setItem('vsgPoradca', k); } catch (_) {} location.href = 'poistenie.html?p=' + k; };
+const vzorIn = k => { try { localStorage.setItem('vsgPoradca', k); } catch (_) {} stat('prihlasenie', 'vzor', k); location.href = 'poistenie.html?p=' + k; };
 $('tsX')?.addEventListener('click', () => $('tsD').close());
 $('tsD')?.addEventListener('click', e => { if (e.target === $('tsD')) $('tsD').close(); });
 $('tsLogin')?.addEventListener('click', () => { $('tsD').close(); advOpen(); });
@@ -211,7 +237,7 @@ const pubUrl = () => location.pathname.split('/').pop() || 'poistenie.html';
 $('pzW')?.addEventListener('click', () => {
   if (outK) { location.href = pubUrl() + '#poradca'; return; }   // po odhlásení: prihlásiť sa znova / iným kódom
   if (!isMe) { const h = $('pzD').offsetHeight; $('pzD').close();  advOpen(); return; }
-  outK = slug; try { localStorage.removeItem('vsgPoradca'); sessionStorage.removeItem('vsgPalAsk'); } catch (_) {}
+  stat('odhlasenie'); outK = slug; try { localStorage.removeItem('vsgPoradca'); sessionStorage.removeItem('vsgPalAsk'); } catch (_) {}
   $('pzW').querySelector('b').textContent = 'Web'; $('pzW').querySelector('span').textContent = 'vsgonline.sk';
   const n = document.createElement('p'); n.className = 'pzn'; n.setAttribute('role', 'status');
   n.innerHTML = `<span>Odhlásili ste sa (${esc(outK)}).</span><button type="button">Vrátiť</button>`;
@@ -259,8 +285,8 @@ if (location.hash === '#odhlaseny') { history.replaceState(null, '', location.pa
   if (isMe) { let seen = false; try { seen = sessionStorage.getItem('vsgPalAsk') === '1'; sessionStorage.setItem('vsgPalAsk', '1'); } catch (_) {} if (!seen) setTimeout(open, 600); }
 })();
 
-$('advSw')?.addEventListener('click', () => { try { sessionStorage.removeItem('vsgPalAsk'); localStorage.removeItem('vsgPoradca'); } catch(_) {} location.href = 'index.html#poradca'; });
-$('advOut')?.addEventListener('click', () => { try { sessionStorage.removeItem('vsgPalAsk'); localStorage.removeItem('vsgPoradca'); } catch(_) {} location.href = 'index.html#odhlaseny'; });   // po odhlásení: dole pri pätičke a hneď okno na prihlásenie iným kódom
+$('advSw')?.addEventListener('click', () => { stat('odhlasenie'); try { sessionStorage.removeItem('vsgPalAsk'); localStorage.removeItem('vsgPoradca'); } catch(_) {} location.href = 'index.html#poradca'; });
+$('advOut')?.addEventListener('click', () => { stat('odhlasenie'); try { sessionStorage.removeItem('vsgPalAsk'); localStorage.removeItem('vsgPoradca'); } catch(_) {} location.href = 'index.html#odhlaseny'; });   // po odhlásení: dole pri pätičke a hneď okno na prihlásenie iným kódom
 
 /* menu */
 $('burger').addEventListener('click', () => { const on = $('menu').classList.toggle('on'); $('burger').setAttribute('aria-expanded', on); });
@@ -388,7 +414,7 @@ $('fakC')?.addEventListener('click', async () => {
   document.querySelector('.fako').textContent = 'Skopírované'; setTimeout(() => { document.querySelector('.fako').textContent = ''; }, 2000);
 });
 window.VSG = {ASK,
-  AG, S, slug, isAdv, isMe, isTip, link, tel, esc, shareBox, moreInfo,
+  AG, S, slug, isAdv, isMe, isTip, stat, link, tel, esc, shareBox, moreInfo,
   consent: () => consent,
   setConsent: setC,
   onConsent: fn => subs.push(fn),
@@ -478,6 +504,6 @@ if (S.statistika) {
   b.dataset.cfBeacon = JSON.stringify({token: S.statistika});
   document.head.appendChild(b);
   const at = document.getElementById('anaTxt');
-  if (at) at.innerHTML = '<b>Analytické:</b> anonymná štatistika návštev (Cloudflare Web Analytics). Nepoužíva cookies ani neukladá osobné údaje, preto nevyžaduje súhlas.';
+  if (at) at.innerHTML = '<b>Analytické:</b> anonymná štatistika návštev a používania webu (Cloudflare). Nepoužíva cookies ani neukladá osobné údaje či IP adresy, preto nevyžaduje súhlas.';
 }
 }
