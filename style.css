@@ -1076,3 +1076,4 @@ select.vp-in{appearance:auto}
 .pu2-na,.pu2-e{color:var(--mut);font-size:14px;padding:12px;border:1px dashed var(--fbr,#2c3350);border-radius:10px;margin:0}
 .pu2-e{grid-column:1/-1}
 .pu-wa2{margin-left:auto;display:flex;color:var(--ac)}.pu-wa2 svg{width:26px!important;height:26px!important;stroke:none!important}
+.pu2-s{margin-bottom:24px}

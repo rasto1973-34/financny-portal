@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612190704"></script>
+<script src="paleta.js?v=202612190705"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nahlásiť poistnú udalosť</title>
 <meta name="description" content="Kam volať a kde nahlásiť škodu – auto, domácnosť aj cestovné poistenie. Kontakty na poisťovne na jednom mieste.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612190704">
+<link rel="stylesheet" href="style.css?v=202612190705">
 </head>
 <body data-page="pu">
 <div id="hdr"></div>
@@ -19,14 +19,13 @@
 <div class="w pu2">
   <label class="pu2-l" for="puS">Vaša poisťovňa</label>
   <select id="puS" class="vp-in pu2-s"></select>
-  <div class="pu2-ch" id="puC" role="group" aria-label="Rýchly výber poisťovne"></div>
   <div class="pu2-g" id="puG"></div>
   <p class="note pu-n">Kontakty sme overili na oficiálnych stránkach poisťovní (19. 12. 2026). Ak sa nedovoláte, skúste nahlásenie online alebo kontakty vo svojej poistnej zmluve.</p>
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612190704"></script>
-<script src="common.js?v=202612190704"></script>
+<script src="poradcovia.js?v=202612190705"></script>
+<script src="common.js?v=202612190705"></script>
 <script>
 /* kontakty overené na oficiálnych weboch poisťovní 19. 12. 2026 – pred zmenou vždy overiť */
 /* b = tlačidlo: l popis, t telefón alebo u odkaz, s doplnok; prvé tlačidlo je hlavné */
@@ -80,14 +79,12 @@ const card = (k, [ty, h, sub, ic]) => { const p = P[k], L = p[ty];
     (L ? L.map((b, i) => `<a class="pu2-b${i ? '' : ' pm'}" href="${b.t ? tel(b.t) : esc(b.u)}"${b.u ? ' target="_blank" rel="noopener"' : ''}><b>${esc(b.l)}${b.u ? ' ↗' : ''}</b><small>${esc(b.t || 'web poisťovne')}${b.s ? ' · ' + esc(b.s) : ''}</small></a>`).join('')
        : `<p class="pu2-na">${esc(p.no || 'Táto poisťovňa toto poistenie neponúka.')}</p>`) + '</section>'; };
 const show = k => {
-  $('puS').value = k || ''; $('puC').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  $('puS').value = k || ''; 
   $('puG').innerHTML = k ? TY.map(t => card(k, t)).join('') : '<p class="pu2-e">Vyberte poisťovňu – zobrazia sa kontakty pre auto, domácnosť aj cestovanie.</p>';
   if (k) history.replaceState(null, '', location.pathname + location.search + '#' + k);
 };
 $('puS').innerHTML = '<option value="">– vyberte poisťovňu –</option>' + Object.entries(P).map(([k, p]) => `<option value="${k}">${esc(p.n)}</option>`).join('');
-$('puC').innerHTML = Object.entries(P).map(([k, p]) => `<button type="button" data-k="${k}" aria-pressed="false">${esc(p.n)}</button>`).join('');
 $('puS').addEventListener('change', () => show($('puS').value));
-$('puC').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.k); });
 show(P[location.hash.slice(1)] ? location.hash.slice(1) : '');
 </script>
 </body>
