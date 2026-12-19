@@ -953,3 +953,10 @@ body[data-page=investicie] .pie ul{font-size:15px;row-gap:9px}
   footer .fco,footer .fl{justify-content:center!important}
   footer .law{border-top:0!important;padding-top:0!important}
 }
+/* web pätička – jedna verzia pre každú šírku: vľavo firma a pod ňou odkazy s paletkou, vpravo tlačidlá, posledný riadok na stred */
+@media(min-width:701px){
+  footer .w,html footer .w{grid-template-columns:1fr auto!important;grid-template-areas:"a c" "b c" "d d"!important;justify-items:stretch!important;gap:6px 24px!important}
+  footer .fco,footer .fl{justify-content:flex-start!important}
+  footer .fbt{justify-content:flex-end!important;width:auto!important;padding-bottom:0!important;border-bottom:0!important}
+  footer .law{text-align:center!important;border-top:1px solid #ffffff1f!important;padding-top:10px!important;margin-top:8px!important}
+}
