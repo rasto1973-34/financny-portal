@@ -883,3 +883,23 @@ footer .fco,html footer .fco{gap:0!important}
 footer .fco .ftel{margin-left:.55em;color:#aab!important;font-weight:500!important}
 footer .fco .ftel:hover{color:#fff!important}
 @media(min-width:701px){footer .fco .ftel{font-size:14px}footer .fco + .fl{margin-left:6px}}
+/* Hypotéka: koláč pôžička vs. úroky */
+.pie{display:flex;align-items:center;gap:22px;margin:18px 0 22px;padding:16px 0;border-top:1px solid color-mix(in srgb,#fff 12%,transparent);border-bottom:1px solid color-mix(in srgb,#fff 12%,transparent)}
+.pie svg{width:132px;height:132px;flex:none}
+.pie .pb{fill:none;stroke:#8993a8;stroke-width:22}
+.pie .pf{fill:none;stroke:var(--ac);stroke-width:22;transition:stroke-dasharray .5s ease}
+.pie text{fill:#fff;font:800 21px Archivo,sans-serif}
+.pie .pt{min-width:0}
+.pie .lbl{display:block;font-size:14px;color:#a7afc6;margin:0}
+.pie .pn{display:block;font-size:clamp(24px,6.5vw,30px);font-weight:800;white-space:nowrap;margin:2px 0 8px}
+.pie ul{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:14px;color:#c9cfdd}
+.pie li{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.pie li b{margin-left:6px;color:#fff;font-weight:700}
+.pie i{width:11px;height:11px;border-radius:3px;flex:none}.pie .c1{background:#8993a8}.pie .c2{background:var(--ac)}
+@media(max-width:380px){.pie{gap:14px}.pie svg{width:110px;height:110px}}
+@media(prefers-reduced-motion:reduce){.pie .pf{transition:none}}
+@media print{#prr .pie{display:none}}
+.pie ul{grid-template-columns:auto auto auto;justify-content:start;column-gap:8px;row-gap:6px}
+.pie li{display:contents}
+.pie li i{align-self:center}
+.pie li b{margin-left:10px;text-align:right}

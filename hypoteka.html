@@ -44,6 +44,11 @@
       <div><span>Úroky s mimoriadnymi splátkami</span><b id="hI1" style="color:var(--ac)"></b></div>
       <div><span>Splatené za</span><b id="hT1"></b></div>
     </div>
+    <div class="pie" id="hPie">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" class="pb"/><circle cx="60" cy="60" r="46" class="pf" id="hPf" transform="rotate(-90 60 60)"/><text x="60" y="67" text-anchor="middle" id="hPp"></text></svg>
+      <div class="pt"><span class="lbl">Celkom zaplatíte</span><b class="pn" id="hTot"></b>
+        <ul><li><i class="c1"></i>Pôžička<b id="hPA"></b></li><li><i class="c2"></i>Úroky<b id="hPI"></b></li></ul></div>
+    </div>
     <svg class="chart" id="ch" role="img" aria-label="Graf zostatku hypotéky bez a s mimoriadnymi splátkami"></svg>
     <div class="leg"><span><i style="background:#9aa1b5"></i>Zostatok bez mimoriadnych splátok</span><span><i style="background:var(--ac)"></i>Zostatok s mimoriadnymi splátkami</span></div>
     <p class="note" style="margin:18px 0 0">Výpočet je orientačný a počíta s rovnakou sadzbou počas celej doby. Pri úveroch na bývanie sa spravidla dá raz za 12 mesiacov splatiť bez poplatku až 20 % istiny. Presné podmienky nájdete vo svojej úverovej zmluve.</p>
@@ -84,6 +89,10 @@ function calc(){
   $('hI0').textContent = eur(s0.int);
   $('hI1').textContent = eur(s1.int);
   $('hT1').textContent = dur(s1.m);
+  { const tot = A + s1.int, f = tot > 0 ? s1.int / tot : 0, C = 2 * Math.PI * 46;   // koláč: pôžička vs. úroky (s mimoriadnymi splátkami)
+    $('hPf').setAttribute('stroke-dasharray', (C * f).toFixed(1) + ' ' + C.toFixed(1));
+    $('hPp').textContent = Math.round(f * 100) + ' %';
+    $('hTot').textContent = eur(tot); $('hPA').textContent = eur(A); $('hPI').textContent = eur(s1.int); }
   const sm = s0.m - s1.m;
   $('hSave').innerHTML = E > 0 && sm > 0
     ? `<div><span class="hl-l">Doba kratšia o</span><b>${dur(sm).replace(' a ', ' ').replace(/mesiac(ov|e)?/, 'mes.')}</b></div><div><span class="hl-l">Ušetríte na úrokoch</span><b>${eur(s0.int - s1.int)}</b></div>`
