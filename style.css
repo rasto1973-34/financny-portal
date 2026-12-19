@@ -815,3 +815,4 @@ footer .palb svg circle{fill:currentColor;stroke:none}
   .rv{opacity:1!important;transform:none!important}
   main,.w,.ct{max-width:none!important}
 }
+@media(min-width:701px){.hd>.pgb{background:var(--ac)!important;color:var(--nv)!important}.hd>.pgb svg{stroke:var(--nv)!important}.hd>.pgb svg circle{fill:var(--nv)!important}}
