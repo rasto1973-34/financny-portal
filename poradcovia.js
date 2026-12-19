@@ -66,7 +66,7 @@ window.PORADCOVIA = {
 
   // PORADCOVIA – kód = interné číslo UNIVERSAL. Zatiaľ všetci ako PFA, kým nepríde databáza.
   // Príklad tipéra: 'V0123': { rola: 'tiper', pod: 'V0009' },
-  // TEST: promo kódy sú zatiaľ vymyslené (3710, 3711, ...) a kódy kalkulačiek sú firemné.
+  // Promo kódy poradcov sú skutočné (brokerportál). Kódy kalkulačiek sú firemné – poradcu identifikuje promo kód (data-promo).
   // Keď poradca dodá svoje kódy, nahraďte KODY_VSG jeho kódmi: kody: { pzp:'...', kasko:'...', cp:'...', dbd:'...', pzz:'...' }
   'V0002': { rola: 'PFA', inicialy: 'RU', meno: 'Rastislav Uhlíř', telefon: '0905 910 910', email: 'rastislav.uhlir@universal.sk', promo: '3711-P3659', kody: KODY_VSG },
   'V0001': { rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
