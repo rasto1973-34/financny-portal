@@ -31,7 +31,7 @@ function draw(){
   const body = d ? d.text({ecv: v('vpE').toUpperCase(), x: fmtD(x)}) : '';
   $('vpL').innerHTML = `
     <div class="vl-od">${ph(v('vpN'), 'Meno a priezvisko')}<br>${ph(v('vpA'), 'Ulica a číslo')}<br>${ph(v('vpC'), 'PSČ a obec')}</div>
-    <div class="vl-pre">${p ? (p.l || [p.n]).concat(p.a).map(esc).join('<br>') : '<span class="vp-ph">Poisťovňa a jej adresa</span>'}</div>
+    <div class="vl-pre">${p ? [(p.l || [p.n])[0].replace(/,$/, '')].concat(p.a).map(esc).join('<br>') : '<span class="vp-ph">Poisťovňa a jej adresa</span>'}</div>
     <p class="vl-dt">${ph(v('vpM'), 'Miesto')}, ${fmtD(dt)}</p>
     <h3 class="vl-h">Vec: ${d && d.t.startsWith("Predaj") ? "Oznámenie o zániku poistenia" : "Výpoveď poistnej zmluvy"} č. ${ph(v("vpZ"), "číslo zmluvy")} – povinné zmluvné poistenie</h3>
     <p>Dobrý deň,</p>
