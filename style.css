@@ -990,3 +990,15 @@ body.noE #hSave,body.noE #hTl,body.noE .res .kE,body.noE .res .leg{display:none!
 .fx .fld.opt{margin:4px 0 0;padding-bottom:0;border-bottom:0}
 .fx .fld.opt.on + .tl,.fx .fld.opt + .tl{margin-top:18px;padding-top:16px;border-top:1px solid color-mix(in srgb,#fff 12%,transparent)}
 .res .pie{margin-bottom:0}
+/* tmavé polia, rámiky a sivé texty podľa palety (nie pevne modré) */
+html.dark{--fld:color-mix(in srgb,var(--crd) 65%,var(--bgd));--fbr:color-mix(in srgb,#fff 13%,var(--crd));--mut:color-mix(in srgb,#fff 64%,var(--crd));--txs:color-mix(in srgb,#fff 80%,var(--crd));--rule:color-mix(in srgb,#fff 12%,var(--crd))}
+html.dark .seg,html.dark .inp,html.dark .seg button,html.dark .frm,html.dark .frm input,html.dark .frm textarea,html.dark .frm select{background:var(--fld)!important;border-color:var(--fbr)!important}
+html.dark .seg button+button,html.dark .frm label.chk,html.dark .slot,html.dark #cb{border-color:var(--fbr)!important}
+html.dark .seg button{color:var(--txs)}
+html.dark .seg button[aria-pressed=true]{background:var(--ac)!important;color:var(--bgd)}
+html.dark .chart text,html.dark .leg,html.dark .pie .lbl,html.dark .tl .tf,html.dark .res .lbl,html.dark .kpis span,html.dark .note,html.dark .fld small,html.dark .inp span{color:var(--mut)!important;fill:var(--mut)!important}
+html.dark .pie ul,html.dark .tl .tr,html.dark .fld.opt .tg button{color:var(--txs)}
+html.dark .fld.opt .tg{border-color:var(--fbr)}
+html.dark .fld.opt .tg button[aria-pressed=true]{color:var(--nv)}
+html.dark .kpis>div{border-color:var(--fbr)!important}
+html.dark input[type=range]{background:transparent}
