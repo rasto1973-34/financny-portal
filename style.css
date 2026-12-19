@@ -768,3 +768,8 @@ footer .palb svg circle{fill:currentColor;stroke:none}
   .hd nav a[aria-current]{color:var(--ac)!important;border-bottom-color:var(--ac)!important;text-shadow:0 0 14px color-mix(in srgb,var(--ac) 55%,transparent)}
 }
 @media(min-width:701px){body[data-page=poistenie] .ph{padding-bottom:22px!important}body[data-page=poistenie] .tiles{margin-top:18px!important}body[data-page=poistenie] .ph p{max-width:none}}
+/* počítač: kocky produktov ako na mobile – jednotný filter, farebný prúžok len pri vybranom v farbe palety */
+@media(min-width:701px){
+  .tile::before{background:transparent}
+  .tile[aria-pressed=true]::before{background:var(--ac)}
+}
