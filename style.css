@@ -846,3 +846,23 @@ body[data-page=hypoteka] .share .ic.pdf,body[data-page=investicie] .share .ic.pd
 .hl>div+div{border-top:1px solid color-mix(in srgb,var(--ac) 30%,transparent)}
 .hl .hl-l{font-size:14px;opacity:.9;white-space:nowrap}
 .hl b{display:inline!important;font-size:clamp(22px,6.4vw,28px)!important;text-align:right}
+/* počítač: ľavý stĺpec kalkulačky širší, rýchle voľby cez celú šírku */
+@media(min-width:861px){
+  .calc{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px}
+  .calc .fields{gap:24px}
+  .calc .fields .seg{display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;width:100%}
+  .calc .fields .seg button{text-align:center}
+}
+/* počítač: nízka a čistá pätička v jednom bloku */
+@media(min-width:701px){
+  .bk{display:none}
+  footer,html.dark footer,.bk+footer{padding:18px 0 16px!important;border-top:2px solid #fff!important}
+  footer .w{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 22px!important;justify-content:flex-start!important;text-align:left!important}
+  footer .fco{width:auto!important;border-top:0!important;padding-top:0!important;order:1;gap:18px}
+  footer .fl{width:auto!important;flex:none!important;order:2;gap:18px;align-items:center}
+  footer .fbt{order:3;width:auto!important;margin-left:auto!important;border:0!important;padding:0!important;gap:8px}
+  footer .fbt .pz{padding:7px 14px!important;font-size:14px!important;min-height:0!important;border-width:1.5px!important}
+  footer .fbt .pz svg{width:15px!important;height:15px!important}
+  footer .law{order:4;flex-basis:100%;font-size:12px!important;margin:4px 0 0!important;padding-top:10px;border-top:1px solid #ffffff1f;text-align:left!important}
+}
+@media(min-width:701px){.res .leg{display:flex;flex-wrap:wrap;gap:6px 22px}.res .leg span{display:inline-flex;align-items:center;margin:0}}
