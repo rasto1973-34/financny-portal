@@ -797,29 +797,32 @@ body[data-page=hypoteka] .share .lbl,body[data-page=investicie] .share .lbl{disp
 body[data-page=hypoteka] .share,body[data-page=investicie] .share{justify-content:flex-end;gap:14px}
 #prh,#prr{display:none}
 @media print{
-  @page{size:A4;margin:14mm}
+  @page{size:A4 landscape;margin:12mm}
   html,body{background:#fff!important;color:#111!important}
   body>*:not(#prh):not(#prr){display:none!important}
-  #prh{display:block;border-bottom:2px solid #111;padding-bottom:6px;margin-bottom:10px;font-size:10.5px;line-height:1.5;color:#111}
+  #prr,#prr *,#prh,#prh *{color:#111}
+  #prh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:2.5px solid #111;padding-bottom:7px;margin-bottom:10px;font-size:11px;line-height:1.5}
+  #prh .fn{font-size:19px;letter-spacing:-.01em}
+  #prh .r{text-align:right}
   #prh span{font-weight:700}
-  #prr{display:block;color:#111;font:13px/1.45 Archivo,Arial,sans-serif}
-  #prr,#prr *{color:#111}
-  #prr h2{font-size:26px;margin:4px 0 12px;color:#111}
-  #prr table{width:100%;border-collapse:collapse;margin:0 0 14px}
-  #prr td{padding:7px 4px;border-bottom:1px solid #ccc;font-size:14px}
-  #prr td:last-child{text-align:right;font-weight:700}
-  #prr .big{font-size:15px;color:#444;margin-top:6px}
-  #prr .num{font-size:46px;font-weight:800;line-height:1.1;margin:0 0 10px}
-  #prr .sav{border-left:5px solid #111;background:#f1f1f1;padding:9px 12px;font-size:16px;font-weight:700;margin:0 0 12px}
-  #prr .k{display:flex;gap:14px;margin:0 0 12px}
-  #prr .k div{flex:1;border-top:2px solid #111;padding-top:6px;font-size:12px;color:#444}
-  #prr .k b{display:block;font-size:19px;color:#111;margin-top:3px}
-  #prr svg{width:100%;height:96mm;display:block;margin:6px 0}
-  #prr svg text{fill:#333!important}
-  #prr .leg{font-size:12px;color:#333;margin:2px 0 10px}
-  #prr .leg span{margin-right:16px}
+  #prr{display:block;font:13px/1.45 Archivo,Arial,sans-serif}
+  #prr h2{font-size:28px;margin:0 0 10px;letter-spacing:-.01em}
+  #prr .pcols{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:10mm;align-items:start}
+  #prr table{width:100%;border-collapse:collapse;margin:0 0 10px}
+  #prr td{padding:6px 4px;border-bottom:1px solid #ccc;font-size:13.5px}
+  #prr td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+  #prr .pbig{font-size:14px;color:#555!important;margin-top:4px}
+  #prr .num{font-size:44px;font-weight:800;line-height:1.1;margin:0 0 8px}
+  #prr .sav{border-left:5px solid #111;background:#f1f1f1;padding:8px 12px;font-size:15px;font-weight:700;margin:0 0 10px}
+  #prr .k{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:12px}
+  #prr .k div{border-top:2px solid #111;padding-top:5px;font-size:11.5px;color:#555!important}
+  #prr .k b{display:block;font-size:17px;color:#111!important;margin-top:2px;white-space:nowrap}
+  #prr svg{width:100%;height:118mm;display:block}
+  #prr svg text{fill:#333!important;font-size:12px}
+  #prr .leg{font-size:12px;margin:6px 0 0}
+  #prr .leg span{margin-right:18px}
   #prr .leg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
-  #prr .nt{font-size:11px;color:#555;margin-top:8px}
+  #prr .nt{font-size:10.5px;color:#555!important;margin-top:10px;border-top:1px solid #ccc;padding-top:6px}
   *{animation:none!important;box-shadow:none!important}
 }
 }

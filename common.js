@@ -353,7 +353,7 @@ window.VSG = {ASK,
   addEventListener('beforeprint', () => { if (document.getElementById('prh')) return;
     const d = new Date(), dt = d.toLocaleDateString('sk-SK'), who = isMe && AG.meno ? `<br>Poradca: ${esc(AG.meno)}${telL ? ' · ' + esc(telL) : ''}${mail ? ' · ' + esc(mail) : ''}` : (S.telefon ? `<br>${esc(String(S.telefon).replace(/^\+421\s?/, '0'))}` : '');
     const h = document.createElement('div'); h.id = 'prh';
-    h.innerHTML = `<b>VSG – ÚVERY s.r.o.</b> · IČO 50160087 · Hurbanovo námestie 61/68, 972 01 Bojnice<br>Podriadený finančný agent Universal maklérsky dom a.s. (NBS č. 213488) · vsgonline.sk${who}<br><span>Orientačná simulácia zo dňa ${dt} – nie je ponukou ani odporúčaním.</span>`;
+    h.innerHTML = `<div><b class="fn">VSG – ÚVERY s.r.o.</b><br>IČO 50160087 · Hurbanovo námestie 61/68, 972 01 Bojnice<br>vsgonline.sk</div><div class="r">Podriadený finančný agent Universal maklérsky dom a.s. (NBS č. 213488)${who}<br><span>Simulácia zo dňa ${dt}</span></div>`;
     document.body.prepend(h);
     /* samostatná tlačová zostava z údajov kalkulačky */
     const R = document.querySelector('.res'); if (R && document.querySelector('.calc') && (PK === 'hypoteka' || PK === 'investicie')) {
@@ -367,11 +367,12 @@ window.VSG = {ASK,
       const k = [...R.querySelectorAll('.kpis > div')].map(d => `<div>${esc(t(d.querySelector('span')))}<b>${esc(t(d.querySelector('b')))}</b></div>`).join('');
       const sv = pick('.chart'), leg = pick('.leg'), hl = pick('.hl');
       const r = document.createElement('div'); r.id = 'prr';
-      r.innerHTML = `<h2>${PK === 'hypoteka' ? 'Hypotéka – simulácia' : 'Investícia – simulácia'}</h2><table>${rows}</table>
-        <div class="big">${esc(t(pick('.lbl')))}</div><div class="num">${esc(t(pick('.bignum')))}</div>
-        ${hl ? `<div class="sav">${[...hl.children].map(d => esc(t(d))).join(' &nbsp;·&nbsp; ')}</div>` : ''}<div class="k">${k}</div>
-        ${sv ? sv.outerHTML : ''}${leg ? `<div class="leg">${leg.innerHTML}</div>` : ''}
-        <div class="nt">${[...R.querySelectorAll('.note')].map(n => esc(t(n))).join('<br>')}</div>`;
+      r.innerHTML = `<h2>${PK === 'hypoteka' ? 'Hypotéka – simulácia' : 'Investícia – simulácia'}</h2>
+        <div class="pcols"><div class="pl"><table>${rows}</table>
+          <div class="pbig">${esc(t(pick('.lbl')))}</div><div class="num">${esc(t(pick('.bignum')))}</div>
+          ${hl ? `<div class="sav">${[...hl.children].map(d => esc(t(d.querySelector('.hl-l') || d) + (d.querySelector('b') ? ': ' + t(d.querySelector('b')) : ''))).join(' &nbsp;·&nbsp; ')}</div>` : ''}<div class="k">${k}</div></div>
+          <div class="pr">${sv ? sv.outerHTML : ''}${leg ? `<div class="leg">${leg.innerHTML}</div>` : ''}</div></div>
+        <div class="nt">${[...R.querySelectorAll('.note')].map(n => esc(t(n))).join(' ')} Orientačná simulácia – nie je ponukou ani odporúčaním.</div>`;
       document.body.appendChild(r); } });
   addEventListener('afterprint', () => { document.getElementById('prh')?.remove(); document.getElementById('prr')?.remove(); });
   const watch = () => document.querySelectorAll('.tile,.res,.pu-list li,.seg,.pz-box,.note').forEach((el, i) => { if (el.dataset.rv) return; el.dataset.rv = 1; el.classList.add('rv'); el.style.setProperty('--d', (i % 6) * 60 + 'ms'); io.observe(el); });
