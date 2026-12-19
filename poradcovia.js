@@ -36,7 +36,7 @@ window.SPOLOCNE = {
   sfa:     'Universal maklérsky dom a.s.',
   kalkulacka: 'https://mojakalkulacka.universal.sk/',   // oficiálne odkazy Universal
   partnerskaZona: 'https://umd.universal.sk/user/login?destination=oauth2/authorize',
-  webmail: '',   // adresa webmailu (doplniť) – kým je prázdna, dlaždica Webmail nie je klikateľná
+  webmail: 'https://webmail.universal.sk/',   // webmail (pošta)
   test:    true                                  // false = skryje žltý pruh „Testovacia verzia“
 };
 
