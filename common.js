@@ -368,12 +368,12 @@ function buildPrint(){ document.getElementById('prh')?.remove(); document.getEle
   const t = e => e ? e.textContent.replace(/\s+/g, ' ').trim() : '';
   const nf = v => { const n = parseFloat(v); return isFinite(n) ? new Intl.NumberFormat('sk-SK', {maximumFractionDigits: 2}).format(n) : v; };
   const rows = [...document.querySelectorAll('.calc .fld')].map(f => {
-    const lb = f.querySelector('label'); if (!lb || f.closest('[hidden]') || lb.closest('[hidden]')) return ''; const c = lb.cloneNode(true); c.querySelectorAll('small,b').forEach(x => x.remove());
+    const lb = f.querySelector('label'); if (!lb || f.closest('[hidden]') || lb.closest('[hidden]')) return ''; const c = lb.cloneNode(true); c.querySelectorAll('small,b,.tg').forEach(x => x.remove());
     const inp = f.querySelector('input[type=number]'), b = lb.querySelector('b');
-    const val = inp ? nf(inp.value) + ' ' + t(inp.parentElement.querySelector('span')) : t(b);
+    const val = f.classList.contains('opt') && !f.classList.contains('on') ? 'nie' : inp ? nf(inp.value) + ' ' + t(inp.parentElement.querySelector('span')) : t(b);
     return `<tr><td>${esc(t(c).replace(/:$/, ''))}</td><td>${esc(val)}</td></tr>`; }).join('');
   const pick = s => R.querySelector(s), hl = pick('.hl');
-  const res = [...(hl ? hl.querySelectorAll(':scope > div') : []), ...R.querySelectorAll('.kpis > div')]
+  const res = [...(hl ? hl.querySelectorAll(':scope > div') : []), ...[...R.querySelectorAll('.kpis > div')].filter(d => d.offsetParent)]
     .map(d => `<tr><td>${esc(t(d.querySelector('span')))}</td><td>${esc(t(d.querySelector('b')))}</td></tr>`).join('');
   let svg = '';   // graf nakreslený nanovo v pevnej veľkosti, potom vrátený späť
   if (window.VSGdraw) { window.VSGdraw(1000, 420); svg = pick('.chart')?.outerHTML || ''; window.VSGdraw(); }

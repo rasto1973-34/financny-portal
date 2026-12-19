@@ -973,3 +973,14 @@ body[data-page=investicie] .pie ul{font-size:15px;row-gap:9px}
 /* čiara za logom nesmie zasahovať do písmena G */
 .adv{margin-left:12px!important}
 @media(max-width:700px){.adv{margin-left:10px!important;padding-left:10px!important}}
+/* hodnota (napr. 30 rokov) v tom istom riadku ako popis */
+.calc .fld label>b{display:inline!important;margin-left:5px}
+/* mimoriadna splátka: prepínač Nie / Áno, voľby sa ukážu až po „Áno" */
+.fld.opt label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
+.fld.opt label small{flex-basis:100%;order:3}
+.fld.opt .tg{display:inline-flex;border:1px solid color-mix(in srgb,#fff 18%,transparent);border-radius:9px;overflow:hidden;order:2}
+.fld.opt .tg button{background:none;border:0;color:#c9cfdd;font:600 14px Archivo,sans-serif;padding:7px 16px;cursor:pointer}
+.fld.opt .tg button[aria-pressed=true]{background:var(--ac);color:var(--nv)}
+.fld.opt:not(.on) small,.fld.opt:not(.on) .seg,.fld.opt:not(.on) .inp{display:none!important}
+body.noE #hSave,body.noE #hTl,body.noE .res .kE,body.noE .res .leg span:first-child{display:none!important}
+.calc .fld:not(.opt) label{display:block!important}

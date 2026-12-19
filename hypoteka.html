@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612190239"></script>
+<script src="paleta.js?v=202612190245"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hypotekárna kalkulačka</title>
 <meta name="description" content="Spočítajte si splátku hypotéky a o koľko skôr ju splatíte s mimoriadnymi splátkami. Úspora na úrokoch a graf zostatku.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612190239">
+<link rel="stylesheet" href="style.css?v=202612190245">
 </head>
 <body data-page="hypoteka">
 <div id="hdr"></div>
@@ -30,9 +30,9 @@
     <div class="fld"><label for="hY">Doba splácania: <b id="hYo"></b></label>
       <div class="seg qv" data-for="hY" role="group" aria-label="Rýchla voľba: doba splácania"><button type="button" data-v="20">20 rokov</button><button type="button" data-v="25">25 rokov</button><button type="button" data-v="30">30 rokov</button></div>
       <input id="hY" type="range" min="5" max="40" step="1" value="30"></div>
-    <div class="fld"><label for="hE">Mimoriadna splátka raz ročne<small>Suma, ktorú každý rok vložíte do hypotéky navyše. Mesačná splátka ostáva rovnaká, skracuje sa doba splácania.</small></label>
-      <div class="seg qv" data-for="hE" role="group" aria-label="Rýchla voľba: mimoriadna splátka"><button type="button" data-v="0">0 €</button><button type="button" data-v="2000">2 000 €</button><button type="button" data-v="4000">4 000 €</button></div>
-      <div class="inp"><input id="hE" type="number" inputmode="decimal" min="0" step="100" value="2000"><span>€ ročne</span></div></div>
+    <div class="fld opt" id="fE"><label for="hE">Mimoriadna splátka raz ročne<span class="tg" role="group" aria-label="Mimoriadna splátka"><button type="button" data-on="0" aria-pressed="true">Nie</button><button type="button" data-on="1" aria-pressed="false">Áno</button></span><small>Suma, ktorú každý rok vložíte do hypotéky navyše. Mesačná splátka ostáva rovnaká, skracuje sa doba splácania.</small></label>
+      <div class="seg qv" data-for="hE" role="group" aria-label="Rýchla voľba: mimoriadna splátka"><button type="button" data-v="1000">1 000 €</button><button type="button" data-v="2000">2 000 €</button><button type="button" data-v="4000">4 000 €</button></div>
+      <div class="inp"><input id="hE" type="number" inputmode="decimal" min="0" step="100" value="0"><span>€ ročne</span></div></div>
     <p class="note" id="hWarn" style="margin:0"></p>
   </div>
   <div class="res" id="hRes">
@@ -40,8 +40,8 @@
     <div class="bignum" id="hPay"></div>
     <div class="hl" id="hSave"></div>
     <div class="kpis">
-      <div><span>Úroky bez mimoriadnych splátok</span><b id="hI0"></b></div>
-      <div><span>Úroky s mimoriadnymi splátkami</span><b id="hI1" style="color:var(--ac)"></b></div>
+      <div><span id="hI0l">Úroky bez mimoriadnych splátok</span><b id="hI0"></b></div>
+      <div class="kE"><span>Úroky s mimoriadnymi splátkami</span><b id="hI1" style="color:var(--ac)"></b></div>
       <div><span>Splatené za</span><b id="hT1"></b></div>
     </div>
     <div class="pie" id="hPie">
@@ -64,8 +64,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612190239"></script>
-<script src="common.js?v=202612190239"></script>
+<script src="poradcovia.js?v=202612190245"></script>
+<script src="common.js?v=202612190245"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -92,6 +92,7 @@ function calc(){
   A0 = s0.bal; A1 = s1.bal;
   $('hPay').textContent = eur(P, 2);
   $('hI0').textContent = eur(s0.int);
+  $('hI0l').textContent = E > 0 ? 'Úroky bez mimoriadnych splátok' : 'Úroky spolu';
   $('hI1').textContent = eur(s1.int);
   $('hT1').textContent = dur(s1.m);
   { const y0 = new Date().getFullYear(), sm2 = s0.m - s1.m;   // časová os: kedy budete bez dlhu
@@ -121,14 +122,21 @@ function draw(fw, fh){
   const area = a => line(a) + ` L${x(a[a.length-1][0])},${y(0)} L${x(0)},${y(0)} Z`;   // vyplnená plocha pod čiarou
   const step = Math.max(1, Math.ceil(last / Math.max(2, Math.floor((W-pl)/(fw ? 125 : 70)))));
   const xt = []; for (let t = 0; t <= last; t += step) xt.push(t);
+  const off = document.body.classList.contains('noE');   // bez mimoriadnej splátky: len jedna plocha
   svg.innerHTML = [0,.5,1].map(f => `<line x1="${pl}" x2="${W-12}" y1="${y(maxV*f)}" y2="${y(maxV*f)}" stroke="#dfe2ec"/><text x="${pl-8}" y="${y(maxV*f)+4}" text-anchor="end" font-size="12" fill="#555c72">${eur(maxV*f)}</text>`).join('')
-    + `<path d="${area(A0)}" fill="#8993a8" fill-opacity=".45"/><path d="${area(A1)}" style="fill:var(--ac)" fill-opacity=".8"/><path d="${line(A0)}" fill="none" stroke="#9aa1b5" stroke-width="2"/><path d="${line(A1)}" fill="none" style="stroke:var(--ac)" stroke-width="2.5"/>`
+    + (off ? `<path d="${area(A1)}" style="fill:var(--ac)" fill-opacity=".8"/><path d="${line(A1)}" fill="none" style="stroke:var(--ac)" stroke-width="2.5"/>` : `<path d="${area(A0)}" fill="#8993a8" fill-opacity=".45"/><path d="${area(A1)}" style="fill:var(--ac)" fill-opacity=".8"/><path d="${line(A0)}" fill="none" stroke="#9aa1b5" stroke-width="2"/><path d="${line(A1)}" fill="none" style="stroke:var(--ac)" stroke-width="2.5"/>`)
     + xt.map(t => `<text x="${x(t)}" y="${H-6}" text-anchor="${t===0?'start':t+step>last?'end':'middle'}" font-size="12" fill="#555c72">${t}. rok</text>`).join('');
 }
 /* simulácia z odkazu: hypoteka.html?a=90000&r=3.9&y=30&e=2000 */
 const Q = new URLSearchParams(location.search), F = {a:'hA', r:'hR', y:'hY', e:'hE'};
 for (const [k, id] of Object.entries(F)) { const v = parseFloat(Q.get(k)); if (isFinite(v)) $(id).value = v; }
 ['hA','hR','hY','hE'].forEach(id => $(id).addEventListener('input', calc));
+/* mimoriadna splátka: predvolene vypnutá (0 €); po „Áno" sa otvorí a nastaví 2 000 € */
+const eOn = on => { $('fE').classList.toggle('on', on); document.body.classList.toggle('noE', !on);
+  $('fE').querySelectorAll('.tg button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.on === '1') === on)); };
+$('fE').querySelector('.tg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  const on = b.dataset.on === '1'; $('hE').value = on ? (num('hE') > 0 ? num('hE') : 2000) : 0; eOn(on); calc(); rqMark(); });
+eOn(num('hE') > 0);
 /* rýchle voľby */
 const rqMark = () => document.querySelectorAll('.qv').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === num(g.dataset.for))));
 document.querySelectorAll('.qv').forEach(g => {
