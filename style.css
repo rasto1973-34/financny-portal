@@ -673,3 +673,6 @@ footer .ftel::before{content:'·';color:#aab;font-weight:800;margin-right:12px}
 @media(max-width:700px){footer .fco{gap:0}footer .ftel::before{margin-right:9px}}
 footer .ftel::before{content:none}
 @media(max-width:700px){footer .fco{gap:16px}}
+/* WhatsApp v zvolenom produkte (modrý podklad) je biely aj v svetlej verzii */
+@media(max-width:700px){.sth .share .wa,html:not(.dark) .sth .share .wa{border-color:#fff;color:#fff;background:transparent}.sth .share .wa svg{fill:#fff;color:#fff}}
+@media(max-width:700px){html .sth .share .wa{border-color:#fff!important;background:transparent!important}html .sth .share .wa svg{fill:#fff!important}}
