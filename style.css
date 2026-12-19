@@ -686,3 +686,13 @@ html.dark .bk{background:#080a14}
 .bk .bku:hover,html.dark .bk .bku:hover{color:#fff}
 /* spodok (Hore + pätička) má rovnakú modrú ako hlavička, v oboch verziách */
 .bk,html.dark .bk,footer,html.dark footer{background:#1a2757}
+/* WhatsApp: všade rovnaké plné logo (bez obrysu); v tmavej našou zelenou, vo svetlej tmavšou zelenou */
+html .share .ic.wa,html .share .wa{border:0!important;background:none!important;width:44px;height:44px;border-radius:0;padding:0;display:inline-flex;align-items:center;justify-content:center}
+html .share .wa svg{display:block!important;width:36px;height:36px;fill:var(--teal,#0f9b8b)!important}
+html.dark .share .wa svg{fill:#5fe0cd!important}
+@media(max-width:700px){html .sth .share .wa{background:none!important;width:44px;height:44px}html .sth .share .wa svg{display:block!important;fill:#5fe0cd!important}}
+/* hamburger: pod hlavičkou rovnaká zelená čiara */
+#menu{border-top:2px solid var(--teal2)}
+/* prihlásený poradca / tipér: menšie tlačidlá v hlavičke na mobile */
+@media(max-width:700px){.pgb{width:38px!important;height:38px!important;padding:6px!important;border-width:1.5px!important}.pgb svg{width:17px;height:17px}#thm{width:38px!important;height:38px!important}.hd>.pgb{margin-left:auto!important}.hd>.pgb+.thb{margin-left:6px!important}}
+@media(max-width:700px){.thb + #burger{margin-left:8px!important}}
