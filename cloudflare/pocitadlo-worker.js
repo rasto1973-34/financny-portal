@@ -11,11 +11,11 @@ export default {
     const cf = req.cf || {};
     const ua = req.headers.get('User-Agent') || '';
     const dev = /Mobi|Android|iPhone/i.test(ua) ? 'mobil' : /iPad|Tablet/i.test(ua) ? 'tablet' : 'pc';
-    // blobs: udalosť, kód (prihlásený), rola, stránka, detail, kód z odkazu, odkiaľ prišiel, štát, kraj, mesto, zariadenie
+    // blobs: udalosť, kód (prihlásený), rola, stránka, detail, kód z odkazu, odkiaľ prišiel, štát, kraj, mesto, zariadenie, farebná paleta
     env.STAT.writeDataPoint({
       indexes: [c(d.e, 32) || 'x'],
       blobs: [c(d.e, 32), c(d.k, 12), c(d.r, 12), c(d.pg, 40), c(d.x, 80), c(d.p, 12), c(d.ref, 60),
-              c(cf.country, 4), c(cf.region, 40), c(cf.city, 40), dev],
+              c(cf.country, 4), c(cf.region, 40), c(cf.city, 40), dev, c(d.f, 24)],
       doubles: [1]
     });
     return new Response(null, { status: 204, headers: cors });

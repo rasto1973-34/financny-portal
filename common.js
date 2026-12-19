@@ -21,10 +21,12 @@ const statRef = (() => { try { const h = document.referrer ? new URL(document.re
 const stat = (e, x, k) => { try {
   if (!S.pocitadlo || (location.protocol === 'file:' && !window.__statTest)) return;
   const kk = k || (isMe ? slug : ''), r = kk ? ((ALL[kk] || {}).vzor ? 'test ' : '') + ((ALL[kk] || {}).rola === 'tiper' ? 'tiper' : 'PFA') : '';
-  const b = JSON.stringify({e, x: x || '', k: kk, r, pg: statPg, p: !isMe && slug ? slug : '', ref: statRef});
+  const pal = window.VSGPaleta, f = pal ? ((pal.list[pal.get()] || [])[0] || '') : '';
+  const b = JSON.stringify({e, x: x || '', k: kk, r, pg: statPg, p: !isMe && slug ? slug : '', ref: statRef, f});
   if (!(navigator.sendBeacon && navigator.sendBeacon(S.pocitadlo, new Blob([b], {type: 'text/plain'})))) fetch(S.pocitadlo, {method: 'POST', body: b, keepalive: true, headers: {'Content-Type': 'text/plain'}}).catch(() => {});
 } catch (_) {} };
 stat('navsteva');
+if (window.VSGPaleta) { const ps = VSGPaleta.set; VSGPaleta.set = n => { ps(n); stat('farba', (VSGPaleta.list[n] || [])[0] || ''); }; }   // zmena farebnej palety
 document.addEventListener('click', ev => { const t = ev.target.closest ? ev.target : ev.target.parentElement; if (!t) return;
   const txt = el => (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40);
   let m;
