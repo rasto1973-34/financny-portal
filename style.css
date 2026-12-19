@@ -1129,3 +1129,15 @@ select.vp-in{appearance:auto}
 @media(min-width:861px){.pu2-sw{flex-wrap:wrap;overflow:visible;mask-image:none}}
 .pu2-pb{gap:14px;flex-wrap:wrap}
 .pu2-pb [hidden]{display:none!important}
+/* šípky pri páse poisťovní */
+.pu2-sx{position:relative}
+.pu2-sw{mask-image:none!important}
+.pu2-sw.fr{mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)!important}
+.pu2-sw.fl{mask-image:linear-gradient(90deg,transparent,#000 44px)!important}
+.pu2-sw.fl.fr{mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)!important}
+.pu2-ar{position:absolute;top:4px;z-index:2;width:30px;height:46px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--ac);font:400 34px/1 Archivo,sans-serif;cursor:pointer;opacity:.85;padding:0 0 4px}
+.pu2-ar.l{left:-6px}.pu2-ar.r{right:-6px}
+.pu2-ar[hidden]{display:none}
+@media(min-width:861px){.pu2-ar{display:none!important}.pu2-sw,.pu2-sw.fl,.pu2-sw.fr{mask-image:none!important}}
+.pu2-ar.l{background:linear-gradient(90deg,var(--bgd) 55%,transparent);justify-content:flex-start;padding-left:4px}
+.pu2-ar.r{background:linear-gradient(270deg,var(--bgd) 55%,transparent);justify-content:flex-end;padding-right:4px}
