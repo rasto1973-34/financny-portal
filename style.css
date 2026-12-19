@@ -1221,3 +1221,5 @@ html:not(.dark) .pzd{background:#fff;color:#111526}html:not(.dark) .pzd .pzo{bac
 }
 #burger[aria-expanded=true] i:nth-child(1){transform:translateY(9px) rotate(45deg) scaleX(.68)}
 #burger[aria-expanded=true] i:nth-child(3){transform:translateY(-9px) rotate(-45deg) scaleX(.68)}
+#menu .mpz{display:flex!important;align-items:center;justify-content:center;gap:9px;background:#fff!important;border-color:#fff!important;color:var(--nv)!important}
+#menu .mpz svg{width:18px;height:18px;fill:currentColor;flex:none}
