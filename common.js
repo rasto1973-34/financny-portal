@@ -81,7 +81,8 @@ if (ftr) ftr.outerHTML = back + `
     ? `<div class="fco"><button class="fakt" type="button" id="fakT" aria-haspopup="dialog">© 2007–${new Date().getFullYear()} <b>${esc(S.firma)}</b><i aria-hidden="true">›</i></button>${tel ? `<a class="ftel" href="${telHref(tel)}">${esc(telL)}</a>` : ''}</div>
   <dialog id="fakD" aria-label="Údaje o firme"><button class="x" type="button" id="fakX" aria-label="Zavrieť">×</button><p><b>${esc(S.fakturacne[0])}</b><br>${S.fakturacne.slice(1).filter(Boolean).map(esc).join('<br>')}</p>${S.orZapis ? `<p>${esc(S.orZapis)}</p>` : ''}${S.pfaText ? `<p class="fkpfa">${esc(S.pfaText)}</p>` : ''}<div class="fkcp"><button class="fakc" type="button" id="fakC" title="Kopírovať údaje" aria-label="Kopírovať údaje"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></button><span class="fako" role="status"></span></div></dialog>`
     : `<span class="cpy">© 2007–${new Date().getFullYear()} ${esc(S.firma)}</span>`}
-  <nav class="fl" aria-label="Pätička"><a href="ochrana-udajov.html">Ochrana osobných údajov</a><a href="cookies.html">Cookies</a></nav>
+  <nav class="fl" aria-label="Pätička"><a href="ochrana-udajov.html">Ochrana osobných údajov</a><a href="cookies.html">Cookies</a><button type="button" id="palB" class="palb" title="Farba stránky" aria-label="Farba stránky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10.5" cy="7.2" r="1.1"/><circle cx="15" cy="7.5" r="1.1"/></svg></button></nav>
+  <dialog id="palD" aria-labelledby="palT"><button class="x" type="button" id="palX" aria-label="Zavrieť">×</button><h2 id="palT">Farba stránky</h2><p>Vyberte si farbu, ktorú budete mať na tomto zariadení pri každej návšteve.</p><div class="pals" id="palL"></div><button class="lnk" type="button" id="palN">Neskôr</button></dialog>
   <div class="fbt"><button class="pz pa" type="button" id="advBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>${advLbl}</button>
   <a class="pz" href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a></div>
   <p class="law">${isAdv && AG.meno && AG.nbs
@@ -118,7 +119,6 @@ if (ftr) ftr.outerHTML = back + `
     <button class="btn t" type="submit">Otvoriť moju stránku →</button>
     <p id="advm" role="status"></p>
   </form>`}
-  <a class="pzl" href="${esc(S.partnerskaZona)}" rel="noopener">Hľadáte zmluvy a provízie? Partnerská zóna UMD →</a>
 </dialog>`;
 
 /* badge v písme loga (znak.js sa načíta len na stránke poradcu) */
@@ -193,8 +193,20 @@ if (location.hash === '#odhlaseny') { history.replaceState(null, '', location.pa
 addEventListener('hashchange', () => { if (location.hash === '#poradca') advOpen();
 if (location.hash === '#odhlaseny') { history.replaceState(null, '', location.pathname); addEventListener('load', () => { scrollTo({top: document.body.scrollHeight, behavior: 'instant'}); advOpen(); }); } });
 /* prepnúť kód: odhlási a hneď ukáže prázdne políčka na nový kód */
-$('advSw')?.addEventListener('click', () => { try { localStorage.removeItem('vsgPoradca'); } catch(_) {} location.href = 'index.html#poradca'; });
-$('advOut')?.addEventListener('click', () => { try { localStorage.removeItem('vsgPoradca'); } catch(_) {} location.href = 'index.html#odhlaseny'; });   // po odhlásení: dole pri pätičke a hneď okno na prihlásenie iným kódom
+/* farba stránky: odkaz v pätičke + pri každom novom prihlásení ponuka poradcovi / tipérovi */
+(() => {
+  const PV = window.VSGPaleta, d = $('palD'); if (!PV || !d) return;
+  const draw = () => { $('palL').innerHTML = PV.list.map((p, i) => `<button type="button" class="sw" data-i="${i}" aria-pressed="${PV.get() === i}" style="--a:${p[2]};--b:${p[1]}"><i></i><span>${p[0]}</span></button>`).join(''); };
+  const open = () => { draw(); d.showModal(); };
+  $('palB')?.addEventListener('click', open);
+  $('palL').addEventListener('click', e => { const b = e.target.closest('.sw'); if (!b) return; PV.set(+b.dataset.i); draw(); });
+  $('palX').addEventListener('click', () => d.close()); $('palN').addEventListener('click', () => d.close());
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  if (isMe) { let seen = false; try { seen = sessionStorage.getItem('vsgPalAsk') === '1'; sessionStorage.setItem('vsgPalAsk', '1'); } catch (_) {} if (!seen) setTimeout(open, 600); }
+})();
+
+$('advSw')?.addEventListener('click', () => { try { sessionStorage.removeItem('vsgPalAsk'); localStorage.removeItem('vsgPoradca'); } catch(_) {} location.href = 'index.html#poradca'; });
+$('advOut')?.addEventListener('click', () => { try { sessionStorage.removeItem('vsgPalAsk'); localStorage.removeItem('vsgPoradca'); } catch(_) {} location.href = 'index.html#odhlaseny'; });   // po odhlásení: dole pri pätičke a hneď okno na prihlásenie iným kódom
 
 /* menu */
 $('burger').addEventListener('click', () => { const on = $('menu').classList.toggle('on'); $('burger').setAttribute('aria-expanded', on); });
@@ -310,4 +322,27 @@ window.VSG = {ASK,
   onConsent: fn => subs.push(fn),
   openConsent: () => { $('cF').checked = !!consent?.f; $('cb').classList.add('on'); }
 };
+
+/* jemný pohyb (vypnutý pri „obmedziť pohyb"): zjavovanie prvkov pri posúvaní a počítadlo čísel */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  if (!['poistenie', 'investicie', 'hypoteka', 'pu'].includes(page)) return;
+  document.documentElement.classList.add('mo');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+  const watch = () => document.querySelectorAll('.tile,.res,.pu-list li,.seg,.pz-box,.note').forEach((el, i) => { if (el.dataset.rv) return; el.dataset.rv = 1; el.classList.add('rv'); el.style.setProperty('--d', (i % 6) * 60 + 'ms'); io.observe(el); });
+  watch(); new MutationObserver(watch).observe(document.body, {childList: true, subtree: true});
+  /* počítadlo: prvé zobrazenie veľkého čísla sa „dopočíta" od nuly; ak ho medzitým prepíše kalkulačka, animácia sa vzdá */
+  const cio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; cio.unobserve(e.target); count(e.target); }), {threshold: .6});
+  const count = el => {
+    const t = el.textContent, m = t.match(/-?[\d\s\u00a0]+(?:,\d+)?/); if (!m) return;
+    const num = parseFloat(m[0].replace(/[\s\u00a0]/g, '').replace(',', '.')); if (!isFinite(num) || num === 0) return;
+    const dec = (m[0].split(',')[1] || '').length, pre = t.slice(0, m.index), post = t.slice(m.index + m[0].length);
+    const fmt = v => pre + v.toFixed(dec).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + post;
+    const t0 = performance.now(), D = 900; let last = t;
+    const step = now => { if (el.textContent !== last) return; const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3); el.textContent = last = k < 1 ? fmt(num * e) : t; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const cw = () => document.querySelectorAll('.bignum').forEach(el => { if (el.dataset.cn) return; el.dataset.cn = 1; cio.observe(el); });
+  cw(); new MutationObserver(cw).observe(document.body, {childList: true, subtree: true});
+})();
 }
