@@ -1219,3 +1219,5 @@ html:not(.dark) .pzd{background:#fff;color:#111526}html:not(.dark) .pzd .pzo{bac
   #tT .ts{display:none!important}
   #test.op #tT .ts{display:none!important}
 }
+#burger[aria-expanded=true] i:nth-child(1){transform:translateY(9px) rotate(45deg) scaleX(.68)}
+#burger[aria-expanded=true] i:nth-child(3){transform:translateY(-9px) rotate(-45deg) scaleX(.68)}
