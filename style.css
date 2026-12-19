@@ -1146,3 +1146,9 @@ select.vp-in{appearance:auto}
 #puPb[hidden]{display:none!important}
 .vp-b[hidden]{display:none!important}
 .pu2-c h2{margin-bottom:10px!important}
+/* Poistná udalosť: popis a telefón v jednom riadku – nižšie okienka */
+.pu2-b{display:flex!important;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:10px 13px!important}
+.pu2-b b{font-size:14.5px!important;line-height:1.25}
+.pu2-b b em{display:block;font-style:normal;font-weight:500;font-size:12px;opacity:.75;margin-top:1px}
+.pu2-b .tn{font-weight:700;font-size:14.5px;white-space:nowrap;margin-left:auto}
+.pu2-b b{flex:1 1 auto;min-width:0}

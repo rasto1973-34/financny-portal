@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612190746"></script>
+<script src="paleta.js?v=202612190747"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nahlásiť poistnú udalosť</title>
 <meta name="description" content="Kam volať a kde nahlásiť škodu – auto, domácnosť aj cestovné poistenie. Kontakty na poisťovne na jednom mieste.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612190746">
+<link rel="stylesheet" href="style.css?v=202612190747">
 </head>
 <body data-page="pu">
 <div id="hdr"></div>
@@ -24,8 +24,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612190746"></script>
-<script src="common.js?v=202612190746"></script>
+<script src="poradcovia.js?v=202612190747"></script>
+<script src="common.js?v=202612190747"></script>
 <script>
 /* kontakty overené na oficiálnych weboch poisťovní 19. 12. 2026 – pred zmenou vždy overiť */
 /* b = tlačidlo: l popis, t telefón alebo u odkaz, s doplnok; prvé tlačidlo je hlavné */
@@ -35,15 +35,15 @@ const P = {
               cp:[{l:'Nahlásiť škodu', t:'+421 2 50 122 222'}, {l:'Nahlásiť online', u:'https://www.allianz.sk/sk/hlasenia-poistnych-udalosti.html'}]},
   csob:      {n:'ČSOB', auto:[{l:'Nahlásiť škodu – zo Slovenska', t:'0850 311 312'}, {l:'Zo zahraničia / EÚ', t:'+421 2 5966 6997'}, {l:'Nahlásiť online', u:'https://www.csob.sk/online-nahlasenie-poistnej-udalosti'}],
               dom:[{l:'Nahlásiť škodu – zo Slovenska', t:'0850 311 312'}, {l:'Zo zahraničia / EÚ', t:'+421 2 5966 6997'}, {l:'Nahlásiť online', u:'https://www.csob.sk/online-nahlasenie-poistnej-udalosti'}],
-              cp:[{l:'Asistencia v zahraničí', t:'+421 2 4445 0050', s:'nonstop'}, {l:'Nahlásiť online', u:'https://www.csob.sk/online-nahlasenie-poistnej-udalosti'}]},
+              cp:[{l:'Asistencia – v zahraničí', t:'+421 2 4445 0050', s:'nonstop'}, {l:'Nahlásiť online', u:'https://www.csob.sk/online-nahlasenie-poistnej-udalosti'}]},
   generali:  {n:'Generali', auto:[{l:'Asistencia – zo Slovenska', t:'0800 121 122', s:'nonstop'}, {l:'Asistencia – zo zahraničia', t:'+421 2 58 57 22 66'}, {l:'Klientsky servis', t:'02/38 11 11 17'}, {l:'Nahlásiť online', u:'https://www.generali.sk/poistna-udalost/'}],
               dom:[{l:'Asistencia – zo Slovenska', t:'0800 121 122', s:'nonstop'}, {l:'Klientsky servis', t:'02/38 11 11 17'}, {l:'Nahlásiť online', u:'https://www.generali.sk/poistna-udalost/'}],
-              cp:[{l:'Asistencia v zahraničí', t:'+421 2 58 57 22 66', s:'nonstop'}, {l:'Nahlásiť online', u:'https://www.generali.sk/poistna-udalost/'}]},
+              cp:[{l:'Asistencia – v zahraničí', t:'+421 2 58 57 22 66', s:'nonstop'}, {l:'Nahlásiť online', u:'https://www.generali.sk/poistna-udalost/'}]},
   genertel:  {n:'Genertel', auto:[{l:'Nahlásiť škodu – zo Slovenska', t:'0850 555 555'}, {l:'Zo zahraničia / EÚ', t:'+421 2 32 784 201'}, {l:'Asistencia', t:'0800 121 122', s:'zo zahraničia +421 2 58 572 266'}, {l:'Nahlásiť online', u:'https://www.genertel.sk/pre-klientov/nahlasit-poistnu-udalost/'}],
               no:'Genertel predáva len PZP. Kasko a poistenie majetku sú produkty Generali – vyberte Generali.'},
   kpas:      {n:'Komunálna', auto:[{l:'Nahlásiť škodu – zo Slovenska', t:'0850 111 566', s:'pracovné dni 7:00–19:00'}, {l:'Zo zahraničia / EÚ', t:'+421 2 5262 7282'}, {l:'Asistencia', t:'+421 2 6820 2060', s:'nonstop'}, {l:'Nahlásiť online', u:'https://www.kpas.sk/stranka/nahlasit-poistnu-udalost'}],
               dom:[{l:'Nahlásiť škodu – zo Slovenska', t:'0850 111 566', s:'pracovné dni 7:00–19:00'}, {l:'Asistencia', t:'+421 2 6820 2060', s:'nonstop'}, {l:'Nahlásiť online', u:'https://www.kpas.sk/stranka/nahlasit-poistnu-udalost'}],
-              cp:[{l:'Asistencia v zahraničí', t:'+421 2 6820 2060', s:'nonstop'}, {l:'Nahlásiť online', u:'https://www.kpas.sk/stranka/nahlasit-poistnu-udalost'}]},
+              cp:[{l:'Asistencia – v zahraničí', t:'+421 2 6820 2060', s:'nonstop'}, {l:'Nahlásiť online', u:'https://www.kpas.sk/stranka/nahlasit-poistnu-udalost'}]},
   koop:      {n:'Kooperativa', auto:[{l:'Nahlásiť škodu a asistencia', t:'+421 2 5729 9999', s:'nonstop'}, {l:'Nahlásiť online', u:'https://kooperativa.sk/poistna-udalost-fo'}],
               dom:[{l:'Nahlásiť škodu a asistencia', t:'+421 2 5729 9999', s:'nonstop'}, {l:'Nahlásiť online', u:'https://kooperativa.sk/poistna-udalost-fo'}],
               cp:[{l:'Nahlásiť škodu a asistencia', t:'+421 2 5729 9999', s:'nonstop'}, {l:'Nahlásiť online', u:'https://kooperativa.sk/poistna-udalost-fo'}]},
@@ -52,15 +52,15 @@ const P = {
               cp:[{l:'Asistencia Eurocross', t:'+420 2 9633 9644', s:'nonstop'}, {l:'Nahlásiť online', u:'https://www.union.sk/hlasenie-skodovych-udalosti/'}]},
   uniqa:     {n:'UNIQA', auto:[{l:'Nahlásiť online', u:'https://skody.uniqa.sk/'}, {l:'Asistencia', t:'+421 220 839 888', s:'nonstop'}, {l:'Infolinka', t:'+421 2 32 600 100'}],
               dom:[{l:'Nahlásiť online', u:'https://skody.uniqa.sk/'}, {l:'Asistencia', t:'+421 220 839 888', s:'nonstop'}, {l:'Infolinka', t:'+421 2 32 600 100'}],
-              cp:[{l:'Asistencia v zahraničí', t:'+421 220 839 888', s:'nonstop'}, {l:'Nahlásiť online', u:'https://skody.uniqa.sk/'}]},
+              cp:[{l:'Asistencia – v zahraničí', t:'+421 220 839 888', s:'nonstop'}, {l:'Nahlásiť online', u:'https://skody.uniqa.sk/'}]},
   wust:      {n:'Wüstenrot', auto:[{l:'Nahlásiť škodu', t:'+421 2 33 06 88 05', s:'pracovné dni 8:00–17:00'}, {l:'Asistencia PZP', t:'+421 2 57 88 93 33', s:'nonstop'}, {l:'Asistencia kasko', t:'+421 2 57 88 97 77', s:'nonstop'}, {l:'Stav škody', t:'0850 60 60 60', s:'zo zahraničia +421 2 33 06 88 00'}, {l:'Nahlásiť online', u:'https://online.wuestenrot.sk/hlasenia-poistnych-udalosti/#/start'}],
               dom:[{l:'Nahlásiť škodu', t:'+421 2 33 06 88 05', s:'pracovné dni 8:00–17:00'}, {l:'Domáca asistencia', t:'+421 2 57 88 97 89', s:'nonstop'}, {l:'Nahlásiť online', u:'https://online.wuestenrot.sk/hlasenia-poistnych-udalosti/#/start'}],
-              cp:[{l:'Asistencia v zahraničí', t:'+421 2 20 51 08 23', s:'nonstop'}, {l:'Nahlásiť online', u:'https://online.wuestenrot.sk/hlasenia-poistnych-udalosti/#/start'}]},
+              cp:[{l:'Asistencia – v zahraničí', t:'+421 2 20 51 08 23', s:'nonstop'}, {l:'Nahlásiť online', u:'https://online.wuestenrot.sk/hlasenia-poistnych-udalosti/#/start'}]},
   colonnade: {n:'Colonnade', dom:[{l:'Nahlásiť škodu', t:'+421 55 6826 222', s:'pracovné dni 8:00–16:00'}, {l:'Domáca asistencia', t:'+421 911 801 500', s:'nonstop'}, {l:'Nahlásiť online', u:'https://www.colonnade.sk/hlasenie-skod'}],
-              cp:[{l:'Asistencia v zahraničí', t:'+421 911 803 500', s:'nonstop'}, {l:'Nahlásiť online', u:'https://www.colonnade.sk/hlasenie-skod'}]},
+              cp:[{l:'Asistencia – v zahraničí', t:'+421 911 803 500', s:'nonstop'}, {l:'Nahlásiť online', u:'https://www.colonnade.sk/hlasenie-skod'}]},
   premium:   {n:'Premium', dom:[{l:'Nahlásiť škodu', t:'0850 888 988', s:'pracovné dni 9:00–17:00'}, {l:'Asistencia', t:'+421 2 2051 0837', s:'nonstop'}, {l:'Nahlásiť online', u:'https://likvidacia.premium-ic.sk/claims-svk/portal/home'}]},
-  axa:       {n:'AXA Assistance', cp:[{l:'Asistencia v zahraničí', t:'+421 220 664 229', s:'nonstop'}, {l:'Nahlásiť škodu', t:'+421 220 664 228'}, {l:'Nahlásiť online', u:'https://www.axa-assistance.sk/hlasenie-udalosti/'}]},
-  europska:  {n:'Európska cestovná', cp:[{l:'Asistencia v zahraničí', t:'+421 2 544 177 11', s:'nonstop'}, {l:'Infolinka', t:'+421 2 544 177 04'}, {l:'Web poisťovne', u:'https://www.europska.sk/'}]},
+  axa:       {n:'AXA Assistance', cp:[{l:'Asistencia – v zahraničí', t:'+421 220 664 229', s:'nonstop'}, {l:'Nahlásiť škodu', t:'+421 220 664 228'}, {l:'Nahlásiť online', u:'https://www.axa-assistance.sk/hlasenie-udalosti/'}]},
+  europska:  {n:'Európska cestovná', cp:[{l:'Asistencia – v zahraničí', t:'+421 2 544 177 11', s:'nonstop'}, {l:'Infolinka', t:'+421 2 544 177 04'}, {l:'Web poisťovne', u:'https://www.europska.sk/'}]},
   pillow:    {n:'Pillow', auto:[{l:'Nahlásiť online', u:'https://www.pillow.sk/'}]}
 };
 const TY = [['auto','PZP a kasko','Auto – nehoda, škoda, odťah','<path d="M5 16l1.5-5h11L19 16M4 16h16v3H4zM7 19v2M17 19v2"/>'],
@@ -76,7 +76,7 @@ const wmsg = (k, ty) => { const p = P[k], T = TY.find(x => x[0] === ty);
 const card = (k, [ty, h, sub, ic]) => { const p = P[k], L = p[ty];
   const wa = L ? `<a class="pu-wa2" target="_blank" rel="noopener" title="Poslať cez WhatsApp" aria-label="Poslať kontakty cez WhatsApp" href="https://api.whatsapp.com/send?text=${encodeURIComponent(wmsg(k, ty))}">${WA}</a>` : '';
   return `<section class="pu2-c${L ? '' : ' off'}"><h2><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${h}${wa}</h2>` +
-    (L ? L.map((b, i) => `<a class="pu2-b${i ? '' : ' pm'}" href="${b.t ? tel(b.t) : esc(b.u)}"${b.u ? ' target="_blank" rel="noopener"' : ''}><b>${esc(b.l)}${b.u ? ' ↗' : ''}</b>${b.t ? `<small>${esc(b.t)}${b.s ? ' · ' + esc(b.s) : ''}</small>` : ''}</a>`).join('')
+    (L ? L.map((b, i) => `<a class="pu2-b${i ? '' : ' pm'}" href="${b.t ? tel(b.t) : esc(b.u)}"${b.u ? ' target="_blank" rel="noopener"' : ''}><b>${esc(b.l.split(' – ')[0])}${b.u ? ' ↗' : ''}${[b.l.split(' – ')[1], b.s].filter(Boolean).length ? `<em>${esc([b.l.split(' – ')[1], b.s].filter(Boolean).join(' · '))}</em>` : ''}</b>${b.t ? `<span class="tn">${esc(b.t)}</span>` : ''}</a>`).join('')
        : `<p class="pu2-na">${esc(p.no || 'Táto poisťovňa toto poistenie neponúka.')}</p>`) + '</section>'; };
 let shown = false;
 const show = k => {
