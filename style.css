@@ -1247,3 +1247,7 @@ footer .fbt .pzw svg{width:18px;height:18px;fill:currentColor}
 .pzd .pzx{opacity:.55;cursor:default}
 .pzd .pzt{text-align:left;line-height:1.35!important}
 .pzd .pzt em{font-style:normal;color:var(--ac);font-size:.6em;margin-right:6px;vertical-align:.18em}
+/* okienká Partnerská zóna a Vstup pre poradcov v jednom štýle – farebný pruh hore (návrh 4) */
+#pzD,#advD{background:var(--crd)!important;border-radius:16px!important;border-top:5px solid var(--ac)!important;text-align:center!important;padding-top:26px!important}
+#pzD h2,#advD h2{font-size:21px!important;margin:0 0 14px!important}
+#pzD::backdrop,#advD::backdrop{background:rgba(5,8,15,.7);backdrop-filter:blur(3px)}
