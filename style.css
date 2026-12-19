@@ -1077,3 +1077,40 @@ select.vp-in{appearance:auto}
 .pu2-e{grid-column:1/-1}
 .pu-wa2{margin-left:auto;display:flex;color:var(--ac)}.pu-wa2 svg{width:26px!important;height:26px!important;stroke:none!important}
 .pu2-s{margin-bottom:24px}
+/* Poistná udalosť: výber poisťovne v okienku */
+.pu2-s{display:flex!important;justify-content:space-between;align-items:center;cursor:pointer;text-align:left;max-width:520px}
+.pu2-s i{font-style:normal;color:var(--ac)}
+.pu2-d{border:0;border-radius:16px;padding:22px 20px 20px;background:var(--crd);color:#fff;width:min(460px,calc(100vw - 32px));max-height:86vh}
+.pu2-d::backdrop{background:#000a}
+.pu2-d h2{font-size:20px;margin:0 0 14px}
+.pu2-d .x{position:absolute;top:10px;right:12px;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+.pu2-dl{display:grid;gap:8px;margin-bottom:16px}
+.pu2-dl button{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--fld,#141829);border:1px solid var(--fbr,#2c3350);border-radius:10px;padding:12px 14px;color:#fff;font:700 15.5px Archivo,sans-serif;cursor:pointer;text-align:left}
+.pu2-dl button small{color:var(--mut);font-weight:500;font-size:12px;white-space:nowrap}
+@media(hover:hover){.pu2-dl button:hover{border-color:var(--ac)}}
+.pu2-pa{width:100%;justify-content:center}
+.pu2-pb{margin-top:18px}
+@media print{
+  #prr.prr-pu{font:11pt/1.45 Archivo,Arial,sans-serif;padding:16mm 16mm 12mm!important}
+  #prr.prr-pu h1{font-size:19pt;margin:0 0 1mm}
+  #prr.prr-pu .pu-pd{color:#666!important;font-size:9.5pt;margin:0 0 6mm;border-bottom:1.5pt solid #111;padding-bottom:3mm}
+  #prr.prr-pu section{margin:0 0 6mm;break-inside:avoid}
+  #prr.prr-pu h3{font-size:12pt!important;text-transform:none!important;letter-spacing:0!important;color:#111!important;margin:0 0 2mm!important;border-left:4pt solid var(--teal,#109c8c);padding-left:3mm}
+  #prr.prr-pu ul{margin:0;padding-left:5mm}#prr.prr-pu li{margin:0 0 1mm}
+  #prr.prr-pu i{color:#666!important;font-style:normal}
+  #prr.prr-pu .pu-pn{font-size:8.5pt;color:#666!important;border-top:.6pt solid #ccc;padding-top:2mm;margin-top:4mm}
+  #prr.prr-all{font-size:7.4pt;line-height:1.35;padding:10mm 10mm 8mm!important}
+  #prr.prr-all h1{font-size:14pt}
+  #prr.prr-all .pu-pd{margin-bottom:3mm}
+  #prr.prr-all table{width:100%;border-collapse:collapse}
+  #prr.prr-all th{text-align:left;font-size:8pt;border-bottom:1pt solid #111;padding:1.2mm 1.5mm}
+  #prr.prr-all td{vertical-align:top;border-bottom:.5pt solid #ccc;padding:1.3mm 1.5mm}
+  #prr.prr-all td:first-child{width:17%}
+}
+@media print{
+  #prr.prr-all{font-size:8pt!important;line-height:1.35}
+  #prr.prr-all td,#prr.prr-all td:last-child{text-align:left!important;font-weight:400!important;white-space:normal!important;padding:1.6mm 1.6mm!important;font-size:8pt!important}
+  #prr.prr-all td b{font-weight:700}
+  #prr.prr-all th:nth-child(1){width:13%}#prr.prr-all th:nth-child(n+2){width:29%}
+  #prr.prr-all table{table-layout:fixed}
+}
