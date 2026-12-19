@@ -369,7 +369,7 @@ window.VSG = {ASK,
       const r = document.createElement('div'); r.id = 'prr';
       r.innerHTML = `<h2>${PK === 'hypoteka' ? 'Hypotéka – simulácia' : 'Investícia – simulácia'}</h2><table>${rows}</table>
         <div class="big">${esc(t(pick('.lbl')))}</div><div class="num">${esc(t(pick('.bignum')))}</div>
-        ${hl ? `<div class="sav">${esc(t(hl))}</div>` : ''}<div class="k">${k}</div>
+        ${hl ? `<div class="sav">${[...hl.children].map(d => esc(t(d))).join(' &nbsp;·&nbsp; ')}</div>` : ''}<div class="k">${k}</div>
         ${sv ? sv.outerHTML : ''}${leg ? `<div class="leg">${leg.innerHTML}</div>` : ''}
         <div class="nt">${[...R.querySelectorAll('.note')].map(n => esc(t(n))).join('<br>')}</div>`;
       document.body.appendChild(r); } });

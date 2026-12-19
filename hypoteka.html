@@ -86,8 +86,8 @@ function calc(){
   $('hT1').textContent = dur(s1.m);
   const sm = s0.m - s1.m;
   $('hSave').innerHTML = E > 0 && sm > 0
-    ? `Budete bez hypotéky o <b>${dur(sm)}</b> skôr a ušetríte <b>${eur(s0.int - s1.int)}</b> na úrokoch.`
-    : 'Zadajte mimoriadnu splátku a uvidíte, o koľko skôr budete bez hypotéky.';
+    ? `<div><span class="hl-l">Bez hypotéky skôr o</span><b>${dur(sm)}</b></div><div><span class="hl-l">Ušetríte na úrokoch</span><b>${eur(s0.int - s1.int)}</b></div>`
+    : '<p class="hl-t">Zadajte mimoriadnu splátku a uvidíte, o koľko skôr budete bez hypotéky.</p>';
   $('hWarn').textContent = E > A*0.2 ? 'Pozor: mimoriadna splátka je vyššia ako 20 % úveru. Nad tento limit môže banka účtovať poplatok.' : '';
   draw();
 }
