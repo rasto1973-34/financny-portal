@@ -759,12 +759,12 @@ footer .palb svg circle{fill:currentColor;stroke:none}
   .tile::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
   .hd>.tel,.hd .tel{background:var(--ac);color:var(--nv);border-radius:8px}
 }
-/* počítač: tri slová Investície · Poistenie · Hypotéka vedľa seba nad každým oddielom */
+/* počítač: tri slová sa nezobrazujú (sú v hlavičke), banner je nižší, aktuálny oddiel v hlavičke svieti farbou palety */
 @media(min-width:701px){
-  body[data-page=poistenie] .ph .w,body[data-page=investicie] .ph .w,body[data-page=hypoteka] .ph .w{display:flex;flex-direction:column}
-  .sn{display:flex;flex-wrap:wrap;gap:6px 34px;order:-1;margin-bottom:18px}
-  .sn a{color:#ffffffb3;text-decoration:none;font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.2;padding:2px 0;border-bottom:3px solid transparent}
-  .sn a:hover{color:#fff}
-  .sn a[aria-current]{color:var(--ac);border-bottom-color:var(--ac)}
-  .sn .har{display:none}
+  .sn{display:none!important}
+  body[data-page=poistenie] .ph,body[data-page=investicie] .ph,body[data-page=hypoteka] .ph{padding:22px 0 18px!important;min-height:0}
+  body[data-page=poistenie] .ph h1,body[data-page=investicie] .ph h1,body[data-page=hypoteka] .ph h1{font-size:38px;margin:0 0 4px}
+  body[data-page=poistenie] .ph p,body[data-page=investicie] .ph p,body[data-page=hypoteka] .ph p{margin:0;font-size:16px}
+  .hd nav a[aria-current]{color:var(--ac)!important;border-bottom-color:var(--ac)!important;text-shadow:0 0 14px color-mix(in srgb,var(--ac) 55%,transparent)}
 }
+@media(min-width:701px){body[data-page=poistenie] .ph{padding-bottom:22px!important}body[data-page=poistenie] .tiles{margin-top:18px!important}body[data-page=poistenie] .ph p{max-width:none}}
