@@ -744,5 +744,5 @@ footer .palb svg circle{fill:currentColor;stroke:none}
 @media(max-width:700px){#thm.thb,.hd>#thm{width:28px!important;height:28px!important;font-size:12px}.thb svg{width:14px;height:14px}}
 @media(max-width:700px){#thm.thb{position:relative;top:2.5px}}
 /* „Nahlásiť poistnú udalosť" v hamburgeri: nie červená, ale plné svietiace pozadie vo farbe palety a biely nápis */
-#menu a.msk,html.dark #menu a.msk{background:var(--ac)!important;border:0!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35);box-shadow:0 0 18px color-mix(in srgb,var(--ac) 65%,transparent),0 0 4px var(--ac)!important}
-#menu a.msk svg{stroke:#fff!important}
+#menu a.msk,html.dark #menu a.msk{background:var(--ac)!important;border:0!important;color:var(--nv)!important;text-shadow:none;box-shadow:0 0 18px color-mix(in srgb,var(--ac) 65%,transparent),0 0 4px var(--ac)!important}
+#menu a.msk svg{stroke:var(--nv)!important}
