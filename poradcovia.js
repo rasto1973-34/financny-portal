@@ -37,7 +37,7 @@ window.SPOLOCNE = {
   kalkulacka: 'https://mojakalkulacka.universal.sk/',   // oficiálne odkazy Universal
   partnerskaZona: 'https://umd.universal.sk/user/login?destination=oauth2/authorize',
   webmail: 'https://webmail.universal.sk/',   // webmail (pošta)
-  statistika: '',   // Cloudflare Web Analytics – token z kódu (nie je tajný); prázdne = štatistika vypnutá
+  statistika: 'f0f2684dadda4a6498c99c347bd66a41',   // Cloudflare Web Analytics – token z kódu (nie je tajný); prázdne = štatistika vypnutá
   test:    true                                  // false = skryje žltý pruh „Testovacia verzia“
 };
 
