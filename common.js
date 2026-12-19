@@ -1,5 +1,6 @@
 /* VSG online.sk – spoločná hlavička, päta, cookies a údaje poradcu */
 {
+const LOGO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 211.6 108.4" width="212" height="108" class="lgsvg" role="img" aria-label="VSG online.sk"><path fill="#fff" transform="translate(-0.25 74.75) scale(0.04883 -0.04883)" d="M546 0H1098L1582 1490H1130L965 912C912 726 867 536 825 341C780 536 733 726 677 912L504 1490H46Z"/><path fill="#fff" transform="translate(75.25 74.75) scale(0.04883 -0.04883)" d="M702 -18C1079 -18 1306 145 1306 440C1306 666 1169 826 840 896L718 922C577 952 518 993 518 1064C518 1130 573 1178 698 1178C829 1178 891 1121 898 1024H1286C1284 1316 1059 1510 698 1510C344 1510 96 1319 96 1036C96 803 257 672 520 616L670 584C835 549 894 507 894 440C894 366 825 314 696 314C540 314 449 387 442 524H58C60 150 313 -18 702 -18Z"/><path fill="#fff" transform="translate(137.85 74.75) scale(0.04883 -0.04883)" d="M800 -20C1190 -20 1470 218 1470 626V832H810V544H1080C1076 414 984 332 804 332C594 332 486 486 486 748C486 1006 603 1158 806 1158C933 1158 1019 1100 1044 998H1452C1421 1297 1149 1510 798 1510C396 1510 70 1233 70 742C70 271 365 -20 800 -20Z"/><path fill="var(--ac,#fff)" transform="translate(0.92 106.40) scale(0.01318 -0.01318)" d="M792 -20C1191 -20 1500 253 1500 744C1500 1236 1191 1510 792 1510C391 1510 82 1236 82 744C82 255 391 -20 792 -20ZM792 290C575 290 443 450 443 744C443 1039 575 1200 792 1200C1008 1200 1140 1040 1140 744C1140 450 1008 290 792 290Z"/><path fill="var(--ac,#fff)" transform="translate(29.34 106.40) scale(0.01318 -0.01318)" d="M116 0H478V617C478 711 468 873 456 1050C539 872 594 760 682 617L1063 0H1452V1490H1090V856C1090 752 1101 581 1111 432C1048 594 986 707 920 817L504 1490H116Z"/><path fill="var(--ac,#fff)" transform="translate(57.56 106.40) scale(0.01318 -0.01318)" d="M116 0H1092V288H469V1490H116Z"/><path fill="var(--ac,#fff)" transform="translate(80.38 106.40) scale(0.01318 -0.01318)" d="M469 1490H116V0H469Z"/><path fill="var(--ac,#fff)" transform="translate(95.65 106.40) scale(0.01318 -0.01318)" d="M116 0H478V617C478 711 468 873 456 1050C539 872 594 760 682 617L1063 0H1452V1490H1090V856C1090 752 1101 581 1111 432C1048 594 986 707 920 817L504 1490H116Z"/><path fill="var(--ac,#fff)" transform="translate(123.87 106.40) scale(0.01318 -0.01318)" d="M116 0H1149V288H469V612H1096V894H469V1202H1150V1490H116Z"/><path fill="var(--ac,#fff)" transform="translate(147.89 106.40) scale(0.01318 -0.01318)" d="M361 -21C468 -21 550 59 550 165C550 271 468 352 361 352C254 352 172 271 172 165C172 59 254 -21 361 -21Z"/><path fill="var(--ac,#fff)" transform="translate(164.96 106.40) scale(0.01318 -0.01318)" d="M691 -20C1060 -20 1280 149 1280 432C1280 670 1113 814 825 877L696 907C563 937 476 981 476 1073C476 1156 549 1217 690 1217C832 1217 911 1154 921 1046H1260C1256 1322 1036 1510 691 1510C353 1510 111 1325 111 1049C111 825 267 696 524 637L682 600C845 563 923 518 923 433C923 338 833 273 687 273C526 273 419 347 411 492H72C78 148 318 -20 691 -20Z"/><path fill="var(--ac,#fff)" transform="translate(190.34 106.40) scale(0.01318 -0.01318)" d="M116 0H469V400L659 615L1048 0H1463L902 847L1442 1490H1018L686 1083C586 958 521 866 463 764L469 1124V1490H116Z"/></svg>`;
 const S = window.SPOLOCNE || {};
 const ALL = window.PORADCOVIA || {};
 const q = new URLSearchParams(location.search);
@@ -56,7 +57,7 @@ const hdr = $('hdr');
 if (hdr) hdr.outerHTML = `
 <div id="test"${S.test ? '' : ' hidden'} role="note"><button type="button" id="tT" aria-expanded="false" aria-controls="tD"><b><i></i>Testovací režim</b><span class="ts"><span class="td">·</span>Tréningové zmluvy si môžete skúšať na seba.</span><em>Viac ▾</em></button><div id="tD" hidden><p>Uzavrite si tréningovú zmluvu na seba alebo na rodinu a vyskúšajte celý proces. Nezaplatená zmluva nevznikne. Po odladení sa web presunie na vsgonline.sk.</p><p>Ak už máte podpísanú zmluvu a ste odoslaní na registráciu do NBS, prihláste sa svojím ID číslom: <a class="tl" href="#poradca">Pre poradcov</a></p><p>Nemáte ešte kód? Pozrite si, ako stránka vyzerá pre poradcu PFA – kód <b>V7777</b>, alebo pre tipéra – kód <b>V9999</b>.</p><p class="tk">Postrehy a nápady posielajte Rastovi: <span class="tb"><a class="tw" href="https://wa.me/421905910910" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>WhatsApp</a></span></p></div></div>
 <header class="top${isAdv ? ' am' : ''}"><div class="w hd">
-  <a class="lg" href="${isAdv ? 'poistenie.html' : 'index.html'}"><img src="vsg-logo-biele.svg" alt="VSG online.sk" width="212" height="108"></a>
+  <a class="lg" href="${isAdv ? 'poistenie.html' : 'index.html'}">${LOGO}</a>
   ${badge}
   <nav aria-label="Hlavné menu">${navHtml}</nav>
   ${isMe ? `<button class="pgb" type="button" id="pgB" title="Poslať stránku cez WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Poslať stránku</span></button>` : `<a class="tel" href="${telHref(tel)}">${esc(telL)}</a>`}
@@ -98,7 +99,7 @@ if (ftr) ftr.outerHTML = back + `
 </div>
 <dialog id="advD" aria-labelledby="advT">
   <button class="x" type="button" id="advX" aria-label="Zavrieť">×</button>
-  <img src="vsg-logo-biele.svg" alt="" width="212" height="108">
+  ${LOGO}
   ${isMe ? `
   <h2 id="advT">Ste prihlásený</h2>
   <p class="kod">${AG.meno ? esc(AG.meno) + ' ' : ''}<span>${esc(slug)}</span>${AG.vzor || RAW.vzor ? ' <em class="vz">VZOR</em>' : ''}</p>
@@ -302,8 +303,23 @@ if ($('pgB')) {
 }
 /* fakturačné údaje: kopírovať všetko */
 /* tmavý / svetlý režim – ručná voľba sa pamätá */
-const thmL = () => { const d = document.documentElement.classList.contains('dark'); if ($('thm')) { $('thm').innerHTML = d ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>'; $('thm').title = d ? 'Svetlý režim' : 'Tmavý režim'; } };
-$('thm')?.addEventListener('click', () => { const d = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('vsgTema', d ? 'dark' : 'light'); } catch(_) {} thmL(); });
+/* tlačidlo „vzhľad": číslo 1–20 (10 farieb × tmavá/svetlá); každé ťuknutie ide na ďalšiu možnosť, po dvadsiatej znova od jednotky */
+const thmL = () => {
+  const b = $('thm'), PV = window.VSGPaleta; if (!b) return;
+  const dark = document.documentElement.classList.contains('dark'), n = (dark ? 0 : PV.list.length) + PV.get() + 1;
+  b.textContent = n; b.dataset.n = n;
+  b.setAttribute('aria-label', 'Vzhľad stránky: možnosť ' + n + ' z ' + PV.list.length * 2 + '. Ťuknutím prepnete na ďalšiu.');
+  b.title = 'Vzhľad stránky (' + n + '/' + PV.list.length * 2 + ')';
+};
+$('thm')?.addEventListener('click', () => {
+  const PV = window.VSGPaleta, N = PV.list.length;
+  const dark = document.documentElement.classList.contains('dark'), cur = (dark ? 0 : N) + PV.get(), nx = (cur + 1) % (2 * N);
+  const nd = nx < N; document.documentElement.classList.toggle('dark', nd);
+  try { localStorage.setItem('vsgTema', nd ? 'dark' : 'light'); } catch(_) {}
+  PV.set(nx % N); thmL();
+});
+thmL();
+$('palL')?.addEventListener('click', () => setTimeout(thmL, 0));
 thmL();
 /* fakturačné údaje: okno uprostred obrazovky (nezroluje stránku) */
 $('fakT')?.addEventListener('click', () => $('fakD').showModal());

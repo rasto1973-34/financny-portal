@@ -731,3 +731,7 @@ footer .palb:hover{opacity:1}
 footer .palb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 footer .palb svg circle{fill:currentColor;stroke:none}
 #palD .lnk{background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit}
+/* tlačidlo vzhľadu: číslo 1–20 v kruhu */
+.thb{font:800 15px Archivo,sans-serif;color:#fff;letter-spacing:0}
+.pals{grid-template-columns:1fr 1fr}
+.lg svg{height:46px;width:auto;display:block}#advD svg.lgsvg{display:block;margin:0 auto 18px;height:56px;width:auto}
