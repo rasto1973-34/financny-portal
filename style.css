@@ -1251,3 +1251,10 @@ footer .fbt .pzw svg{width:18px;height:18px;fill:currentColor}
 #pzD,#advD{background:var(--crd)!important;border-radius:16px!important;border-top:5px solid var(--ac)!important;text-align:center!important;padding-top:26px!important}
 #pzD h2,#advD h2{font-size:21px!important;margin:0 0 14px!important}
 #pzD::backdrop,#advD::backdrop{background:rgba(5,8,15,.7);backdrop-filter:blur(3px)}
+/* Vstup (Web) v rovnakej veľkosti ako Partnerská zóna */
+#advD{width:min(480px,calc(100vw - 24px))!important;padding:26px 20px 20px!important}
+#advD>svg,#advD .lg svg{height:38px!important;width:auto!important;margin:0 auto 10px!important;display:block}
+#advD h2{font-size:21px!important;margin:0 0 6px!important}
+#advD p{font-size:14px!important;margin:0 0 14px!important;color:var(--mut)!important}
+#advD .otp input{height:52px!important}
+#advD .btn{padding:12px!important;font-size:16px!important}
