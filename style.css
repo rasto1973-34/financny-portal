@@ -1053,3 +1053,5 @@ select.vp-in{appearance:auto}
 .vp-paper .vp-ph{color:#9aa0ad!important}
 @media print{#prr.prr-l h3.vl-h{text-transform:none!important;letter-spacing:0!important;color:#111!important;font:700 12.5pt Arial,sans-serif!important}#prr.prr-l p{font-size:12pt;margin:0 0 4mm}}
 .vp .vp-paper .vl-h{color:#16181d!important}
+/* automatické dopĺňanie v prehliadači nemení farbu poľa */
+.vp-in:-webkit-autofill,.vp-in:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 100px var(--fld,#141829) inset!important;-webkit-text-fill-color:#fff!important;caret-color:#fff;transition:background-color 9999s}
