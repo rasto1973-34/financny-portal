@@ -1055,3 +1055,24 @@ select.vp-in{appearance:auto}
 .vp .vp-paper .vl-h{color:#16181d!important}
 /* automatické dopĺňanie v prehliadači nemení farbu poľa */
 .vp-in:-webkit-autofill,.vp-in:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 100px var(--fld,#141829) inset!important;-webkit-text-fill-color:#fff!important;caret-color:#fff;transition:background-color 9999s}
+/* ===== Poistná udalosť – výber poisťovne a tri okienka ===== */
+.pu2{padding-block:30px 50px}
+.pu2-l{display:block;font-weight:700;margin:0 0 8px}
+.pu2-s{max-width:520px;font-weight:700;font-size:17px}
+.pu2-ch{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px}
+.pu2-ch button{background:none;border:1px solid var(--fbr,#2c3350);border-radius:20px;padding:7px 13px;color:var(--txs,#dfe4f0);font:600 13.5px Archivo,sans-serif;cursor:pointer}
+.pu2-ch button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--nv);font-weight:800}
+.pu2-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+@media(max-width:900px){.pu2-g{grid-template-columns:minmax(0,1fr)}}
+.pu2-c{background:var(--crd);border-radius:14px;padding:18px;border-top:4px solid var(--ac)}
+.pu2-c.off{border-top-color:var(--fbr,#2c3350);opacity:.75}
+.pu2-c h2{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 2px}
+.pu2-c h2 svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pu2-c .s{color:var(--mut);font-size:13px;margin:0 0 12px}
+.pu2-b{display:block;border-radius:10px;padding:11px 13px;margin:8px 0 0;text-decoration:none;color:#fff;border:1px solid var(--fbr,#2c3350);background:var(--fld,#141829)}
+.pu2-b b{display:block;font-size:15px}.pu2-b small{font-size:13px;opacity:.85}
+.pu2-b.pm{background:var(--ac);border-color:var(--ac);color:var(--nv)}
+@media(hover:hover){.pu2-b:not(.pm):hover{border-color:var(--ac)}}
+.pu2-na,.pu2-e{color:var(--mut);font-size:14px;padding:12px;border:1px dashed var(--fbr,#2c3350);border-radius:10px;margin:0}
+.pu2-e{grid-column:1/-1}
+.pu-wa2{margin-left:auto;display:flex;color:var(--ac)}.pu-wa2 svg{width:26px!important;height:26px!important;stroke:none!important}
