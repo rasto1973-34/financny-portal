@@ -931,3 +931,22 @@ body[data-page=investicie] .res .kpis{display:none}
 body[data-page=investicie] .pie .pn{display:none}
 body[data-page=investicie] .pie .lbl{margin-bottom:10px}
 body[data-page=investicie] .pie ul{font-size:15px;row-gap:9px}
+/* web pätička: vľavo pod sebou firma a odkazy s paletou, vpravo tlačidlá – nižšia pätička */
+@media(min-width:701px){
+  footer .w{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"a c" "b c" "d d";gap:6px 24px!important;align-items:center}
+  footer .fco{grid-area:a}
+  footer .fl{grid-area:b;justify-content:flex-start}
+  footer .fbt{grid-area:c;align-self:center;margin:0!important;flex-wrap:nowrap}
+  footer .law{grid-area:d;margin-top:8px!important}
+  footer .fl a,footer .fl button{font-size:13.5px}
+}
+/* web pätička – návrh B: všetko v jednom riadku, posledný riadok na stred */
+@media(min-width:701px){
+  footer .w{grid-template-columns:auto 1fr auto!important;grid-template-areas:"a b c" "d d d"!important}
+  footer .fl{justify-content:center!important}
+  footer .law{text-align:center!important}
+}
+@media(min-width:701px) and (max-width:1120px){
+  footer .w{grid-template-columns:1fr auto!important;grid-template-areas:"a c" "b c" "d d"!important}
+  footer .fl{justify-content:flex-start!important}
+}
