@@ -304,23 +304,27 @@ if ($('pgB')) {
 /* fakturačné údaje: kopírovať všetko */
 /* tmavý / svetlý režim – ručná voľba sa pamätá */
 /* tlačidlo „vzhľad": číslo 1–20 (10 farieb × tmavá/svetlá); každé ťuknutie ide na ďalšiu možnosť, po dvadsiatej znova od jednotky */
+const PAL_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10.5" cy="7.2" r="1.1"/><circle cx="15" cy="7.5" r="1.1"/></svg>';
+let thmT = 0, thmShow = false;
 const thmL = () => {
   const b = $('thm'), PV = window.VSGPaleta; if (!b) return;
-  const dark = document.documentElement.classList.contains('dark'), n = (dark ? 0 : PV.list.length) + PV.get() + 1;
-  b.textContent = n; b.dataset.n = n;
-  b.setAttribute('aria-label', 'Vzhľad stránky: možnosť ' + n + ' z ' + PV.list.length * 2 + '. Ťuknutím prepnete na ďalšiu.');
-  b.title = 'Vzhľad stránky (' + n + '/' + PV.list.length * 2 + ')';
+  const dark = document.documentElement.classList.contains('dark'), N = PV.list.length, n = (dark ? 0 : N) + PV.get() + 1;
+  if (thmShow) b.textContent = n; else b.innerHTML = PAL_ICO;
+  b.dataset.n = n; b.classList.toggle('num', thmShow);
+  b.setAttribute('aria-label', 'Vzhľad stránky: možnosť ' + n + ' z ' + N * 2 + '. Ťuknutím prepnete na ďalšiu.');
+  b.title = 'Vzhľad stránky (' + n + '/' + N * 2 + ')';
 };
 $('thm')?.addEventListener('click', () => {
   const PV = window.VSGPaleta, N = PV.list.length;
   const dark = document.documentElement.classList.contains('dark'), cur = (dark ? 0 : N) + PV.get(), nx = (cur + 1) % (2 * N);
   const nd = nx < N; document.documentElement.classList.toggle('dark', nd);
   try { localStorage.setItem('vsgTema', nd ? 'dark' : 'light'); } catch(_) {}
-  PV.set(nx % N); thmL();
+  PV.set(nx % N);
+  thmShow = true; clearTimeout(thmT); thmT = setTimeout(() => { thmShow = false; thmL(); }, 3000);   // po 3 s bez ťuknutia sa číslo zmení späť na paletu
+  thmL();
 });
 thmL();
 $('palL')?.addEventListener('click', () => setTimeout(thmL, 0));
-thmL();
 /* fakturačné údaje: okno uprostred obrazovky (nezroluje stránku) */
 $('fakT')?.addEventListener('click', () => $('fakD').showModal());
 $('fakX')?.addEventListener('click', () => $('fakD').close());
