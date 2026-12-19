@@ -1271,3 +1271,8 @@ footer .fbt .pzw svg{width:18px;height:18px;fill:currentColor}
 #advD:has(#advf) h2{margin-bottom:auto!important}
 #advD:has(#advf)>svg,#advD:has(#advf) .lgsvg{margin-bottom:0!important}
 #advD:has(#advf) h2{margin-bottom:6px!important}
+/* hláška po odhlásení v Partnerskej zóne */
+.pzd .pzn{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--ac) 16%,transparent);font-size:14px;text-align:left}
+.pzd .pzn button{background:none;border:0;color:var(--ac);font:700 14px Archivo,sans-serif;cursor:pointer;padding:4px 2px}
+#advD .vzm{font-weight:500;color:var(--mut)}
+#advD .kod span{font:800 22px/1 Archivo,sans-serif!important;letter-spacing:.2em}

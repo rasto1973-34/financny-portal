@@ -108,11 +108,10 @@ if (ftr) ftr.outerHTML = back + `
   <button class="x" type="button" id="advX" aria-label="Zavrieť">×</button>
   ${LOGO}
   ${isMe ? `
-  <h2 id="advT">Ste prihlásený</h2>
-  <p class="kod">${AG.meno ? esc(AG.meno) + ' ' : ''}<span>${esc(slug)}</span>${AG.vzor || RAW.vzor ? ' <em class="vz">VZOR</em>' : ''}</p>
-  <p>${isTip ? 'Odkazy na poistenie, hypotéku aj investície posielate kamarátom cez <b>WhatsApp</b>. Zmluvy sa uzatvárajú cez vášho PFA.' : 'Odkazy a simulácie posielate klientom cez <b>WhatsApp</b>. Zmluvy z kalkulačiek sa uzatvárajú na váš promo kód.'}</p>
-  <button class="btn t" type="button" id="advSw">Prihlásiť sa iným kódom</button>
-  <button class="lnk" type="button" id="advOut">Odhlásiť sa z tohto zariadenia</button>` : `
+  <h2 id="advT">${AG.meno ? esc(AG.meno) : (isTip ? 'Tipér' : 'Poradca')}${AG.vzor || RAW.vzor ? ' <span class="vzm">– vzor</span>' : ''}</h2>
+  <p class="kod"><span>${esc(slug)}</span></p>
+  <button class="btn t" type="button" id="advOut">Odhlásiť sa</button>
+  <button class="lnk" type="button" id="advSw">Prihlásiť sa iným kódom</button>` : `
   <h2 id="advT">Zadajte svoje ID</h2>
   <form id="advf" novalidate>
     <div class="otp" id="otp" role="group" aria-label="Kód poradcu: písmeno a 4 číslice">
@@ -179,7 +178,21 @@ $('pzMenu')?.addEventListener('click', () => { menuClose(); $('pzD').showModal()
 $('pzFoot')?.addEventListener('click', () => $('pzD').showModal());
 $('pzX')?.addEventListener('click', () => $('pzD').close());
 $('pzD')?.addEventListener('click', e => { if (e.target === $('pzD')) $('pzD').close(); });
-$('pzW')?.addEventListener('click', () => { const h = $('pzD').offsetHeight; $('pzD').close(); $('advD').style.minHeight = h ? h + 'px' : ''; advOpen(); });   // okienko ID rovnako vysoké ako Partnerská zóna
+/* Web: neprihlásený → okienko na ID; prihlásený → ťuknutie odhlási (s možnosťou Vrátiť) */
+let outK = '';
+const pubUrl = () => location.pathname.split('/').pop() || 'poistenie.html';
+$('pzW')?.addEventListener('click', () => {
+  if (outK) { location.href = pubUrl() + '#poradca'; return; }   // po odhlásení: prihlásiť sa znova / iným kódom
+  if (!isMe) { const h = $('pzD').offsetHeight; $('pzD').close(); $('advD').style.minHeight = h ? h + 'px' : ''; advOpen(); return; }
+  outK = slug; try { localStorage.removeItem('vsgPoradca'); sessionStorage.removeItem('vsgPalAsk'); } catch (_) {}
+  $('pzW').querySelector('b').textContent = 'Web'; $('pzW').querySelector('span').textContent = 'vsgonline.sk';
+  const n = document.createElement('p'); n.className = 'pzn'; n.setAttribute('role', 'status');
+  n.innerHTML = `<span>Odhlásili ste sa (${esc(outK)}).</span><button type="button">Vrátiť</button>`;
+  $('pzD').appendChild(n);
+  n.querySelector('button').addEventListener('click', () => { try { localStorage.setItem('vsgPoradca', outK); } catch (_) {}
+    outK = ''; n.remove(); $('pzW').querySelector('b').textContent = slug; $('pzW').querySelector('span').textContent = 'Prihlásený'; });
+});
+$('pzD')?.addEventListener('close', () => { if (outK) location.href = pubUrl(); });   // po zatvorení odhlásenému ukáž verejnú stránku   // okienko ID rovnako vysoké ako Partnerská zóna
 $('advX').addEventListener('click', () => $('advD').close());
 $('advD').addEventListener('click', e => { if (e.target === $('advD')) $('advD').close(); });
 /* 5 okienok: písmeno + 4 číslice, posun kurzora, vloženie celého kódu */
