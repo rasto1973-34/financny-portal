@@ -788,3 +788,5 @@ footer .palb svg circle{fill:currentColor;stroke:none}
 .pu-list li:has(.pu-wa) button{padding-right:34px}
 .pu-wa{flex:none;width:54px;height:48px;display:flex;align-items:center;justify-content:center;color:var(--ac,#2de2d0);border-left:1px solid var(--rule)}
 .pu-wa svg{width:26px;height:26px}
+/* tlačidlá v palete (kalkulačka, formuláre) */
+.btn.t,.frm .btn,.share .cp.done{background:var(--ac)!important;color:var(--nv)!important}
