@@ -759,3 +759,12 @@ footer .palb svg circle{fill:currentColor;stroke:none}
   .tile::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
   .hd>.tel,.hd .tel{background:var(--ac);color:var(--nv);border-radius:8px}
 }
+/* počítač: tri slová Investície · Poistenie · Hypotéka vedľa seba nad každým oddielom */
+@media(min-width:701px){
+  body[data-page=poistenie] .ph .w,body[data-page=investicie] .ph .w,body[data-page=hypoteka] .ph .w{display:flex;flex-direction:column}
+  .sn{display:flex;flex-wrap:wrap;gap:6px 34px;order:-1;margin-bottom:18px}
+  .sn a{color:#ffffffb3;text-decoration:none;font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.2;padding:2px 0;border-bottom:3px solid transparent}
+  .sn a:hover{color:#fff}
+  .sn a[aria-current]{color:var(--ac);border-bottom-color:var(--ac)}
+  .sn .har{display:none}
+}
