@@ -20,7 +20,7 @@ const telL = String(tel).replace(/^\+421\s?/, '0');   // zobrazenie: 0948 166 00
 const mail = AG.email || S.email || '';
 const page = document.body.dataset.page || '';
 /* stránka poradcu aj tipéra = poistenie, investície, hypotéka (+ právne stránky) */
-if (isAdv && !['poistenie','investicie','hypoteka','pu','ochrana','cookies'].includes(page)) {   // poradca aj tipér: poistenie, investície, hypotéka
+if (isAdv && !['poistenie','investicie','hypoteka','pu','vp','ochrana','cookies'].includes(page)) {   // poradca aj tipér: poistenie, investície, hypotéka
   const h = location.hash === '#kontakt' ? '' : location.hash;
   location.replace('poistenie.html?p=' + encodeURIComponent(slug) + h);
 }
@@ -65,7 +65,7 @@ if (hdr) hdr.outerHTML = `
   <button class="thb" type="button" id="thm" aria-label="Prepnúť tmavý / svetlý režim"></button>
   <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </div>
-<div id="menu">${navHtml.replace('href="poistna-udalost.html"', 'class="msk" href="poistna-udalost.html"').replace('>Poistná udalosť<', '><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.5l9.5 16.5h-19z\"/><path d=\"M12 10v4.5M12 17.4v.1\"/></svg>Nahlásiť poistnú udalosť<')}
+<div id="menu">${navHtml.replace('href="poistna-udalost.html"', 'class="msk" href="poistna-udalost.html"').replace('>Poistná udalosť<', '><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.5l9.5 16.5h-19z\"/><path d=\"M12 10v4.5M12 17.4v.1\"/></svg>Nahlásiť poistnú udalosť<')}<a class="mvp" href="vypoved.html"${page === 'vp' ? ' aria-current="page"' : ''}>Výpoveď PZP</a>
   <div class="mz"><button type="button" id="advMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>${advLbl}</button><a href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a></div>
 </div>
 </header>
@@ -83,7 +83,7 @@ if (ftr) ftr.outerHTML = back + `
     ? `<div class="fco"><button class="fakt" type="button" id="fakT" aria-haspopup="dialog"><span class="fy">© 2007–${new Date().getFullYear()}</span><b>${esc(S.firma)}</b><i aria-hidden="true">›</i></button>${tel ? `<a class="ftel" href="${telHref(tel)}">${esc(telL)}</a>` : ''}</div>
   <dialog id="fakD" aria-label="Údaje o firme"><button class="x" type="button" id="fakX" aria-label="Zavrieť">×</button><p><b>${esc(S.fakturacne[0])}</b><br>${S.fakturacne.slice(1).filter(Boolean).map(esc).join('<br>')}</p>${S.orZapis ? `<p>${esc(S.orZapis)}</p>` : ''}${S.pfaText ? `<p class="fkpfa">${esc(S.pfaText)}</p>` : ''}<div class="fkcp"><button class="fakc" type="button" id="fakC" title="Kopírovať údaje" aria-label="Kopírovať údaje"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></button><span class="fako" role="status"></span></div></dialog>`
     : `<span class="cpy">© 2007–${new Date().getFullYear()} ${esc(S.firma)}</span>`}
-  <nav class="fl" aria-label="Pätička"><a href="ochrana-udajov.html">Ochrana osobných údajov</a><a href="cookies.html">Cookies</a><button type="button" id="palB" class="palb" title="Farba stránky" aria-label="Farba stránky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10.5" cy="7.2" r="1.1"/><circle cx="15" cy="7.5" r="1.1"/></svg></button></nav>
+  <nav class="fl" aria-label="Pätička"><a href="vypoved.html">Výpoveď PZP</a><a href="ochrana-udajov.html">Ochrana osobných údajov</a><a href="cookies.html">Cookies</a><button type="button" id="palB" class="palb" title="Farba stránky" aria-label="Farba stránky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10.5" cy="7.2" r="1.1"/><circle cx="15" cy="7.5" r="1.1"/></svg></button></nav>
   <dialog id="palD" aria-labelledby="palT"><button class="x" type="button" id="palX" aria-label="Zavrieť">×</button><h2 id="palT">Farba stránky</h2><p>Vyberte si farbu, ktorú budete mať na tomto zariadení pri každej návšteve.</p><div class="pals" id="palL"></div><button class="lnk" type="button" id="palN">Neskôr</button></dialog>
   <div class="fbt"><button class="pz pa" type="button" id="advBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM11.5 10.5H23v3h-1.5v3.5h-3v-3.5h-7z"/></svg>${advLbl}</button>
   <a class="pz" href="${esc(S.partnerskaZona)}" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna</a></div>
@@ -364,8 +364,9 @@ window.VSG = {ASK,
 })();
 /* tlač / PDF zo simulácie – nezávislé od animácií */
   /* tlač / PDF: záhlavie s údajmi firmy a dátumom */
-function buildPrint(){ document.getElementById('prh')?.remove(); document.getElementById('prr')?.remove();
-  const R = document.querySelector('.res'); if (!R || !document.querySelector('.calc') || !(PK === 'hypoteka' || PK === 'investicie')) return;
+function buildPrint(){
+  const R = document.querySelector('.res'); if (!R || !document.querySelector('.calc') || !(PK === 'hypoteka' || PK === 'investicie')) return;   // iné stránky (napr. výpoveď) si tlač riešia samy
+  document.getElementById('prh')?.remove(); document.getElementById('prr')?.remove();
   const dt = new Date().toLocaleDateString('sk-SK');
   const t = e => e ? e.textContent.replace(/\s+/g, ' ').trim() : '';
   const nf = v => { const n = parseFloat(v); return isFinite(n) ? new Intl.NumberFormat('sk-SK', {maximumFractionDigits: 2}).format(n) : v; };

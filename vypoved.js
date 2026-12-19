@@ -1,0 +1,57 @@
+/* Výpoveď PZP – vzor listu. Nič sa neodosiela ani neukladá: údaje sú len v tomto okne prehliadača. */
+{
+const $ = id => document.getElementById(id), esc = VSG.esc;
+
+/* poisťovne – adresa pre písomnú korešpondenciu (overené z oficiálnych webov, pozri zdroj pri každej) */
+const P = window.VP_POIST || [];
+
+/* dôvody výpovede podľa zákona – texty a lehoty overené (pozri VP_DOVODY v vypoved-data.js) */
+const D = window.VP_DOVODY || [];
+
+const fmtD = d => d ? d.toLocaleDateString('sk-SK', {day: 'numeric', month: 'numeric', year: 'numeric'}) : '';
+const parseD = v => { if (!v) return null; const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d); };
+const today = new Date(); $('vpD').value = today.toISOString().slice(0, 10);
+
+$('vpP').innerHTML = '<option value="">– vyberte poisťovňu –</option>' + P.map((p, i) => `<option value="${i}">${esc(p.n)}</option>`).join('');
+$('vpR').innerHTML = D.map((d, i) => `<label class="vp-o"><input type="radio" name="vpR" value="${i}"${i ? '' : ' checked'}><span><b>${esc(d.t)}</b><small>${esc(d.s)}</small></span></label>`).join('');
+
+const reason = () => D[+(document.querySelector('input[name=vpR]:checked')?.value || 0)];
+const extra = () => {   // doplňujúce pole podľa dôvodu (napr. výročie zmluvy, dátum predaja)
+  const d = reason(); $('vpX').innerHTML = d && d.f ? `<label for="vpXv">${esc(d.f.l)}</label><input id="vpXv" class="vp-in" type="date">` : '';
+  $('vpXv')?.addEventListener('input', draw);
+};
+
+function draw(){
+  const p = P[+$('vpP').value], d = reason(), v = id => ($(id)?.value || '').trim();
+  const x = parseD(v('vpXv')), dt = parseD(v('vpD')) || today;
+  const ph = (val, hint) => val ? esc(val) : `<span class="vp-ph">${esc(hint)}</span>`;
+  /* lehota – len informatívne pod formulárom */
+  const tip = d && d.tip && x ? d.tip(x, fmtD) : '';
+  $('vpT').hidden = !tip; $('vpT').innerHTML = tip;
+  const body = d ? d.text({ecv: v('vpE').toUpperCase(), x: fmtD(x)}) : '';
+  $('vpL').innerHTML = `
+    <div class="vl-od">${ph(v('vpN'), 'Meno a priezvisko')}<br>${ph(v('vpA'), 'Adresa')}</div>
+    <div class="vl-pre">${p ? esc(p.n) + '<br>' + p.a.map(esc).join('<br>') : '<span class="vp-ph">Poisťovňa a jej adresa</span>'}</div>
+    <p class="vl-dt">V ${ph(v('vpM'), 'mieste')}, dňa ${fmtD(dt)}</p>
+    <h3 class="vl-h">Vec: ${d && d.t.startsWith("Predaj") ? "Oznámenie o zániku poistenia" : "Výpoveď poistnej zmluvy"} č. ${ph(v("vpZ"), "číslo zmluvy")} – povinné zmluvné poistenie</h3>
+    <p>Dobrý deň,</p>
+    <p>${body.replace(/\{ecv\}/g, ph(v('vpE').toUpperCase(), 'EČV'))}</p>
+    <p>Prosím o písomné potvrdenie zániku poistenia a o vrátenie prípadného nespotrebovaného poistného.</p>
+    <p class="vl-pod">S pozdravom</p>
+    <p class="vl-sig">.......................................<br>${ph(v('vpN'), 'Meno a priezvisko')}</p>`;
+}
+
+/* PDF: rovnaký mechanizmus ako pri kalkulačkách – samostatná tlačová zostava, potom tlač */
+$('vpG').addEventListener('click', () => {
+  document.getElementById('prr')?.remove();
+  const r = document.createElement('div'); r.id = 'prr'; r.className = 'prr-l'; r.innerHTML = $('vpL').innerHTML;
+  r.querySelectorAll('.vp-ph').forEach(s => s.replaceWith('……………………'));
+  document.body.appendChild(r); document.documentElement.classList.add('prn');
+  setTimeout(() => window.print(), 60);
+});
+addEventListener('afterprint', () => { document.getElementById('prr')?.remove(); document.documentElement.classList.remove('prn'); });
+
+$('vpF').addEventListener('input', draw);
+$('vpR').addEventListener('change', () => { extra(); draw(); });
+extra(); draw();
+}
