@@ -344,21 +344,23 @@ window.VSG = {ASK,
 };
 
 /* jemný pohyb (vypnutý pri „obmedziť pohyb"): zjavovanie prvkov pri posúvaní a počítadlo čísel */
-/* počítač: koláč a pruhy idú do ľavého stĺpca pod zadané údaje (vpravo by bolo príliš dlho), na mobile ostávajú pri výsledku */
+/* koláč (s voľbou mimoriadnej splátky hneď pod ním) a pruhy: na mobile pri výsledku, na počítači v ľavom stĺpci, ak to vyrovná stĺpce */
 (() => {
   const F = document.querySelector('.calc .fields'), R = document.querySelector('.calc .res'), ch = R && R.querySelector('.chart');
-  const parts = [...document.querySelectorAll('.calc .pie, .calc .tl')]; if (!F || !ch || !parts.length) return;
+  const pie = document.querySelector('.calc .pie'), opt = document.querySelector('.calc .fld.opt'), tl = document.querySelector('.calc .tl');
+  const units = [[pie, opt].filter(Boolean), [tl].filter(Boolean)].filter(u => u.length && u[0]); if (!F || !ch || !units.length) return;
   const box = document.createElement('div'); box.className = 'fx';
   const mq = matchMedia('(min-width:861px)');
-  const toR = () => { parts.forEach(p => R.insertBefore(p, ch)); box.remove(); };
+  const toR = () => { units.flat().forEach(p => R.insertBefore(p, ch)); box.remove(); };
+  const ch2 = el => { const t = el.getBoundingClientRect().top, l = [...el.children].filter(x => x.offsetParent).pop(); return l ? l.getBoundingClientRect().bottom - t : 0; };   // výška obsahu (stĺpce gridu sú natiahnuté)
   const place = () => { toR(); if (!mq.matches) return;   // vyberie, čo presunúť doľava, aby boli stĺpce čo najrovnejšie
-    const ch2 = el => { const t = el.getBoundingClientRect().top, l = [...el.children].filter(x => x.offsetParent).pop(); return l ? l.getBoundingClientRect().bottom - t : 0; };   // výška obsahu (stĺpce gridu sú natiahnuté)
-    const hs = parts.map(p => p.offsetHeight + 24), hF = ch2(F) + 40, hR = ch2(R);
+    const hs = units.map(u => u.reduce((s, p) => s + p.offsetHeight, 0) + 24), hF = ch2(F) + 40, hR = ch2(R);
     let best = [], bestH = Math.max(hF - 40, hR);
-    for (let m = 1; m < 1 << parts.length; m++) { const sel = parts.filter((_, i) => m & 1 << i), h = sel.reduce((s, p) => s + hs[parts.indexOf(p)], 0);
+    for (let m = 1; m < 1 << units.length; m++) { const sel = units.filter((_, i) => m & 1 << i), h = sel.reduce((s, u) => s + hs[units.indexOf(u)], 0);
       const mx = Math.max(hF + h, hR - h); if (mx < bestH) { bestH = mx; best = sel; } }
-    if (best.length) { best.forEach(p => box.appendChild(p)); F.appendChild(box); } };
+    if (best.length) { best.flat().forEach(p => box.appendChild(p)); F.appendChild(box); } };
   place(); addEventListener('load', place); mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place);
+  window.VSGplace = place;
 })();
 /* tlač / PDF zo simulácie – nezávislé od animácií */
   /* tlač / PDF: záhlavie s údajmi firmy a dátumom */

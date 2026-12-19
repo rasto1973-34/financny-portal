@@ -985,3 +985,8 @@ body[data-page=investicie] .pie ul{font-size:15px;row-gap:9px}
 body.noE #hSave,body.noE #hTl,body.noE .res .kE,body.noE .res .leg{display:none!important}
 .calc .fld:not(.opt) label{display:block!important}
 .fld.opt .rv{opacity:1!important;transform:none!important}
+/* voľba mimoriadnej splátky pod koláčom */
+.calc .fld.opt{padding:16px 0 18px;margin:0 0 18px;border-bottom:1px solid color-mix(in srgb,#fff 12%,transparent)}
+.fx .fld.opt{margin:4px 0 0;padding-bottom:0;border-bottom:0}
+.fx .fld.opt.on + .tl,.fx .fld.opt + .tl{margin-top:18px;padding-top:16px;border-top:1px solid color-mix(in srgb,#fff 12%,transparent)}
+.res .pie{margin-bottom:0}
