@@ -1115,3 +1115,4 @@ select.vp-in{appearance:auto}
   #prr.prr-all table{table-layout:fixed}
 }
 @media print{#prr.prr-pu a{color:#0a5f57!important;text-decoration:underline;text-decoration-thickness:.4pt}}
+@media print{#prr a.plnk,#prr .pu-pd a{color:#0a5f57!important;text-decoration:underline;font-weight:700}}

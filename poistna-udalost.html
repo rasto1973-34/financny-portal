@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612190714"></script>
+<script src="paleta.js?v=202612190717"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nahlásiť poistnú udalosť</title>
 <meta name="description" content="Kam volať a kde nahlásiť škodu – auto, domácnosť aj cestovné poistenie. Kontakty na poisťovne na jednom mieste.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612190714">
+<link rel="stylesheet" href="style.css?v=202612190717">
 </head>
 <body data-page="pu">
 <div id="hdr"></div>
@@ -31,8 +31,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612190714"></script>
-<script src="common.js?v=202612190714"></script>
+<script src="poradcovia.js?v=202612190717"></script>
+<script src="common.js?v=202612190717"></script>
 <script>
 /* kontakty overené na oficiálnych weboch poisťovní 19. 12. 2026 – pred zmenou vždy overiť */
 /* b = tlačidlo: l popis, t telefón alebo u odkaz, s doplnok; prvé tlačidlo je hlavné */
@@ -101,16 +101,18 @@ const line = b => `<b>${esc(b.l)}</b> ${b.t ? `<a href="${tel(b.t)}">${esc(b.t)}
 const prr = (cls, html) => { document.getElementById('prr')?.remove(); const r = document.createElement('div'); r.id = 'prr'; r.className = cls; r.innerHTML = html;
   document.body.appendChild(r); document.documentElement.classList.add('prn'); setTimeout(() => window.print(), 60); };
 const dt = () => new Date().toLocaleDateString('sk-SK');
+/* odkaz späť na túto stránku (s ?k=, aby ho PDF nepovažovalo za odkaz v rámci dokumentu) */
+const selfU = k => { const u = new URL(location.href); u.hash = ''; u.searchParams.set('k', k || 'vsetky'); return u.href; };
 $('puP1').addEventListener('click', () => { const p = P[cur]; if (!p) return;
-  prr('prr-pu', `<h1>Poistná udalosť – ${esc(p.n)}</h1><p class="pu-pd">Kontakty overené na webe poisťovne · ${dt()}</p>` +
+  prr('prr-pu', `<h1>Poistná udalosť – ${esc(p.n)}</h1><p class="pu-pd">Kontakty overené na webe poisťovne · ${dt()} · <a href="${esc(selfU(cur))}">Aktuálne ↗</a></p>` +
     TY.map(([t, h]) => `<section><h3>${h}</h3>${p[t] ? '<ul>' + p[t].map(b => `<li>${line(b)}</li>`).join('') + '</ul>' : `<p>${esc(p.no || 'Táto poisťovňa toto poistenie neponúka.')}</p>`}</section>`).join('') +
     '<p class="pu-pn">Čísla 0850 a 0800 fungujú spravidla len zo Slovenska. Zo zahraničia volajte čísla s predvoľbou +421 (alebo +420).</p>'); });
 $('puPA').addEventListener('click', () => { $('puD').close();
-  prr('prr-pu prr-all', `<h1>Poistná udalosť – kontakty poisťovní</h1><p class="pu-pd">Kontakty overené na weboch poisťovní · ${dt()}</p><table><tr><th>Poisťovňa</th>${TY.map(t => `<th>${t[1]}</th>`).join('')}</tr>` +
+  prr('prr-pu prr-all', `<h1>Poistná udalosť – kontakty poisťovní</h1><p class="pu-pd">Kontakty overené na weboch poisťovní · ${dt()} · <a href="${esc(selfU(''))}">Aktuálne ↗</a></p><table><tr><th>Poisťovňa</th>${TY.map(t => `<th>${t[1]}</th>`).join('')}</tr>` +
     Object.values(P).map(p => `<tr><td><b>${esc(p.n)}</b></td>${TY.map(([t]) => `<td>${p[t] ? p[t].slice(0, 2).map(line).join('<br>') : '–'}</td>`).join('')}</tr>`).join('') +
     '</table><p class="pu-pn">Čísla 0850 a 0800 fungujú spravidla len zo Slovenska. Podrobnosti a nahlásenie online: vsgonline.sk – Poistná udalosť.</p>'); });
 addEventListener('afterprint', () => { document.getElementById('prr')?.remove(); document.documentElement.classList.remove('prn'); });
-show(P[location.hash.slice(1)] ? location.hash.slice(1) : '');
+{ const q = new URLSearchParams(location.search).get('k'), h = location.hash.slice(1); show(P[h] ? h : P[q] ? q : ''); }
 </script>
 </body>
 </html>

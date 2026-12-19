@@ -368,6 +368,7 @@ function buildPrint(){
   const R = document.querySelector('.res'); if (!R || !document.querySelector('.calc') || !(PK === 'hypoteka' || PK === 'investicie')) return;   // iné stránky (napr. výpoveď) si tlač riešia samy
   document.getElementById('prh')?.remove(); document.getElementById('prr')?.remove();
   const dt = new Date().toLocaleDateString('sk-SK');
+  let simU = ''; try { simU = window.VSGsim ? window.VSGsim().url || '' : ''; if (simU) { const u = new URL(simU); u.searchParams.set('z', 'pdf'); simU = u.href; } } catch (_) {}   // odkaz späť na simuláciu (rovnaký ako vo WhatsApp)
   const t = e => e ? e.textContent.replace(/\s+/g, ' ').trim() : '';
   const nf = v => { const n = parseFloat(v); return isFinite(n) ? new Intl.NumberFormat('sk-SK', {maximumFractionDigits: 2}).format(n) : v; };
   const rows = [...document.querySelectorAll('.calc .fld')].map(f => {
@@ -385,7 +386,7 @@ function buildPrint(){
       <tr><td>${esc(t(pie.querySelector('.lbl')))}</td><td>${esc(t(pie.querySelector('.pn')))}</td></tr>
       ${[...pie.querySelectorAll('li')].map(li => `<tr><td><i class="${li.querySelector('i').className}"></i>${esc(t(li.firstChild.nextSibling))}</td><td>${esc(t(li.querySelector('b')))}</td></tr>`).join('')}</table></div>` : '';
   const r = document.createElement('div'); r.id = 'prr';
-  r.innerHTML = `<div class="ph1"><h1>${PK === 'hypoteka' ? 'Hypotéka' : 'Investícia'} – orientačná simulácia</h1><span>${dt}</span></div>
+  r.innerHTML = `<div class="ph1"><h1>${PK === 'hypoteka' ? 'Hypotéka' : 'Investícia'} – orientačná simulácia</h1><span>${simU ? `<a class="plnk" href="${esc(simU)}">Simulácia ↗</a> · ` : ''}${dt}</span></div>
     <div class="pg2"><section><h3>Zadané údaje</h3><table>${rows}</table></section>
       <section><h3>${esc(t(pick('.lbl')))}</h3><div class="pnum">${esc(t(pick('.bignum')))}</div><table>${res}</table></section></div>
     <section><h3>${PK === 'hypoteka' ? 'Zostatok úveru v čase' : 'Vývoj hodnoty investície'}</h3>${svg}${leg ? `<div class="pleg">${leg.innerHTML}</div>` : ''}</section>
