@@ -8,7 +8,7 @@
 <meta name="description" content="Spočítajte si, ako môže rásť jednorazová aj pravidelná investícia. Vplyv poplatkov a inflácie, graf rastu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612190006">
+<link rel="stylesheet" href="style.css?v=202612190012">
 </head>
 <body data-page="investicie">
 <div id="hdr"></div>
@@ -55,14 +55,13 @@
     <p class="note" style="margin:18px 0 0">Výpočet je orientačný a predpokladá rovnaký výnos každý rok. Skutočné výnosy kolíšu. Nejde o ponuku ani odporúčanie.</p>
     <div class="act">
     <div id="shr" hidden></div>
-    <div id="more"></div>
     </div>
   </div>
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612190006"></script>
-<script src="common.js?v=202612190006"></script>
+<script src="poradcovia.js?v=202612190012"></script>
+<script src="common.js?v=202612190012"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -127,7 +126,6 @@ const getSim = () => {
   return { subject: 'Simulácia investície', text: lines.join('\n'), url: u.href };
 };
 VSG.shareBox($('shr'), 'Poslať simuláciu', getSim);
-VSG.moreInfo($('more'), 'investovanie', getSim);
 }
 </script>
 <script type="module" src="hot.js"></script>

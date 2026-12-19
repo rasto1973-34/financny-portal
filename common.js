@@ -78,7 +78,7 @@ const back = page   // dole už len nenápadné „Hore"
 if (ftr) ftr.outerHTML = back + `
 <footer><div class="w">
   ${(S.fakturacne || []).length
-    ? `<button class="fakt" type="button" id="fakT" aria-haspopup="dialog">© 2007–${new Date().getFullYear()} <b>${esc(S.firma)}</b><i aria-hidden="true">›</i></button>
+    ? `<div class="fco"><button class="fakt" type="button" id="fakT" aria-haspopup="dialog">© 2007–${new Date().getFullYear()} <b>${esc(S.firma)}</b><i aria-hidden="true">›</i></button>${tel ? `<a class="ftel" href="${telHref(tel)}">${esc(telL)}</a>` : ''}</div>
   <dialog id="fakD" aria-label="Údaje o firme"><button class="x" type="button" id="fakX" aria-label="Zavrieť">×</button><p><b>${esc(S.fakturacne[0])}</b><br>${S.fakturacne.slice(1).filter(Boolean).map(esc).join('<br>')}</p>${S.orZapis ? `<p>${esc(S.orZapis)}</p>` : ''}${S.pfaText ? `<p class="fkpfa">${esc(S.pfaText)}</p>` : ''}<div class="fkcp"><button class="fakc" type="button" id="fakC" title="Kopírovať údaje" aria-label="Kopírovať údaje"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></button><span class="fako" role="status"></span></div></dialog>`
     : `<span class="cpy">© 2007–${new Date().getFullYear()} ${esc(S.firma)}</span>`}
   <nav class="fl" aria-label="Pätička"><a href="ochrana-udajov.html">Ochrana osobných údajov</a><a href="cookies.html">Cookies</a></nav>

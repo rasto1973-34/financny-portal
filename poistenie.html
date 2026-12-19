@@ -13,7 +13,7 @@
 <!-- doplniť: <meta property="og:image" content="https://…/obrazok.jpg"> (1200 × 630 px) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612190006">
+<link rel="stylesheet" href="style.css?v=202612190012">
 </head>
 <body data-page="poistenie">
 <div id="hdr"></div>
@@ -44,8 +44,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612190006"></script>
-<script src="common.js?v=202612190006"></script>
+<script src="poradcovia.js?v=202612190012"></script>
+<script src="common.js?v=202612190012"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -117,6 +117,7 @@ function tab(k){
     $('shM').textContent = ''; $('share').hidden = false;
   }
   build();
+  placeShare();
   const slot = $('slot'), id = CODES[k];
   slot.querySelectorAll('.__bpo').forEach(d => d.hidden = d._k !== k);
   let ph = $('phd');
@@ -133,11 +134,22 @@ function tab(k){
   }
 }
 const keys = TABS.map(t => t[0]);
+/* mobil: vybraný produkt je v zozname posledný (priamo nad kalkulačkou) a slúži ako jej názov; WhatsApp je v ňom vpravo */
+const MOB = matchMedia('(max-width:700px)');
+const placeShare = () => {
+  const sth = document.querySelector('.sth'); if (!sth) return;
+  if (!MOB.matches) { sth.style.cssText = ''; return; }
+  const t = $('t-' + cur), sw = $('slotwrap'); if (!t) return;
+  const tb = t.getBoundingClientRect(), sb = sw.getBoundingClientRect(), h = 36;
+  sth.style.cssText = 'position:absolute;right:16px;top:' + Math.round(tb.top - sb.top + (tb.height - h) / 2) + 'px;z-index:3';
+};
+const goTo = () => { placeShare(); (MOB.matches ? $('t-' + cur) : $('slotwrap')).scrollIntoView({block: 'start'}); };
+addEventListener('resize', placeShare); addEventListener('load', placeShare);
 $('tiles').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   tab(b.dataset.k);
   try { history.replaceState(null, '', location.pathname + location.search + '#' + b.dataset.k); } catch(_) {}
-  $('slotwrap').scrollIntoView({block:'start'});
+  goTo();
 });
 VSG.onConsent(() => tab(cur));
 // len WhatsApp (kopírovať, e-mail a Zdieľať odstránené)
@@ -152,7 +164,7 @@ $('shC').addEventListener('click', async () => {
   $('shC').classList.add('done'); clearTimeout(window._cpT);
   window._cpT = setTimeout(() => { $('shC').classList.remove('done'); $('shM').textContent = ''; }, 2000);
 });
-const fromHash = () => { const h = location.hash.slice(1); if (keys.includes(h)) { tab(h); $('slotwrap').scrollIntoView({block:'start'}); return true; } };
+const fromHash = () => { const h = location.hash.slice(1); if (keys.includes(h)) { tab(h); goTo(); return true; } };
 addEventListener('hashchange', fromHash);
 if (!fromHash() && cur) tab(cur);
 }

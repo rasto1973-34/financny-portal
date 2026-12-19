@@ -653,3 +653,23 @@ html.dark .share .wa:hover{background:rgba(255,255,255,.08)!important}
 .share .ic{width:31px;height:31px;border-radius:8px}
 .share .wa svg{width:17px;height:17px}
 @media(max-width:560px){.share .ic{width:33px;height:33px}}
+/* mobil: vybraný produkt posledný v zozname = názov kalkulačky, bez zdvojeného nadpisu; WhatsApp v ňom namiesto šípky */
+@media(max-width:700px){
+  .tiles{margin-bottom:8px}
+  .tile[aria-pressed=true]{order:10}
+  #slotwrap{position:relative;padding-top:0}
+  #slotwrap .sth h2,#slotwrap #sD{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+  .tile[aria-pressed=true]::after{opacity:0}
+  .slot{margin-top:0}
+}
+/* pätička: telefón vedľa firmy */
+footer .fco{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;width:100%;border-top:1px solid #ffffff1f;padding-top:16px}
+footer .fco .fakt{width:auto;border:0;padding:0}
+footer .ftel{display:inline-flex;align-items:center;gap:6px;color:#fff;font:700 15px Archivo,sans-serif;text-decoration:none;white-space:nowrap}
+footer .ftel svg{width:16px;height:16px;fill:none;stroke:var(--teal2);stroke-width:2;stroke-linejoin:round}
+@media(max-width:700px){footer .fco{justify-content:center;border-top:0;padding-top:0}}
+@media(max-width:700px){footer .fco{flex-wrap:nowrap;gap:12px}footer .fco .fakt{font-size:13.5px;white-space:nowrap}footer .fco .fakt i{margin-left:3px}footer .ftel{font-size:14px;gap:5px}footer .ftel svg{width:14px;height:14px}}
+footer .ftel::before{content:'·';color:#aab;font-weight:800;margin-right:12px}
+@media(max-width:700px){footer .fco{gap:0}footer .ftel::before{margin-right:9px}}
+footer .ftel::before{content:none}
+@media(max-width:700px){footer .fco{gap:16px}}
