@@ -1228,3 +1228,9 @@ html:not(.dark) .pzd{background:#fff;color:#111526}html:not(.dark) .pzd .pzo{bac
 footer .fbt .pzw{display:flex;align-items:center;justify-content:center;gap:9px;background:#fff!important;border:1.5px solid #fff!important;color:var(--nv)!important;font:700 16px Archivo,sans-serif;cursor:pointer;border-radius:10px;padding:12px 18px}
 footer .fbt .pzw svg{width:18px;height:18px;fill:currentColor}
 @media(max-width:700px){footer .fbt .pzw{width:100%}}
+/* okienko Partnerská zóna – dve dlaždice s ikonami */
+.pzd .pzg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pzd .pzg .pzo{margin:0!important;padding:18px 10px 16px!important;text-align:center;display:flex!important;flex-direction:column;align-items:center}
+.pzd .pzo i{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--ac);color:var(--nv);margin:0 0 10px}
+.pzd .pzo i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pzd .pzg .pzo b{font-size:16.5px;line-height:1.2}
