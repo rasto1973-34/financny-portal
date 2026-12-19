@@ -345,7 +345,8 @@ window.VSG = {ASK,
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   if (!['poistenie', 'investicie', 'hypoteka', 'pu'].includes(page)) return;
   document.documentElement.classList.add('mo');
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: 0, rootMargin: '0px 0px -6% 0px'});
+  addEventListener('beforeprint', () => document.querySelectorAll('.rv').forEach(e => e.classList.add('in')));
   const watch = () => document.querySelectorAll('.tile,.res,.pu-list li,.seg,.pz-box,.note').forEach((el, i) => { if (el.dataset.rv) return; el.dataset.rv = 1; el.classList.add('rv'); el.style.setProperty('--d', (i % 6) * 60 + 'ms'); io.observe(el); });
   watch(); new MutationObserver(watch).observe(document.body, {childList: true, subtree: true});
   /* počítadlo: prvé zobrazenie veľkého čísla sa „dopočíta" od nuly; ak ho medzitým prepíše kalkulačka, animácia sa vzdá */

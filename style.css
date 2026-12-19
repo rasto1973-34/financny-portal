@@ -746,3 +746,16 @@ footer .palb svg circle{fill:currentColor;stroke:none}
 /* „Nahlásiť poistnú udalosť" v hamburgeri: nie červená, ale plné svietiace pozadie vo farbe palety a biely nápis */
 #menu a.msk,html.dark #menu a.msk{background:var(--ac)!important;border:0!important;color:var(--nv)!important;text-shadow:none;box-shadow:0 0 18px color-mix(in srgb,var(--ac) 65%,transparent),0 0 4px var(--ac)!important}
 #menu a.msk svg{stroke:var(--nv)!important}
+/* počítač: rovnaká paleta ako na mobile (hlavička, kocky, bannery, piliere) */
+@media(min-width:701px){
+  body[data-page=poistenie] .ph,body[data-page=investicie] .ph,body[data-page=hypoteka] .ph,body[data-page=pu] .ph{background-image:linear-gradient(90deg,var(--nv) 0%,color-mix(in srgb,var(--nv) 90%,transparent) 45%,color-mix(in srgb,var(--nv) 33%,transparent) 100%),var(--phimg)!important;background-size:cover!important;background-position:center!important}
+  body[data-page=poistenie] .ph{--phimg:url(img/auto-jazda.jpg)}body[data-page=investicie] .ph{--phimg:url(img/investicie.jpg)}body[data-page=hypoteka] .ph{--phimg:url(img/hypoteka.jpg)}body[data-page=pu] .ph{--phimg:url(img/havarijne.jpg)}
+  .pil .p.f-poist,.pil .p.f-inv,.pil .p.f-hypo{background-image:linear-gradient(180deg,color-mix(in srgb,var(--nv) 40%,transparent) 0%,color-mix(in srgb,var(--nv) 95%,transparent) 62%),var(--pimg)!important;background-size:cover!important;background-position:center!important}
+  .pil .p.f-poist{--pimg:url(img/auto-jazda.jpg)}.pil .p.f-inv{--pimg:url(img/investicie.jpg)}.pil .p.f-hypo{--pimg:url(img/hypoteka.jpg)}
+  .pil .p.f-poist h2,.pil .p h2{color:#fff;text-shadow:none}
+  .tile{background:linear-gradient(180deg,var(--nv) 0%,color-mix(in srgb,var(--nv) 88%,transparent) 50%,color-mix(in srgb,var(--nv) 55%,transparent) 100%),var(--img) center/cover!important;border-radius:12px;box-shadow:none!important;border-left:0!important}
+  .tile[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ac)!important;color:var(--ac)!important}
+  .tile[aria-pressed=true] small,.tile[aria-pressed=true]::after{color:var(--ac)}
+  .tile::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+  .hd>.tel,.hd .tel{background:var(--ac);color:var(--nv);border-radius:8px}
+}
