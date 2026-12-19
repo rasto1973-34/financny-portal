@@ -782,3 +782,9 @@ footer .palb svg circle{fill:currentColor;stroke:none}
 /* výsledkový box a grafy v palete (mobil aj počítač) */
 .hl{background:color-mix(in srgb,var(--ac) 18%,var(--crd));color:#fff;border-left:5px solid var(--ac);border-radius:8px}
 .hl b{color:var(--ac)}
+/* Poistná udalosť: šípka bližšie k stredu, vpravo WhatsApp pre prihláseného poradcu */
+.pu-list li{display:flex;align-items:center;border-bottom:1px solid var(--rule)}
+.pu-list li button{flex:1;border-bottom:0!important;padding-right:26px}
+.pu-list li:has(.pu-wa) button{padding-right:34px}
+.pu-wa{flex:none;width:54px;height:48px;display:flex;align-items:center;justify-content:center;color:var(--ac,#2de2d0);border-left:1px solid var(--rule)}
+.pu-wa svg{width:26px;height:26px}
