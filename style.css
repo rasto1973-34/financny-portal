@@ -1181,3 +1181,9 @@ body[data-page=vp] .pu2-ar.l{background:linear-gradient(90deg,var(--crd) 55%,tra
 .vp-pc{display:grid;grid-template-columns:96px 1fr;gap:10px}
 .vp-dt1{max-width:220px}
 .vp-2:has(.vp-pc){grid-template-columns:1fr;gap:0}.vp-pc{grid-template-columns:110px 1fr}
+/* návrh obcí podľa PSČ */
+.vp-ob{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0;font-size:12.5px;color:var(--mut)}
+.vp-ob span{margin-right:2px}
+.vp-ob button{background:var(--fld,#141829);border:1px solid var(--fbr,#2c3350);border-radius:16px;padding:5px 11px;color:#fff;font:600 13px Archivo,sans-serif;cursor:pointer}
+.vp-ob button[aria-pressed=true]{border-color:var(--ac);color:var(--ac)}
+.vp-ob[hidden]{display:none}

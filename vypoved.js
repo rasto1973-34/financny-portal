@@ -69,7 +69,14 @@ $('vpG').addEventListener('click', () => {
 addEventListener('afterprint', () => { document.getElementById('prr')?.remove(); document.documentElement.classList.remove('prn'); });
 
 /* PSČ v tvare 971 01; miesto podpisu = obec z adresy (nepýtame sa dvakrát) */
-$('vpS').addEventListener('input', () => { const d = $('vpS').value.replace(/\D/g, '').slice(0, 5); $('vpS').value = d.length > 3 ? d.slice(0, 3) + ' ' + d.slice(3) : d; });
+let cMan = false;   // obec napísaná alebo vybraná ručne – PSČ ju už nemení
+const obce = () => { const d = $('vpS').value.replace(/\D/g, ''); return d.length === 5 ? (window.VP_PSC || {})[d] || [] : []; };
+const ponuka = () => { const L = obce(), o = $('vpO');
+  o.hidden = L.length < 2; o.innerHTML = L.length > 1 ? '<span>Pod týmto PSČ:</span>' + L.map(n => `<button type="button"${n === $('vpC').value ? ' aria-pressed="true"' : ''}>${esc(n)}</button>`).join('') : ''; };
+$('vpS').addEventListener('input', () => { const d = $('vpS').value.replace(/\D/g, '').slice(0, 5); $('vpS').value = d.length > 3 ? d.slice(0, 3) + ' ' + d.slice(3) : d;
+  const L = obce(); if (L.length && !cMan) $('vpC').value = L[0]; ponuka(); draw(); });
+$('vpC').addEventListener('input', () => { cMan = !!$('vpC').value.trim(); ponuka(); });
+$('vpO').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('vpC').value = b.textContent; cMan = true; ponuka(); draw(); });
 $('vpF').addEventListener('input', draw);
 $('vpR').addEventListener('change', () => { extra(); draw(); });
 extra(); draw();
