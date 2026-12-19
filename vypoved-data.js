@@ -2,12 +2,12 @@
    Zdroje adries: allianz.sk/kontakty, csob.sk/kontakty/poistovna, generali.sk/kontakt, genertel.sk kontakt, kpas.sk/stranka/kontakt,
    koop.sk/stranka/elektronicka-komunikacia, union.sk/union-kontakty, uniqa.sk/kontakt, wuestenrot.sk/kontakt, pillow.sk/caste-otazky/kontakty */
 window.VP_POIST = [
-  {n: 'Allianz – Slovenská poisťovňa, a.s.', a: ['Pribinova 19', '811 09 Bratislava']},
+  {n: 'Allianz – Slovenská poisťovňa', l: ['Allianz – Slovenská poisťovňa, a.s.'], a: ['Pribinova 19', '811 09 Bratislava']},
   {n: 'ČSOB Poisťovňa, a.s.', a: ['Žižkova 11', '811 02 Bratislava']},
-  {n: 'Generali Poisťovňa, pobočka poisťovne z iného členského štátu', a: ['Lamačská cesta 3/A', '841 04 Bratislava']},
-  {n: 'Generali Poisťovňa, pobočka poisťovne z iného členského štátu (Genertel)', a: ['Lamačská cesta 3/A', '841 04 Bratislava']},
-  {n: 'KOMUNÁLNA poisťovňa, a.s. Vienna Insurance Group', a: ['Štefánikova 17', '811 05 Bratislava']},
-  {n: 'KOOPERATIVA poisťovňa, a.s. Vienna Insurance Group', a: ['Mlynské nivy 16', '821 09 Bratislava']},
+  {n: 'Generali Poisťovňa', l: ['Generali Poisťovňa,', 'pobočka poisťovne z iného členského štátu'], a: ['Lamačská cesta 3/A', '841 04 Bratislava']},
+  {n: 'Genertel (Generali Poisťovňa)', l: ['Generali Poisťovňa,', 'pobočka poisťovne z iného členského štátu'], a: ['Lamačská cesta 3/A', '841 04 Bratislava']},
+  {n: 'KOMUNÁLNA poisťovňa', l: ['KOMUNÁLNA poisťovňa, a.s.', 'Vienna Insurance Group'], a: ['Štefánikova 17', '811 05 Bratislava']},
+  {n: 'KOOPERATIVA poisťovňa', l: ['KOOPERATIVA poisťovňa, a.s.', 'Vienna Insurance Group'], a: ['Mlynské nivy 16', '821 09 Bratislava']},
   {n: 'Pillow pojišťovna, a.s.', a: ['P.O. BOX 2/13', '908 51 Holíč']},
   {n: 'Union poisťovňa, a.s.', a: ['Karadžičova 10', '813 60 Bratislava']},
   {n: 'UNIQA poisťovňa a.s.', a: ['Krasovského 3986/15', '851 01 Bratislava']},
