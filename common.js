@@ -120,7 +120,7 @@ if (ftr) ftr.outerHTML = back + `
     : `<span class="cpy">© 2007–${new Date().getFullYear()} ${esc(S.firma)}</span>`}
   <nav class="fl" aria-label="Pätička"><a href="ochrana-udajov.html">Ochrana osobných údajov</a><a href="cookies.html">Cookies</a><button type="button" id="palB" class="palb" title="Farba stránky" aria-label="Farba stránky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11.5" r="1.9" style="fill:#ff6577"/><circle cx="10.5" cy="7.2" r="1.9" style="fill:#ffd24a"/><circle cx="15" cy="7.5" r="1.9" style="fill:#2ee68a"/></svg></button></nav>
   <dialog id="palD" aria-labelledby="palT"><button class="x" type="button" id="palX" aria-label="Zavrieť">×</button><h2 id="palT">Farba stránky</h2><p>Vyberte si farbu, ktorú budete mať na tomto zariadení pri každej návšteve.</p><div class="pals" id="palL"></div><button class="lnk" type="button" id="palN">Neskôr</button></dialog>
-  <div class="fbt"><button class="pz pzw" type="button" id="pzFoot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna${isMe ? ' · ' + esc(slug) : ''}</button></div>
+  <div class="fbt"><button class="pz pzw" type="button" id="pzFoot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg><span>Partnerská zóna${isMe ? ' · ' + esc(slug) : ''}</span>${isMe ? '<i class="pzdot" title="Prihlásený" aria-label="Prihlásený"></i>' : ''}</button></div>
   <p class="law">${isAdv && AG.meno && AG.nbs
     ? `${esc(AG.meno)}, finančný agent${AG.nbs ? ', registrácia NBS č. ' + esc(AG.nbs) : ''}. Finančné sprostredkovanie vykonáva v mene samostatného finančného agenta ${esc(S.sfa)}`.replace(/\.?$/, '.')
     : `Podriadený finančný agent ${esc(S.sfa)}${S.nbsFirmy ? ', NBS č. <button class="nbsl" type="submit" form="nbsF" title="Overiť v registri NBS">' + esc(S.nbsFirmy) + ' ↗</button>' : ''}`.replace(/\.?$/, '.')}
@@ -285,6 +285,7 @@ $('advMenu')?.addEventListener('click', () => { $('menu').classList.remove('on')
 const menuClose = () => { $('menu').classList.remove('on'); $('burger').setAttribute('aria-expanded', false); };
 $('pzMenu')?.addEventListener('click', () => { menuClose(); $('pzD').showModal(); });
 $('pzFoot')?.addEventListener('click', () => $('pzD').showModal());
+$('pzFoot')?.addEventListener('touchstart', () => { const b = $('pzFoot'); b.classList.add('tap'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('tap'), 260); }, {passive: true});   // mobil: krátke vyplnenie pri dotyku
 /* Servis pre klienta: okienko s Nahlásiť poistnú udalosť a Výpoveď PZP */
 /* Servis pre klienta: počítač rovno na Výpoveď PZP (odkaz v hlavičke); mobilné menu ponúkne výber ako doteraz */
 $('svMenu')?.addEventListener('click', () => { menuClose(); $('svD').showModal(); });

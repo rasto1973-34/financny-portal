@@ -1505,3 +1505,21 @@ html .share .ic svg{flex:none}
 /* počítač: štítok TEST nad menu, neprekrýva ho */
 @media(min-width:861px){#test.mini:not([hidden]) + header.top{padding-top:34px}}
 @media(min-width:861px){#pgWa,.pgwa{display:none!important}}   /* počítač: bez tlačidla „Poslať celú stránku“ v pätičke */
+
+/* PARTNERSKÁ ZÓNA – tlačidlo v pätičke: decentné outline, pri prejdení / dotyku vyplnené farbou motívu */
+footer .fbt #pzFoot.pz{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;width:auto!important;flex:0 0 auto!important;
+  min-height:0!important;height:32px;padding:0 14px!important;box-sizing:border-box;margin:0!important;
+  background:transparent!important;border:1px solid rgba(230,233,242,.45)!important;border-radius:8px!important;color:#e6e9f2!important;
+  font:600 13px Archivo,sans-serif!important;white-space:nowrap;cursor:pointer;box-shadow:none!important;transform:none!important;
+  transition:background-color .2s,border-color .2s,color .2s}
+footer .fbt #pzFoot.pz svg{width:13px!important;height:13px!important;fill:currentColor;flex:none}
+footer .fbt #pzFoot .pzdot{width:7px;height:7px;border-radius:50%;background:#2ee68a;flex:none;margin-left:1px}
+@media(hover:hover){footer .fbt #pzFoot.pz:hover{background:var(--ac)!important;border-color:var(--ac)!important;color:var(--bgd,#0b0f14)!important}}
+footer .fbt #pzFoot.pz.tap,footer .fbt #pzFoot.pz:active{background:var(--ac)!important;border-color:var(--ac)!important;color:var(--bgd,#0b0f14)!important}
+footer .fbt #pzFoot.pz:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(max-width:1024px){
+  footer .fbt:has(#pzFoot){justify-content:center!important;width:100%!important;margin-left:0!important}
+  footer .fbt #pzFoot.pz{height:40px;min-width:160px;max-width:min(230px,100%);padding:0 18px!important}
+}
+@media(min-width:701px) and (max-width:1024px){html body footer .w:has(#pzFoot){grid-template-columns:1fr!important;grid-template-areas:"a" "b" "c" "d"!important}html body footer .w > .fbt:has(#pzFoot){justify-self:stretch!important;justify-content:center!important;padding-top:8px!important}}
+footer .fbt #pzFoot.pz:hover .pzdot,footer .fbt #pzFoot.pz.tap .pzdot{box-shadow:0 0 0 1.5px var(--bgd,#0b0f14)}
