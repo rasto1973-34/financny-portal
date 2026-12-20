@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612201351"></script>
+<script src="paleta.js?v=202612201730"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poistenie online – rýchlo | VSG online.sk</title>
 <meta name="description" content="PZP, havarijné, cestovné poistenie, poistenie domu, bytu a domácnosti a zodpovednosti. Porovnajte poisťovne a uzatvorte poistku online.">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612201351">
+<link rel="stylesheet" href="style.css?v=202612201730">
 <style>.ct-tag{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .ct-box{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 10%,transparent),0 18px 50px #0008;background:var(--crd)}
 .ct-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #2c3350;font:800 16px Archivo,sans-serif;color:#fff}
@@ -250,8 +250,8 @@ html .ct-bar .share .ic.cp,html .ct-bar .share .ic.em{width:44px;height:44px;bac
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612201351"></script>
-<script src="common.js?v=202612201351"></script>
+<script src="poradcovia.js?v=202612201730"></script>
+<script src="common.js?v=202612201730"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -287,7 +287,7 @@ const OTAZKY = {   // podľa skutočných polí 1. kroku kalkulačiek (overené 
   dbd:   ['Čo chcete poistiť (nehnuteľnosť, domácnosť alebo oboje)', 'Byt, rodinný dom alebo chata. Je skolaudovaná?', 'Adresa vrátane čísla bytu a PSČ', 'Z čoho je stavba (murovaná, drevená) a či je trvalo obývaná', 'Rok kolaudácie a rok poslednej rekonštrukcie', 'Podlahová plocha v m², pivnica a balkón v m², pri byte poschodie', 'Chcete poistiť aj garáž? Máte alarm?', 'Počet škôd na tomto mieste za posledných 10 rokov', 'Bývate tam vy, alebo nehnuteľnosť prenajímate? Je na nej hypotéka?', 'Kto bude zmluvu uzatvárať: meno, priezvisko, dátum narodenia', 'Odkedy má poistenie platiť', 'E-mail, na ktorý pošlem ponuku'],
   pzz:   ['Vaša profesia', 'Druh pracovného pomeru (trvalý pomer, dohoda, brigáda)', 'Ste profesionálny vodič? Používate služobné vozidlo alebo pracovný stroj?', 'Priemerný mesačný zárobok', 'Akú poistnú sumu chcete', 'Kde má poistenie platiť (Slovensko, aj Česko, Európa, svet)', 'Meno, priezvisko a dátum narodenia', 'Odkedy má poistenie platiť', 'E-mail, na ktorý pošlem ponuku']
 };
-let cur = TABS[0]?.[0], built = false;
+let cur = TABS[0]?.[0], built = false, picked = false;   // picked = klient sám vybral produkt (klik / odkaz #pzp…)
 function build(){
   if (built || !VSG.consent()?.f) return;
   built = true;
@@ -305,14 +305,15 @@ function build(){
 function tab(k){
   cur = k;
   const t = TABS.find(x => x[0] === k);
-  $('tiles').innerHTML = TABS.map(([id,l,d,c,tc,ic,im]) => `<button class="tile" type="button" id="t-${id}" data-k="${id}" aria-pressed="${id===k}" style="--c:${c};--img:url(img/${im}.jpg);color:${tc}"><svg viewBox="0 0 66 40" aria-hidden="true" style="stroke:${tc}">${I[ic]}</svg><span>${l}<small>${d}</small></span></button>`).join('');
+  $('tiles').innerHTML = TABS.map(([id,l,d,c,tc,ic,im]) => `<button class="tile" type="button" id="t-${id}" data-k="${id}" aria-pressed="${picked && id===k}" style="--c:${c};--img:url(img/${im}.jpg);color:${tc}"><svg viewBox="0 0 66 40" aria-hidden="true" style="stroke:${tc}">${I[ic]}</svg><span>${l}<small>${d}</small></span></button>`).join('');
   $('sT').textContent = t[1];
   $('sD').textContent = t[2] + '.';
   $('ctN').textContent = t[1]; $('ctI').innerHTML = I[t[5]]; $('ctD').textContent = t[2];
   // vybraná dlaždica sa presunie do rámika ako jeho hlavička (v zozname ostanú ostatné 4)
   const tl = $('t-' + k); let hb = $('ctTile');
-  if (!hb) { hb = document.createElement('div'); hb.id = 'ctTile'; document.querySelector('.ct-bar').prepend(hb); }
-  hb.className = 'tile'; hb.setAttribute('aria-pressed', 'true'); hb.style.cssText = tl.style.cssText; hb.innerHTML = tl.innerHTML;
+  if (!picked) hb?.remove();   // bez výberu klienta: všetkých 5 dlaždíc ostáva v zozname
+  else { if (!hb) { hb = document.createElement('div'); hb.id = 'ctTile'; document.querySelector('.ct-bar').prepend(hb); }
+  hb.className = 'tile'; hb.setAttribute('aria-pressed', 'true'); hb.style.cssText = tl.style.cssText; hb.innerHTML = tl.innerHTML; }
   crop();
   { const q = VSG.isAdv ? '?p=' + encodeURIComponent(VSG.slug) : '';   // dole: ostatné poistenia celými názvami + vždy výpoveď a poistná udalosť
     const sv = [['vypoved.html', 'Výpoveď PZP', 'pzp'], ['poistna-udalost.html', 'Nahlásiť poistnú udalosť', 'havarijne']];   // servis pri každom poistení
@@ -402,11 +403,11 @@ $('ctSw').addEventListener('click', e => { const b = e.target.closest('button[da
 $('tiles').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   $('slotwrap').hidden = false; $('pick').hidden = true;
-  tab(b.dataset.k);
+  picked = true; tab(b.dataset.k);
   try { history.replaceState(null, '', location.pathname + location.search + '#' + b.dataset.k); } catch(_) {}
   goTo();
 });
-VSG.onConsent(() => tab(cur));
+VSG.onConsent(() => { if (picked || !$('slotwrap').hidden) tab(cur); });   // voľba cookies nemení výber produktu
 // len WhatsApp (kopírovať, e-mail a Zdieľať odstránené)
 $('shX').hidden = true;
 $('shE').hidden = false;
@@ -419,7 +420,7 @@ $('shC').addEventListener('click', async () => {
   $('shC').classList.add('done'); clearTimeout(window._cpT);
   window._cpT = setTimeout(() => { $('shC').classList.remove('done'); $('shM').textContent = ''; }, 2000);
 });
-const fromHash = () => { const h = location.hash.slice(1); if (keys.includes(h)) { tab(h); goTo(); return true; } };
+const fromHash = () => { const h = location.hash.slice(1); if (keys.includes(h)) { picked = true; tab(h); goTo(); return true; } };
 addEventListener('hashchange', fromHash);
 if (!fromHash() && cur) { tab(cur);
   /* počítač: pri príchode bez výberu – len 5 dlaždíc, kalkulačka sa otvorí až po výbere */
