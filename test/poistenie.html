@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612201301"></script>
+<script src="paleta.js?v=202612201304"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poistenie online – skúšobná stránka | VSG online.sk</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612201301">
+<link rel="stylesheet" href="style.css?v=202612201304">
 <style>.ct-tag{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .ct-box{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 10%,transparent),0 18px 50px #0008;background:var(--crd)}
 .ct-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #2c3350;font:800 16px Archivo,sans-serif;color:#fff}
@@ -187,10 +187,11 @@ html .ct-bar .share .ic.cp,html .ct-bar .share .ic.em{width:44px;height:44px;bac
   #slotwrap .ct-box{margin-top:14px!important}
   #slotwrap{padding-top:0!important}
   .ct-box .ct-foot{display:none!important}
-  .ct-sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px;background:var(--crd)}
-  .ct-sw button{position:relative;min-height:48px;border:1px solid #2c3350;border-radius:10px;cursor:pointer;color:#fff;font:800 14px Archivo,sans-serif;text-align:left;padding:8px 12px;overflow:hidden;background:linear-gradient(90deg,var(--nv) 0%,color-mix(in srgb,var(--nv) 80%,transparent) 55%,color-mix(in srgb,var(--nv) 30%,transparent) 100%),var(--img) center/cover}
-  .ct-sw button:hover{border-color:var(--ac);color:var(--ac)}
-  .ct-sw button span{position:relative}
+  .ct-sw{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px;padding:10px;background:var(--crd)}
+  .ct-sw button,.ct-sw a{position:relative;display:flex;align-items:center;text-decoration:none;min-height:44px;font-size:13px!important;line-height:1.15;border:1px solid #2c3350;border-radius:10px;cursor:pointer;color:#fff;font:800 14px Archivo,sans-serif;text-align:left;padding:8px 12px;overflow:hidden;background:linear-gradient(90deg,var(--nv) 0%,color-mix(in srgb,var(--nv) 80%,transparent) 55%,color-mix(in srgb,var(--nv) 30%,transparent) 100%),var(--img) center/cover}
+  .ct-sw button:hover,.ct-sw a:hover{border-color:var(--ac);color:var(--ac)}
+  .ct-sw a.svc{border-style:dashed}
+  .ct-sw button span,.ct-sw a span{position:relative}
 }
 </style>
 </head>
@@ -242,8 +243,8 @@ html .ct-bar .share .ic.cp,html .ct-bar .share .ic.em{width:44px;height:44px;bac
 </div>
 
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612201301"></script>
-<script src="common.js?v=202612201301"></script>
+<script src="../poradcovia.js?v=202612201304"></script>
+<script src="common.js?v=202612201304"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -306,7 +307,11 @@ function tab(k){
   if (!hb) { hb = document.createElement('div'); hb.id = 'ctTile'; document.querySelector('.ct-bar').prepend(hb); }
   hb.className = 'tile'; hb.setAttribute('aria-pressed', 'true'); hb.style.cssText = tl.style.cssText; hb.innerHTML = tl.innerHTML;
   crop();
-  $('ctSw').innerHTML = TABS.filter(x => x[0] !== k).map(([id, l, d, c, tc, ic, im]) => `<button type="button" data-k="${id}" style="--img:url(img/${im}.jpg)"><span>${l.replace(' poistenie', '').replace('Povinné zmluvné', 'PZP')}</span></button>`).join('');
+  { const q = VSG.isAdv ? '?p=' + encodeURIComponent(VSG.slug) : '';   // dole: ostatné poistenia celými názvami; pri PZP aj výpoveď a poistná udalosť
+    const sv = k === 'pzp' ? [['vypoved.html', 'Výpoveď PZP', 'pzp'], ['poistna-udalost.html', 'Nahlásiť poistnú udalosť', 'havarijne']] : [];
+    $('ctSw').innerHTML = TABS.filter(x => x[0] !== k).map(([id, l, d, c, tc, ic, im]) => `<button type="button" data-k="${id}" style="--img:url(img/${im}.jpg)"><span>${l}</span></button>`).join('')
+      + sv.map(([h, l, im]) => `<a class="svc" href="${h}${q}" style="--img:url(img/${im}.jpg)"><span>${l}</span></a>`).join('');
+    $('ctSw').style.setProperty('--n', 4 + sv.length); }
   document.body.classList.add('calcOn');
   fit();
   {
