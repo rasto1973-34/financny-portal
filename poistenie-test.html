@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612200505"></script>
+<script src="paleta.js?v=202612200511"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poistenie online – skúšobná stránka | VSG online.sk</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612200505">
+<link rel="stylesheet" href="style.css?v=202612200511">
 <style>.ct-tag{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .ct-box{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 10%,transparent),0 18px 50px #0008;background:var(--crd)}
 .ct-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #2c3350;font:800 16px Archivo,sans-serif;color:#fff}
@@ -26,9 +26,13 @@
 .sth{display:none!important}
 .ct-box{scroll-margin-top:8px}
 .ct-bar{padding:8px 10px 8px 16px;min-height:60px}.ct-bar .share{margin:0 0 0 auto;flex:none}.ct-bar .share span{margin:0}
-.ct-box .slot.live .__bpo:not([hidden]),.ct-box .slot.live .__bpo iframe{height:max(380px,calc(100dvh - 132px));min-height:0!important}
+.ct-box{--h:max(380px,calc(100dvh - 132px))}
+.ct-box:not(:has(.ct-foot>div:not([hidden]))){--h:max(380px,calc(100dvh - 80px))}
 .ct-foot:not(:has(>div:not([hidden]))){display:none}
-.ct-box:not(:has(.ct-foot>div:not([hidden]))) .slot.live .__bpo:not([hidden]),.ct-box:not(:has(.ct-foot>div:not([hidden]))) .slot.live .__bpo iframe{height:max(380px,calc(100dvh - 80px))}
+/* nadpis partnera („… - Nová zmluva") schováme pod náš pásik: okno kalkulačky je posunuté hore o --crop */
+.ct-box .slot.live{overflow:hidden}
+.ct-box .slot.live .__bpo:not([hidden]){height:var(--h);min-height:0!important;overflow:hidden}
+.ct-box .slot.live .__bpo iframe{height:calc(var(--h) + var(--crop,0px));min-height:0!important;margin-top:calc(-1 * var(--crop,0px))}
 .ct-foot{border-top:1px solid #2c3350;font:600 14px Archivo,sans-serif;color:var(--mut)}
 .ct-foot>div:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;min-height:52px}
 .ct-foot a{display:inline-flex;align-items:center;gap:8px;color:var(--ac);font-weight:800;font-size:16px;text-decoration:none;white-space:nowrap}
@@ -73,8 +77,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612200505"></script>
-<script src="common.js?v=202612200505"></script>
+<script src="poradcovia.js?v=202612200511"></script>
+<script src="common.js?v=202612200511"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -132,6 +136,7 @@ function tab(k){
   $('sT').textContent = t[1];
   $('sD').textContent = t[2] + '.';
   $('ctN').textContent = t[1]; $('ctI').innerHTML = I[t[5]];
+  crop();
   {
     // odkaz: tipér (prihlásený) → priamy odkaz na produkt v kalkulačke Universal; inak náš web (na stránke poradcu s jeho kódom)
     // PFA: odkaz na náš web (po presune na doménu bude vsgonline.sk); tipér: oficiálny rozcestník Universal
@@ -178,6 +183,10 @@ function tab(k){
     ph.innerHTML = `<b>Kalkulačka: ${t[1]}</b><p>Kalkulačka zatiaľ nie je k dispozícii. Zavolajte nám a poistenie vám pripravíme.</p>`;
   }
 }
+/* výška nadpisu partnera podľa šírky okna (namerané: šírka textu nadpisu pri 20 px; od 768 px je nadpis väčší) */
+const TW = {pzp:177, kasko:201, cp:323, dbd:401, pzz:487};
+function crop(){ const sl = $('slot'), w = sl.clientWidth; sl.style.setProperty('--crop', (w >= 768 ? 73 : (TW[cur] || 0) > w - 18 ? 91 : 69) + 'px'); }
+addEventListener('resize', crop);
 const keys = TABS.map(t => t[0]);
 /* mobil: vybraný produkt je v zozname posledný (priamo nad kalkulačkou) a slúži ako jej názov; WhatsApp je v ňom vpravo */
 const MOB = matchMedia('(max-width:700px)');
