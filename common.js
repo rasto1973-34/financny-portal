@@ -227,6 +227,14 @@ $('tvX')?.addEventListener('click', () => $('tvD').close());
 $('tvD')?.addEventListener('click', e => { if (e.target === $('tvD')) $('tvD').close(); const b = e.target.closest('[data-vz]'); if (b) vzorIn(b.dataset.vz); });
 /* testovací režim: okno sa samo otvorí pri prvej návšteve (na tomto zariadení), kým sa nikto neprihlási */
 if (S.test && !isMe && !location.hash) { let seen = false; try { seen = localStorage.getItem('vsgTestSeen') === '1'; localStorage.setItem('vsgTestSeen', '1'); } catch (_) {} if (!seen) setTimeout(() => { if (!document.querySelector('dialog[open]')) $('tsD').showModal(); }, 700); }
+/* päta: prihlásený poradca – ikona na skopírovanie odkazu na stránku (vedľa paletky) */
+if (isMe && $('palB')) {
+  $('palB').insertAdjacentHTML('beforebegin', '<button type="button" id="pgCp" class="palb pgcp" title="Kopírovať odkaz na túto stránku" aria-label="Kopírovať odkaz na túto stránku"><svg class="i-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>');
+  $('pgCp').addEventListener('click', async () => {
+    const f = (location.pathname.split('/').pop() || 'poistenie.html'), v = isTip ? link('rozcestnik') : zLink(new URL(f + '?p=' + encodeURIComponent(slug), location.href).href, 'kp');
+    try { await navigator.clipboard.writeText(v); } catch (_) { const t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+    stat('zdielanie', 'kopia stranka'); $('pgCp').classList.add('done'); setTimeout(() => $('pgCp').classList.remove('done'), 2000); });
+}
 /* štítok „Skúšobná verzia“ v úvode stránok s kalkulačkami (kým je web v testovacom režime) */
 if (S.test && ['poistenie','investicie','hypoteka'].includes(page)) { const h = document.querySelector('.ph .w'); if (h && !h.querySelector('.ct-tag,.tst,.vtag')) h.insertAdjacentHTML('afterbegin', '<span class="vtag">Skúšobná verzia</span>'); }
 /* testovacia lišta: kto si ju raz otvoril, tomu sa zmenší na malý štítok „Test“; ťuknutím sa znova otvorí okno */

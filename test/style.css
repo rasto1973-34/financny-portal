@@ -1392,3 +1392,16 @@ footer .palb{position:relative;top:-4px}
   footer .w,html footer .w{grid-template-columns:auto auto 1fr auto!important;grid-template-areas:"a b . c" "d d d d"!important;align-items:center!important;column-gap:28px!important}
   footer .fl{justify-content:flex-start!important}
 }
+
+/* päta: ikona kopírovania odkazu (poradca) */
+footer .pgcp svg{fill:none!important;stroke:var(--ac)!important;stroke-width:2!important}
+footer .pgcp svg circle{fill:none}
+footer .pgcp .i-ok{display:none}footer .pgcp.done .i-cp{display:none}footer .pgcp.done .i-ok{display:block}
+/* počítač: „Poslať celú stránku“ cez WhatsApp sa neukazuje (je tam ikona kopírovania) */
+@media(min-width:901px) and (pointer:fine){#pgWa{display:none!important}}
+/* počítač: meno poradcu v jednom riadku a väčšie, deliaca čiara bližšie k logu */
+@media(min-width:961px){
+  .adv{margin-left:-10px!important;padding-left:14px!important}
+  .adv.nm{flex-direction:row!important;flex-wrap:wrap;align-items:baseline!important;column-gap:7px;font-size:21px!important;max-width:none}
+  .adv.nm small{flex-basis:100%;font-size:12px!important}
+}
