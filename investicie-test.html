@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612200740"></script>
+<script src="paleta.js?v=202612200746"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Investície – skúšobná stránka | VSG online.sk</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612200740">
+<link rel="stylesheet" href="style.css?v=202612200746">
 <style>
 .tst{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .disc{margin:16px 0 0;font-size:13px;line-height:1.5}
@@ -99,7 +99,7 @@ footer .palb{position:relative;top:-4px}
       <div class="tr"><span>Vložíte spolu</span><b id="iTl0"></b></div><div class="tb"><i class="t0" id="iTb0"></i></div>
       <div class="tr"><span>Hodnota na konci</span><b id="iTl1"></b></div><div class="tb"><i class="t1" id="iTb1"></i></div>
       <div class="tr"><span>V dnešných cenách (po inflácii)</span><b id="iTl2"></b></div><div class="tb"><i class="t2" id="iTb2"></i></div>
-      <p class="tlx">Ukazuje, akú kúpnu silu by mala výsledná suma po zohľadnení inflácie.</p>
+      <p class="tlx">Ukazuje, akú kúpnu silu by mala celá výsledná suma, vklady aj výnos, po zohľadnení inflácie.</p>
     </div>
     <svg class="chart" id="ch" role="img" aria-label="Graf rastu investície po rokoch"></svg>
     <div class="leg" id="legS"><span><i style="background:#8993a8"></i>Vložené peniaze</span><span><i style="background:var(--ac)"></i>Hodnota investície</span></div>
@@ -114,8 +114,8 @@ footer .palb{position:relative;top:-4px}
 
 <div class="stk" id="stk" hidden><button type="button" id="stkB"><span>Odhadovaná hodnota<small>odhad, výnos nie je zaručený</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612200740"></script>
-<script src="common.js?v=202612200740"></script>
+<script src="poradcovia.js?v=202612200746"></script>
+<script src="common.js?v=202612200746"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -148,7 +148,7 @@ function calc(){
   draw();
 }
 /* porovnanie stratégií – pevné ilustračné výnosy, rovnaký vklad, doba a poplatky ako zadal klient */
-const STR = [['Opatrná', 4, '2 5'], ['Vyvážená', 8, '8 5'], ['Dynamická', 12, '']];
+const STR = [['Konzervatívna', 4, '2 5'], ['Vyvážená', 8, '8 5'], ['Dynamická', 12, '']];
 const runR = R => { const S = mode==='reg' ? 0 : num('iS'), M = mode==='one' ? 0 : num('iM'), Y = num('iY'), r = (R - num('iF')) / 100 / 12;
   let v = S, out = [[0, v]]; for (let m = 1; m <= Y*12; m++) { v = v*(1+r) + M; if (m % 12 === 0) out.push([m/12, v]); } return out; };
 window.VSGdraw = (w, h) => draw(w, h);   // pre PDF: graf v pevnej veľkosti
