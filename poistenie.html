@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612200855"></script>
+<script src="paleta.js?v=202612200857"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poistenie online – rýchlo | VSG online.sk</title>
 <meta name="description" content="PZP, havarijné, cestovné poistenie, poistenie domu, bytu a domácnosti a zodpovednosti. Porovnajte poisťovne a uzatvorte poistku online.">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612200855">
+<link rel="stylesheet" href="style.css?v=202612200857">
 <style>.ct-tag{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .ct-box{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 10%,transparent),0 18px 50px #0008;background:var(--crd)}
 .ct-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #2c3350;font:800 16px Archivo,sans-serif;color:#fff}
@@ -138,6 +138,15 @@ footer .palb{position:relative;top:-4px}
 .beeB.only.sem .dts i:nth-child(2){animation-delay:.8s}.beeB.only.sem .dts i:nth-child(3){animation-delay:1.6s}
 @keyframes semL{0%,30%{opacity:1;box-shadow:0 0 10px currentColor}34%,100%{opacity:.28;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){.beeB.only.sem .dts i{animation:none;opacity:1}}
+
+/* semafor je interaktívny: svetlá sú tlačidlá, ťuknutím sa zmení farba webu */
+.beeB.only.sem{pointer-events:auto}
+.beeB.only.sem .dts button{display:block;width:22px;height:22px;padding:0;border:0;border-radius:50%;cursor:pointer;opacity:.28;animation:semL 2.4s infinite}
+.beeB.only.sem .dts button:nth-child(2){animation-delay:.8s}.beeB.only.sem .dts button:nth-child(3){animation-delay:1.6s}
+.beeB.only.sem.pick .dts button{animation:none;opacity:.35;box-shadow:none}
+.beeB.only.sem.pick .dts button.lit{opacity:1;box-shadow:0 0 12px currentColor}
+.beeB.only.sem .dts button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.beeB.only.sem .dts button{animation:none;opacity:1}}
 </style>
 </head>
 <body data-page="poistenie">
@@ -177,8 +186,8 @@ footer .palb{position:relative;top:-4px}
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612200855"></script>
-<script src="common.js?v=202612200855"></script>
+<script src="poradcovia.js?v=202612200857"></script>
+<script src="common.js?v=202612200857"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -366,7 +375,7 @@ if (VSG.tel && !VSG.isMe) {
   if (thm && PAL) setTimeout(() => {
     const done = () => { try { sessionStorage.setItem('vsgPalPop', '1'); } catch (_) {} };
     const r = thm.getBoundingClientRect(), X = r.left + scrollX + r.width / 2, Y = r.top + scrollY + r.height / 2;
-    const bub = document.createElement('div'); bub.className = 'beeB'; bub.classList.add('only', 'sem'); bub.innerHTML = '<span class="dts">' + ['#ff6577','#ffb020','#2ee68a'].map(c => '<i style="background:' + c + ';color:' + c + '"></i>').join('') + '</span>';
+    const bub = document.createElement('div'); bub.className = 'beeB'; bub.classList.add('only', 'sem'); bub.innerHTML = '<span class="dts">' + [[5,'#ff6577','Rubínová'],[3,'#ffd24a','Slnečná žltá'],[4,'#2ee68a','Smaragdová']].map(([n, c, t]) => '<button type="button" data-n="' + n + '" aria-label="Farba webu: ' + t + '" style="background:' + c + ';color:' + c + '"></button>').join('') + '</span>';
     document.body.append(bub);
     /* kam s bodkami: ak je vľavo od palety v hlavičke miesto, vodorovne so šípkou zľava doprava; inak zvisle pod paletou so šípkou zdola hore */
     const arw = document.createElement('div'); arw.className = 'palArw'; document.body.append(arw);
@@ -381,8 +390,12 @@ if (VSG.tel && !VSG.isMe) {
       arw.classList.add('bt'); arw.style.left = (X - 9) + 'px'; arw.style.top = (Y + r.height / 2 + 4) + 'px';
     }
     thm.classList.add('palPop'); setTimeout(() => { bub.classList.add('on'); arw.classList.add('on'); }, 300);
-    const off = () => { done(); thm.classList.remove('palPop'); bub.classList.remove('on'); arw.remove(); setTimeout(() => bub.remove(), 400); removeEventListener('pointerdown', off, true); };
-    addEventListener('pointerdown', off, true); setTimeout(off, 10000);
+    let tOff; const off = e => { if (e && e.target && e.target.closest && e.target.closest('.beeB')) return; clearTimeout(tOff); done(); thm.classList.remove('palPop'); bub.classList.remove('on'); arw.remove(); setTimeout(() => bub.remove(), 400); removeEventListener('pointerdown', off, true); };
+    addEventListener('pointerdown', off, true); tOff = setTimeout(off, 10000);
+    /* ťuknutie na svetlo semafora = web sa hneď prefarbí na túto farbu */
+    bub.addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (!b || !window.VSGPaleta) return;
+      VSGPaleta.set(+b.dataset.n); bub.classList.add('pick'); bub.querySelectorAll('button').forEach(x => x.classList.toggle('lit', x === b));
+      clearTimeout(tOff); tOff = setTimeout(off, 6000); });
   }, 150);
   if (thm && force) setTimeout(() => {
     const done = () => { try { localStorage.setItem('vsgBee', '1'); } catch (_) {} };
