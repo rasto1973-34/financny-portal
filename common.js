@@ -195,11 +195,13 @@ if (page === 'pu' || page === 'vp') { const ph = document.querySelector('.ph');
       ? `<a class="tile" href="${h}"${k === page ? ' aria-pressed="true"' : ''} style="--c:#0e6f66;--img:url(img/${im}.jpg)"><span>${l}<small>${dsc}</small></span></a>`
       : `<div class="tile soon" style="--c:#2a3150;--img:url(img/${im}.jpg)"><span>${l}<small>${dsc}</small></span></div>`).join('') + '</div></div>'; }
 /* kalkulačky: posuvník pri každom poli, pri dobe aj okienko s rokmi; vlastná hodnota (mimo rýchlej voľby) sa zvýrazní */
-{ const RG = {hA:[10000,500000,1000], hR:[0,10,0.05], iS:[0,100000,500], iM:[0,2000,10], iR:[0,15,0.1], iF:[0,3,0.05], iN:[0,10,0.1]};
+{ const RG = {hA:[10000,500000,1000], hR:[0,10,0.05], hE:[0,20000,100], iS:[0,100000,500], iM:[0,2000,10], iR:[0,15,0.1], iF:[0,3,0.05], iN:[0,10,0.1]};
   const pn = v => parseFloat(String(v).replace(/[\s\u00a0]/g, '').replace(',', '.'));
   const MONEY = ['hA', 'iS', 'iM', 'hE'];   // sumy v eurách: zobrazenie s medzerami (54 500)
-  const fm = inp => { if (!MONEY.includes(inp.id)) return; const v = pn(inp.value); if (isFinite(v)) inp.value = Math.round(v).toLocaleString('sk-SK').replace(/[\u00a0\u202f]/g, ' '); };
-  MONEY.forEach(id => { const i = $(id); if (!i) return; i.type = 'text'; i.setAttribute('inputmode', 'numeric'); fm(i); i.addEventListener('blur', () => fm(i)); });
+  const DEC = ['hR', 'iR', 'iF', 'iN'];   // percentá: desatinná čiarka (3,9)
+  const fm = inp => { const m = MONEY.includes(inp.id); if (!m && !DEC.includes(inp.id)) return; const v = pn(inp.value);
+    if (isFinite(v)) inp.value = (m ? Math.round(v) : v).toLocaleString('sk-SK', {maximumFractionDigits: 2}).replace(/[\u00a0\u202f]/g, ' '); };
+  [...MONEY, ...DEC].forEach(id => { const i = $(id); if (!i) return; i.type = 'text'; i.setAttribute('inputmode', 'numeric'); fm(i); i.addEventListener('blur', () => fm(i)); });
   const fit = inp => { inp.style.width = Math.max(1, String(inp.value).length) + 0.3 + 'ch'; };
   document.querySelectorAll('.calc .inp span').forEach(x => { if (x.textContent.trim() === '% ročne') x.textContent = '%'; });   // „ročne“ je už v nadpise poľa
   document.querySelectorAll('.calc .inp input').forEach(i => { fit(i); i.closest('.inp').addEventListener('click', e => { if (e.target !== i) i.focus(); }); i.addEventListener('input', () => fit(i)); i.addEventListener('blur', () => setTimeout(() => fit(i), 0)); });

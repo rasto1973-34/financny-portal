@@ -1481,3 +1481,4 @@ html.palFade .hd #thm{opacity:0;transition:opacity .4s}
 .share .ic.em2 svg,.share .ic.cp2 svg{width:25px!important;height:25px!important;stroke-width:1.7!important}
 .share .ic.pdf svg{width:22px!important;height:22px!important;stroke-width:1.6!important}
 .share .ic.pdf{font-size:14px!important}
+.fld.opt:not(.on)>.rg{display:none!important}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612201332"></script>
+<script src="paleta.js?v=202612201334"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hypotekárna kalkulačka</title>
 <meta name="description" content="Spočítajte si splátku hypotéky a o koľko skôr ju splatíte s mimoriadnymi splátkami. Úspora na úrokoch a graf zostatku.">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612201332">
+<link rel="stylesheet" href="style.css?v=202612201334">
 <style>
 /* mobil: pásik s mesačnou splátkou dole, kým klient nastavuje hypotéku */
 .stk{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
@@ -47,7 +47,7 @@
       <input id="hY" type="range" min="5" max="40" step="1" value="30"></div>
     <div class="fld opt" id="fE"><label for="hE">Mimoriadna splátka raz ročne<span class="tg" role="group" aria-label="Mimoriadna splátka"><button type="button" data-on="0" aria-pressed="true">Nie</button><button type="button" data-on="1" aria-pressed="false">Áno</button></span><small>Suma, ktorú každý rok vložíte do hypotéky navyše. Mesačná splátka ostáva rovnaká, skracuje sa doba splácania.</small></label>
       <div class="seg qv" data-for="hE" role="group" aria-label="Rýchla voľba: mimoriadna splátka"><button type="button" data-v="1000">1 000 €</button><button type="button" data-v="2000">2 000 €</button><button type="button" data-v="4000">4 000 €</button></div>
-      <div class="inp"><input id="hE" type="number" inputmode="decimal" min="0" step="100" value="0"><span>€ ročne</span></div></div>
+      <div class="inp"><input id="hE" type="number" inputmode="decimal" min="0" step="100" value="0"><span>€</span></div></div>
     <p class="note" id="hWarn" style="margin:0"></p>
   </div>
   <div class="res vstripe" id="hRes">
@@ -80,8 +80,8 @@
 
 <div class="stk" id="stk" hidden><button type="button" id="stkB"><span>Mesačná splátka<small>orientačný výpočet</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612201332"></script>
-<script src="common.js?v=202612201332"></script>
+<script src="poradcovia.js?v=202612201334"></script>
+<script src="common.js?v=202612201334"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
