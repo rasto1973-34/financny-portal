@@ -1490,3 +1490,18 @@ html.dark .calc .inp span{color:#fff!important}
 .share .ic.pdf svg,.share .ic.cp svg{stroke:currentColor!important}
 }
 @media(min-width:861px){.svrow .vp-pdf{color:#8993a8!important}.svrow .vp-pdf:hover{color:#c3c9d6!important}.svrow .vp-pdf svg{stroke:currentColor!important}}
+/* ikony zdieľania (WhatsApp, e-mail, kopírovanie, PDF): všade rovnaká nenápadná šedá – mobil aj počítač, návštevník, PFA, tipér */
+html .share .ic.wa svg,html.dark .share .wa svg,html .sth .share .wa svg,html .share .wa svg{fill:#8993a8!important;width:27px!important;height:27px!important}
+html .sth .share .wa{background:none!important}
+html .share .ic.em2,html .share .ic.cp2,html .share .ic.pdf,html .share .ic.cp,html .share .ic.em,html .ct-bar .share .ic.cp,html .ct-bar .share .ic.em,.pu-wa2{color:#8993a8!important}
+html .share .ic.wa:hover svg{fill:#c3c9d6!important}
+html .share .ic.em2:hover,html .share .ic.cp2:hover,html .share .ic.pdf:hover,html .share .ic.cp:hover,html .share .ic.em:hover,.pu-wa2:hover{color:#c3c9d6!important}
+html .share .ic.pdf svg,html .share .ic.cp svg,html .share .ic.em svg{stroke:currentColor!important}
+.pu-wa2 svg{fill:currentColor!important}
+/* ikony vedľa seba bez prekrývania */
+.share{gap:8px}
+html .share .ic{flex:none!important;position:relative;margin:0!important}
+html .share .ic svg{flex:none}
+/* počítač: štítok TEST nad menu, neprekrýva ho */
+@media(min-width:861px){#test.mini:not([hidden]) + header.top{padding-top:34px}}
+@media(min-width:861px){#pgWa,.pgwa{display:none!important}}   /* počítač: bez tlačidla „Poslať celú stránku“ v pätičke */
