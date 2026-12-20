@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612201010"></script>
+<script src="paleta.js?v=202612201018"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poistenie online – rýchlo | VSG online.sk</title>
 <meta name="description" content="PZP, havarijné, cestovné poistenie, poistenie domu, bytu a domácnosti a zodpovednosti. Porovnajte poisťovne a uzatvorte poistku online.">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612201010">
+<link rel="stylesheet" href="style.css?v=202612201018">
 <style>.ct-tag{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .ct-box{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 10%,transparent),0 18px 50px #0008;background:var(--crd)}
 .ct-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #2c3350;font:800 16px Archivo,sans-serif;color:#fff}
@@ -234,8 +234,8 @@ html .ct-bar .share .ic.cp,html .ct-bar .share .ic.em{width:44px;height:44px;bac
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612201010"></script>
-<script src="common.js?v=202612201010"></script>
+<script src="poradcovia.js?v=202612201018"></script>
+<script src="common.js?v=202612201018"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -319,11 +319,12 @@ function tab(k){
       : VSG.isMe ? 'Dobrý deň,\n\n' + head + '\n' + body + '\n\n'
       : 'Ahoj,\n\nposielam ti odkaz na rýchle poistenie online – ' + (AKU[k] || 'poistenie') + ', za pár minút aj z telefónu:\n\n';
     const plain = x => x.replace(/\*/g, '');
-    $('shW').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(msg + $('shU').value + '\n\n' + VSG.ASK());
+    const lk = ch => TIP ? $('shU').value : VSG.zLink($('shU').value, ch);   // odkaz so zdrojom (WhatsApp / e-mail / kopírovanie, mobil / počítač)
+    $('shW').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(msg + lk('wa') + '\n\n' + VSG.ASK());
     // kopírovanie: poradca a návštevník celú správu s odkazom, tipér len odkaz; e-mail (počítač) tá istá správa
-    const full = plain(msg + $('shU').value + '\n\n' + VSG.ASK());
-    $('shU').dataset.copy = TIP ? $('shU').value : full;
-    $('shE').href = 'mailto:?subject=' + encodeURIComponent(TIP ? 'Poistenie online' : t[1] + ' online') + '&body=' + encodeURIComponent(full);
+    const full = ch => plain(msg + lk(ch) + '\n\n' + VSG.ASK());
+    $('shU').dataset.copy = TIP ? $('shU').value : full('kp');
+    $('shE').href = 'mailto:?subject=' + encodeURIComponent(TIP ? 'Poistenie online' : t[1] + ' online') + '&body=' + encodeURIComponent(full('em'));
 
     $('shM').textContent = ''; $('share').hidden = false;
   }
@@ -403,7 +404,7 @@ if (!fromHash() && cur) { tab(cur);
     setTimeout(() => { const h = $('hlpT'); if (h && !$('hlp').hidden) { $('pcT').href = h.href; $('pcT').innerHTML = h.innerHTML; $('pcB').textContent = document.querySelector('#hlp span b').textContent; $('pcS').textContent = $('hlpS').textContent; $('pcall').hidden = false; } }); } }
 /* päta: poslať celú stránku cez WhatsApp (náhľad celej stránky Poistenie online) – prihlásený PFA aj tipér */
 if (VSG.isMe) {
-  const url = VSG.isTip ? VSG.link('rozcestnik') : new URL('poistenie.html?p=' + encodeURIComponent(VSG.slug), location.href).href;
+  const url = VSG.isTip ? VSG.link('rozcestnik') : VSG.zLink(new URL('poistenie.html?p=' + encodeURIComponent(VSG.slug), location.href).href, 'wa');
   const txt = (VSG.isTip ? 'Ahoj,\n\nposielam ti odkaz na rýchle poistenie online – PZP, havarijné, cestovné aj domácnosť:'
     : 'Dobrý deň,\n\n*Poistenie online*\nPZP, havarijné, cestovné, domácnosť aj zodpovednosť – porovnajte ponuky poisťovní a uzavrite poistenie online za pár minút.') + '\n\n' + url + '\n\n' + VSG.ASK();
   const f = document.querySelector('footer .w');

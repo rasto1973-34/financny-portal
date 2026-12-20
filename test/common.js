@@ -18,14 +18,18 @@ const isMe = isAdv && me === slug;              // poradca prihlásený na svoje
 // anonymné počítadlo udalostí (Cloudflare Worker): žiadne osobné údaje, len kód poradcu, stránka a názov udalosti
 const statPg = 'test/' + (location.pathname.split('/').pop() || 'index.html').replace('.html', '');   // testovacia verzia webu (priečinok test/)
 const statRef = (() => { try { const h = document.referrer ? new URL(document.referrer).hostname : ''; return h && h !== location.hostname ? h : ''; } catch (_) { return ''; } })();
+const statZ = isMe ? '' : String(q.get('z') || '').replace(/[^a-z-]/g, '').slice(0, 8);   // odkiaľ poradca odkaz poslal: wa/em/kp + m(obil)/p(očítač)
+/* doplní do odkazu, ako bol poslaný: kanál (wa = WhatsApp, em = e-mail, kp = kopírovanie) a zariadenie (m = mobil, p = počítač) */
+const zLink = (u, ch) => { try { const x = new URL(u, location.href); if (x.hostname !== location.hostname || !x.searchParams.get('p')) return u;
+  x.searchParams.set('z', ch + '-' + (matchMedia('(pointer:coarse)').matches ? 'm' : 'p')); return x.href; } catch (_) { return u; } };
 const stat = (e, x, k) => { try {
   if (!S.pocitadlo || (location.protocol === 'file:' && !window.__statTest)) return;
   const kk = k || (isMe ? slug : ''), r = kk ? ((ALL[kk] || {}).vzor ? 'test ' : '') + ((ALL[kk] || {}).rola === 'tiper' ? 'tiper' : 'PFA') : '';
   const pal = window.VSGPaleta, f = pal ? ((pal.list[pal.get()] || [])[0] || '') : '';
-  const b = JSON.stringify({e, x: x || '', k: kk, r, pg: statPg, p: !isMe && slug ? slug : '', ref: statRef, f});
+  const b = JSON.stringify({e, x: x || '', k: kk, r, pg: statPg, p: !isMe && slug ? slug : '', ref: statRef, f, z: statZ});
   if (!(navigator.sendBeacon && navigator.sendBeacon(S.pocitadlo, new Blob([b], {type: 'text/plain'})))) fetch(S.pocitadlo, {method: 'POST', body: b, keepalive: true, headers: {'Content-Type': 'text/plain'}}).catch(() => {});
 } catch (_) {} };
-stat('navsteva');
+stat('navsteva', isMe ? '' : (location.hash || '').slice(1));   // klient z odkazu: ktoré poistenie (prázdne = celá stránka)
 if (window.VSGPaleta) { const ps = VSGPaleta.set; VSGPaleta.set = n => { ps(n); stat('farba', (VSGPaleta.list[n] || [])[0] || ''); }; }   // zmena farebnej palety
 document.addEventListener('click', ev => { const t = ev.target.closest ? ev.target : ev.target.parentElement; if (!t) return;
   const txt = el => (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40);
@@ -34,6 +38,7 @@ document.addEventListener('click', ev => { const t = ev.target.closest ? ev.targ
   else if (m = t.closest('#askW')) stat('udaje-klient', m.dataset.k || '');
   else if (m = t.closest('a[href*="api.whatsapp.com/send"]')) stat('zdielanie', 'whatsapp ' + (location.hash || '').slice(1));
   else if (m = t.closest('#shC')) stat('zdielanie', 'kopia ' + (location.hash || '').slice(1));
+  else if (m = t.closest('a[href^="mailto:"]')) stat('zdielanie', 'email ' + (location.hash || '').slice(1));
   else if (m = t.closest('.ic.pdf')) stat('pdf');
   else if (m = t.closest('#puW button[data-k]')) stat('pu-poistovna', m.dataset.k);
   else if (m = t.closest('#vpW button')) stat('vypoved-poistovna', txt(m));
@@ -363,7 +368,7 @@ function shareBox(el, label, get){
     ${PDF_ON && (PK === 'hypoteka' || PK === 'investicie') ? `<button type="button" class="ic pdf" title="Uložiť simuláciu ako PDF" aria-label="Uložiť simuláciu ako PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><b>PDF</b></button>` : ''}
     <span class="ok" role="status"></span>`;
   el.querySelector('.pdf')?.addEventListener('click', () => { buildPrint(); setTimeout(() => window.print(), 60); });
-  const q = c => el.querySelector(c), full = (md = true) => msg(get(), md);
+  const q = c => el.querySelector(c), full = (md = true) => { const d = get(); d.url = zLink(d.url, 'wa'); return msg(d, md); };
   const upd = () => { const d = get();
     q('.wa').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(full()); };
   el.addEventListener('pointerdown', upd); el.addEventListener('focusin', upd); upd();
@@ -429,7 +434,7 @@ const callBar = el => { if (!el || isMe || !tel) return;
   const nm = own ? RAW.meno : ownT ? pp.meno : '';
   el.insertAdjacentHTML('beforeend', `<div class="vcall"><span><b>${nm ? 'Zavolajte mi' : 'Neviete si rady? Zavolajte'}</b><small>${nm ? esc(nm) : 'Infolinka VSG online.sk'}</small></span><a class="pill" href="${telHref(tel)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>${esc(loc(tel))}</a></div>`); };
 window.VSG = {ASK,
-  AG, S, slug, isAdv, isMe, isTip, stat, link, tel, esc, shareBox, moreInfo, callBar,
+  AG, S, slug, isAdv, isMe, isTip, stat, link, tel, esc, shareBox, moreInfo, callBar, zLink,
   consent: () => consent,
   setConsent: setC,
   onConsent: fn => subs.push(fn),
