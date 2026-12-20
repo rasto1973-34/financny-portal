@@ -1535,3 +1535,38 @@ footer .fbt #pzFoot.pz:hover .pzdot,footer .fbt #pzFoot.pz.tap .pzdot{box-shadow
   html body footer .w > .fbt:has(#pzFoot){order:3!important;justify-content:center!important;width:100%!important;margin:0!important;padding:4px 0 14px!important;border:0!important}
   html body footer .w > .law{order:4!important}
 }
+
+/* PARTNERSKÁ ZÓNA – okno: kompaktné, 3 dlaždice v riadku (Webmail · Portos/Tiport · Prihlásiť/Odhlásiť) */
+dialog#pzD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;height:fit-content!important;min-height:0!important;max-height:calc(100vh - 24px);padding:20px!important;border-radius:16px!important;margin:auto!important;box-sizing:border-box;overflow:hidden}
+#pzD h2{text-align:center;font:800 18px Archivo,sans-serif!important;margin:0 32px 4px!important}
+#pzD .pzst{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 4px;font:500 13px Archivo,sans-serif;color:var(--mut,#a7afc6);text-align:center}
+#pzD .pzst[hidden]{display:none}
+#pzD .pzst .pzdot{width:7px;height:7px;border-radius:50%;background:#2ee68a;flex:none}
+#pzD .x{top:8px!important;right:8px!important;width:40px;height:40px;display:flex;align-items:center;justify-content:center;line-height:1;padding:0}
+#pzD .pzg.pz3{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(110px,auto);gap:10px!important;margin:14px 0 0!important}
+#pzD .pzg.pz3 .pzo{min-height:110px;height:100%;margin:0!important;padding:12px 6px!important;box-sizing:border-box;display:flex!important;flex-direction:column;align-items:center;justify-content:center!important;gap:8px;text-align:center;text-decoration:none;
+  border:1px solid var(--fbr,#2c3350)!important;border-radius:12px;background:var(--fld,#141829);color:inherit;cursor:pointer;transform:none!important;transition:border-color .2s,background-color .2s}
+#pzD .pzg.pz3 .pzo i,#pzD .pzg.pz3 .ptl{width:36px!important;height:36px!important;margin:0!important;flex:none}
+#pzD .pzg.pz3 .pzo i svg{width:19px!important;height:19px!important}
+#pzD .pzg.pz3 .pzo b{font:700 14px/1.2 Archivo,sans-serif!important;margin:0}
+#pzD .pzg.pz3 .pzo span{font:600 10.5px Archivo,sans-serif!important;letter-spacing:.06em;color:var(--mut,#a7afc6);margin:-4px 0 0!important}
+#pzD .pzg.pz3 .pzt{text-align:left;line-height:1.3!important}
+@media(hover:hover){#pzD .pzg.pz3 .pzo:hover{border-color:var(--ac)!important;background:color-mix(in srgb,var(--ac) 12%,var(--fld,#141829))}}
+#pzD .pzg.pz3 .pzo.tap{border-color:var(--ac)!important;background:color-mix(in srgb,var(--ac) 12%,var(--fld,#141829))}
+#pzD .pzg.pz3 .pzo.pzout i{background:color-mix(in srgb,#ff5a6a 20%,transparent)!important;color:#ff7a87!important}
+@media(hover:hover){#pzD .pzg.pz3 .pzo.pzout:hover{border-color:#ff6b7a!important;background:color-mix(in srgb,#ff5a6a 10%,var(--fld,#141829))}}
+#pzD .pzg.pz3 .pzo.pzout.tap{border-color:#ff6b7a!important;background:color-mix(in srgb,#ff5a6a 10%,var(--fld,#141829))}
+#pzD .pzn{margin:12px 0 0!important}
+@media(max-width:1024px){
+  dialog#pzD.pzd{width:92vw!important;max-width:420px!important;padding:14px!important;border-radius:14px!important}
+  #pzD h2{font-size:17px!important;margin:4px 40px 4px!important}
+  #pzD .pzst{font-size:12px}
+  #pzD .x{width:44px;height:44px;top:4px!important;right:4px!important}
+  #pzD .pzg.pz3{gap:8px!important;grid-auto-rows:minmax(100px,auto);margin-top:12px!important}
+  #pzD .pzg.pz3 .pzo{min-height:100px;padding:10px 4px!important}
+  #pzD .pzg.pz3 .pzo i,#pzD .pzg.pz3 .ptl{width:32px!important;height:32px!important}
+  #pzD .pzg.pz3 .pzo i svg{width:17px!important;height:17px!important}
+  #pzD .pzg.pz3 .pzo b{font-size:13px!important}
+}
+#pzD .x:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
+#pzD h2:focus{outline:none}

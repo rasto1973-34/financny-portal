@@ -87,6 +87,8 @@ const PDF_ON = isMe;   /* PDF zo simulácie len pre prihláseného poradcu PFA a
 const NAV = [['poistenie.html','Poistenie online','poistenie'],['investicie.html','Investície','investicie'],['hypoteka.html','Hypotéka','hypoteka'],['poistna-udalost.html','Poistná udalosť','pu']];
 const navHtml = NAV.slice(0, 3).map(([h,l,k]) => `<a href="${h}"${k===page?' aria-current="page"':''}>${l}</a>`).join('') + `<a href="vypoved.html" class="nsv" id="svNav"${page === 'pu' || page === 'vp' ? ' aria-current="page"' : ''}>Servis pre klienta</a>`;
 
+/* Partnerská zóna: tretia dlaždica – prihlásiť / odhlásiť */
+const PZ_IN = '<i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21M17.5 12v3.5M20.5 12v2.5"/></svg></i><b>Prihlásiť sa</b><span>VSGONLINE.SK</span>', PZ_OUT = '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></svg></i><b>Odhlásiť sa</b>';
 /* header */
 const hdr = $('hdr');
 if (hdr) hdr.outerHTML = `
@@ -146,9 +148,9 @@ if (ftr) ftr.outerHTML = back + `
   <div class="pzg svg2"><a class="pzo" href="poistna-udalost.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.4v.1"/></svg></i><b>Nahlásiť poistnú udalosť</b></a>
   <a class="pzo" href="vypoved.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></i><b>Výpoveď PZP</b></a></div>
 </dialog>
-<dialog id="pzD" class="pzd" aria-labelledby="pzT"><button class="x" type="button" id="pzX" aria-label="Zavrieť">×</button><h2 id="pzT">Partnerská zóna</h2>
-  <div class="pzg">${S.webmail ? `<a class="pzo" href="${esc(S.webmail)}" rel="noopener">` : '<span class="pzo pzx" aria-disabled="true">'}<i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></i><b>Webmail</b>${S.webmail ? '</a>' : '<span>adresa sa doplní</span></span>'}<a class="pzo" href="${esc(S.partnerskaZona)}" rel="noopener"><svg class="ptl" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" style="fill:var(--ac)"/><g style="fill:var(--nv)"><rect x="16.3" y="24.6" width="37.4" height="8.3" rx="4.15"/><rect x="45.7" y="24.6" width="8.6" height="37.6" rx="4.3"/><rect x="61.7" y="24.6" width="22" height="8.3" rx="4.15"/><path d="M39.1 65.2 50 69.4l10.7-4.4L50 91.3z"/></g></svg><b class="pzt"><em>●</em>Portos<br><em>●</em>Tiport</b></a>
-  <button type="button" class="pzo" id="pzW"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21M17.5 12v3.5M20.5 12v2.5"/></svg></i><b>${isMe ? esc(slug) : 'Web'}</b><span>${isMe ? 'Prihlásený' : 'vsgonline.sk'}</span></button></div>
+<dialog id="pzD" class="pzd" aria-labelledby="pzT"><button class="x" type="button" id="pzX" aria-label="Zavrieť">×</button><h2 id="pzT" tabindex="-1" autofocus>Partnerská zóna</h2>${isMe ? `<p class="pzst" id="pzSt"><i class="pzdot" aria-hidden="true"></i>Prihlásený: ${!isTip && RAW.meno ? esc(RAW.meno) + ' · ' : ''}${esc(slug)}</p>` : ''}
+  <div class="pzg pz3">${S.webmail ? `<a class="pzo" href="${esc(S.webmail)}" rel="noopener">` : '<span class="pzo pzx" aria-disabled="true">'}<i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></i><b>Webmail</b>${S.webmail ? '</a>' : '<span>adresa sa doplní</span></span>'}<a class="pzo" href="${esc(S.partnerskaZona)}" rel="noopener"><svg class="ptl" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" style="fill:var(--ac)"/><g style="fill:var(--nv)"><rect x="16.3" y="24.6" width="37.4" height="8.3" rx="4.15"/><rect x="45.7" y="24.6" width="8.6" height="37.6" rx="4.3"/><rect x="61.7" y="24.6" width="22" height="8.3" rx="4.15"/><path d="M39.1 65.2 50 69.4l10.7-4.4L50 91.3z"/></g></svg><b class="pzt"><em>●</em>Portos<br><em>●</em>Tiport</b></a>
+  <button type="button" class="pzo${isMe ? ' pzout' : ''}" id="pzW">${isMe ? PZ_OUT : PZ_IN}</button></div>
 </dialog>
 <dialog id="advD" aria-labelledby="advT">
   <button class="x" type="button" id="advX" aria-label="Zavrieť">×</button>
@@ -285,6 +287,7 @@ $('advMenu')?.addEventListener('click', () => { $('menu').classList.remove('on')
 const menuClose = () => { $('menu').classList.remove('on'); $('burger').setAttribute('aria-expanded', false); };
 $('pzMenu')?.addEventListener('click', () => { menuClose(); $('pzD').showModal(); });
 $('pzFoot')?.addEventListener('click', () => $('pzD').showModal());
+document.querySelectorAll('#pzD .pzo').forEach(t => t.addEventListener('touchstart', () => { t.classList.add('tap'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('tap'), 260); }, {passive: true}));
 $('pzFoot')?.addEventListener('touchstart', () => { const b = $('pzFoot'); b.classList.add('tap'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('tap'), 260); }, {passive: true});   // mobil: krátke vyplnenie pri dotyku
 /* Servis pre klienta: okienko s Nahlásiť poistnú udalosť a Výpoveď PZP */
 /* Servis pre klienta: počítač rovno na Výpoveď PZP (odkaz v hlavičke); mobilné menu ponúkne výber ako doteraz */
@@ -300,12 +303,14 @@ $('pzW')?.addEventListener('click', () => {
   if (outK) { location.href = pubUrl() + '#poradca'; return; }   // po odhlásení: prihlásiť sa znova / iným kódom
   if (!isMe) { const h = $('pzD').offsetHeight; $('pzD').close();  advOpen(); return; }
   stat('odhlasenie'); outK = slug; try { localStorage.removeItem('vsgPoradca'); sessionStorage.removeItem('vsgPalAsk'); } catch (_) {}
-  $('pzW').querySelector('b').textContent = 'Web'; $('pzW').querySelector('span').textContent = 'vsgonline.sk';
+  const pzSet = on => { $('pzW').innerHTML = on ? PZ_OUT : PZ_IN; $('pzW').classList.toggle('pzout', on); if ($('pzSt')) $('pzSt').hidden = !on;
+    const fb = $('pzFoot'); if (fb) { fb.querySelector('span').textContent = 'Partnerská zóna' + (on ? ' · ' + slug : ''); const d = fb.querySelector('.pzdot'); if (d) d.hidden = !on; } };
+  pzSet(false);
   const n = document.createElement('p'); n.className = 'pzn'; n.setAttribute('role', 'status');
   n.innerHTML = `<span>Odhlásili ste sa (${esc(outK)}).</span><button type="button">Vrátiť</button>`;
   $('pzD').appendChild(n);
   n.querySelector('button').addEventListener('click', () => { try { localStorage.setItem('vsgPoradca', outK); } catch (_) {}
-    outK = ''; n.remove(); $('pzW').querySelector('b').textContent = slug; $('pzW').querySelector('span').textContent = 'Prihlásený'; });
+    outK = ''; n.remove(); pzSet(true); });
 });
 $('pzD')?.addEventListener('close', () => { if (outK) location.href = pubUrl(); });   // po zatvorení odhlásenému ukáž verejnú stránku   // okienko ID rovnako vysoké ako Partnerská zóna
 $('advX').addEventListener('click', () => $('advD').close());
