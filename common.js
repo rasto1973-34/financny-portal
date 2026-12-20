@@ -100,7 +100,7 @@ if (hdr) hdr.outerHTML = `
   <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </div>
 <div id="menu">
-  <nav class="mnav" aria-label="Menu">${NAV.slice(0, 3).map(([h, l, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${l}</a>`).join('')}<a href="vypoved.html" class="msv" id="svMenu"${page === 'pu' || page === 'vp' ? ' aria-current="page"' : ''}>Servis pre klienta</a></nav>
+  <nav class="mnav" aria-label="Menu">${[NAV[1], NAV[0], NAV[2]].map(([h, l, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${l}</a>`).join('')}<button type="button" class="msv" id="svMenu"${page === 'pu' || page === 'vp' ? ' aria-current="page"' : ''}>Servis pre klienta</button></nav>
   <div class="msec"><button type="button" class="mpz" id="pzMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna${isMe ? ' · ' + esc(slug) : ''}</button></div>
 </div>
 </header>
@@ -181,29 +181,30 @@ if (isAdv && !isTip && !AG.meno) { const z = document.createElement('script'); z
 /* podstránky (mobil): riadok troch tlačidiel Investície · Poistenie · Hypotéka, aktuálna zelená */
 if (['investicie','poistenie','hypoteka','pu','vp'].includes(page)) {
   const box = document.querySelector('.ph .w');
-  if (box) box.insertAdjacentHTML(page === 'pu' || page === 'vp' ? 'afterbegin' : 'beforeend', '<nav class="sn" aria-label="Sekcie">' + NAV.slice(0, 3).map(([h, l, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${l}<span class="har" aria-hidden="true">›</span></a>`).join('') + '</nav>');
+  if (box) box.insertAdjacentHTML(page === 'pu' || page === 'vp' ? 'afterbegin' : 'beforeend', '<nav class="sn" aria-label="Sekcie">' + [NAV[1], NAV[0], NAV[2]].map(([h, l, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${l}<span class="har" aria-hidden="true">›</span></a>`).join('') + '</nav>');
 }
 
 /* Servis pre klienta: namiesto úvodnej fotky dlaždice – poistná udalosť, výpoveď PZP a ďalšie (pripravujeme) */
 if (page === 'pu' || page === 'vp') { const ph = document.querySelector('.ph');
-  const SV = [['vp', 'vypoved.html', 'Výpoveď PZP', 'Hotový vzor výpovede za pár minút', 'pzp'],
-              ['pu', 'poistna-udalost.html', 'Nahlásiť poistnú udalosť', 'Kam volať a kde nahlásiť škodu', 'havarijne'],
-              ['', '', 'Zmena v zmluve', 'Pripravujeme', 'dom'],
-              ['', '', 'Pripomienka výročia', 'Pripravujeme', 'cestovne'],
-              ['', '', 'Ďalšie služby', 'Pripravujeme', 'zodpovednost']];
+  const SV = [['pu', 'poistna-udalost.html', 'Nahlásiť poistnú udalosť', 'Kam volať a kde nahlásiť škodu', 'havarijne'],
+              ['vp', 'vypoved.html', 'Výpoveď PZP', 'Hotový vzor výpovede za pár minút', 'pzp'],
+              ['x', 'poistenie.html', 'Poistenie online', 'Porovnajte ponuky poisťovní', 'pzp'],   // zatiaľ – neskôr ďalšie služby servisu
+              ['x', 'investicie.html', 'Investície', 'Spočítajte si, ako rastú peniaze', 'investicie'],
+              ['x', 'hypoteka.html', 'Hypotéka', 'Spočítajte si mesačnú splátku', 'hypoteka']];
   if (ph) ph.outerHTML = '<div class="w svt"><div class="tiles">' + SV.map(([k, h, l, dsc, im]) => h
-      ? `<a class="tile" href="${h}"${k === page ? ' aria-pressed="true"' : ''} style="--c:#0e6f66;--img:url(img/${im}.jpg)"><span>${l}<small>${dsc}</small></span></a>`
+      ? `<a class="tile${k === 'x' ? ' soon2' : ''}" href="${h}"${k === page ? ' aria-pressed="true"' : ''} style="--c:#0e6f66;--img:url(img/${im}.jpg)"><span>${l}<small>${dsc}</small></span></a>`
       : `<div class="tile soon" style="--c:#2a3150;--img:url(img/${im}.jpg)"><span>${l}<small>${dsc}</small></span></div>`).join('') + '</div></div>'; }
 /* kalkulačky: posuvník pri každom poli, pri dobe aj okienko s rokmi; vlastná hodnota (mimo rýchlej voľby) sa zvýrazní */
 { const RG = {hA:[10000,500000,1000], hR:[0,10,0.05], hE:[0,20000,100], iS:[0,100000,500], iM:[0,2000,10], iR:[0,15,0.1], iF:[0,3,0.05], iN:[0,10,0.1]};
   const pn = v => parseFloat(String(v).replace(/[\s\u00a0]/g, '').replace(',', '.'));
   const MONEY = ['hA', 'iS', 'iM', 'hE'];   // sumy v eurách: zobrazenie s medzerami (54 500)
   const DEC = ['hR', 'iR', 'iF', 'iN'];   // percentá: desatinná čiarka (3,9)
-  const fm = inp => { const m = MONEY.includes(inp.id); if (!m && !DEC.includes(inp.id)) return; const v = pn(inp.value);
+  const fm = inp => { if (!matchMedia('(min-width:861px)').matches) return; const m = MONEY.includes(inp.id); if (!m && !DEC.includes(inp.id)) return; const v = pn(inp.value);
     if (isFinite(v)) inp.value = (m ? Math.round(v) : v).toLocaleString('sk-SK', {maximumFractionDigits: 2}).replace(/[\u00a0\u202f]/g, ' '); };
-  [...MONEY, ...DEC].forEach(id => { const i = $(id); if (!i) return; i.type = 'text'; i.setAttribute('inputmode', 'numeric'); fm(i); i.addEventListener('blur', () => fm(i)); });
-  const fit = inp => { inp.style.width = Math.max(1, String(inp.value).length) + 0.3 + 'ch'; };
-  document.querySelectorAll('.calc .inp span').forEach(x => { if (x.textContent.trim() === '% ročne') x.textContent = '%'; });   // „ročne“ je už v nadpise poľa
+  const DESK = matchMedia('(min-width:861px)').matches;   // mobil ostáva bez zmeny (číselné pole)
+  if (DESK) [...MONEY, ...DEC].forEach(id => { const i = $(id); if (!i) return; i.type = 'text'; i.setAttribute('inputmode', 'numeric'); fm(i); i.addEventListener('blur', () => fm(i)); });
+  const fit = inp => { inp.style.setProperty('--w', Math.max(1, String(inp.value).length) + 0.3 + 'ch'); };
+  if (matchMedia('(min-width:861px)').matches) document.querySelectorAll('.calc .inp span').forEach(x => { if (x.textContent.trim() === '% ročne') x.textContent = '%'; });   // „ročne“ je už v nadpise poľa
   document.querySelectorAll('.calc .inp input').forEach(i => { fit(i); i.closest('.inp').addEventListener('click', e => { if (e.target !== i) i.focus(); }); i.addEventListener('input', () => fit(i)); i.addEventListener('blur', () => setTimeout(() => fit(i), 0)); });
   const mark = inp => { fit(inp); const f = inp.closest('.fld'), g = f && f.querySelector('.seg.qv'); if (!g) return;
     const on = ![...g.querySelectorAll('button')].some(b => +b.dataset.v === pn(inp.value)); inp.closest('.inp').classList.toggle('own', on); };
@@ -267,7 +268,7 @@ $('tvD')?.addEventListener('click', e => { if (e.target === $('tvD')) $('tvD').c
 if (S.test && !isMe && !location.hash) { let seen = false; try { seen = localStorage.getItem('vsgTestSeen') === '1'; localStorage.setItem('vsgTestSeen', '1'); } catch (_) {} if (!seen) setTimeout(() => { if (!document.querySelector('dialog[open]')) $('tsD').showModal(); }, 700); }
 /* päta: prihlásený poradca – ikona na skopírovanie odkazu na stránku (vedľa paletky) */
 if ($('palB')) {   // kopírovanie odkazu: poradca aj návštevník
-  $('palB').insertAdjacentHTML('beforebegin', '<button type="button" id="pgCp" class="palb pgcp" title="Kopírovať odkaz na túto stránku" aria-label="Kopírovať odkaz na túto stránku"><svg class="i-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>');
+  $('palB').insertAdjacentHTML('beforebegin', '<button type="button" id="pgCp" class="palb pgcp' + (isMe ? '' : ' pgv') + '" title="Kopírovať odkaz na túto stránku" aria-label="Kopírovať odkaz na túto stránku"><svg class="i-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>');
   $('pgCp').addEventListener('click', async () => {
     const f = (location.pathname.split('/').pop() || 'poistenie.html'), v = isMe ? (isTip ? link('rozcestnik') : zLink(new URL(f + '?p=' + encodeURIComponent(slug), location.href).href, 'kp')) : zLink(new URL(f + (slug ? '?p=' + encodeURIComponent(slug) : ''), location.href).href, 'kv');
     try { await navigator.clipboard.writeText(v); } catch (_) { const t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
@@ -284,7 +285,8 @@ const menuClose = () => { $('menu').classList.remove('on'); $('burger').setAttri
 $('pzMenu')?.addEventListener('click', () => { menuClose(); $('pzD').showModal(); });
 $('pzFoot')?.addEventListener('click', () => $('pzD').showModal());
 /* Servis pre klienta: okienko s Nahlásiť poistnú udalosť a Výpoveď PZP */
-/* Servis pre klienta: rovno na prvú službu (Výpoveď PZP), bez medzikroku */
+/* Servis pre klienta: počítač rovno na Výpoveď PZP (odkaz v hlavičke); mobilné menu ponúkne výber ako doteraz */
+$('svMenu')?.addEventListener('click', () => { menuClose(); $('svD').showModal(); });
 $('svX')?.addEventListener('click', () => $('svD').close());
 $('svD')?.addEventListener('click', e => { if (e.target === $('svD')) $('svD').close(); });
 $('pzX')?.addEventListener('click', () => $('pzD').close());
@@ -405,12 +407,11 @@ const tyk = t => SEG === 'pfa' ? t : t.replace(/splatíte/g, 'splatíš').replac
 const msg = (d, md) => { const sim = !d.page;   // d.page = celá stránka (bez úvodu k simulácii)
   const t = (sim ? INTRO : '') + tyk(tidy(d.text)) + '\n\n' + (sim ? (SEG === 'pfa' ? 'Celá simulácia aj s grafom:\n' : 'Pozri si to celé aj s grafom:\n') : '') + d.url + ((a => a ? '\n\n' + a : '')(d.ask !== undefined ? d.ask : ASK())); return md ? t : plain(t); };
 /* Servis (výpoveď PZP, poistná udalosť): poslať stránku ďalej – WhatsApp, e-mail, kopírovať */
-function svcShare(box){ if (!box || (page !== 'pu' && page !== 'vp')) return;
+function svcShare(el){ if (!el || (page !== 'pu' && page !== 'vp')) return;   // len počítač (na mobile je riadok skrytý)
   const vy = SEG !== 'pfa', T = page === 'vp'
     ? ['Výpoveď PZP', 'vypoved', vy ? 'posielam ti pomôcku na výpoveď PZP – vyplníš pár údajov a máš hotový vzor výpovede:' : 'posielam vám pomôcku na výpoveď PZP – vyplníte pár údajov a máte hotový vzor výpovede:']
     : ['Nahlásenie poistnej udalosti', 'poistna-udalost', vy ? 'posielam ti prehľad, kam volať a kde nahlásiť poistnú udalosť:' : 'posielam vám prehľad, kam volať a kde nahlásiť poistnú udalosť:'];
-  const el = document.createElement('div'); box.insertBefore(el, box.querySelector('.vcall'));
-  shareBox(el, 'Poslať ďalej', () => ({ subject: T[0], page: true, ask: SEG === 'pfa' ? 'Ak budete mať otázky, kľudne mi odpíšte.' : '',
+  shareBox(el, '', () => ({ subject: T[0], page: true, ask: SEG === 'pfa' ? 'Ak budete mať otázky, kľudne mi odpíšte.' : '',
     text: (vy ? 'Ahoj,\n\n' : 'Dobrý deň,\n\n') + T[2], url: new URL(T[1] + '.html' + (slug ? '?p=' + encodeURIComponent(slug) : ''), location.href).href })); }
 function shareBox(el, label, get){
   el.className = 'share'; el.hidden = false;
