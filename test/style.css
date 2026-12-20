@@ -1464,7 +1464,7 @@ html.dark .calc .inp span{color:#fff!important}
 /* paleta v hlavičke: len počas semafora (poistenie, prvá návšteva), inak skrytá – hrať sa dá v pätičke */
 
 .fld.opt:not(.on)>.rg{display:none!important}
-@media(max-width:860px){#fE>.rg{display:none!important}footer .pgcp.pgv{display:none!important}}
+@media(max-width:860px){footer .pgcp.pgv{display:none!important}}
 @media(min-width:861px){.svt .tiles>a[href^="vypoved"]{order:-1}}
 /* servis (výpoveď, poistná udalosť): vpravo PDF + e-mail + kopírovanie, len počítač */
 @media(max-width:860px){.svrow{display:none!important}}
