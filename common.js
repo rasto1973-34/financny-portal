@@ -195,9 +195,9 @@ if (page === 'pu' || page === 'vp') { const ph = document.querySelector('.ph');
       ? `<a class="tile${k === 'x' ? ' soon2' : ''}" href="${h}"${k === page ? ' aria-pressed="true"' : ''} style="--c:#0e6f66;--img:url(img/${im}.jpg)"><span>${l}<small>${dsc}</small></span></a>`
       : `<div class="tile soon" style="--c:#2a3150;--img:url(img/${im}.jpg)"><span>${l}<small>${dsc}</small></span></div>`).join('') + '</div></div>'; }
 /* kalkulačky: posuvník pri každom poli, pri dobe aj okienko s rokmi; vlastná hodnota (mimo rýchlej voľby) sa zvýrazní */
-{ const RG = {hA:[10000,500000,1000], hR:[0,10,0.05], hE:[0,20000,100], iS:[0,100000,500], iM:[0,2000,10], iR:[0,15,0.1], iF:[0,3,0.05], iN:[0,10,0.1]};
+{ const RG = {hA:[10000,500000,1000], hR:[0,10,0.05], hE:[0,20000,100], iT:[1000,1000000,1000], iS0:[0,100000,500], iS:[0,100000,500], iM:[0,2000,10], iR:[0,15,0.1], iF:[0,3,0.05], iN:[0,10,0.1]};
   const pn = v => parseFloat(String(v).replace(/[\s\u00a0]/g, '').replace(',', '.'));
-  const MONEY = ['hA', 'iS', 'iM', 'hE'];   // sumy v eurách: zobrazenie s medzerami (54 500)
+  const MONEY = ['hA', 'iS', 'iM', 'hE', 'iT', 'iS0'];   // sumy v eurách: zobrazenie s medzerami (54 500)
   const DEC = ['hR', 'iR', 'iF', 'iN'];   // percentá: desatinná čiarka (3,9)
   const fm = inp => { if (!matchMedia('(min-width:861px)').matches) return; const m = MONEY.includes(inp.id); if (!m && !DEC.includes(inp.id)) return; const v = pn(inp.value);
     if (isFinite(v)) inp.value = (m ? Math.round(v) : v).toLocaleString('sk-SK', {maximumFractionDigits: 2}).replace(/[\u00a0\u202f]/g, ' '); };

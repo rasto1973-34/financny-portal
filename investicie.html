@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612201756"></script>
+<script src="paleta.js?v=202612201832"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Investičná kalkulačka</title>
 <meta name="description" content="Spočítajte si, ako môže rásť jednorazová aj pravidelná investícia. Vplyv poplatkov a inflácie, graf rastu.">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612201756">
+<link rel="stylesheet" href="style.css?v=202612201832">
 <style>
 .tst{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .disc{margin:16px 0 0;font-size:13px;line-height:1.5}
@@ -53,6 +53,13 @@ footer .palb{position:relative;top:-4px}
 .stk button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border:0;border-left:9px solid var(--ac);border-radius:12px;background:var(--crd);color:#fff;box-shadow:0 -4px 24px #000a;cursor:pointer;text-align:left}
 .stk span{font:700 14px Archivo,sans-serif;color:#dfe4f0}.stk span small{display:block;font:500 11.5px Archivo,sans-serif;color:var(--mut);margin-top:1px}
 .stk b{font:900 24px Archivo,sans-serif;color:var(--ac);white-space:nowrap}
+/* cieľová suma */
+.gtx{margin:4px 0 12px;font:600 15px/1.45 Archivo,sans-serif;color:#dfe4f0}
+.gkp{margin:4px 0 16px}.gkp>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 2px;border-bottom:1px solid #2c3350}
+.gkp span{font:600 14.5px Archivo,sans-serif;color:var(--mut)}.gkp b{font:800 16px Archivo,sans-serif;white-space:nowrap}.gkp b.ac{color:var(--ac)}
+#mode{grid-template-columns:repeat(4,minmax(0,1fr))}
+#mode button{white-space:normal;line-height:1.15}
+@media(max-width:700px){#mode button{font-size:13.5px!important;padding-left:4px!important;padding-right:4px!important}}
 </style>
 </head>
 <body data-page="investicie">
@@ -66,8 +73,14 @@ footer .palb{position:relative;top:-4px}
 <div class="w calc">
   <div class="fields">
     <div class="seg" id="mode" role="group" aria-label="Typ investície">
-      <button type="button" data-m="one" aria-pressed="true">Jednorazová</button><button type="button" data-m="reg">Pravidelná</button><button type="button" data-m="both">Obe naraz</button>
+      <button type="button" data-m="one" aria-pressed="true">Jednorazová</button><button type="button" data-m="reg">Pravidelná</button><button type="button" data-m="both">Obe naraz</button><button type="button" data-m="goal">Cieľová suma</button>
     </div>
+    <div class="fld" id="lT" hidden><label for="iT">Cieľová suma</label>
+      <div class="seg qv" data-for="iT" role="group" aria-label="Rýchla voľba: cieľová suma"><button type="button" data-v="50000">50 000 €</button><button type="button" data-v="100000">100 000 €</button><button type="button" data-v="200000">200 000 €</button></div>
+      <div class="inp"><input id="iT" type="number" inputmode="decimal" min="0" step="1000" value="100000"><span>€</span></div></div>
+    <div class="fld" id="lS0" hidden><label for="iS0">Počiatočný vklad</label>
+      <div class="seg qv" data-for="iS0" role="group" aria-label="Rýchla voľba: počiatočný vklad"><button type="button" data-v="0">0 €</button><button type="button" data-v="5000">5 000 €</button><button type="button" data-v="10000">10 000 €</button></div>
+      <div class="inp"><input id="iS0" type="number" inputmode="decimal" min="0" step="100" value="0"><span>€</span></div></div>
     <div class="fld" id="lS"><label for="iS">Jednorazový vklad</label>
       <div class="seg qv" data-for="iS" role="group" aria-label="Rýchla voľba: jednorazový vklad"><button type="button" data-v="5000">5 000 €</button><button type="button" data-v="10000">10 000 €</button><button type="button" data-v="20000">20 000 €</button></div>
       <div class="inp"><input id="iS" type="number" inputmode="decimal" min="0" step="100" value="10000"><span>€</span></div></div>
@@ -88,8 +101,10 @@ footer .palb{position:relative;top:-4px}
       <div class="inp"><input id="iN" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="3"><span>% ročne</span></div></div>
   </div>
   <div class="res">
-    <span class="lbl">Odhadovaná hodnota na konci</span>
+    <span class="lbl" id="iLbl">Odhadovaná hodnota na konci</span>
     <div class="bignum" id="iEnd" style="color:var(--navy)"></div>
+    <p class="gtx" id="gTx" hidden></p>
+    <div class="gkp" id="gKp" hidden></div>
     <p class="note disc0">Výsledok je orientačný a výnos nie je zaručený. Výpočet predpokladá rovnaký výnos každý rok, zohľadňuje zadaný ročný poplatok a nezahŕňa dane. Hodnota investície môže klesnúť aj pod vloženú sumu. Nejde o ponuku ani investičné odporúčanie.</p>
     <div class="kpis">
       <div><span>Vložíte spolu</span><b id="iDep"></b></div>
@@ -98,7 +113,7 @@ footer .palb{position:relative;top:-4px}
     </div>
     <div class="pie" id="iPie">
       <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" class="pb"/><circle cx="60" cy="60" r="46" class="pf" id="iPf" transform="rotate(-90 60 60)"/><text x="60" y="67" text-anchor="middle" id="iPp"></text></svg>
-      <div class="pt"><span class="lbl">Z čoho sa skladá hodnota na konci</span><b class="pn" id="iTot"></b>
+      <div class="pt"><span class="lbl" id="iPl">Z čoho sa skladá hodnota na konci</span><b class="pn" id="iTot"></b>
         <ul><li><i class="c1"></i>Vložené<b id="iPA"></b></li><li><i class="c2"></i>Zisk<b id="iPI"></b></li></ul></div>
     </div>
     <div class="tl" id="iTl">
@@ -109,7 +124,7 @@ footer .palb{position:relative;top:-4px}
     </div>
     <svg class="chart" id="ch" role="img" aria-label="Graf rastu investície po rokoch"></svg>
     <div class="leg" id="legS"><span><i style="background:#8993a8"></i>Vložené peniaze</span><span><i style="background:var(--ac)"></i>Hodnota investície</span></div>
-    <label class="cmpc"><input type="checkbox" id="cmpC"><span>Porovnať stratégie <small>4 %, 8 % a 12 % ročne</small></span></label>
+    <label class="cmpc"><input type="checkbox" id="cmpC"><span>Porovnať stratégie <small id="cmpS">4 %, 8 % a 12 % ročne</small></span></label>
     <div class="cmpl" id="cmpL" hidden></div>
     <div class="act">
     <div id="shr" hidden></div>
@@ -117,30 +132,47 @@ footer .palb{position:relative;top:-4px}
   </div>
 </div>
 
-<div class="stk" id="stk" hidden><button type="button" id="stkB"><span>Odhadovaná hodnota<small>odhad, výnos nie je zaručený</small></span><b id="stkV"></b></button></div>
+<div class="stk" id="stk" hidden><button type="button" id="stkB"><span id="stkL">Odhadovaná hodnota<small>odhad, výnos nie je zaručený</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612201756"></script>
-<script src="common.js?v=202612201756"></script>
+<script src="poradcovia.js?v=202612201832"></script>
+<script src="common.js?v=202612201832"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
 const eur = n => new Intl.NumberFormat('sk-SK',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(isFinite(n)?n:0);
+const eur2 = n => new Intl.NumberFormat('sk-SK',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2}).format(isFinite(n)?n:0);
+/* cieľová suma: potrebný mesačný vklad – rovnaká metodika ako výpočet nižšie (mesačné zloženie, výnos mínus poplatok, vklad na konci mesiaca)
+   T = S·(1+r)^n + M·((1+r)^n − 1)/r  →  M = (T − S·(1+r)^n) / ((1+r)^n − 1)·r ; pri r = 0: M = (T − S)/n ; zaokrúhlené nahor na centy */
+const need = (T, S, Y, R, F) => { const r = (R - F) / 100 / 12, n = Math.round(Y * 12); if (n <= 0) return 0;
+  const g = (1 + r) ** n, af = Math.abs(r) < 1e-12 ? n : (g - 1) / r, M = (T - S * (Math.abs(r) < 1e-12 ? 1 : g)) / af;
+  return M <= 0 ? 0 : Math.ceil(M * 100 - 1e-7) / 100; };
 const num = id => { const v = parseFloat(String($(id).value).replace(/[\s\u00a0]/g, '').replace(',', '.')); return isFinite(v) ? v : 0; };   // aj „54 500“
 const yrs = n => n + (n===1?' rok':n<5?' roky':' rokov');
 let mode = 'one', series = [];
 function setMode(m){
   mode = m;
   document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
-  $('lS').hidden = m === 'reg'; $('lM').hidden = m === 'one';
+  const G = m === 'goal';
+  $('lS').hidden = m === 'reg' || G; $('lM').hidden = m === 'one' || G; $('lT').hidden = $('lS0').hidden = !G;
+  $('gTx').hidden = $('gKp').hidden = !G; $('iTl').hidden = G;   // pri cieli sú vklady, výnos a dnešné ceny v zozname
+  $('iLbl').textContent = G ? 'Potrebujete mesačne investovať' : 'Odhadovaná hodnota na konci';
+  $('iPl').textContent = G ? 'Z čoho sa skladá cieľová suma' : 'Z čoho sa skladá hodnota na konci';
+  $('stkL').innerHTML = G ? 'Potrebujete mesačne<small>pri zadaných predpokladoch</small>' : 'Odhadovaná hodnota<small>odhad, výnos nie je zaručený</small>';
   calc();
 }
 function calc(){
-  const S = mode==='reg' ? 0 : num('iS'), M = mode==='one' ? 0 : num('iM'), Y = num('iY'), R = num('iR'), F = num('iF'), N = num('iN');
+  const G = mode === 'goal', T = num('iT'), Y = num('iY'), R = num('iR'), F = num('iF'), N = num('iN');
+  const S = G ? num('iS0') : mode==='reg' ? 0 : num('iS'), M = G ? need(T, S, Y, R, F) : mode==='one' ? 0 : num('iM');
   $('iYo').textContent = yrs(Y);
   const r = (R - F) / 100 / 12;
   let v = S, d = S; series = [[0, S, S]];
   for (let m = 1; m <= Y*12; m++) { v = v*(1+r) + M; d += M; if (m % 12 === 0) series.push([m/12, d, v]); }
-  $('iEnd').textContent = eur(v);
+  $('iEnd').textContent = G ? eur2(M) : eur(v);
+  if (G) { const real = T / (1 + N/100) ** Y;
+    $('gTx').textContent = M > 0 ? `Aby ste pri zadaných predpokladoch dosiahli cieľovú sumu ${eur(T)} za ${yrs(Y)}.`
+      : `Počiatočný vklad ${eur(S)} by pri zadaných predpokladoch sám dosiahol cieľovú sumu ${eur(T)} za ${yrs(Y)} (odhad ${eur(v)}), preto mesačná investícia nie je potrebná.`;
+    $('gKp').innerHTML = [['Cieľová suma', eur(T)], ['Potrebná mesačná investícia', eur2(M), 1], ['Počiatočný vklad', eur(S)], ['Vlastné vklady spolu', eur(d)],
+      ['Predpokladaný výnos', eur(v - d), 1], ['Cieľová suma v dnešných cenách', eur(real)]].map(([l, x, a]) => `<div><span>${l}</span><b${a ? ' class="ac"' : ''}>${x}</b></div>`).join(''); }
   $('iDep').textContent = eur(d);
   $('iGain').textContent = eur(v - d);
   $('iReal').textContent = eur(v / (1 + N/100) ** Y);
@@ -149,12 +181,12 @@ function calc(){
     $('iPp').textContent = Math.round(f * 100) + ' %';
     $('iTot').textContent = eur(v); $('iPA').textContent = eur(d); $('iPI').textContent = eur(v - d);
     [[d, 0], [v, 1], [real, 2]].forEach(([val, k]) => { $('iTl' + k).textContent = eur(val); $('iTb' + k).style.width = (val / mx * 100).toFixed(1) + '%'; }); }
-  $('stkV').textContent = eur(v);
+  $('stkV').textContent = G ? eur2(M) : eur(v);
   draw();
 }
 /* porovnanie stratégií – pevné ilustračné výnosy, rovnaký vklad, doba a poplatky ako zadal klient */
 const STR = [['Konzervatívna', 4, '2 5'], ['Vyvážená', 8, '8 5'], ['Dynamická', 12, '']];
-const runR = R => { const S = mode==='reg' ? 0 : num('iS'), M = mode==='one' ? 0 : num('iM'), Y = num('iY'), r = (R - num('iF')) / 100 / 12;
+const runR = R => { const G = mode === 'goal', Y = num('iY'), S = G ? num('iS0') : mode==='reg' ? 0 : num('iS'), M = G ? need(num('iT'), S, Y, R, num('iF')) : mode==='one' ? 0 : num('iM'), r = (R - num('iF')) / 100 / 12;
   let v = S, out = [[0, v]]; for (let m = 1; m <= Y*12; m++) { v = v*(1+r) + M; if (m % 12 === 0) out.push([m/12, v]); } return out; };
 window.VSGdraw = (w, h) => draw(w, h);   // pre PDF: graf v pevnej veľkosti
 function draw(fw, fh){
@@ -163,26 +195,30 @@ function draw(fw, fh){
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const last = series[series.length-1][0];
   const CMP = $('cmpC') && $('cmpC').checked, SR = CMP ? STR.map(([n, r, d]) => [n, r, d, runR(r)]) : [];
-  const maxV = Math.max(1, ...series.map(s => Math.max(s[1], CMP ? 0 : s[2])), ...SR.map(z => z[3][z[3].length-1][1]));
+  const GT = mode === 'goal' ? num('iT') : 0;
+  let maxV = Math.max(1, GT, ...series.map(s => Math.max(s[1], CMP ? 0 : s[2])), ...SR.map(z => z[3][z[3].length-1][1]));
+  if (GT > 0) { const u = 10 ** Math.floor(Math.log10(maxV * 1.04)) / 10; maxV = Math.ceil(maxV * 1.04 / u) * u; }   // cieľ: okrúhla os s rezervou nad čiarou cieľa
   const x = t => pl + (W-pl-12) * t / last, y = v => pt + (H-pt-pb) * (1 - v/maxV);
   const line = k => series.map((s, i) => (i ? 'L' : 'M') + x(s[0]) + ',' + y(s[k])).join(' ');
   const area = k => `M${x(0)},${y(0)} ` + series.map(s => `L${x(s[0])},${y(s[k])}`).join(' ') + ` L${x(last)},${y(0)}Z`;
   const step = Math.max(1, Math.ceil(last / Math.max(2, Math.floor((W-pl)/(fw ? 125 : 70)))));
   svg.innerHTML = [0,.5,1].map(f => `<line x1="${pl}" x2="${W-12}" y1="${y(maxV*f)}" y2="${y(maxV*f)}" stroke="#dfe2ec"/><text x="${pl-8}" y="${y(maxV*f)+4}" text-anchor="end" font-size="12" fill="#555c72">${eur(maxV*f)}</text>`).join('')
     + (CMP
-      ? `<path d="${area(1)}" fill="#8993a8" fill-opacity=".9"/>` + SR.map(([n, r, d, sr]) => `<path d="${sr.map((s, i) => (i ? 'L' : 'M') + x(s[0]) + ',' + y(s[1])).join(' ')}" fill="none" style="stroke:var(--ac)" stroke-width="2.5" stroke-dasharray="${d}"/><text x="${x(last)-6}" y="${Math.max(y(sr[sr.length-1][1])-6, pt+14)}" text-anchor="end" font-size="12" font-weight="700" style="fill:var(--ac)">${r} %</text>`).join('')
+      ? `<path d="${area(1)}" fill="#8993a8" fill-opacity=".9"/>` + SR.map(([n, r, d, sr]) => `<path d="${sr.map((s, i) => (i ? 'L' : 'M') + x(s[0]) + ',' + y(s[1])).join(' ')}" fill="none" style="stroke:var(--ac)" stroke-width="2.5" stroke-dasharray="${d}"/>${GT > 0 ? '' : `<text x="${x(last)-6}" y="${Math.max(y(sr[sr.length-1][1])-6, pt+14)}" text-anchor="end" font-size="12" font-weight="700" style="fill:var(--ac)">${r} %</text>`}`).join('')
       : `<path d="${area(2)}" style="fill:var(--ac)" fill-opacity=".8"/><path d="${area(1)}" fill="#8993a8" fill-opacity=".9"/><path d="${line(2)}" fill="none" style="stroke:var(--ac)" stroke-width="2.5"/>`)
-    + ''
+    + (GT > 0 ? `<line x1="${pl}" x2="${W-12}" y1="${y(GT)}" y2="${y(GT)}" style="stroke:var(--ac)" stroke-width="2" stroke-dasharray="7 5"/><text x="${pl+8}" y="${Math.max(y(GT)-7, pt+12)}" font-size="12" font-weight="700" style="fill:var(--ac)">Cieľ ${eur(GT)}</text>` : '')
     + series.filter(s => (s[0] % step === 0 && last - s[0] >= step * 0.9) || s[0] === last).map(s => `<text x="${x(s[0])}" y="${H-6}" text-anchor="${s[0]===last?'end':s[0]===0?'start':'middle'}" font-size="12" fill="#555c72">${s[0]}. rok</text>`).join('');
 }
 const cmpUpd = () => { const on = $('cmpC').checked;
   $('legS').innerHTML = on ? '<span><i style="background:#8993a8"></i>Vložené peniaze</span>' + STR.map(([n, r, d]) => `<span><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" style="stroke:var(--ac)" stroke-width="2.5" stroke-dasharray="${d}"/></svg>${n} ${r} %</span>`).join('')
     : '<span><i style="background:#8993a8"></i>Vložené peniaze</span><span><i style="background:var(--ac)"></i>Hodnota investície</span>';
   $('cmpL').hidden = !on;
-  if (on) $('cmpL').innerHTML = STR.map(([n, r]) => { const sr = runR(r); return `<div><span>${n}<small>${r} % ročne</small></span><b>${eur(sr[sr.length-1][1])}</b></div>`; }).join('') + '<p>Ilustračné scenáre s pevným výnosom, rovnaký vklad, doba a poplatky. Výnos nie je zaručený.</p>';
+  if (on && mode === 'goal') $('cmpL').innerHTML = STR.map(([n, r]) => `<div><span>${n}<small>${r} % ročne</small></span><b>${eur2(need(num('iT'), num('iS0'), num('iY'), r, num('iF')))} / mes.</b></div>`).join('') + '<p>Potrebná mesačná investícia pri ilustračných výnosoch, rovnaká cieľová suma, počiatočný vklad, doba a poplatky. Výnos nie je zaručený.</p>';
+  else if (on) $('cmpL').innerHTML = STR.map(([n, r]) => { const sr = runR(r); return `<div><span>${n}<small>${r} % ročne</small></span><b>${eur(sr[sr.length-1][1])}</b></div>`; }).join('') + '<p>Ilustračné scenáre s pevným výnosom, rovnaký vklad, doba a poplatky. Výnos nie je zaručený.</p>';
   draw(); };
 $('cmpC').addEventListener('change', cmpUpd);
-['iS','iM','iY','iF'].forEach(id => $(id).addEventListener('input', () => { if ($('cmpC').checked) cmpUpd(); }));
+$('mode').addEventListener('click', () => setTimeout(() => { $('cmpS').textContent = mode === 'goal' ? 'potrebná mesačná investícia pri 4 %, 8 % a 12 %' : '4 %, 8 % a 12 % ročne'; }));
+['iS','iM','iY','iF','iT','iS0'].forEach(id => $(id).addEventListener('input', () => { if ($('cmpC').checked) cmpUpd(); }));
 $('mode').addEventListener('click', () => { if ($('cmpC').checked) setTimeout(cmpUpd); });
 document.querySelectorAll('.qv').forEach(g => g.addEventListener('click', () => { if ($('cmpC').checked) setTimeout(cmpUpd); }));
 /* mobil: pásik s výsledkom dole, kým klient nevidí veľké číslo */
@@ -193,7 +229,7 @@ document.querySelectorAll('.qv').forEach(g => g.addEventListener('click', () => 
   MQ.addEventListener('change', upd);
   $('stkB').addEventListener('click', () => $('iEnd').scrollIntoView({behavior: 'smooth', block: 'center'})); }
 $('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); });
-['iS','iM','iY','iR','iF','iN'].forEach(id => $(id).addEventListener('input', calc));
+['iS','iM','iY','iR','iF','iN','iT','iS0'].forEach(id => $(id).addEventListener('input', calc));
 /* rýchle voľby pri poliach (vklad, výnos, poplatky, inflácia) */
 const rqMark = () => document.querySelectorAll('.qv').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === num(g.dataset.for))));
 document.querySelectorAll('.qv').forEach(g => {
@@ -203,14 +239,18 @@ document.querySelectorAll('.qv').forEach(g => {
 rqMark();
 const ro = new ResizeObserver(draw); ro.observe($('ch'));
 /* simulácia z odkazu: investicie.html?m=both&s=5000&mm=100&y=20&r=7&f=1&n=3 */
-const Q = new URLSearchParams(location.search), F = {s:'iS', mm:'iM', y:'iY', r:'iR', f:'iF', n:'iN'};
+const Q = new URLSearchParams(location.search), F = {s:'iS', mm:'iM', y:'iY', r:'iR', f:'iF', n:'iN', t:'iT', s0:'iS0'};
 for (const [k, id] of Object.entries(F)) { const v = parseFloat(Q.get(k)); if (isFinite(v)) $(id).value = v; }
 rqMark();
-setMode(['one','reg','both'].includes(Q.get('m')) ? Q.get('m') : 'one');
+setMode(['one','reg','both','goal'].includes(Q.get('m')) ? Q.get('m') : 'one');
+$('cmpS').textContent = mode === 'goal' ? 'potrebná mesačná investícia pri 4 %, 8 % a 12 %' : '4 %, 8 % a 12 % ročne';
 const fmt = (n, d=0) => new Intl.NumberFormat('sk-SK',{maximumFractionDigits:d}).format(n);
 const getSim = () => {
   const u = new URL('investicie.html', location.href);
-  u.search = new URLSearchParams({m:mode, s:num('iS'), mm:num('iM'), y:num('iY'), r:num('iR'), f:num('iF'), n:num('iN')}); if (VSG.isAdv) u.searchParams.set('p', VSG.slug);
+  u.search = new URLSearchParams(mode === 'goal' ? {m:mode, t:num('iT'), s0:num('iS0'), y:num('iY'), r:num('iR'), f:num('iF'), n:num('iN')} : {m:mode, s:num('iS'), mm:num('iM'), y:num('iY'), r:num('iR'), f:num('iF'), n:num('iN')}); if (VSG.isAdv) u.searchParams.set('p', VSG.slug);
+  if (mode === 'goal') { const F = num('iF');
+    return { subject: 'Cieľová suma – investícia', url: u.href, text: ['*Cieľová suma: ' + eur(num('iT')) + '*', (num('iS0') > 0 ? 'Počiatočný vklad ' + eur(num('iS0')) + ' · ' : '') + yrs(num('iY')) + ' · výnos ' + fmt(num('iR'), 2) + ' %' + (F > 0 ? ' · poplatky ' + fmt(F, 2) + ' %' : ''),
+      'Potrebná mesačná investícia: *' + $('iEnd').textContent + '*', '', '_Orientačný výpočet, výnos nie je zaručený._'].join('\n') }; }
   const F = num('iF'), one = mode !== 'reg', reg = mode !== 'one';
   const vk = (one ? 'Jednorazovo *' + eur(num('iS')) + '*' : '') + (one && reg ? ' + mesačne *' : reg ? 'Mesačne *' : '') + (reg ? eur(num('iM')) + '*' : '');
   const lines = ['*Simulácia investície*', vk, yrs(num('iY')) + ' · výnos ' + fmt(num('iR'), 2) + ' %' + (F > 0 ? ' · poplatky ' + fmt(F, 2) + ' %' : ''),
