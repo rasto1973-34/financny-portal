@@ -61,7 +61,7 @@ window.PORADCOVIA = {
     firma:   true,
     meno:    'VSG – ÚVERY s.r.o.',
     telefon: '+421 948 166 000',
-    email:   'podpora@vsg-slovakia.sk',
+    email:   'vsg@universal.sk',
     promo:   '3407-P3659',
     kody:    KODY_VSG
   },
