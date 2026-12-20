@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612200826"></script>
+<script src="paleta.js?v=202612200829"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hypotekárna kalkulačka</title>
 <meta name="description" content="Spočítajte si splátku hypotéky a o koľko skôr ju splatíte s mimoriadnymi splátkami. Úspora na úrokoch a graf zostatku.">
@@ -16,7 +16,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612200826">
+<link rel="stylesheet" href="style.css?v=202612200829">
+<style>
+/* mobil: pásik s mesačnou splátkou dole, kým klient nastavuje hypotéku */
+.stk{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
+.stk[hidden]{display:none}
+.stk button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border:0;border-left:9px solid var(--ac);border-radius:12px;background:var(--crd);color:#fff;box-shadow:0 -4px 24px #000a;cursor:pointer;text-align:left}
+.stk span{font:700 14px Archivo,sans-serif;color:#dfe4f0}.stk span small{display:block;font:500 11.5px Archivo,sans-serif;color:var(--mut);margin-top:1px}
+.stk b{font:900 24px Archivo,sans-serif;color:var(--ac);white-space:nowrap}
+</style>
 </head>
 <body data-page="hypoteka">
 <div id="hdr"></div>
@@ -70,9 +78,10 @@
   </div>
 </div>
 
+<div class="stk" id="stk" hidden><button type="button" id="stkB"><span>Mesačná splátka<small>orientačný výpočet</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612200826"></script>
-<script src="common.js?v=202612200826"></script>
+<script src="poradcovia.js?v=202612200829"></script>
+<script src="common.js?v=202612200829"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -98,6 +107,7 @@ function calc(){
   const s0 = sim(A, r, P, 0), s1 = sim(A, r, P, E);
   A0 = s0.bal; A1 = s1.bal;
   $('hPay').textContent = eur(P, 2);
+  { const k = document.getElementById('stkV'); if (k) k.textContent = eur(P, 2); }
   $('hI0').textContent = eur(s0.int);
   $('hI0l').textContent = E > 0 ? 'Úroky bez mimoriadnych splátok' : 'Úroky spolu';
   $('hI1').textContent = eur(s1.int);
@@ -170,6 +180,15 @@ window.VSGsim = getSim;   // pre PDF: odkaz späť na túto simuláciu
 const ro = new ResizeObserver(draw); ro.observe($('ch'));
 calc();
 }
+</script>
+<script>/* pásik so splátkou: zobrazí sa na mobile, kým klient vidí polia a nevidí veľké číslo */
+{ const $ = id => document.getElementById(id), stk = $('stk'), MQ = matchMedia('(max-width:700px)'); let seeEnd = false, seeCalc = false;
+  $('stkV').textContent = $('hPay').textContent;
+  const upd = () => { stk.hidden = !(MQ.matches && seeCalc && !seeEnd); };
+  new IntersectionObserver(e => { seeEnd = e[0].intersectionRatio > .95; upd(); }, {threshold: [0, .95, 1]}).observe($('hPay'));
+  new IntersectionObserver(e => { seeCalc = e[0].isIntersecting; upd(); }, {rootMargin: '0px 0px -40% 0px'}).observe(document.querySelector('.fields'));
+  MQ.addEventListener('change', upd);
+  $('stkB').addEventListener('click', () => $('hPay').scrollIntoView({behavior: 'smooth', block: 'center'})); }
 </script>
 <script type="module" src="hot.js"></script>
 </body>
