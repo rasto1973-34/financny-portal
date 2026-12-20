@@ -31,6 +31,7 @@ document.addEventListener('click', ev => { const t = ev.target.closest ? ev.targ
   const txt = el => (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40);
   let m;
   if (m = t.closest('.tile[data-k]')) stat('produkt', m.dataset.k);
+  else if (m = t.closest('#askW')) stat('udaje-klient', m.dataset.k || '');
   else if (m = t.closest('a[href*="api.whatsapp.com/send"]')) stat('zdielanie', 'whatsapp ' + (location.hash || '').slice(1));
   else if (m = t.closest('#shC')) stat('zdielanie', 'kopia ' + (location.hash || '').slice(1));
   else if (m = t.closest('.ic.pdf')) stat('pdf');

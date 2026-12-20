@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612200437"></script>
+<script src="paleta.js?v=202612200448"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poistenie online – rýchlo | VSG online.sk</title>
 <meta name="description" content="PZP, havarijné, cestovné poistenie, poistenie domu, bytu a domácnosti a zodpovednosti. Porovnajte poisťovne a uzatvorte poistku online.">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612200437">
+<link rel="stylesheet" href="style.css?v=202612200448">
 </head>
 <body data-page="poistenie">
 <div id="hdr"></div>
@@ -44,12 +44,16 @@
     </div>
     <p class="note" id="sD" style="margin:0"></p>
     <div class="slot" id="slot"></div>
+    <div class="ask" id="ask" hidden>
+      <div><b>Klient chce ponuku?</b><p>Pošlite mu cez WhatsApp zoznam údajov, ktoré potrebujete. Odpíše vám a vy ich zadáte do kalkulačky.</p></div>
+      <a class="btn" id="askW" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zM16.5 14.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>Vypýtať údaje</a>
+    </div>
   </section>
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612200437"></script>
-<script src="common.js?v=202612200437"></script>
+<script src="poradcovia.js?v=202612200448"></script>
+<script src="common.js?v=202612200448"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -77,6 +81,14 @@ const TABS = [
   ['pzz',  'Zodpovednosť za škodu',     'Keď spôsobíte škodu niekomu inému',         '#a8453b', '#fff', 'burst', 'zodpovednost']
 ].filter(t => t[0] in CODES);
 
+const AKU2 = {pzp:'povinné zmluvné poistenie', kasko:'havarijné poistenie', cp:'cestovné poistenie', dbd:'poistenie domu, bytu a domácnosti', pzz:'poistenie zodpovednosti'};
+const OTAZKY = {
+  pzp:   ['Evidenčné číslo vozidla (EČV)', 'Držiteľ vozidla: meno, dátum narodenia a PSČ bydliska', 'Od ktorého roku máte vodičský preukaz', 'Na čo vozidlo používate (súkromne, podnikanie, taxi a pod.)', 'Odkedy má poistenie platiť', 'Ako chcete platiť (ročne, polročne, štvrťročne)', 'E-mail, na ktorý pošlem ponuku'],
+  kasko: ['Evidenčné číslo vozidla (EČV)', 'Počet najazdených kilometrov', 'Je držiteľ prvým majiteľom vozidla? Bolo vozidlo dovezené zo zahraničia?', 'Držiteľ vozidla: meno, dátum narodenia a PSČ bydliska', 'Na čo vozidlo používate (súkromne, podnikanie a pod.)', 'Odkedy má poistenie platiť', 'E-mail, na ktorý pošlem ponuku'],
+  cp:    ['Kam cestujete (krajina)', 'Dátum odchodu a návratu, alebo celoročné poistenie', 'Počet osôb a ich dátumy narodenia', 'Účel cesty (dovolenka, šport, práca, štúdium)', 'Spôsob dopravy (auto, lietadlo, autobus)', 'Chcete aj poistenie storna? Ak áno, cena zájazdu a dátum prvej platby', 'E-mail, na ktorý pošlem ponuku'],
+  dbd:   ['Čo chcete poistiť (nehnuteľnosť, domácnosť alebo oboje)', 'Dom alebo byt, a adresa', 'Rok dokončenia stavby a rok poslednej rekonštrukcie', 'Počet izieb a kúpeľní, pri byte aj poschodie', 'Bývate tam vy, alebo je nehnuteľnosť prenajatá', 'Koľko dospelých a detí žije v domácnosti', 'Odkedy má poistenie platiť', 'E-mail, na ktorý pošlem ponuku'],
+  pzz:   ['Vaše povolanie', 'Používate vozidlo zverené zamestnávateľom? (áno / nie)', 'Priemerný mesačný zárobok', 'Akú poistnú sumu chcete', 'Kde má poistenie platiť (Slovensko, Európa, svet)', 'Odkedy má poistenie platiť', 'E-mail, na ktorý pošlem ponuku']
+};
 let cur = TABS[0]?.[0], built = false;
 function build(){
   if (built || !VSG.consent()?.f) return;
@@ -121,6 +133,12 @@ function tab(k){
 
     $('shM').textContent = ''; $('share').hidden = false;
   }
+  // pomôcka pre prihláseného PFA: správa klientovi so zoznamom údajov potrebných na ponuku
+  if (VSG.isMe && !VSG.isTip && OTAZKY[k]) {
+    const a = VSG.AG, sig = [a.meno, a.telefon].filter(Boolean).join(', ');
+    $('askW').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent('Dobrý deň,\n\nna prípravu ponuky (' + AKU2[k] + ') od vás potrebujem tieto údaje. Stačí mi odpísať na túto správu:\n\n' + OTAZKY[k].map((q, i) => (i + 1) + '. ' + q).join('\n') + '\n\nĎakujem.' + (sig ? '\n' + sig : ''));
+    $('askW').dataset.k = k; $('ask').hidden = false;
+  } else $('ask').hidden = true;
   build();
   placeShare();
   const slot = $('slot'), id = CODES[k];

@@ -1331,3 +1331,9 @@ dialog#svD{width:min(480px,calc(100vw - 24px))!important;max-width:none!importan
 /* WhatsApp v okne Testovací režim vo farbe palety */
 #tsD .tsw{background:var(--ac)!important;color:var(--nv)!important}
 #tsD .tsw svg{fill:var(--nv)!important}
+
+/* pomôcka pre PFA: vypýtať údaje od klienta cez WhatsApp */
+.ask{margin-top:18px;display:grid;gap:14px;background:var(--crd);border:1px solid #2c3350;border-radius:16px;padding:18px}
+.ask b{font:800 18px Archivo,sans-serif;color:#fff}.ask p{margin:4px 0 0;color:var(--mut);font-size:15px;line-height:1.4}
+.ask .btn{background:var(--ac);color:var(--bgd);width:100%}.ask .btn svg{width:22px;height:22px;fill:currentColor}
+@media(min-width:760px){.ask{grid-template-columns:1fr auto;align-items:center}.ask .btn{width:auto}}
