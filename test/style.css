@@ -1483,3 +1483,10 @@ html.dark .calc .inp span{color:#fff!important}
 #test.mini i{width:10px;height:10px}
 #test.mini{border-radius:0 0 16px 16px}
 }
+/* počítač: ikony PDF, obálka, kopírovanie nenápadne šedé (ako vo grafe), nemenia sa s paletou; mobil bez zmeny */
+@media(min-width:861px){
+.share .ic.em2,.share .ic.cp2,.share .ic.pdf,.share .ic.cp{color:#8993a8!important}
+.share .ic.em2:hover,.share .ic.cp2:hover,.share .ic.pdf:hover,.share .ic.cp:hover{color:#c3c9d6!important}
+.share .ic.pdf svg,.share .ic.cp svg{stroke:currentColor!important}
+}
+@media(min-width:861px){.svrow .vp-pdf{color:#8993a8!important}.svrow .vp-pdf:hover{color:#c3c9d6!important}.svrow .vp-pdf svg{stroke:currentColor!important}}
