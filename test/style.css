@@ -1402,6 +1402,6 @@ footer .pgcp .i-ok{display:none}footer .pgcp.done .i-cp{display:none}footer .pgc
 /* počítač: meno poradcu v jednom riadku a väčšie, deliaca čiara bližšie k logu */
 @media(min-width:961px){
   .adv{margin-left:-10px!important;padding-left:14px!important}
-  .adv.nm{flex-direction:row!important;flex-wrap:wrap;align-items:baseline!important;column-gap:7px;font-size:21px!important;max-width:none}
+  .adv.nm{flex-direction:row!important;flex-wrap:wrap;align-items:baseline!important;justify-content:flex-start!important;column-gap:7px;font-size:21px!important;max-width:none}
   .adv.nm small{flex-basis:100%;font-size:12px!important}
 }
