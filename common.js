@@ -194,6 +194,21 @@ if (page === 'pu' || page === 'vp') { const ph = document.querySelector('.ph');
   if (ph) ph.outerHTML = '<div class="w svt"><div class="tiles">' + SV.map(([k, h, l, dsc, im]) => h
       ? `<a class="tile" href="${h}"${k === page ? ' aria-pressed="true"' : ''} style="--c:#0e6f66;--img:url(img/${im}.jpg)"><span>${l}<small>${dsc}</small></span></a>`
       : `<div class="tile soon" style="--c:#2a3150;--img:url(img/${im}.jpg)"><span>${l}<small>${dsc}</small></span></div>`).join('') + '</div></div>'; }
+/* kalkulačky: ku každému číselnému poľu posuvník (ťahanie zľava doprava) a animované dobehnutie výsledku */
+{ const RG = {hA:[10000,500000,1000], hR:[0,10,0.05], iS:[0,100000,500], iM:[0,2000,10], iR:[0,15,0.1], iF:[0,3,0.05], iN:[0,10,0.1]};
+  for (const [id, [mn, mx, st]] of Object.entries(RG)) { const inp = $(id); if (!inp) continue;
+    const r = document.createElement('input'); r.type = 'range'; r.min = mn; r.max = mx; r.step = st; r.className = 'rg'; r.setAttribute('aria-label', 'Posuvník');
+    const sync = () => { r.value = inp.value; r.style.setProperty('--v', ((Math.min(mx, Math.max(mn, +inp.value || 0)) - mn) / (mx - mn) * 100) + '%'); };
+    r.addEventListener('input', () => { inp.value = r.value; inp.dispatchEvent(new Event('input', {bubbles: true})); sync(); });
+    inp.addEventListener('input', sync); inp.closest('.fld').addEventListener('click', () => setTimeout(sync, 0)); inp.closest('.inp').after(r); setTimeout(sync, 0); }
+  const num = t => parseFloat(String(t).replace(/[^\d,.-]/g, '').replace(/\s/g, '').replace(',', '.'));
+  ['hPay', 'iEnd'].forEach(id => { const el = $(id); if (!el) return; let busy = false, last = num(el.textContent), raf = 0;
+    new MutationObserver(() => { if (busy) return; const txt = el.textContent, to = num(txt); if (!isFinite(to) || !isFinite(last) || to === last) { last = to; return; }
+      const from = last, dec = (txt.split(',')[1] || '').replace(/\D/g, '').length, t0 = performance.now(), D = 450; last = to; cancelAnimationFrame(raf);
+      const fmt = v => new Intl.NumberFormat('sk-SK', {minimumFractionDigits: dec, maximumFractionDigits: dec}).format(v) + ' €';
+      const step = now => { const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3); busy = true; el.textContent = k < 1 ? fmt(from + (to - from) * e) : txt; busy = false; if (k < 1) raf = requestAnimationFrame(step); };
+      raf = requestAnimationFrame(step); }).observe(el, {childList: true, characterData: true, subtree: true}); });
+}
 /* keep ?p= on internal links */
 if (slug) document.querySelectorAll('a[href]').forEach(a => {
   const h = a.getAttribute('href');

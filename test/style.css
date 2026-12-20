@@ -1415,3 +1415,24 @@ footer .pgcp .i-ok{display:none}footer .pgcp.done .i-cp{display:none}footer .pgc
 .svt .tile.soon small{font-style:italic}
 /* poistná udalosť: bez generovania PDF (končí) */
 #puPb{display:none!important}
+
+/* ===== doladenie 2 (20. 12.) ===== */
+/* zdieľanie a PDF dole pri pásiku na volanie */
+.calc .res>.act{margin-top:auto!important}
+.calc .res>.act + .vcall{margin-top:14px!important}
+/* bez hrubej bielej čiary nad „Poistenie online / Hore“ */
+.bk,html.dark .bk{border-top:0!important}
+/* posuvníky pri poliach */
+.calc .rg{width:100%;margin:10px 0 0;accent-color:var(--ac)}
+@media(min-width:861px){
+  .calc .inp input{font-size:20px!important}
+  .calc .seg button{font-size:16.5px!important}
+  /* rýchla voľba užšia a vedľa nej pole na vlastnú hodnotu */
+  .calc .fld:has(>.seg.qv):has(>.inp){display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:12px;align-items:center}
+  .calc .fld:has(>.seg.qv):has(>.inp) .seg button{white-space:nowrap;padding-left:6px!important;padding-right:6px!important}
+  .calc .fld:has(>.seg.qv):has(>.inp)>label{grid-column:1/-1}
+  .calc .fld:has(>.seg.qv):has(>.inp)>.rg{grid-column:1/-1}
+}
+/* hlavička: bez kódu poradcu (je v Partnerskej zóne), vyššia deliaca čiara */
+.adv.nm small{display:none!important}
+@media(min-width:961px){.adv.nm{min-height:56px;align-content:center!important;align-items:center!important}}
