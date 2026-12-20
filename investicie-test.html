@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612200555"></script>
+<script src="paleta.js?v=202612200600"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Investície – skúšobná stránka | VSG online.sk</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612200555">
+<link rel="stylesheet" href="style.css?v=202612200600">
 <style>
 .tst{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
-.disc{margin:16px 0 0;font-size:13px;line-height:1.5}.disc+.disc{margin-top:8px}
+.disc{margin:16px 0 0;font-size:13px;line-height:1.5}
+.disc0{margin:6px 0 14px;font-size:13px;line-height:1.45}
+.ilu{margin:6px 0 8px;font-size:12.5px;color:var(--mut)}
 #discK a{color:var(--ac);font-weight:700;text-decoration:none;white-space:nowrap}
 </style>
 </head>
@@ -39,8 +41,8 @@
     <div class="fld"><label for="iY">Doba investovania: <b id="iYo"></b></label>
       <div class="seg qv" data-for="iY" role="group" aria-label="Rýchla voľba: doba investovania"><button type="button" data-v="10">10 rokov</button><button type="button" data-v="20">20 rokov</button><button type="button" data-v="30">30 rokov</button></div>
       <input id="iY" type="range" min="1" max="40" step="1" value="20"></div>
-    <div class="fld"><label for="iR">Očakávaný ročný výnos<small>Výnos nie je zaručený, hodnota investície môže aj klesnúť.</small></label>
-      <div class="seg qv" data-for="iR" role="group" aria-label="Rýchla voľba: výnos"><button type="button" data-v="4">4 %</button><button type="button" data-v="7">7 %</button><button type="button" data-v="12">12 %</button></div>
+    <div class="fld"><label for="iR">Predpokladaný ročný výnos<small>Výnos nie je zaručený, hodnota investície môže aj klesnúť.</small></label>
+      <div class="seg qv" data-for="iR" role="group" aria-label="Rýchla voľba: výnos"><button type="button" data-v="4">4 %</button><button type="button" data-v="7">7 %</button><button type="button" data-v="12">12 %</button></div><p class="ilu">Predvoľby 4 %, 7 % a 12 % sú ilustračné hodnoty.</p>
       <div class="inp"><input id="iR" type="number" inputmode="decimal" min="-10" max="20" step="0.1" value="7"><span>% ročne</span></div></div>
     <div class="fld"><label for="iF">Ročné poplatky</label>
       <div class="seg qv" data-for="iF" role="group" aria-label="Rýchla voľba: poplatky"><button type="button" data-v="0">0 %</button><button type="button" data-v="0.5">0,5 %</button><button type="button" data-v="1">1 %</button></div>
@@ -52,6 +54,7 @@
   <div class="res">
     <span class="lbl">Odhadovaná hodnota na konci</span>
     <div class="bignum" id="iEnd" style="color:var(--navy)"></div>
+    <p class="note disc0">Výsledok je orientačný a výnos nie je zaručený. Výpočet predpokladá rovnaký výnos každý rok, zohľadňuje zadaný ročný poplatok a nezahŕňa dane. Hodnota investície môže klesnúť aj pod vloženú sumu. Nejde o ponuku ani investičné odporúčanie.</p>
     <div class="kpis">
       <div><span>Vložíte spolu</span><b id="iDep"></b></div>
       <div><span>Zisk</span><b id="iGain" style="color:var(--ac)"></b></div>
@@ -69,7 +72,6 @@
     </div>
     <svg class="chart" id="ch" role="img" aria-label="Graf rastu investície po rokoch"></svg>
     <div class="leg"><span><i style="background:#8993a8"></i>Vložené peniaze</span><span><i style="background:var(--ac)"></i>Hodnota investície</span></div>
-    <p class="note disc">Simulácia výpočtu slúži len na ilustračnú predstavu. Počíta so zvoleným priemerným výnosom, rovnakým každý rok, a so zadanými poplatkami. Nezahŕňa dane. Nie je ponukou, investičnou radou ani odporúčaním. Výnosy z minulosti nie sú spoľahlivým ukazovateľom budúcich výnosov a hodnota investície môže klesnúť aj pod vložené prostriedky.</p>
     <p class="note disc" id="discK"></p>
     <div class="act">
     <div id="shr" hidden></div>
@@ -78,8 +80,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612200555"></script>
-<script src="common.js?v=202612200555"></script>
+<script src="poradcovia.js?v=202612200600"></script>
+<script src="common.js?v=202612200600"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
