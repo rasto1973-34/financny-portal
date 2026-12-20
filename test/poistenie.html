@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612201742"></script>
+<script src="paleta.js?v=202612201756"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poistenie online – skúšobná stránka | VSG online.sk</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612201742">
+<link rel="stylesheet" href="style.css?v=202612201756">
 <style>.ct-tag{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .ct-box{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 10%,transparent),0 18px 50px #0008;background:var(--crd)}
 .ct-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #2c3350;font:800 16px Archivo,sans-serif;color:#fff}
@@ -194,6 +194,19 @@ html .ct-bar .share .ic.cp,html .ct-bar .share .ic.em{width:44px;height:44px;bac
   .ct-sw button span,.ct-sw a span{position:relative}
   .ct-sw button,.ct-sw a{justify-content:center;text-align:center!important}
 }
+/* indikátor načítavania (len počítač) */
+.ct-box .slot{position:relative}
+#ldr{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:var(--crd,#111526);opacity:0;transition:opacity .35s;pointer-events:none}
+#ldr.on{opacity:1}
+#ldr .ldr-c{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:24px;color:#fff}
+#ldr .ldr-c b{font:800 19px Archivo,sans-serif}
+#ldr .ldr-c span{color:var(--mut,#aab);font-size:15px}
+#ldr .ldr-s{width:46px;height:46px;border-radius:50%;border:4px solid color-mix(in srgb,var(--ac) 22%,transparent);border-top-color:var(--ac);animation:ldrS .9s linear infinite;margin-bottom:6px}
+@keyframes ldrS{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#ldr .ldr-s{animation-duration:2.4s}}
+#ldr .ldr-x{pointer-events:auto;margin-top:8px;background:none;border:1.5px solid #8993a8;color:#c3c9d6;border-radius:9px;padding:7px 16px;font:700 14px Archivo,sans-serif;cursor:pointer}
+#ldr .ldr-x:hover{border-color:var(--ac);color:var(--ac)}
+@media(max-width:860px){#ldr{display:none!important}}
 </style>
 </head>
 <body data-page="poistenie">
@@ -243,8 +256,8 @@ html .ct-bar .share .ic.cp,html .ct-bar .share .ic.em{width:44px;height:44px;bac
 </div>
 
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612201742"></script>
-<script src="common.js?v=202612201742"></script>
+<script src="../poradcovia.js?v=202612201756"></script>
+<script src="common.js?v=202612201756"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -281,6 +294,27 @@ const OTAZKY = {   // podľa skutočných polí 1. kroku kalkulačiek (overené 
   pzz:   ['Vaša profesia', 'Druh pracovného pomeru (trvalý pomer, dohoda, brigáda)', 'Ste profesionálny vodič? Používate služobné vozidlo alebo pracovný stroj?', 'Priemerný mesačný zárobok', 'Akú poistnú sumu chcete', 'Kde má poistenie platiť (Slovensko, aj Česko, Európa, svet)', 'Meno, priezvisko a dátum narodenia', 'Odkedy má poistenie platiť', 'E-mail, na ktorý pošlem ponuku']
 };
 let cur = TABS[0]?.[0], built = false, picked = false;   // picked = klient sám vybral produkt (klik / odkaz #pzp…)
+/* počítač: indikátor načítavania nad kalkulačkou partnera (kalkulačka sa nemení).
+   Partner nám neoznamuje pripravenosť (jeho správy idú len na universal.sk), preto: zmizne 2,5 s po iframe.onload,
+   najneskôr po 12 s; od 4 s sa dá zavrieť; klikanie neblokuje. Pri už načítanej kalkulačke sa nezobrazí. */
+const LD_BUF = 2500, LD_MAX = 12000, LD_X = 4000, DESK = matchMedia('(min-width:861px)');
+const ldReady = d => !!(d && d._ld && Date.now() - d._ld >= LD_BUF);
+const watch = d => { const hook = f => { if (f._w) return; f._w = 1; f.addEventListener('load', () => { d._ld = Date.now(); }); };
+  const f0 = d.querySelector('iframe'); if (f0) hook(f0);
+  new MutationObserver(() => { const f = d.querySelector('iframe'); if (f) hook(f); }).observe(d, {childList: true}); };
+let ldT = 0;
+function loading(d){
+  const slot = $('slot'); let o = $('ldr'); clearInterval(ldT);
+  if (!d || !DESK.matches || $('slotwrap').hidden || ldReady(d)) { if (o) { o.classList.remove('on'); setTimeout(() => o.classList.contains('on') || o.remove(), 400); } return; }
+  if (!o) { o = document.createElement('div'); o.id = 'ldr'; o.setAttribute('role', 'status');
+    o.innerHTML = '<div class="ldr-c"><i class="ldr-s" aria-hidden="true"></i><b>Načítavam kalkulačku…</b><span>Kalkulačka partnera sa pripravuje, chvíľu strpenia.</span><button type="button" class="ldr-x" hidden>Zavrieť</button></div>';
+    slot.appendChild(o); o.querySelector('.ldr-x').addEventListener('click', () => { clearInterval(ldT); o.classList.remove('on'); setTimeout(() => o.remove(), 400); }); }
+  o.querySelector('.ldr-x').hidden = true; requestAnimationFrame(() => o.classList.add('on'));
+  const t0 = Date.now(), k0 = cur;
+  ldT = setInterval(() => { const t = Date.now() - t0;
+    if (t >= LD_X) o.querySelector('.ldr-x').hidden = false;
+    if (k0 !== cur || ldReady(d) || t >= LD_MAX) { clearInterval(ldT); o.classList.remove('on'); setTimeout(() => o.classList.contains('on') || o.remove(), 400); } }, 200);
+}
 function build(){
   if (built || !VSG.consent()?.f) return;
   built = true;
@@ -289,7 +323,7 @@ function build(){
     if (!id) continue;
     const d = document.createElement('div');
     d.className = '__bpo'; d.id = id; d.dataset.promo = PROMO; d._k = k; d.hidden = true;
-    $('slot').appendChild(d);
+    $('slot').appendChild(d); watch(d);
   }
   const sc = document.createElement('script');
   sc.src = LOADER; sc.async = true; sc.crossOrigin = 'anonymous';
@@ -359,7 +393,8 @@ function tab(k){
   const live = id && built;
   slot.classList.toggle('live', !!live);
   ph.hidden = !!live;
-  if (live) return;
+  if (live) { loading(document.getElementById(id)); return; }
+  loading(null);
   if (id) {
     ph.innerHTML = `<b>Kalkulačka: ${t[1]}</b><p>Kalkulačku prevádzkuje náš partner a môže ukladať vlastné cookies. Načítame ju po vašom súhlase.</p><button class="btn t" type="button" id="cLoad">Povoliť a načítať kalkulačku</button>`;
     $('cLoad').addEventListener('click', () => VSG.setConsent(true));
