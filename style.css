@@ -1518,8 +1518,20 @@ footer .fbt #pzFoot .pzdot{width:7px;height:7px;border-radius:50%;background:#2e
 footer .fbt #pzFoot.pz.tap,footer .fbt #pzFoot.pz:active{background:var(--ac)!important;border-color:var(--ac)!important;color:var(--bgd,#0b0f14)!important}
 footer .fbt #pzFoot.pz:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 @media(max-width:1024px){
-  footer .fbt:has(#pzFoot){justify-content:center!important;width:100%!important;margin-left:0!important}
   footer .fbt #pzFoot.pz{height:40px;min-width:160px;max-width:min(230px,100%);padding:0 18px!important}
 }
-@media(min-width:701px) and (max-width:1024px){html body footer .w:has(#pzFoot){grid-template-columns:1fr!important;grid-template-areas:"a" "b" "c" "d"!important}html body footer .w > .fbt:has(#pzFoot){justify-self:stretch!important;justify-content:center!important;padding-top:8px!important}}
 footer .fbt #pzFoot.pz:hover .pzdot,footer .fbt #pzFoot.pz.tap .pzdot{box-shadow:0 0 0 1.5px var(--bgd,#0b0f14)}
+
+/* PARTNERSKÁ ZÓNA – umiestnenie: PC (od 1025 px) vpravo v jednom riadku s ostatnými prvkami; tablet a mobil (do 1024 px) samostatný riadok na stred nad legislatívnym textom */
+@media(min-width:1025px){
+  html body footer .w:has(#pzFoot){display:grid!important;grid-template-columns:auto minmax(0,auto) 1fr auto!important;grid-template-areas:"a b . c" "d d d d"!important;align-items:center!important;column-gap:24px!important}
+  html body footer .w > .fbt:has(#pzFoot){grid-area:c!important;justify-self:end!important;align-self:center!important;justify-content:flex-end!important;width:auto!important;margin:0!important;padding:0!important;border:0!important}
+}
+@media(min-width:701px) and (max-width:1024px){
+  html body footer .w:has(#pzFoot){display:grid!important;grid-template-columns:1fr!important;grid-template-areas:"a" "b" "c" "d"!important}
+  html body footer .w > .fbt:has(#pzFoot){grid-area:c!important;justify-self:stretch!important;justify-content:center!important;width:100%!important;margin:0!important;padding:8px 0 0!important;border:0!important}
+}
+@media(max-width:700px){
+  html body footer .w > .fbt:has(#pzFoot){order:3!important;justify-content:center!important;width:100%!important;margin:0!important;padding:4px 0 14px!important;border:0!important}
+  html body footer .w > .law{order:4!important}
+}
