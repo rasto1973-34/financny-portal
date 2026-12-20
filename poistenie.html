@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612201330"></script>
+<script src="paleta.js?v=202612201332"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poistenie online – rýchlo | VSG online.sk</title>
 <meta name="description" content="PZP, havarijné, cestovné poistenie, poistenie domu, bytu a domácnosti a zodpovednosti. Porovnajte poisťovne a uzatvorte poistku online.">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612201330">
+<link rel="stylesheet" href="style.css?v=202612201332">
 <style>.ct-tag{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .ct-box{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 10%,transparent),0 18px 50px #0008;background:var(--crd)}
 .ct-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #2c3350;font:800 16px Archivo,sans-serif;color:#fff}
@@ -199,6 +199,7 @@ html .ct-bar .share .ic.cp,html .ct-bar .share .ic.em{width:44px;height:44px;bac
   .ct-sw button:hover,.ct-sw a:hover{border-color:var(--ac);color:var(--ac)}
   .ct-sw a.svc{border-style:dashed}
   .ct-sw button span,.ct-sw a span{position:relative}
+  .ct-sw button,.ct-sw a{justify-content:center;text-align:center!important}
 }
 </style>
 </head>
@@ -249,8 +250,8 @@ html .ct-bar .share .ic.cp,html .ct-bar .share .ic.em{width:44px;height:44px;bac
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612201330"></script>
-<script src="common.js?v=202612201330"></script>
+<script src="poradcovia.js?v=202612201332"></script>
+<script src="common.js?v=202612201332"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -452,6 +453,9 @@ if (VSG.tel && !VSG.isMe) {
   // predvolené: paleta „vyskočí“ hneď pri každej novej návšteve (aj prihlásenému); včielka len cez ?vcela=1
   let palSeen = false; try { palSeen = !!sessionStorage.getItem('vsgPalPop'); } catch (_) {}
   const PAL = !force && (/[?&]paleta=1/.test(location.search) || !palSeen);
+  const H = document.documentElement;
+  if (thm && (PAL || force)) H.classList.add('palShow');   // paleta v hlavičke len počas semafora, potom zmizne (ostáva v pätičke)
+  const palAway = () => { H.classList.add('palFade'); setTimeout(() => H.classList.remove('palShow', 'palFade'), 450); };
   if (thm && PAL) setTimeout(() => {
     const done = () => { try { sessionStorage.setItem('vsgPalPop', '1'); } catch (_) {} };
     const r = thm.getBoundingClientRect(), X = r.left + scrollX + r.width / 2, Y = r.top + scrollY + r.height / 2;
@@ -470,12 +474,12 @@ if (VSG.tel && !VSG.isMe) {
       arw.classList.add('bt'); arw.style.left = (X - 11) + 'px'; arw.style.top = (Y + r.height / 2 + 4) + 'px';
     }
     thm.classList.add('palPop'); setTimeout(() => { bub.classList.add('on'); arw.classList.add('on'); }, 300);
-    let tOff; const off = e => { if (e && e.target && e.target.closest && e.target.closest('.beeB')) return; clearTimeout(tOff); done(); thm.classList.remove('palPop'); bub.classList.remove('on'); arw.remove(); setTimeout(() => bub.remove(), 400); removeEventListener('pointerdown', off, true); };
-    addEventListener('pointerdown', off, true); tOff = setTimeout(off, 10000);
+    let tOff; const off = e => { if (e && e.target && e.target.closest && e.target.closest('.beeB')) return; clearTimeout(tOff); done(); thm.classList.remove('palPop'); bub.classList.remove('on'); arw.remove(); setTimeout(() => bub.remove(), 400); removeEventListener('pointerdown', off, true); setTimeout(palAway, 500); };
+    addEventListener('pointerdown', off, true); tOff = setTimeout(off, 10000);   // bez reakcie: 10 s
     /* ťuknutie na svetlo semafora = web sa hneď prefarbí na túto farbu */
     bub.addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (!b || !window.VSGPaleta) return;
       VSGPaleta.set(+b.dataset.n); bub.classList.add('pick'); bub.querySelectorAll('button').forEach(x => x.classList.toggle('lit', x === b));
-      clearTimeout(tOff); tOff = setTimeout(off, 6000); });
+      clearTimeout(tOff); tOff = setTimeout(off, 8000); });   // klikal: ešte 8 s od posledného ťuknutia
   }, 150);
   if (thm && force) setTimeout(() => {
     const done = () => { try { localStorage.setItem('vsgBee', '1'); } catch (_) {} };
