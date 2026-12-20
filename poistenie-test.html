@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612200746"></script>
+<script src="paleta.js?v=202612200800"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poistenie online – skúšobná stránka | VSG online.sk</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612200746">
+<link rel="stylesheet" href="style.css?v=202612200800">
 <style>.ct-tag{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .ct-box{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 10%,transparent),0 18px 50px #0008;background:var(--crd)}
 .ct-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #2c3350;font:800 16px Archivo,sans-serif;color:#fff}
@@ -24,7 +24,7 @@
 @media(min-width:760px){.ct-help{grid-template-columns:1fr auto;align-items:center}.ct-help .btn{width:auto}}
 .ct-box{margin-top:14px}.ct-box .slot{margin:0;border:0;min-height:0}.ct-box .slot.live{background:#fff}.ct-box .__bpo iframe{display:block}.ct-help{margin:18px 0 0}.ct-tag{margin-bottom:10px}.ct-bar span{white-space:nowrap}.ct-bar b{line-height:1.15}.ct-help[hidden]{display:none}
 .sth{display:none!important}
-.ct-box{scroll-margin-top:8px}
+.ct-box{scroll-margin-top:6px}
 .ct-bar{padding:8px 10px 8px 16px;min-height:60px}.ct-bar .share{margin:0 0 0 auto;flex:none}.ct-bar .share span{margin:0}
 .ct-box{--h:max(380px,calc(100dvh - 132px))}
 .ct-box:not(:has(.ct-foot>div:not([hidden]))){--h:max(380px,calc(100dvh - 80px))}
@@ -82,6 +82,10 @@ footer .palb{position:relative;top:-4px}
 .ct-box .slot.live{margin-bottom:0!important;background:#f4f4f4!important;padding-bottom:16px!important}   /* svetlosivá medzera = pokračovanie ich kalkulačky pod tlačidlom Online podpora */
 .ct-foot{border-top:0!important;background:none!important;padding-top:0}
 .ct-box{--h:max(380px,calc(100dvh - 158px))}
+
+/* úzky mobil: text v spodnom pásiku sa nesmie lámať po slovách */
+.ct-foot span{flex:1 1 auto}
+@media(max-width:380px){.ct-foot>div:not([hidden]){gap:8px;padding-left:12px!important}.ct-foot a.pill{padding:0 12px;font-size:14px;gap:6px}.ct-foot a.pill svg{display:none}.ct-foot span b{font-size:14px}}
 </style>
 </head>
 <body data-page="poistenie">
@@ -121,8 +125,8 @@ footer .palb{position:relative;top:-4px}
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612200746"></script>
-<script src="common.js?v=202612200746"></script>
+<script src="poradcovia.js?v=202612200800"></script>
+<script src="common.js?v=202612200800"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -185,6 +189,7 @@ function tab(k){
   if (!hb) { hb = document.createElement('div'); hb.id = 'ctTile'; document.querySelector('.ct-bar').prepend(hb); }
   hb.className = 'tile'; hb.setAttribute('aria-pressed', 'true'); hb.style.cssText = tl.style.cssText; hb.innerHTML = tl.innerHTML;
   crop();
+  fit();
   {
     // odkaz: tipér (prihlásený) → priamy odkaz na produkt v kalkulačke Universal; inak náš web (na stránke poradcu s jeho kódom)
     // PFA: odkaz na náš web (po presune na doménu bude vsgonline.sk); tipér: oficiálny rozcestník Universal
@@ -247,7 +252,14 @@ const placeShare = () => { return;   // skúšobná verzia: WhatsApp je v pásik
   const tb = t.getBoundingClientRect(), sb = sw.getBoundingClientRect(), h = sth.offsetHeight || 40;
   sth.style.cssText = 'position:absolute;right:16px;top:' + Math.round(tb.top - sb.top + (tb.height - h) / 2) + 'px;z-index:3';
 };
-const goTo = () => { placeShare(); document.querySelector('.ct-box').scrollIntoView({block: 'start'}); };
+/* výška okna kalkulačky: rámik (hlavička + kalkulačka + spodný pásik) presne na výšku viditeľnej obrazovky; hlavička môže mať 1 alebo 2 riadky */
+const fit = () => { const bx = document.querySelector('.ct-box'); if (!bx) return;
+  const vh = window.visualViewport ? visualViewport.height : innerHeight, cur = parseFloat(bx.style.getPropertyValue('--h')) || bx.querySelector('.slot').offsetHeight || 500;
+  bx.style.setProperty('--h', Math.max(360, Math.floor(cur + (vh - 12) - bx.offsetHeight)) + 'px'); };
+addEventListener('resize', fit);
+const goTo = () => { placeShare(); fit(); const bx = document.querySelector('.ct-box');
+  const go = () => scrollTo({top: bx.getBoundingClientRect().top + scrollY - 6});
+  go(); setTimeout(() => { fit(); go(); }, 350); };
 addEventListener('resize', placeShare); addEventListener('load', placeShare);
 $('tiles').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
