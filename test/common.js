@@ -113,7 +113,7 @@ if (ftr) ftr.outerHTML = back + `
     ? `<div class="fco"><button class="fakt" type="button" id="fakT" aria-haspopup="dialog"><span class="fy">© 2007–${new Date().getFullYear()}</span><b>${esc(S.firma)}</b><i aria-hidden="true">›</i></button>${tel ? `<a class="ftel" href="${telHref(tel)}">${esc(telL)}</a>` : ''}</div>
   <dialog id="fakD" aria-label="Údaje o firme"><button class="x" type="button" id="fakX" aria-label="Zavrieť">×</button><p><b>${esc(S.fakturacne[0])}</b><br>${S.fakturacne.slice(1).filter(Boolean).map(esc).join('<br>')}</p>${S.orZapis ? `<p>${esc(S.orZapis)}</p>` : ''}${S.pfaText ? `<p class="fkpfa">${esc(S.pfaText)}</p>` : ''}<div class="fkcp"><button class="fakc" type="button" id="fakC" title="Kopírovať údaje" aria-label="Kopírovať údaje"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></button><span class="fako" role="status"></span></div></dialog>`
     : `<span class="cpy">© 2007–${new Date().getFullYear()} ${esc(S.firma)}</span>`}
-  <nav class="fl" aria-label="Pätička"><a href="ochrana-udajov.html">Ochrana osobných údajov</a><a href="cookies.html">Cookies</a><button type="button" id="palB" class="palb" title="Farba stránky" aria-label="Farba stránky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10.5" cy="7.2" r="1.1"/><circle cx="15" cy="7.5" r="1.1"/></svg></button></nav>
+  <nav class="fl" aria-label="Pätička"><a href="ochrana-udajov.html">Ochrana osobných údajov</a><a href="cookies.html">Cookies</a><button type="button" id="palB" class="palb" title="Farba stránky" aria-label="Farba stránky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11.5" r="1.9" style="fill:#ff6577"/><circle cx="10.5" cy="7.2" r="1.9" style="fill:#ffd24a"/><circle cx="15" cy="7.5" r="1.9" style="fill:#2ee68a"/></svg></button></nav>
   <dialog id="palD" aria-labelledby="palT"><button class="x" type="button" id="palX" aria-label="Zavrieť">×</button><h2 id="palT">Farba stránky</h2><p>Vyberte si farbu, ktorú budete mať na tomto zariadení pri každej návšteve.</p><div class="pals" id="palL"></div><button class="lnk" type="button" id="palN">Neskôr</button></dialog>
   <div class="fbt"><button class="pz pzw" type="button" id="pzFoot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna${isMe ? ' · ' + esc(slug) : ''}</button></div>
   <p class="law">${isAdv && AG.meno && AG.nbs
@@ -288,11 +288,11 @@ if (location.hash === '#odhlaseny') { history.replaceState(null, '', location.pa
   const PV = window.VSGPaleta, d = $('palD'); if (!PV || !d) return;
   const draw = () => { $('palL').innerHTML = PV.list.map((p, i) => `<button type="button" class="sw" data-i="${i}" aria-pressed="${PV.get() === i}" style="--a:${p[2]};--b:${p[1]}"><i></i><span>${p[0]}</span></button>`).join(''); };
   const open = () => { draw(); d.showModal(); };
-  $('palB')?.addEventListener('click', open);
+  $('palB')?.addEventListener('click', () => { PV.set((PV.get() + 1) % PV.list.length); });   // päta: ťuknutie rovno zmení farbu (bez okna)
   $('palL').addEventListener('click', e => { const b = e.target.closest('.sw'); if (!b) return; PV.set(+b.dataset.i); draw(); });
   $('palX').addEventListener('click', () => d.close()); $('palN').addEventListener('click', () => d.close());
   d.addEventListener('click', e => { if (e.target === d) d.close(); });
-  if (isMe) { let seen = false; try { seen = sessionStorage.getItem('vsgPalAsk') === '1'; sessionStorage.setItem('vsgPalAsk', '1'); } catch (_) {} if (!seen) setTimeout(open, 600); }
+  // okno s farbami sa po prihlásení poradcu už samo neotvára (farby ukazuje semafor a farebná paleta)
 })();
 
 $('advSw')?.addEventListener('click', () => { stat('odhlasenie'); try { sessionStorage.removeItem('vsgPalAsk'); localStorage.removeItem('vsgPoradca'); } catch(_) {} location.href = 'index.html#poradca'; });
