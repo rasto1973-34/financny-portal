@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612200458"></script>
+<script src="paleta.js?v=202612200504"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poistenie online – skúšobná stránka | VSG online.sk</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612200458">
+<link rel="stylesheet" href="style.css?v=202612200504">
 <style>.ct-tag{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .ct-box{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 10%,transparent),0 18px 50px #0008;background:var(--crd)}
 .ct-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #2c3350;font:800 16px Archivo,sans-serif;color:#fff}
@@ -23,6 +23,17 @@
 .ct-help .btn{background:var(--ac);color:var(--bgd);width:100%}
 @media(min-width:760px){.ct-help{grid-template-columns:1fr auto;align-items:center}.ct-help .btn{width:auto}}
 .ct-box{margin-top:14px}.ct-box .slot{margin:0;border:0;min-height:0}.ct-box .slot.live{background:#fff}.ct-box .__bpo iframe{display:block}.ct-help{margin:18px 0 0}.ct-tag{margin-bottom:10px}.ct-bar span{white-space:nowrap}.ct-bar b{line-height:1.15}.ct-help[hidden]{display:none}
+.sth{display:none!important}
+.ct-box{scroll-margin-top:8px}
+.ct-bar{padding:8px 10px 8px 16px;min-height:60px}.ct-bar .share{margin:0 0 0 auto;flex:none}.ct-bar .share span{margin:0}
+.ct-box .slot.live .__bpo:not([hidden]),.ct-box .slot.live .__bpo iframe{height:max(380px,calc(100dvh - 132px));min-height:0!important}
+.ct-foot:not(:has(>div:not([hidden]))){display:none}
+.ct-box:not(:has(.ct-foot>div:not([hidden]))) .slot.live .__bpo:not([hidden]),.ct-box:not(:has(.ct-foot>div:not([hidden]))) .slot.live .__bpo iframe{height:max(380px,calc(100dvh - 80px))}
+.ct-foot{border-top:1px solid #2c3350;font:600 14px Archivo,sans-serif;color:var(--mut)}
+.ct-foot>div:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;min-height:52px}
+.ct-foot a{display:inline-flex;align-items:center;gap:8px;color:var(--ac);font-weight:800;font-size:16px;text-decoration:none;white-space:nowrap}
+.ct-foot a svg{width:20px;height:20px;fill:currentColor}
+@media(max-width:700px){.tile[aria-pressed=true]{order:0}.tile[aria-pressed=true]::after{opacity:1}}
 </style>
 </head>
 <body data-page="poistenie">
@@ -39,6 +50,9 @@
   <section id="slotwrap">
     <div class="sth">
   <h2 id="sT"></h2>
+    </div>
+    <p class="note" id="sD" style="margin:0"></p>
+    <div class="ct-box"><div class="ct-bar"><svg viewBox="0 0 66 40" aria-hidden="true" id="ctI"></svg><b id="ctN"></b>
     <div class="share" id="share" hidden>
       <input id="shU" type="hidden">
       <span class="lbl sr" id="shL">Poslať odkaz</span>
@@ -49,24 +63,18 @@
       <span class="ok" id="shM" role="status"></span>
     </div>
     </div>
-    <p class="note" id="sD" style="margin:0"></p>
-    <div class="ct-box"><div class="ct-bar"><svg viewBox="0 0 66 40" aria-hidden="true" id="ctI"></svg><b id="ctN"></b><span>prevádzkuje náš partner</span></div>
       <div class="slot" id="slot"></div>
+    <div class="ct-foot">
+      <div id="hlp" hidden><span>Neviete si rady?</span><a id="hlpT"></a></div>
+      <div id="ask" hidden><span>Klient chce ponuku?</span><a id="askW" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zM16.5 14.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>Vypýtať údaje</a></div>
     </div>
-    <div class="ask" id="ask" hidden>
-      <div><b>Klient chce ponuku?</b><p>Pošlite mu cez WhatsApp zoznam údajov, ktoré potrebujete. Odpíše vám a vy ich zadáte do kalkulačky.</p></div>
-      <a class="btn" id="askW" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zM16.5 14.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>Vypýtať údaje</a>
     </div>
-    <div class="ct-help" id="hlp" hidden>
-      <div><b>Neviete si rady?</b><p>Zavolajte, poistenie prejdeme spolu.</p></div>
-      <a class="btn" id="hlpT"></a>
-    </div>
-  </section>
+</section>
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612200458"></script>
-<script src="common.js?v=202612200458"></script>
+<script src="poradcovia.js?v=202612200504"></script>
+<script src="common.js?v=202612200504"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -173,14 +181,15 @@ function tab(k){
 const keys = TABS.map(t => t[0]);
 /* mobil: vybraný produkt je v zozname posledný (priamo nad kalkulačkou) a slúži ako jej názov; WhatsApp je v ňom vpravo */
 const MOB = matchMedia('(max-width:700px)');
-const placeShare = () => {
+const placeShare = () => { return;   // skúšobná verzia: WhatsApp je v pásiku nad kalkulačkou, dlaždice sa nepresúvajú
+
   const sth = document.querySelector('.sth'); if (!sth) return;
   if (!MOB.matches) { sth.style.cssText = ''; return; }
   const t = $('t-' + cur), sw = $('slotwrap'); if (!t) return;
   const tb = t.getBoundingClientRect(), sb = sw.getBoundingClientRect(), h = sth.offsetHeight || 40;
   sth.style.cssText = 'position:absolute;right:16px;top:' + Math.round(tb.top - sb.top + (tb.height - h) / 2) + 'px;z-index:3';
 };
-const goTo = () => { placeShare(); (MOB.matches ? $('t-' + cur) : $('slotwrap')).scrollIntoView({block: 'start'}); };
+const goTo = () => { placeShare(); document.querySelector('.ct-box').scrollIntoView({block: 'start'}); };
 addEventListener('resize', placeShare); addEventListener('load', placeShare);
 $('tiles').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -204,7 +213,7 @@ $('shC').addEventListener('click', async () => {
 const fromHash = () => { const h = location.hash.slice(1); if (keys.includes(h)) { tab(h); goTo(); return true; } };
 addEventListener('hashchange', fromHash);
 if (!fromHash() && cur) tab(cur);
-if (VSG.tel && !VSG.isMe) { const t = String(VSG.tel); $('hlpT').href = 'tel:' + t.replace(/\s/g, ''); $('hlpT').textContent = 'Zavolať ' + t.replace(/^\+421\s?/, '0'); $('hlp').hidden = false; }
+if (VSG.tel && !VSG.isMe) { const t = String(VSG.tel); $('hlpT').href = 'tel:' + t.replace(/\s/g, ''); $('hlpT').textContent = t.replace(/^\+421\s?/, '0'); $('hlp').hidden = false; }
 }
 </script>
 </body>
