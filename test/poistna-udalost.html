@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612200919"></script>
+<script src="paleta.js?v=202612200934"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nahlásiť poistnú udalosť</title>
 <meta name="robots" content="noindex">
@@ -17,7 +17,7 @@
 <meta name="description" content="Kam volať a kde nahlásiť škodu – auto, domácnosť aj cestovné poistenie. Kontakty na poisťovne na jednom mieste.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612200919">
+<link rel="stylesheet" href="style.css?v=202612200934">
 </head>
 <body data-page="pu">
 <div id="hdr"></div>
@@ -28,12 +28,13 @@
   <span class="pu2-l" id="puSl">Vaša poisťovňa</span>
   <div class="pu2-sx"><button type="button" class="pu2-ar l" id="puAl" aria-label="Posunúť doľava" hidden>‹</button><div class="pu2-sw" id="puW" role="group" aria-labelledby="puSl"></div><button type="button" class="pu2-ar r" id="puAr" aria-label="Posunúť doprava" hidden>›</button></div>
   <div class="pu2-g" id="puG"></div>
+  <div class="vbox" id="puCall"></div>
   <div class="vp-b pu2-pb" id="puPb" hidden><button type="button" class="vp-pdf" id="puP1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><b>PDF</b></button><button type="button" class="vp-pdf" id="puPA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><b>PDF</b> všetky poisťovne</button></div>
 </div>
 
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612200919"></script>
-<script src="common.js?v=202612200919"></script>
+<script src="../poradcovia.js?v=202612200934"></script>
+<script src="common.js?v=202612200934"></script>
 <script>
 /* kontakty overené na oficiálnych weboch poisťovní 19. 12. 2026 – pred zmenou vždy overiť */
 /* b = tlačidlo: l popis, t telefón alebo u odkaz, s doplnok; prvé tlačidlo je hlavné */
@@ -130,5 +131,6 @@ $('puPA').addEventListener('click', () => {
 addEventListener('afterprint', () => { document.getElementById('prr')?.remove(); document.documentElement.classList.remove('prn'); });
 { const q = new URLSearchParams(location.search).get('k'), h = location.hash.slice(1); show(P[h] ? h : P[q] ? q : 'allianz'); setTimeout(arr, 400); }   // predvolená Allianz
 </script>
+<script>VSG.callBar(document.getElementById('puCall'));</script>
 </body>
 </html>

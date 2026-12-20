@@ -1353,3 +1353,12 @@ dialog#svD{width:min(480px,calc(100vw - 24px))!important;max-width:none!importan
 #thm.thb,.hd>#thm{border:0!important;background:none!important;box-shadow:none!important}
 #thm.thb svg{width:28px!important;height:28px!important}
 footer .palb{position:relative;top:-4px}
+
+/* spoločný hrubý pásik vľavo a pásik na volanie (Hypotéka, Výpoveď, Poistná udalosť) */
+.vstripe{border-left:9px solid var(--ac)!important}
+.vcall{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px;padding-top:16px;border-top:1px solid #2c3350}
+.vcall span{display:flex;flex-direction:column;min-width:0;line-height:1.2}.vcall b{color:var(--ac);font:800 16px Archivo,sans-serif}.vcall small{color:var(--mut);font:500 13px Archivo,sans-serif;margin-top:2px}
+.vcall a.pill{flex:none;display:inline-flex;align-items:center;gap:8px;background:var(--ac);color:var(--bgd);border-radius:8px;padding:0 16px;min-height:44px;font:800 15px Archivo,sans-serif;text-decoration:none;white-space:nowrap}
+.vcall a.pill svg{width:18px;height:18px;fill:currentColor}
+.vbox .vcall{margin:24px 0 8px;padding:16px 18px;border:1px solid #2c3350;border-left:9px solid var(--ac);border-radius:12px;background:var(--crd)}
+@media(max-width:380px){.vcall a.pill svg{display:none}.vcall a.pill{padding:0 12px;font-size:14px}}
