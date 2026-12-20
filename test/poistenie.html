@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612200911"></script>
+<script src="paleta.js?v=202612200914"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poistenie online – skúšobná stránka | VSG online.sk</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612200911">
+<link rel="stylesheet" href="style.css?v=202612200914">
 <style>.ct-tag{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .ct-box{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 10%,transparent),0 18px 50px #0008;background:var(--crd)}
 .ct-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #2c3350;font:800 16px Archivo,sans-serif;color:#fff}
@@ -147,6 +147,9 @@ footer .palb{position:relative;top:-4px}
 .beeB.only.sem.pick .dts button{animation:none!important;opacity:.35!important;box-shadow:none}
 .beeB.only.sem.pick .dts button.lit{opacity:1!important;box-shadow:0 0 14px currentColor}
 .palArw{width:22px!important;height:22px!important}   /* šípka o 20 % výraznejšia */
+
+/* počítač: všetkých 5 dlaždíc stále hore (vybraná ostáva zvýraznená), bez zdvojeného popisu nad rámikom */
+@media(min-width:701px){body .tiles .tile[aria-pressed=true]{display:flex!important}#slotwrap #sD{display:none}#slotwrap[hidden]{display:none}}
 </style>
 </head>
 <body data-page="poistenie">
@@ -186,8 +189,8 @@ footer .palb{position:relative;top:-4px}
 </div>
 
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612200911"></script>
-<script src="common.js?v=202612200911"></script>
+<script src="../poradcovia.js?v=202612200914"></script>
+<script src="common.js?v=202612200914"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -324,6 +327,7 @@ const goTo = () => { placeShare(); fit(); const bx = document.querySelector('.ct
 addEventListener('resize', placeShare); addEventListener('load', placeShare);
 $('tiles').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
+  $('slotwrap').hidden = false;
   tab(b.dataset.k);
   try { history.replaceState(null, '', location.pathname + location.search + '#' + b.dataset.k); } catch(_) {}
   goTo();
@@ -343,7 +347,9 @@ $('shC').addEventListener('click', async () => {
 });
 const fromHash = () => { const h = location.hash.slice(1); if (keys.includes(h)) { tab(h); goTo(); return true; } };
 addEventListener('hashchange', fromHash);
-if (!fromHash() && cur) tab(cur);
+if (!fromHash() && cur) { tab(cur);
+  /* počítač: pri príchode bez výberu – len 5 dlaždíc, kalkulačka sa otvorí až po výbere */
+  if (matchMedia('(min-width:701px)').matches) { $('slotwrap').hidden = true; document.querySelectorAll('.tiles .tile').forEach(t => t.setAttribute('aria-pressed', 'false')); } }
 /* päta: poslať celú stránku cez WhatsApp (náhľad celej stránky Poistenie online) – prihlásený PFA aj tipér */
 if (VSG.isMe) {
   const url = VSG.isTip ? VSG.link('rozcestnik') : new URL('poistenie.html?p=' + encodeURIComponent(VSG.slug), location.href).href;
