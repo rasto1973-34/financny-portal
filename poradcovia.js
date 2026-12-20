@@ -70,7 +70,7 @@ window.PORADCOVIA = {
   // Príklad tipéra: 'V0123': { rola: 'tiper', pod: 'V0009' },
   // Promo kódy poradcov sú skutočné (brokerportál). Kódy kalkulačiek sú firemné – poradcu identifikuje promo kód (data-promo).
   // Keď poradca dodá svoje kódy, nahraďte KODY_VSG jeho kódmi: kody: { pzp:'...', kasko:'...', cp:'...', dbd:'...', pzz:'...' }
-  'V0002': { rola: 'PFA', inicialy: 'RU', meno: 'Rastislav Uhlíř', telefon: '0905 910 910', email: 'rastislav.uhlir@universal.sk', promo: '3711-P3659', kody: KODY_VSG },
+  'V0002': { rola: 'PFA', inicialy: 'RU', meno: 'Rastislav Uhlíř', telefon: '0905 910 910', email: 'rastislav.uhlir@universal.sk', promo: '3471-V0002', kody: KODY_VSG },
   'V0001': { rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
   'V1172': { rola: 'PFA', inicialy: 'AL', meno: 'Andrea Lackovičová', promo: '3713-P3659', kody: KODY_VSG },
   'V0009': { rola: 'PFA', inicialy: 'RC', meno: 'Roman Chilý', promo: '3710-P3659', kody: KODY_VSG },
