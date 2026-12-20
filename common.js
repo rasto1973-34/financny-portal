@@ -395,7 +395,7 @@ if ($('pgB')) {
 /* fakturačné údaje: kopírovať všetko */
 /* tmavý / svetlý režim – ručná voľba sa pamätá */
 /* tlačidlo „vzhľad": číslo 1–20 (10 farieb × tmavá/svetlá); každé ťuknutie ide na ďalšiu možnosť, po dvadsiatej znova od jednotky */
-const PAL_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10.5" cy="7.2" r="1.1"/><circle cx="15" cy="7.5" r="1.1"/></svg>';
+const PAL_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11.5" r="1.9" style="fill:#ff6577"/><circle cx="10.5" cy="7.2" r="1.9" style="fill:#ffd24a"/><circle cx="15" cy="7.5" r="1.9" style="fill:#2ee68a"/></svg>';   // paleta s farbami semafora
 let thmT = 0, thmShow = false;
 const thmL = () => {
   const b = $('thm'), PV = window.VSGPaleta; if (!b) return;

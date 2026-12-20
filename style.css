@@ -1351,5 +1351,5 @@ dialog#svD{width:min(480px,calc(100vw - 24px))!important;max-width:none!importan
 /* testovacia verzia všade: hlavička bez telefónu poradcu, paleta bez krúžku */
 .am .hd>.tel{display:none!important}
 #thm.thb,.hd>#thm{border:0!important;background:none!important;box-shadow:none!important}
-#thm.thb svg{width:22px!important;height:22px!important}
+#thm.thb svg{width:28px!important;height:28px!important}
 footer .palb{position:relative;top:-4px}
