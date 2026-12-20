@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612200857"></script>
+<script src="paleta.js?v=202612200859"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poistenie online – rýchlo | VSG online.sk</title>
 <meta name="description" content="PZP, havarijné, cestovné poistenie, poistenie domu, bytu a domácnosti a zodpovednosti. Porovnajte poisťovne a uzatvorte poistku online.">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612200857">
+<link rel="stylesheet" href="style.css?v=202612200859">
 <style>.ct-tag{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .ct-box{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 10%,transparent),0 18px 50px #0008;background:var(--crd)}
 .ct-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #2c3350;font:800 16px Archivo,sans-serif;color:#fff}
@@ -147,6 +147,12 @@ footer .palb{position:relative;top:-4px}
 .beeB.only.sem.pick .dts button.lit{opacity:1;box-shadow:0 0 12px currentColor}
 .beeB.only.sem .dts button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.beeB.only.sem .dts button{animation:none;opacity:1}}
+
+/* semafor: všetky tri svetlá svietia naraz a spolu jemne pulzujú */
+.beeB.only.sem .dts button{opacity:1!important;animation:semAll 1.6s ease-in-out infinite!important;animation-delay:0s!important}
+@keyframes semAll{0%,100%{box-shadow:0 0 4px currentColor;filter:brightness(.95)}50%{box-shadow:0 0 14px currentColor;filter:brightness(1.15)}}
+.beeB.only.sem.pick .dts button{animation:none!important;opacity:.35!important;box-shadow:none}
+.beeB.only.sem.pick .dts button.lit{opacity:1!important;box-shadow:0 0 14px currentColor}
 </style>
 </head>
 <body data-page="poistenie">
@@ -186,8 +192,8 @@ footer .palb{position:relative;top:-4px}
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612200857"></script>
-<script src="common.js?v=202612200857"></script>
+<script src="poradcovia.js?v=202612200859"></script>
+<script src="common.js?v=202612200859"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
