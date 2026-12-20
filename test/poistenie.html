@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612200829"></script>
+<script src="paleta.js?v=202612200844"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poistenie online – skúšobná stránka | VSG online.sk</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612200829">
+<link rel="stylesheet" href="style.css?v=202612200844">
 <style>.ct-tag{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .ct-box{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 10%,transparent),0 18px 50px #0008;background:var(--crd)}
 .ct-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #2c3350;font:800 16px Archivo,sans-serif;color:#fff}
@@ -107,6 +107,7 @@ footer .palb{position:relative;top:-4px}
 @keyframes palSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#thm.palPop,#thm.palPop::before{animation:none;transform:scale(1.4)}}
 #thm.palPop{animation:none!important;transform:none!important;filter:none!important}#thm.palPop::before{display:none!important}   /* len bublina „Prekvapenie!“, bez krúžku */
+.beeB .dts{display:inline-flex;gap:3px;margin-left:8px;vertical-align:middle}.beeB .dts i{width:8px;height:8px;border-radius:50%}
 </style>
 </head>
 <body data-page="poistenie">
@@ -146,8 +147,8 @@ footer .palb{position:relative;top:-4px}
 </div>
 
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612200829"></script>
-<script src="common.js?v=202612200829"></script>
+<script src="../poradcovia.js?v=202612200844"></script>
+<script src="common.js?v=202612200844"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -335,7 +336,7 @@ if (VSG.tel && !VSG.isMe) {
   if (thm && PAL) setTimeout(() => {
     const done = () => { try { sessionStorage.setItem('vsgPalPop', '1'); } catch (_) {} };
     const r = thm.getBoundingClientRect(), X = r.left + scrollX + r.width / 2, Y = r.top + scrollY + r.height / 2;
-    const bub = document.createElement('div'); bub.className = 'beeB'; bub.textContent = 'Prekvapenie!';
+    const bub = document.createElement('div'); bub.className = 'beeB'; bub.innerHTML = 'Prekvapenie!<span class="dts">' + ['#2de2d0','#4cc3ff','#ff6ad5','#ff6577','#ffd24a','#2ee68a'].map(c => '<i style="background:' + c + '"></i>').join('') + '</span>';
     document.body.append(bub);
     const w = bub.offsetWidth; bub.style.left = Math.max(8, Math.min(X + 24 - w, innerWidth - w - 8)) + 'px'; bub.style.top = (Y + 30) + 'px';
     thm.classList.add('palPop'); setTimeout(() => bub.classList.add('on'), 500);
