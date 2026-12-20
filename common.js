@@ -119,7 +119,7 @@ if (ftr) ftr.outerHTML = back + `
   <p class="law">${isAdv && AG.meno && AG.nbs
     ? `${esc(AG.meno)}, finančný agent${AG.nbs ? ', registrácia NBS č. ' + esc(AG.nbs) : ''}. Finančné sprostredkovanie vykonáva v mene samostatného finančného agenta ${esc(S.sfa)}`.replace(/\.?$/, '.')
     : `Podriadený finančný agent ${esc(S.sfa)}${S.nbsFirmy ? ', NBS č. <button class="nbsl" type="submit" form="nbsF" title="Overiť v registri NBS">' + esc(S.nbsFirmy) + ' ↗</button>' : ''}`.replace(/\.?$/, '.')}
-    Výpočty na tomto webe sú orientačné a nie sú ponukou ani odporúčaním.</p>
+    <span class="calcd">Výpočty na tomto webe sú orientačné a nie sú ponukou ani odporúčaním.</span></p>
 <form id="nbsF" action="https://regfap.nbs.sk/search.php" method="post" target="_blank" hidden><input type="hidden" name="search_val" value="50160087"><input type="hidden" name="search_set" value="Hľadaj"></form>
 </div></footer>
 <div id="cb" role="dialog" aria-label="Nastavenia cookies">
