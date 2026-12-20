@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612200819"></script>
+<script src="paleta.js?v=202612200822"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poistenie online – skúšobná stránka | VSG online.sk</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612200819">
+<link rel="stylesheet" href="style.css?v=202612200822">
 <style>.ct-tag{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .ct-box{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 10%,transparent),0 18px 50px #0008;background:var(--crd)}
 .ct-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #2c3350;font:800 16px Archivo,sans-serif;color:#fff}
@@ -145,8 +145,8 @@ footer .palb{position:relative;top:-4px}
 </div>
 
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612200819"></script>
-<script src="common.js?v=202612200819"></script>
+<script src="../poradcovia.js?v=202612200822"></script>
+<script src="common.js?v=202612200822"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -328,18 +328,20 @@ if (VSG.tel && !VSG.isMe) {
   const force = /[?&]vcela=1/.test(location.search);
   let seen = false; try { seen = !!localStorage.getItem('vsgBee'); } catch (_) {}
   const thm = document.getElementById('thm');
-  const PAL = /[?&]paleta=1/.test(location.search);   // druhá možnosť na porovnanie: paleta sama „vyskočí“ (bez včielky)
+  // predvolené: paleta „vyskočí“ hneď pri každej novej návšteve (aj prihlásenému); včielka len cez ?vcela=1
+  let palSeen = false; try { palSeen = !!sessionStorage.getItem('vsgPalPop'); } catch (_) {}
+  const PAL = !force && (/[?&]paleta=1/.test(location.search) || !palSeen);
   if (thm && PAL) setTimeout(() => {
-    const done = () => { try { localStorage.setItem('vsgBee', '1'); } catch (_) {} };
+    const done = () => { try { sessionStorage.setItem('vsgPalPop', '1'); } catch (_) {} };
     const r = thm.getBoundingClientRect(), X = r.left + scrollX + r.width / 2, Y = r.top + scrollY + r.height / 2;
-    const bub = document.createElement('div'); bub.className = 'beeB'; bub.textContent = 'Vyskúšaj ma! Zmeň farbu webu';
+    const bub = document.createElement('div'); bub.className = 'beeB'; bub.textContent = 'Prekvapenie!';
     document.body.append(bub);
     const w = bub.offsetWidth; bub.style.left = Math.max(8, Math.min(X + 24 - w, innerWidth - w - 8)) + 'px'; bub.style.top = (Y + 30) + 'px';
-    thm.classList.add('palPop'); setTimeout(() => bub.classList.add('on'), 700);
+    thm.classList.add('palPop'); setTimeout(() => bub.classList.add('on'), 500);
     const off = () => { done(); thm.classList.remove('palPop'); bub.classList.remove('on'); setTimeout(() => bub.remove(), 400); removeEventListener('pointerdown', off, true); };
     addEventListener('pointerdown', off, true); setTimeout(off, 10000);
-  }, 1500);
-  if (thm && !PAL && (force || (!seen && !VSG.isMe))) setTimeout(() => {
+  }, 150);
+  if (thm && force) setTimeout(() => {
     const done = () => { try { localStorage.setItem('vsgBee', '1'); } catch (_) {} };
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const r = thm.getBoundingClientRect(), X = r.left + scrollX + r.width / 2, Y = r.top + scrollY + r.height / 2;
