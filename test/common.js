@@ -103,7 +103,7 @@ if (hdr) hdr.outerHTML = `
 </div>
 <div id="menu">
   <nav class="mnav" aria-label="Menu">${[NAV[1], NAV[0], NAV[2]].map(([h, l, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${l}</a>`).join('')}<button type="button" class="msv" id="svMenu"${page === 'pu' || page === 'vp' ? ' aria-current="page"' : ''}>Servis pre klienta</button></nav>
-  <div class="msec"><button type="button" class="mpz" id="pzMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg>Partnerská zóna${isMe ? ' · ' + esc(slug) : ''}</button></div>
+  <div class="msec"><button type="button" class="mpz" id="pzMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg><span>Partnerská zóna${isMe ? ' · ' + esc(slug) : ''}</span>${isMe ? '<i class="pzdot" aria-label="Prihlásený"></i>' : ''}</button></div>
 </div>
 </header>
 `;
@@ -288,6 +288,7 @@ const menuClose = () => { $('menu').classList.remove('on'); $('burger').setAttri
 $('pzMenu')?.addEventListener('click', () => { menuClose(); $('pzD').showModal(); });
 $('pzFoot')?.addEventListener('click', () => $('pzD').showModal());
 document.querySelectorAll('#pzD .pzo').forEach(t => t.addEventListener('touchstart', () => { t.classList.add('tap'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('tap'), 260); }, {passive: true}));
+$('pzMenu')?.addEventListener('touchstart', () => { const b = $('pzMenu'); b.classList.add('tap'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('tap'), 260); }, {passive: true});
 $('pzFoot')?.addEventListener('touchstart', () => { const b = $('pzFoot'); b.classList.add('tap'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('tap'), 260); }, {passive: true});   // mobil: krátke vyplnenie pri dotyku
 /* Servis pre klienta: okienko s Nahlásiť poistnú udalosť a Výpoveď PZP */
 /* Servis pre klienta: počítač rovno na Výpoveď PZP (odkaz v hlavičke); mobilné menu ponúkne výber ako doteraz */
@@ -304,7 +305,7 @@ $('pzW')?.addEventListener('click', () => {
   if (!isMe) { const h = $('pzD').offsetHeight; $('pzD').close();  advOpen(); return; }
   stat('odhlasenie'); outK = slug; try { localStorage.removeItem('vsgPoradca'); sessionStorage.removeItem('vsgPalAsk'); } catch (_) {}
   const pzSet = on => { $('pzW').innerHTML = on ? PZ_OUT : PZ_IN; $('pzW').classList.toggle('pzout', on); if ($('pzSt')) $('pzSt').hidden = !on;
-    const fb = $('pzFoot'); if (fb) { fb.querySelector('span').textContent = 'Partnerská zóna' + (on ? ' · ' + slug : ''); const d = fb.querySelector('.pzdot'); if (d) d.hidden = !on; } };
+    [$('pzFoot'), $('pzMenu')].forEach(fb => { if (fb) { fb.querySelector('span').textContent = 'Partnerská zóna' + (on ? ' · ' + slug : ''); const d = fb.querySelector('.pzdot'); if (d) d.hidden = !on; } }); };
   pzSet(false);
   const n = document.createElement('p'); n.className = 'pzn'; n.setAttribute('role', 'status');
   n.innerHTML = `<span>Odhlásili ste sa (${esc(outK)}).</span><button type="button">Vrátiť</button>`;

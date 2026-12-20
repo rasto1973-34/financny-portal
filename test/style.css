@@ -1570,3 +1570,13 @@ dialog#pzD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;heig
 }
 #pzD .x:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
 #pzD h2:focus{outline:none}
+
+/* PARTNERSKÁ ZÓNA – tlačidlo v hamburgerovom menu: rovnaké outline ako v pätičke, celá šírka */
+#menu .msec #pzMenu.mpz{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;min-height:0;padding:0 14px!important;box-sizing:border-box;
+  background:transparent!important;border:1px solid rgba(230,233,242,.45)!important;border-radius:8px!important;color:#e6e9f2!important;font:600 14px Archivo,sans-serif!important;
+  box-shadow:none!important;transform:none!important;transition:background-color .2s,border-color .2s,color .2s}
+#menu .msec #pzMenu.mpz svg{width:16px!important;height:16px!important;fill:currentColor;flex:none}
+#menu .msec #pzMenu .pzdot{width:7px;height:7px;border-radius:50%;background:#2ee68a;flex:none}
+#menu .msec #pzMenu.mpz.tap,#menu .msec #pzMenu.mpz:active{background:var(--ac)!important;border-color:var(--ac)!important;color:var(--bgd,#0b0f14)!important}
+#menu .msec #pzMenu.mpz.tap .pzdot{box-shadow:0 0 0 1.5px var(--bgd,#0b0f14)}
+@media(hover:hover){#menu .msec #pzMenu.mpz:hover{background:var(--ac)!important;border-color:var(--ac)!important;color:var(--bgd,#0b0f14)!important}}
