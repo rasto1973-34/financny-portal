@@ -1337,3 +1337,4 @@ dialog#svD{width:min(480px,calc(100vw - 24px))!important;max-width:none!importan
 .ask b{font:800 18px Archivo,sans-serif;color:#fff}.ask p{margin:4px 0 0;color:var(--mut);font-size:15px;line-height:1.4}
 .ask .btn{background:var(--ac);color:var(--bgd);width:100%}.ask .btn svg{width:22px;height:22px;fill:currentColor}
 @media(min-width:760px){.ask{grid-template-columns:1fr auto;align-items:center}.ask .btn{width:auto}}
+.ask[hidden],.ct-help[hidden]{display:none}

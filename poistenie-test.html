@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
+<script src="paleta.js?v=202612200453"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poistenie online – skúšobná stránka | VSG online.sk</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=202612200453">
+<style>.ct-tag{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
+.ct-box{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 10%,transparent),0 18px 50px #0008;background:var(--crd)}
+.ct-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #2c3350;font:800 16px Archivo,sans-serif;color:#fff}
+.ct-bar svg{width:30px;height:20px;fill:none;stroke:var(--ac);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ct-bar span{margin-left:auto;font:600 12px Archivo,sans-serif;color:var(--mut)}
+.ct-box .slot{margin:0;border:0;min-height:0}.ct-box .slot.live{background:#fff}.ct-box .__bpo iframe{display:block}
+.ct-box .slot:not(.live){background:none;padding:26px 18px}
+.ct-help{margin:26px 0 40px;display:grid;gap:14px;background:var(--crd);border:1px solid #2c3350;border-radius:18px;padding:20px 18px}
+.ct-help b{font:800 19px Archivo,sans-serif;color:#fff}.ct-help p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.ct-help .btn{background:var(--ac);color:var(--bgd);width:100%}
+@media(min-width:760px){.ct-help{grid-template-columns:1fr auto;align-items:center}.ct-help .btn{width:auto}}
+.ct-box{margin-top:14px}.ct-box .slot{margin:0;border:0;min-height:0}.ct-box .slot.live{background:#fff}.ct-box .__bpo iframe{display:block}.ct-help{margin:18px 0 0}.ct-tag{margin-bottom:10px}.ct-bar span{white-space:nowrap}.ct-bar b{line-height:1.15}.ct-help[hidden]{display:none}
+</style>
+</head>
+<body data-page="poistenie">
+<div id="hdr"></div>
+
+<section class="ph f-poist" style="--img:url(img/auto-jazda.jpg);padding-bottom:70px"><div class="w">
+  <span class="ct-tag">Skúšobná verzia</span>
+  <h1>Poistenie online</h1>
+  <p>Porovnajte ponuky poisťovní a uzavrite PZP, havarijné, cestovné aj poistenie domácnosti online za pár minút.</p>
+</div></section>
+
+<div class="w">
+  <div class="tiles" id="tiles"></div>
+  <section id="slotwrap">
+    <div class="sth">
+  <h2 id="sT"></h2>
+    <div class="share" id="share" hidden>
+      <input id="shU" type="hidden">
+      <span class="lbl sr" id="shL">Poslať odkaz</span>
+      <button class="ic cp" type="button" id="shC" title="Kopírovať odkaz" aria-label="Kopírovať odkaz"><svg class="i-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+      <a class="ic wa" id="shW" target="_blank" rel="noopener" title="Poslať cez WhatsApp" aria-label="Poslať cez WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zM16.5 14.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg></a>
+      <a class="ic em" id="shE" title="Poslať e-mailom" aria-label="Poslať e-mailom"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></a>
+      <button class="ic sh" type="button" id="shX" title="Zdieľať" aria-label="Zdieľať" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button>
+      <span class="ok" id="shM" role="status"></span>
+    </div>
+    </div>
+    <p class="note" id="sD" style="margin:0"></p>
+    <div class="ct-box"><div class="ct-bar"><svg viewBox="0 0 66 40" aria-hidden="true" id="ctI"></svg><b id="ctN"></b><span>prevádzkuje náš partner</span></div>
+      <div class="slot" id="slot"></div>
+    </div>
+    <div class="ask" id="ask" hidden>
+      <div><b>Klient chce ponuku?</b><p>Pošlite mu cez WhatsApp zoznam údajov, ktoré potrebujete. Odpíše vám a vy ich zadáte do kalkulačky.</p></div>
+      <a class="btn" id="askW" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zM16.5 14.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>Vypýtať údaje</a>
+    </div>
+    <div class="ct-help" id="hlp" hidden>
+      <div><b>Neviete si rady?</b><p>Zavolajte, poistenie prejdeme spolu.</p></div>
+      <a class="btn" id="hlpT"></a>
+    </div>
+  </section>
+</div>
+
+<div id="ftr"></div>
+<script src="poradcovia.js?v=202612200453"></script>
+<script src="common.js?v=202612200453"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const AG = VSG.AG;
+const LOADER = 'https://api.brokerportal.sk/online/app.js';
+/* kalkulačka partnera posiela svoju výšku (správa typu „size") – rámček nastavíme na celú výšku, aby nemal vlastný posuvník */
+addEventListener('message', e => {
+  const m = e.data; if (!m || m.type !== 'size' || !m.data || !(m.data.height > 0)) return;
+  document.querySelectorAll('.__bpo iframe').forEach(f => { if (f.contentWindow === e.source) f.style.height = Math.ceil(m.data.height) + 'px'; });
+});
+const CODES = Object.fromEntries(Object.entries(AG.kody || {}).filter(([k]) => k !== 'rozcestnik'));
+const PROMO = AG.promo || '';
+const I = {
+  car:   '<path d="M4 30v-7l5-2 6-8h22l8 8h8a4 4 0 0 1 4 4v5z"/><circle cx="17" cy="31" r="5"/><circle cx="49" cy="31" r="5"/>',
+  crash: '<path d="M12 30v-7l5-2 6-8h22l8 8h8a4 4 0 0 1 4 4v5z"/><circle cx="25" cy="31" r="5"/><circle cx="56" cy="31" r="5"/><path d="M3 6l4 6M1 14l6 1M8 2l1 6"/>',
+  plane: '<path d="M4 24l50-16c4-1 7 2 5 5L18 30l-6-1z"/><path d="M24 20l-6-12 6-2 14 10M30 26l4 10 6-2-2-12"/>',
+  house: '<path d="M30 36V18L46 6l16 12v18z"/><path d="M42 36v-9h8v9"/><circle cx="14" cy="18" r="8"/><path d="M14 26v10M2 36h60"/>',
+  burst: '<path d="M32 20l12-12-6 14 18-2-16 6 12 10-16-6 2 12-6-10-8 10 2-12-14 4 12-8-14-6 16 0-6-14z"/>'
+};
+const TABS = [
+  ['pzp',  'Povinné zmluvné poistenie', 'PZP pre auto, motorku aj prívesný vozík',  '#1a2757', '#fff', 'car',   'pzp'],
+  ['kasko','Havarijné poistenie',       'Ochrana vášho auta pri nehode a krádeži',   '#0e6f66', '#fff', 'crash', 'havarijne'],
+  ['cp',   'Cestovné poistenie',        'Liečebné náklady a asistencia v zahraničí', '#9a7136', '#fff', 'plane', 'cestovne'],
+  ['dbd',  'Dom, byt, domácnosť',       'Poistenie nehnuteľnosti a vecí v nej',      '#3d7a4f', '#fff', 'house', 'dom'],
+  ['pzz',  'Zodpovednosť za škodu',     'Keď spôsobíte škodu niekomu inému',         '#a8453b', '#fff', 'burst', 'zodpovednost']
+].filter(t => t[0] in CODES);
+
+const AKU2 = {pzp:'povinné zmluvné poistenie', kasko:'havarijné poistenie', cp:'cestovné poistenie', dbd:'poistenie domu, bytu a domácnosti', pzz:'poistenie zodpovednosti'};
+const OTAZKY = {
+  pzp:   ['Evidenčné číslo vozidla (EČV)', 'Držiteľ vozidla: meno, dátum narodenia a PSČ bydliska', 'Od ktorého roku máte vodičský preukaz', 'Na čo vozidlo používate (súkromne, podnikanie, taxi a pod.)', 'Odkedy má poistenie platiť', 'Ako chcete platiť (ročne, polročne, štvrťročne)', 'E-mail, na ktorý pošlem ponuku'],
+  kasko: ['Evidenčné číslo vozidla (EČV)', 'Počet najazdených kilometrov', 'Je držiteľ prvým majiteľom vozidla? Bolo vozidlo dovezené zo zahraničia?', 'Držiteľ vozidla: meno, dátum narodenia a PSČ bydliska', 'Na čo vozidlo používate (súkromne, podnikanie a pod.)', 'Odkedy má poistenie platiť', 'E-mail, na ktorý pošlem ponuku'],
+  cp:    ['Kam cestujete (krajina)', 'Dátum odchodu a návratu, alebo celoročné poistenie', 'Počet osôb a ich dátumy narodenia', 'Účel cesty (dovolenka, šport, práca, štúdium)', 'Spôsob dopravy (auto, lietadlo, autobus)', 'Chcete aj poistenie storna? Ak áno, cena zájazdu a dátum prvej platby', 'E-mail, na ktorý pošlem ponuku'],
+  dbd:   ['Čo chcete poistiť (nehnuteľnosť, domácnosť alebo oboje)', 'Dom alebo byt, a adresa', 'Rok dokončenia stavby a rok poslednej rekonštrukcie', 'Počet izieb a kúpeľní, pri byte aj poschodie', 'Bývate tam vy, alebo je nehnuteľnosť prenajatá', 'Koľko dospelých a detí žije v domácnosti', 'Odkedy má poistenie platiť', 'E-mail, na ktorý pošlem ponuku'],
+  pzz:   ['Vaše povolanie', 'Používate vozidlo zverené zamestnávateľom? (áno / nie)', 'Priemerný mesačný zárobok', 'Akú poistnú sumu chcete', 'Kde má poistenie platiť (Slovensko, Európa, svet)', 'Odkedy má poistenie platiť', 'E-mail, na ktorý pošlem ponuku']
+};
+let cur = TABS[0]?.[0], built = false;
+function build(){
+  if (built || !VSG.consent()?.f) return;
+  built = true;
+  VSG.stat('kalkulacka', cur + '-test');
+  for (const [k, id] of Object.entries(CODES)) {
+    if (!id) continue;
+    const d = document.createElement('div');
+    d.className = '__bpo'; d.id = id; d.dataset.promo = PROMO; d._k = k; d.hidden = true;
+    $('slot').appendChild(d);
+  }
+  const sc = document.createElement('script');
+  sc.src = LOADER; sc.async = true; sc.crossOrigin = 'anonymous';
+  document.body.appendChild(sc);
+}
+function tab(k){
+  cur = k;
+  const t = TABS.find(x => x[0] === k);
+  $('tiles').innerHTML = TABS.map(([id,l,d,c,tc,ic,im]) => `<button class="tile" type="button" id="t-${id}" data-k="${id}" aria-pressed="${id===k}" style="--c:${c};--img:url(img/${im}.jpg);color:${tc}"><svg viewBox="0 0 66 40" aria-hidden="true" style="stroke:${tc}">${I[ic]}</svg><span>${l}<small>${d}</small></span></button>`).join('');
+  $('sT').textContent = t[1];
+  $('sD').textContent = t[2] + '.';
+  $('ctN').textContent = t[1]; $('ctI').innerHTML = I[t[5]];
+  {
+    // odkaz: tipér (prihlásený) → priamy odkaz na produkt v kalkulačke Universal; inak náš web (na stránke poradcu s jeho kódom)
+    // PFA: odkaz na náš web (po presune na doménu bude vsgonline.sk); tipér: oficiálny rozcestník Universal
+    const own = new URL('poistenie.html' + (VSG.isAdv ? '?p=' + encodeURIComponent(VSG.slug) : '') + '#' + k, location.href).href;
+    const TIP = VSG.isTip && VSG.isMe;
+    $('shU').value = TIP ? VSG.link(k) : own;
+    $('shL').textContent = 'Poslať odkaz';
+    // správa: *tučné* pre WhatsApp, pre e-mail a iné appky bez hviezdičiek
+    // emoji zatiaľ vypnuté (v niektorých telefónoch sa vo WhatsAppe kazia na �)
+    const head = TIP ? '*Poistenie online*' : '*' + t[1] + '*';
+    const body = TIP
+      ? 'Porovnajte ponuky poisťovní a uzavrite poistenie online – PZP, havarijné, cestovné, domácnosť aj zodpovednosť.'
+      : t[2] + '. Porovnajte ponuky poisťovní a uzavrite poistenie online za pár minút.';
+    // tipér píše kamarátsky (tyká), PFA a verejnosť vykajú
+    const AKU = {pzp:'povinné zmluvné poistenie (PZP)', kasko:'havarijné poistenie', cp:'cestovné poistenie', dbd:'poistenie domu, bytu aj domácnosti', pzz:'poistenie zodpovednosti'};
+    const msg = TIP ? 'Ahoj,\n\nposielam ti odkaz na ' + (AKU[k] || 'poistenie') + ' online – vyrátaš a uzavrieš si ho za pár minút aj z telefónu:\n\n'
+      : VSG.isMe ? 'Dobrý deň,\n\n' + head + '\n' + body + '\n\n'
+      : 'Ahoj,\n\nposielam ti odkaz na rýchle poistenie online – ' + (AKU[k] || 'poistenie') + ', za pár minút aj z telefónu:\n\n';
+    const plain = x => x.replace(/\*/g, '');
+    $('shW').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(msg + $('shU').value + '\n\n' + VSG.ASK());
+
+    $('shM').textContent = ''; $('share').hidden = false;
+  }
+  // pomôcka pre prihláseného PFA: správa klientovi so zoznamom údajov potrebných na ponuku
+  if (VSG.isMe && !VSG.isTip && OTAZKY[k]) {
+    const a = VSG.AG, sig = [a.meno, a.telefon].filter(Boolean).join(', ');
+    $('askW').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent('Dobrý deň,\n\nna prípravu ponuky (' + AKU2[k] + ') od vás potrebujem tieto údaje. Stačí mi odpísať na túto správu:\n\n' + OTAZKY[k].map((q, i) => (i + 1) + '. ' + q).join('\n') + '\n\nĎakujem.' + (sig ? '\n' + sig : ''));
+    $('askW').dataset.k = k; $('ask').hidden = false;
+  } else $('ask').hidden = true;
+  build();
+  placeShare();
+  const slot = $('slot'), id = CODES[k];
+  slot.querySelectorAll('.__bpo').forEach(d => d.hidden = d._k !== k);
+  let ph = $('phd');
+  if (!ph) { ph = document.createElement('div'); ph.id = 'phd'; ph.className = 'phd'; slot.prepend(ph); }
+  const live = id && built;
+  slot.classList.toggle('live', !!live);
+  ph.hidden = !!live;
+  if (live) return;
+  if (id) {
+    ph.innerHTML = `<b>Kalkulačka: ${t[1]}</b><p>Kalkulačku prevádzkuje náš partner a môže ukladať vlastné cookies. Načítame ju po vašom súhlase.</p><button class="btn t" type="button" id="cLoad">Povoliť a načítať kalkulačku</button>`;
+    $('cLoad').addEventListener('click', () => VSG.setConsent(true));
+  } else {
+    ph.innerHTML = `<b>Kalkulačka: ${t[1]}</b><p>Kalkulačka zatiaľ nie je k dispozícii. Zavolajte nám a poistenie vám pripravíme.</p>`;
+  }
+}
+const keys = TABS.map(t => t[0]);
+/* mobil: vybraný produkt je v zozname posledný (priamo nad kalkulačkou) a slúži ako jej názov; WhatsApp je v ňom vpravo */
+const MOB = matchMedia('(max-width:700px)');
+const placeShare = () => {
+  const sth = document.querySelector('.sth'); if (!sth) return;
+  if (!MOB.matches) { sth.style.cssText = ''; return; }
+  const t = $('t-' + cur), sw = $('slotwrap'); if (!t) return;
+  const tb = t.getBoundingClientRect(), sb = sw.getBoundingClientRect(), h = sth.offsetHeight || 40;
+  sth.style.cssText = 'position:absolute;right:16px;top:' + Math.round(tb.top - sb.top + (tb.height - h) / 2) + 'px;z-index:3';
+};
+const goTo = () => { placeShare(); (MOB.matches ? $('t-' + cur) : $('slotwrap')).scrollIntoView({block: 'start'}); };
+addEventListener('resize', placeShare); addEventListener('load', placeShare);
+$('tiles').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  tab(b.dataset.k);
+  try { history.replaceState(null, '', location.pathname + location.search + '#' + b.dataset.k); } catch(_) {}
+  goTo();
+});
+VSG.onConsent(() => tab(cur));
+// len WhatsApp (kopírovať, e-mail a Zdieľať odstránené)
+$('shX').hidden = true;
+$('shE').hidden = true;
+$('shC').hidden = true;   // všade len WhatsApp
+$('shC').addEventListener('click', async () => {
+  const v = $('shU').value;
+  try { await navigator.clipboard.writeText(v); }
+  catch(_) { const t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  $('shM').textContent = 'Skopírované';
+  $('shC').classList.add('done'); clearTimeout(window._cpT);
+  window._cpT = setTimeout(() => { $('shC').classList.remove('done'); $('shM').textContent = ''; }, 2000);
+});
+const fromHash = () => { const h = location.hash.slice(1); if (keys.includes(h)) { tab(h); goTo(); return true; } };
+addEventListener('hashchange', fromHash);
+if (!fromHash() && cur) tab(cur);
+if (VSG.tel && !VSG.isMe) { const t = String(VSG.tel); $('hlpT').href = 'tel:' + t.replace(/\s/g, ''); $('hlpT').textContent = 'Zavolať ' + t.replace(/^\+421\s?/, '0'); $('hlp').hidden = false; }
+}
+</script>
+</body>
+</html>
