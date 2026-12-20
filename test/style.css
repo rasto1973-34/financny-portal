@@ -1454,3 +1454,11 @@ footer .pgcp:hover svg{stroke:#fff!important}
 /* Partnerská zóna a tlačidlo s telefónom o niečo nižšie */
 @media(min-width:701px){footer .fbt .pz{min-height:40px!important}}
 .vcall a.pill{min-height:40px!important}
+
+/* kalkulačky: čísla v poli rovnako veľké ako v rýchlej voľbe, bez šípok hore/dole, vlastná hodnota svieti */
+@media(min-width:861px){.calc .inp input{font-size:16.5px!important}}
+.calc .inp input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.calc .inp input[type=number]::-webkit-outer-spin-button,.calc .inp input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.calc .inp.own{border-color:var(--ac)!important;background:color-mix(in srgb,var(--ac) 14%,transparent)!important;box-shadow:0 0 0 1px var(--ac),0 0 14px color-mix(in srgb,var(--ac) 45%,transparent)}
+.calc .inp.own input{color:var(--ac)!important;font-weight:700}
+@media(min-width:861px){.calc .fld:has(>.seg.qv):has(>.inp)>input[type=range]{grid-column:1/-1}}

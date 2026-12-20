@@ -194,20 +194,24 @@ if (page === 'pu' || page === 'vp') { const ph = document.querySelector('.ph');
   if (ph) ph.outerHTML = '<div class="w svt"><div class="tiles">' + SV.map(([k, h, l, dsc, im]) => h
       ? `<a class="tile" href="${h}"${k === page ? ' aria-pressed="true"' : ''} style="--c:#0e6f66;--img:url(img/${im}.jpg)"><span>${l}<small>${dsc}</small></span></a>`
       : `<div class="tile soon" style="--c:#2a3150;--img:url(img/${im}.jpg)"><span>${l}<small>${dsc}</small></span></div>`).join('') + '</div></div>'; }
-/* kalkulačky: ku každému číselnému poľu posuvník (ťahanie zľava doprava) a animované dobehnutie výsledku */
+/* kalkulačky: posuvník pri každom poli, pri dobe aj okienko s rokmi; vlastná hodnota (mimo rýchlej voľby) sa zvýrazní */
 { const RG = {hA:[10000,500000,1000], hR:[0,10,0.05], iS:[0,100000,500], iM:[0,2000,10], iR:[0,15,0.1], iF:[0,3,0.05], iN:[0,10,0.1]};
+  const mark = inp => { const f = inp.closest('.fld'), g = f && f.querySelector('.seg.qv'); if (!g) return;
+    const on = ![...g.querySelectorAll('button')].some(b => +b.dataset.v === +inp.value); inp.closest('.inp').classList.toggle('own', on); };
+  const watch = (inp, r) => { const f = inp.closest('.fld');
+    const sync = () => { if (r) r.value = inp.value; mark(inp); };
+    inp.addEventListener('input', sync); f.addEventListener('click', () => setTimeout(sync, 0)); setTimeout(sync, 0); return sync; };
   for (const [id, [mn, mx, st]] of Object.entries(RG)) { const inp = $(id); if (!inp) continue;
     const r = document.createElement('input'); r.type = 'range'; r.min = mn; r.max = mx; r.step = st; r.className = 'rg'; r.setAttribute('aria-label', 'Posuvník');
-    const sync = () => { r.value = inp.value; r.style.setProperty('--v', ((Math.min(mx, Math.max(mn, +inp.value || 0)) - mn) / (mx - mn) * 100) + '%'); };
-    r.addEventListener('input', () => { inp.value = r.value; inp.dispatchEvent(new Event('input', {bubbles: true})); sync(); });
-    inp.addEventListener('input', sync); inp.closest('.fld').addEventListener('click', () => setTimeout(sync, 0)); inp.closest('.inp').after(r); setTimeout(sync, 0); }
-  const num = t => parseFloat(String(t).replace(/[^\d,.-]/g, '').replace(/\s/g, '').replace(',', '.'));
-  ['hPay', 'iEnd'].forEach(id => { const el = $(id); if (!el) return; let busy = false, last = num(el.textContent), raf = 0;
-    new MutationObserver(() => { if (busy) return; const txt = el.textContent, to = num(txt); if (!isFinite(to) || !isFinite(last) || to === last) { last = to; return; }
-      const from = last, dec = (txt.split(',')[1] || '').replace(/\D/g, '').length, t0 = performance.now(), D = 450; last = to; cancelAnimationFrame(raf);
-      const fmt = v => new Intl.NumberFormat('sk-SK', {minimumFractionDigits: dec, maximumFractionDigits: dec}).format(v) + ' €';
-      const step = now => { const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3); busy = true; el.textContent = k < 1 ? fmt(from + (to - from) * e) : txt; busy = false; if (k < 1) raf = requestAnimationFrame(step); };
-      raf = requestAnimationFrame(step); }).observe(el, {childList: true, characterData: true, subtree: true}); });
+    inp.closest('.inp').after(r); const sync = watch(inp, r);
+    r.addEventListener('input', () => { inp.value = r.value; inp.dispatchEvent(new Event('input', {bubbles: true})); sync(); }); }
+  /* doba (roky): okienko s vlastným počtom rokov vedľa rýchlej voľby */
+  ['hY', 'iY'].forEach(id => { const r = $(id); if (!r) return; const g = r.closest('.fld').querySelector('.seg.qv'); if (!g) return;
+    g.insertAdjacentHTML('afterend', `<div class="inp"><input id="${id}n" type="number" inputmode="numeric" min="${r.min}" max="${r.max}" step="1" value="${r.value}" aria-label="Počet rokov"><span>rokov</span></div>`);
+    const n = $(id + 'n'), upd = () => { n.value = r.value; mark(n); };
+    r.addEventListener('input', upd); r.closest('.fld').addEventListener('click', () => setTimeout(upd, 0));
+    n.addEventListener('input', () => { const v = Math.max(+r.min, Math.min(+r.max, Math.round(+n.value || 0))); if (!n.value) return; r.value = v; r.dispatchEvent(new Event('input', {bubbles: true})); mark(n); });
+    setTimeout(upd, 0); });
 }
 /* keep ?p= on internal links */
 if (slug) document.querySelectorAll('a[href]').forEach(a => {
