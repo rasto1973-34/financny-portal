@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612200845"></script>
+<script src="paleta.js?v=202612200847"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poistenie online – skúšobná stránka | VSG online.sk</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612200845">
+<link rel="stylesheet" href="style.css?v=202612200847">
 <style>.ct-tag{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .ct-box{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 10%,transparent),0 18px 50px #0008;background:var(--crd)}
 .ct-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #2c3350;font:800 16px Archivo,sans-serif;color:#fff}
@@ -109,6 +109,20 @@ footer .palb{position:relative;top:-4px}
 #thm.palPop{animation:none!important;transform:none!important;filter:none!important}#thm.palPop::before{display:none!important}   /* len bublina „Prekvapenie!“, bez krúžku */
 .beeB .dts{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}.beeB .dts i{width:8px;height:8px;border-radius:50%}
 .beeB.only{padding:8px 10px}.beeB.only .dts{margin:0;gap:5px;display:flex}.beeB.only .dts i{width:11px;height:11px}.beeB.only::after{right:auto;left:50%;margin-left:-6px}
+
+/* bodky s farbami pri palete: tmavá bublina, vodorovne (h) alebo zvisle (v); šípka sa hýbe smerom k palete */
+.beeB.only{background:var(--crd)!important;border:1.5px solid var(--ac);padding:7px!important;box-shadow:0 6px 20px #0008}
+.beeB.only::after{display:none}
+.beeB.only .dts{margin:0;gap:6px;display:flex}.beeB.only.v .dts{flex-direction:column}
+.beeB.only .dts i{width:11px;height:11px}
+.palArw{position:absolute;z-index:41;width:18px;height:18px;color:var(--ac);opacity:0;transition:opacity .3s;pointer-events:none;filter:drop-shadow(0 0 5px var(--ac))}
+.palArw.on{opacity:1}
+.palArw::before{content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h14M12 5l7 7-7 7' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h14M12 5l7 7-7 7' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.palArw.bt::before{transform:rotate(-90deg)}
+.palArw.lr.on{animation:arwLR 1s ease-in-out infinite}.palArw.bt.on{animation:arwBT 1s ease-in-out infinite}
+@keyframes arwLR{0%,100%{transform:translateX(-6px)}50%{transform:translateX(2px)}}
+@keyframes arwBT{0%,100%{transform:translateY(6px)}50%{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.palArw.on{animation:none!important}}
 </style>
 </head>
 <body data-page="poistenie">
@@ -148,8 +162,8 @@ footer .palb{position:relative;top:-4px}
 </div>
 
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612200845"></script>
-<script src="common.js?v=202612200845"></script>
+<script src="../poradcovia.js?v=202612200847"></script>
+<script src="common.js?v=202612200847"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -339,9 +353,20 @@ if (VSG.tel && !VSG.isMe) {
     const r = thm.getBoundingClientRect(), X = r.left + scrollX + r.width / 2, Y = r.top + scrollY + r.height / 2;
     const bub = document.createElement('div'); bub.className = 'beeB'; bub.classList.add('only'); bub.innerHTML = '<span class="dts">' + ['#2de2d0','#4cc3ff','#ff6ad5','#ff6577','#ffd24a','#2ee68a'].map(c => '<i style="background:' + c + '"></i>').join('') + '</span>';
     document.body.append(bub);
-    const w = bub.offsetWidth; bub.style.left = Math.max(8, Math.min(X - w / 2, innerWidth - w - 8)) + 'px'; bub.style.top = (Y + 24) + 'px';   // stred pod paletou
-    thm.classList.add('palPop'); setTimeout(() => bub.classList.add('on'), 500);
-    const off = () => { done(); thm.classList.remove('palPop'); bub.classList.remove('on'); setTimeout(() => bub.remove(), 400); removeEventListener('pointerdown', off, true); };
+    /* kam s bodkami: ak je vľavo od palety v hlavičke miesto, vodorovne so šípkou zľava doprava; inak zvisle pod paletou so šípkou zdola hore */
+    const arw = document.createElement('div'); arw.className = 'palArw'; document.body.append(arw);
+    const lim = Math.max(0, ...[...document.querySelectorAll('.hd > *, .hd nav a, .hd .adv')].map(e => e.getBoundingClientRect()).filter(q => q.width && q.right <= r.left + 1 && q.bottom > r.top && q.top < r.bottom).map(q => q.right));   // posledný prvok hlavičky vľavo od palety
+    bub.classList.add('h'); const wh = bub.offsetWidth;
+    if (r.left - lim - 16 >= wh + 34) {
+      bub.style.left = (r.left + scrollX - 8 - 30 - wh) + 'px'; bub.style.top = (Y - bub.offsetHeight / 2) + 'px';
+      arw.classList.add('lr'); arw.style.left = (r.left + scrollX - 34) + 'px'; arw.style.top = (Y - 9) + 'px';
+    } else {
+      bub.classList.remove('h'); bub.classList.add('v');
+      const w = bub.offsetWidth; bub.style.left = (X - w / 2) + 'px'; bub.style.top = (Y + r.height / 2 + 30) + 'px';
+      arw.classList.add('bt'); arw.style.left = (X - 9) + 'px'; arw.style.top = (Y + r.height / 2 + 4) + 'px';
+    }
+    thm.classList.add('palPop'); setTimeout(() => { bub.classList.add('on'); arw.classList.add('on'); }, 300);
+    const off = () => { done(); thm.classList.remove('palPop'); bub.classList.remove('on'); arw.remove(); setTimeout(() => bub.remove(), 400); removeEventListener('pointerdown', off, true); };
     addEventListener('pointerdown', off, true); setTimeout(off, 10000);
   }, 150);
   if (thm && force) setTimeout(() => {
