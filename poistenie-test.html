@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612200800"></script>
+<script src="paleta.js?v=202612200807"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poistenie online – skúšobná stránka | VSG online.sk</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612200800">
+<link rel="stylesheet" href="style.css?v=202612200807">
 <style>.ct-tag{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .ct-box{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 10%,transparent),0 18px 50px #0008;background:var(--crd)}
 .ct-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #2c3350;font:800 16px Archivo,sans-serif;color:#fff}
@@ -86,6 +86,18 @@ footer .palb{position:relative;top:-4px}
 /* úzky mobil: text v spodnom pásiku sa nesmie lámať po slovách */
 .ct-foot span{flex:1 1 auto}
 @media(max-width:380px){.ct-foot>div:not([hidden]){gap:8px;padding-left:12px!important}.ct-foot a.pill{padding:0 12px;font-size:14px;gap:6px}.ct-foot a.pill svg{display:none}.ct-foot span b{font-size:14px}}
+
+/* včielka, ktorá ukáže na paletu farieb */
+.bee{position:absolute;left:0;top:0;width:46px;height:40px;z-index:40;pointer-events:none;will-change:transform}
+.bee svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 3px #0008)}
+.bee .wg{transform-origin:17px 11px;animation:beeW .09s linear infinite alternate}
+.bee.sit .wg{animation-duration:.35s}
+@keyframes beeW{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
+.beeB{position:absolute;z-index:40;background:#fff;color:#0d1f24;font:800 13px Archivo,sans-serif;padding:7px 11px;border-radius:12px;box-shadow:0 6px 20px #0007;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;pointer-events:none}
+.beeB.on{opacity:1;transform:none}
+.beeB::after{content:"";position:absolute;right:16px;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:#fff}
+#thm.beeOn{animation:beePulse 1.2s ease-in-out infinite}
+@keyframes beePulse{50%{transform:scale(1.18)}}
 </style>
 </head>
 <body data-page="poistenie">
@@ -125,8 +137,8 @@ footer .palb{position:relative;top:-4px}
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612200800"></script>
-<script src="common.js?v=202612200800"></script>
+<script src="poradcovia.js?v=202612200807"></script>
+<script src="common.js?v=202612200807"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -300,6 +312,40 @@ if (VSG.tel && !VSG.isMe) {
   $('hlpS').textContent = own ? pfa.meno : 'Infolinka VSG online.sk';
   $('hlp').hidden = false;
 }
+}
+</script>
+
+<script>/* skúšobná verzia: včielka priletí k palete farieb (len raz, nie pre prihláseného poradcu; ?vcela=1 = ukázať znova) */
+{
+  const force = /[?&]vcela=1/.test(location.search);
+  let seen = false; try { seen = !!localStorage.getItem('vsgBee'); } catch (_) {}
+  const thm = document.getElementById('thm');
+  if (thm && (force || (!seen && !VSG.isMe))) setTimeout(() => {
+    const done = () => { try { localStorage.setItem('vsgBee', '1'); } catch (_) {} };
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const r = thm.getBoundingClientRect(), X = r.left + scrollX + r.width / 2, Y = r.top + scrollY + r.height / 2;
+    if (r.bottom < 0) return;   // hlavička nie je vidieť
+    const bee = document.createElement('div'); bee.className = 'bee';
+    bee.innerHTML = '<svg viewBox="0 0 34 30" aria-hidden="true"><g class="wg"><ellipse cx="13" cy="8" rx="6" ry="8" fill="#ffffffcc" stroke="#cfe" stroke-width=".8"/><ellipse cx="21" cy="8" rx="5" ry="7" fill="#ffffffaa" stroke="#cfe" stroke-width=".8"/></g><ellipse cx="17" cy="18" rx="11" ry="8" fill="#ffcc2e"/><path d="M12 11c-1.5 4-1.5 10 0 14M17 10c-1.5 5-1.5 11 0 16M22 11c-1.5 4-1.5 10 0 14" stroke="#1a1a1a" stroke-width="2.6" fill="none"/><circle cx="28" cy="16" r="4.5" fill="#1a1a1a"/><circle cx="29.5" cy="15" r="1.2" fill="#fff"/><path d="M6 18l-4 1.5" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/><path d="M29 12c1-3 3-4 4-4M27 12c0-3 1-5 2-6" stroke="#1a1a1a" stroke-width="1" fill="none"/></svg>';
+    const bub = document.createElement('div'); bub.className = 'beeB'; bub.textContent = 'Skúste inú farbu webu';
+    document.body.append(bee, bub);
+    const bx = X - 23, by = Y - 40;   // miesto, kde si sadne (na palete)
+    const place = () => { const w = bub.offsetWidth; bub.style.left = Math.max(8, Math.min(X + 24 - w, innerWidth - w - 8)) + 'px'; bub.style.top = (Y + 26) + 'px'; };
+    let anim, gone = false;
+    const away = () => { if (gone) return; gone = true; done(); thm.classList.remove('beeOn'); bub.classList.remove('on');
+      const t = bee.getBoundingClientRect();
+      anim && anim.cancel();
+      bee.animate([{transform: `translate(${t.left + scrollX}px,${t.top + scrollY}px) scaleX(-1)`}, {transform: `translate(${-80}px,${t.top + scrollY - 160}px) scaleX(-1) rotate(-20deg)`}], {duration: still ? 1 : 1100, easing: 'ease-in', fill: 'forwards'}).onfinish = () => { bee.remove(); bub.remove(); };
+      removeEventListener('pointerdown', away, true); };
+    addEventListener('pointerdown', away, true);
+    if (still) { bee.style.transform = `translate(${bx}px,${by}px)`; bee.classList.add('sit'); place(); bub.classList.add('on'); thm.classList.add('beeOn'); return; }
+    const sx = -40, sy = scrollY + innerHeight * 0.55, w = innerWidth;
+    const P = [[sx, sy, 0], [w * .3, sy - 60, -8], [w * .55, sy + 20, 10], [w * .75, sy - 120, -12], [w * .5, Y + 90, 8], [w * .7, Y + 10, -6], [bx + 30, by - 30, 6], [bx, by, 0]];
+    anim = bee.animate(P.map(([x, y, a]) => ({transform: `translate(${x}px,${y}px) rotate(${a}deg)`})), {duration: 3600, easing: 'ease-in-out', fill: 'forwards'});
+    anim.onfinish = () => { if (gone) return; bee.classList.add('sit'); place(); bub.classList.add('on'); thm.classList.add('beeOn');
+      bee.animate([{transform: `translate(${bx}px,${by}px)`}, {transform: `translate(${bx}px,${by - 3}px)`}], {duration: 900, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out'});
+      setTimeout(away, 9000); };
+  }, force ? 800 : 3000);
 }
 </script>
 </body>
