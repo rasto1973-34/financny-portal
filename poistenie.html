@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612200847"></script>
+<script src="paleta.js?v=202612200855"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poistenie online – rýchlo | VSG online.sk</title>
 <meta name="description" content="PZP, havarijné, cestovné poistenie, poistenie domu, bytu a domácnosti a zodpovednosti. Porovnajte poisťovne a uzatvorte poistku online.">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612200847">
+<link rel="stylesheet" href="style.css?v=202612200855">
 <style>.ct-tag{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .ct-box{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 10%,transparent),0 18px 50px #0008;background:var(--crd)}
 .ct-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #2c3350;font:800 16px Archivo,sans-serif;color:#fff}
@@ -130,6 +130,14 @@ footer .palb{position:relative;top:-4px}
 @keyframes arwLR{0%,100%{transform:translateX(-6px)}50%{transform:translateX(2px)}}
 @keyframes arwBT{0%,100%{transform:translateY(6px)}50%{transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.palArw.on{animation:none!important}}
+
+/* semafor: červená, oranžová, zelená sa rozsvecujú za sebou (zelená = online, môžete ísť) */
+.beeB.only.sem{padding:8px!important;border-radius:14px}
+.beeB.only.sem .dts{gap:7px}
+.beeB.only.sem .dts i{width:15px;height:15px;opacity:.28;animation:semL 2.4s infinite}
+.beeB.only.sem .dts i:nth-child(2){animation-delay:.8s}.beeB.only.sem .dts i:nth-child(3){animation-delay:1.6s}
+@keyframes semL{0%,30%{opacity:1;box-shadow:0 0 10px currentColor}34%,100%{opacity:.28;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.beeB.only.sem .dts i{animation:none;opacity:1}}
 </style>
 </head>
 <body data-page="poistenie">
@@ -169,8 +177,8 @@ footer .palb{position:relative;top:-4px}
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612200847"></script>
-<script src="common.js?v=202612200847"></script>
+<script src="poradcovia.js?v=202612200855"></script>
+<script src="common.js?v=202612200855"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -358,13 +366,13 @@ if (VSG.tel && !VSG.isMe) {
   if (thm && PAL) setTimeout(() => {
     const done = () => { try { sessionStorage.setItem('vsgPalPop', '1'); } catch (_) {} };
     const r = thm.getBoundingClientRect(), X = r.left + scrollX + r.width / 2, Y = r.top + scrollY + r.height / 2;
-    const bub = document.createElement('div'); bub.className = 'beeB'; bub.classList.add('only'); bub.innerHTML = '<span class="dts">' + ['#2de2d0','#4cc3ff','#ff6ad5','#ff6577','#ffd24a','#2ee68a'].map(c => '<i style="background:' + c + '"></i>').join('') + '</span>';
+    const bub = document.createElement('div'); bub.className = 'beeB'; bub.classList.add('only', 'sem'); bub.innerHTML = '<span class="dts">' + ['#ff6577','#ffb020','#2ee68a'].map(c => '<i style="background:' + c + ';color:' + c + '"></i>').join('') + '</span>';
     document.body.append(bub);
     /* kam s bodkami: ak je vľavo od palety v hlavičke miesto, vodorovne so šípkou zľava doprava; inak zvisle pod paletou so šípkou zdola hore */
     const arw = document.createElement('div'); arw.className = 'palArw'; document.body.append(arw);
     const lim = Math.max(0, ...[...document.querySelectorAll('.hd > *, .hd nav a, .hd .adv')].map(e => e.getBoundingClientRect()).filter(q => q.width && q.right <= r.left + 1 && q.bottom > r.top && q.top < r.bottom).map(q => q.right));   // posledný prvok hlavičky vľavo od palety
     bub.classList.add('h'); const wh = bub.offsetWidth;
-    if (r.left - lim - 16 >= wh + 34) {
+    if (false && r.left - lim - 16 >= wh + 34) {   // semafor: vždy zvisle pod paletou so šípkou zdola hore
       bub.style.left = (r.left + scrollX - 8 - 30 - wh) + 'px'; bub.style.top = (Y - bub.offsetHeight / 2) + 'px';
       arw.classList.add('lr'); arw.style.left = (r.left + scrollX - 34) + 'px'; arw.style.top = (Y - 9) + 'px';
     } else {
