@@ -264,8 +264,6 @@ if (isMe && $('palB')) {
     try { await navigator.clipboard.writeText(v); } catch (_) { const t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
     stat('zdielanie', 'kopia stranka'); $('pgCp').classList.add('done'); setTimeout(() => $('pgCp').classList.remove('done'), 2000); });
 }
-/* štítok „Skúšobná verzia“ v úvode stránok s kalkulačkami (kým je web v testovacom režime) */
-if (S.test && ['poistenie','investicie','hypoteka'].includes(page)) { const h = document.querySelector('.ph .w'); if (h && !h.querySelector('.ct-tag,.tst,.vtag')) h.insertAdjacentHTML('afterbegin', '<span class="vtag">Skúšobná verzia</span>'); }
 /* testovacia lišta: kto si ju raz otvoril, tomu sa zmenší na malý štítok „Test“; ťuknutím sa znova otvorí okno */
 { const mini = () => { $('test').classList.add('mini'); try { localStorage.setItem('vsgTestMini', '1'); } catch (_) {} };
   let m = false; try { m = localStorage.getItem('vsgTestMini') === '1'; } catch (_) {}
