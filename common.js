@@ -111,7 +111,7 @@ const ftr = $('ftr');
 /* pás „späť" pred pätičkou: verejne → hlavná stránka, na stránke poradcu → jeho poistenie */
 const homeH = isAdv ? 'poistenie.html' : 'index.html';
 const back = page   // dole už len nenápadné „Hore"
-  ? `<div class="bk"><div class="w"><div class="nxt"><span class="nxl">Pokračujte</span><div class="nxg">${[['poistenie.html','Poistenie online','poistenie','auto-jazda'],['investicie.html','Investície','investicie','investicie'],['hypoteka.html','Hypotéka','hypoteka','hypoteka'],['poistna-udalost.html','Servis pre klienta','pu vp','havarijne']].map(([h, l, k, im]) => `<a href="${h}"${k.split(' ').includes(page) ? ' aria-current="page"' : ''} style="--img:url(img/${im}.jpg)"><span>${l}</span></a>`).join('')}</div></div><button class="bku" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Hore</button></div></div>` : '';   // koniec stránky: dlaždice na ďalšie sekcie + Hore
+  ? `<div class="bk"><div class="w">${page !== 'poistenie' ? '<a class="bkl" href="poistenie.html">‹ Poistenie online</a>' : ''}<button class="bku" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Hore</button></div></div>` : '';
 if (ftr) ftr.outerHTML = back + `
 <footer><div class="w">
   ${(S.fakturacne || []).length
