@@ -1338,3 +1338,6 @@ dialog#svD{width:min(480px,calc(100vw - 24px))!important;max-width:none!importan
 .ask .btn{background:var(--ac);color:var(--bgd);width:100%}.ask .btn svg{width:22px;height:22px;fill:currentColor}
 @media(min-width:760px){.ask{grid-template-columns:1fr auto;align-items:center}.ask .btn{width:auto}}
 .ask[hidden],.ct-help[hidden]{display:none}
+
+/* štítok „Skúšobná verzia“ v úvode */
+.vtag{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd,#0f1220);background:var(--ac);padding:5px 10px;border-radius:99px;margin-bottom:10px}

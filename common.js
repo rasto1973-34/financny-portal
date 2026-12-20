@@ -222,6 +222,8 @@ $('tvX')?.addEventListener('click', () => $('tvD').close());
 $('tvD')?.addEventListener('click', e => { if (e.target === $('tvD')) $('tvD').close(); const b = e.target.closest('[data-vz]'); if (b) vzorIn(b.dataset.vz); });
 /* testovací režim: okno sa samo otvorí pri prvej návšteve (na tomto zariadení), kým sa nikto neprihlási */
 if (S.test && !isMe && !location.hash) { let seen = false; try { seen = localStorage.getItem('vsgTestSeen') === '1'; localStorage.setItem('vsgTestSeen', '1'); } catch (_) {} if (!seen) setTimeout(() => { if (!document.querySelector('dialog[open]')) $('tsD').showModal(); }, 700); }
+/* štítok „Skúšobná verzia“ v úvode stránok s kalkulačkami (kým je web v testovacom režime) */
+if (S.test && ['poistenie','investicie','hypoteka'].includes(page)) { const h = document.querySelector('.ph .w'); if (h && !h.querySelector('.ct-tag,.tst,.vtag')) h.insertAdjacentHTML('afterbegin', '<span class="vtag">Skúšobná verzia</span>'); }
 $('advMenu')?.addEventListener('click', () => { $('menu').classList.remove('on'); $('burger').setAttribute('aria-expanded', false); advOpen(); });
 /* menu: Partnerská zóna – okienko s voľbou Portos / prihlásenie na web */
 const menuClose = () => { $('menu').classList.remove('on'); $('burger').setAttribute('aria-expanded', false); };
