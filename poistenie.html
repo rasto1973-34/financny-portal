@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612200908"></script>
+<script src="paleta.js?v=202612200911"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poistenie online – rýchlo | VSG online.sk</title>
 <meta name="description" content="PZP, havarijné, cestovné poistenie, poistenie domu, bytu a domácnosti a zodpovednosti. Porovnajte poisťovne a uzatvorte poistku online.">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612200908">
+<link rel="stylesheet" href="style.css?v=202612200911">
 <style>.ct-tag{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .ct-box{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 10%,transparent),0 18px 50px #0008;background:var(--crd)}
 .ct-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #2c3350;font:800 16px Archivo,sans-serif;color:#fff}
@@ -124,7 +124,7 @@ footer .palb{position:relative;top:-4px}
 .beeB.only .dts i{width:11px;height:11px}
 .palArw{position:absolute;z-index:41;width:18px;height:18px;color:var(--ac);opacity:0;transition:opacity .3s;pointer-events:none;filter:drop-shadow(0 0 5px var(--ac))}
 .palArw.on{opacity:1}
-.palArw::before{content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h14M12 5l7 7-7 7' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h14M12 5l7 7-7 7' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.palArw::before{content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h14M12 5l7 7-7 7' fill='none' stroke='%23000' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h14M12 5l7 7-7 7' fill='none' stroke='%23000' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .palArw.bt::before{transform:rotate(-90deg)}
 .palArw.lr.on{animation:arwLR 1s ease-in-out infinite}.palArw.bt.on{animation:arwBT 1s ease-in-out infinite}
 @keyframes arwLR{0%,100%{transform:translateX(-6px)}50%{transform:translateX(2px)}}
@@ -153,6 +153,7 @@ footer .palb{position:relative;top:-4px}
 @keyframes semAll{0%,100%{box-shadow:0 0 4px currentColor;filter:brightness(.95)}50%{box-shadow:0 0 14px currentColor;filter:brightness(1.15)}}
 .beeB.only.sem.pick .dts button{animation:none!important;opacity:.35!important;box-shadow:none}
 .beeB.only.sem.pick .dts button.lit{opacity:1!important;box-shadow:0 0 14px currentColor}
+.palArw{width:22px!important;height:22px!important}   /* šípka o 20 % výraznejšia */
 </style>
 </head>
 <body data-page="poistenie">
@@ -192,8 +193,8 @@ footer .palb{position:relative;top:-4px}
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612200908"></script>
-<script src="common.js?v=202612200908"></script>
+<script src="poradcovia.js?v=202612200911"></script>
+<script src="common.js?v=202612200911"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -393,7 +394,7 @@ if (VSG.tel && !VSG.isMe) {
     } else {
       bub.classList.remove('h'); bub.classList.add('v');
       const w = bub.offsetWidth; bub.style.left = (X - w / 2) + 'px'; bub.style.top = (Y + r.height / 2 + 30) + 'px';
-      arw.classList.add('bt'); arw.style.left = (X - 9) + 'px'; arw.style.top = (Y + r.height / 2 + 4) + 'px';
+      arw.classList.add('bt'); arw.style.left = (X - 11) + 'px'; arw.style.top = (Y + r.height / 2 + 4) + 'px';
     }
     thm.classList.add('palPop'); setTimeout(() => { bub.classList.add('on'); arw.classList.add('on'); }, 300);
     let tOff; const off = e => { if (e && e.target && e.target.closest && e.target.closest('.beeB')) return; clearTimeout(tOff); done(); thm.classList.remove('palPop'); bub.classList.remove('on'); arw.remove(); setTimeout(() => bub.remove(), 400); removeEventListener('pointerdown', off, true); };
