@@ -365,12 +365,18 @@ function shareBox(el, label, get){
   el.className = 'share'; el.hidden = false;
   el.innerHTML = `<span class="lbl">${label}</span>
     <a class="ic wa" target="_blank" rel="noopener" title="Poslať cez WhatsApp" aria-label="Poslať cez WhatsApp">${ICO.wa}</a>
+    <a class="ic em2" title="Poslať e-mailom" aria-label="Poslať e-mailom"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></a>
+    <button type="button" class="ic cp2" title="Kopírovať" aria-label="Kopírovať"><svg class="i-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
     ${PDF_ON && (PK === 'hypoteka' || PK === 'investicie') ? `<button type="button" class="ic pdf" title="Uložiť simuláciu ako PDF" aria-label="Uložiť simuláciu ako PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><b>PDF</b></button>` : ''}
     <span class="ok" role="status"></span>`;
   el.querySelector('.pdf')?.addEventListener('click', () => { buildPrint(); setTimeout(() => window.print(), 60); });
-  const q = c => el.querySelector(c), full = (md = true) => { const d = get(); d.url = zLink(d.url, 'wa'); return msg(d, md); };
+  const q = c => el.querySelector(c), full = (md = true, ch = 'wa') => { const d = get(); d.url = zLink(d.url, ch); return msg(d, md); };
   const upd = () => { const d = get();
-    q('.wa').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(full()); };
+    q('.wa').href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(full());
+    q('.em2').href = 'mailto:?subject=' + encodeURIComponent(d.subject || 'VSG online') + '&body=' + encodeURIComponent(full(false, 'em')); };
+  q('.cp2').addEventListener('click', async () => { const v = full(false, 'kp'), b = q('.cp2');
+    try { await navigator.clipboard.writeText(v); } catch (_) { const t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+    stat('zdielanie', 'kopia ' + PK); b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 2000); });
   el.addEventListener('pointerdown', upd); el.addEventListener('focusin', upd); upd();
   return upd;
 }
@@ -432,7 +438,7 @@ $('fakC')?.addEventListener('click', async () => {
 const callBar = el => { if (!el || isMe || !tel) return;
   const own = !isTip && isAdv && RAW.meno && RAW.telefon, pp = isTip ? ALL[RAW.pod] : null, ownT = pp && !pp.firma && pp.meno && pp.telefon;
   const nm = own ? RAW.meno : ownT ? pp.meno : '';
-  el.insertAdjacentHTML('beforeend', `<div class="vcall"><span><b>${nm ? 'Zavolajte mi' : 'Neviete si rady? Zavolajte'}</b><small>${nm ? esc(nm) : 'Infolinka VSG online.sk'}</small></span><a class="pill" href="${telHref(tel)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>${esc(loc(tel))}</a></div>`); };
+  el.insertAdjacentHTML('beforeend', `<div class="vcall"><span><b>${nm ? 'Zavolajte mi' : 'Infolinka vsgonline.sk'}</b>${nm ? '<small>' + esc(nm) + '</small>' : ''}</span><a class="pill" href="${telHref(tel)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>${esc(loc(tel))}</a></div>`); };
 window.VSG = {ASK,
   AG, S, slug, isAdv, isMe, isTip, stat, link, tel, esc, shareBox, moreInfo, callBar, zLink,
   consent: () => consent,
