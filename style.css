@@ -1405,3 +1405,13 @@ footer .pgcp .i-ok{display:none}footer .pgcp.done .i-cp{display:none}footer .pgc
   .adv.nm{flex-direction:row!important;flex-wrap:wrap;align-items:baseline!important;justify-content:flex-start!important;column-gap:7px;font-size:21px!important;max-width:none}
   .adv.nm small{flex-basis:100%;font-size:12px!important}
 }
+
+/* Servis pre klienta: dlaždice namiesto úvodnej fotky */
+.svt .tiles{margin-top:22px!important}
+.svt .tile{text-decoration:none}
+.svt .tile.soon{opacity:.45!important;cursor:default;filter:grayscale(.6)}
+@media(max-width:700px){.svt .tile.soon{display:none!important}}   /* mobil: len dve funkčné dlaždice */
+.svt .tile.soon::after{content:none!important}
+.svt .tile.soon small{font-style:italic}
+/* poistná udalosť: bez generovania PDF (končí) */
+#puPb{display:none!important}

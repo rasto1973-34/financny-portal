@@ -184,6 +184,16 @@ if (['investicie','poistenie','hypoteka','pu','vp'].includes(page)) {
   if (box) box.insertAdjacentHTML(page === 'pu' || page === 'vp' ? 'afterbegin' : 'beforeend', '<nav class="sn" aria-label="Sekcie">' + NAV.slice(0, 3).map(([h, l, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${l}<span class="har" aria-hidden="true">›</span></a>`).join('') + '</nav>');
 }
 
+/* Servis pre klienta: namiesto úvodnej fotky dlaždice – poistná udalosť, výpoveď PZP a ďalšie (pripravujeme) */
+if (page === 'pu' || page === 'vp') { const ph = document.querySelector('.ph');
+  const SV = [['pu', 'poistna-udalost.html', 'Nahlásiť poistnú udalosť', 'Kam volať a kde nahlásiť škodu', 'havarijne'],
+              ['vp', 'vypoved.html', 'Výpoveď PZP', 'Hotový vzor výpovede za pár minút', 'pzp'],
+              ['', '', 'Zmena v zmluve', 'Pripravujeme', 'dom'],
+              ['', '', 'Pripomienka výročia', 'Pripravujeme', 'cestovne'],
+              ['', '', 'Ďalšie služby', 'Pripravujeme', 'zodpovednost']];
+  if (ph) ph.outerHTML = '<div class="w svt"><div class="tiles">' + SV.map(([k, h, l, dsc, im]) => h
+      ? `<a class="tile" href="${h}"${k === page ? ' aria-pressed="true"' : ''} style="--c:#0e6f66;--img:url(img/${im}.jpg)"><span>${l}<small>${dsc}</small></span></a>`
+      : `<div class="tile soon" style="--c:#2a3150;--img:url(img/${im}.jpg)"><span>${l}<small>${dsc}</small></span></div>`).join('') + '</div></div>'; }
 /* keep ?p= on internal links */
 if (slug) document.querySelectorAll('a[href]').forEach(a => {
   const h = a.getAttribute('href');
