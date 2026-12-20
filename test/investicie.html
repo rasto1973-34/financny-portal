@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
+<script src="paleta.js?v=202612200807"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investície – skúšobná stránka | VSG online.sk</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=202612200807">
+<style>
+.tst{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
+.disc{margin:16px 0 0;font-size:13px;line-height:1.5}
+.disc0{margin:6px 0 14px;font-size:13px;line-height:1.45}
+.ilu{margin:6px 0 8px;font-size:12.5px;color:var(--mut)}
+
+/* skúšobná verzia: hlavička bez telefónu poradcu (telefón je v spodnom pásiku), paleta bez krúžku, v päte vyššie */
+.am .hd>.tel{display:none!important}
+#thm.thb,.hd>#thm{border:0!important;background:none!important;box-shadow:none!important}
+#thm.thb svg{width:22px!important;height:22px!important}
+footer .palb{position:relative;top:-4px}
+
+/* výsledok s hrubým pásikom vľavo a spodným pásikom na volanie (ako pri poistení) */
+.res{border-left:9px solid var(--ac)!important;overflow:hidden}
+.ct-foot{margin:26px -28px -28px;border-top:1.5px solid color-mix(in srgb,var(--ac) 35%,transparent);background:color-mix(in srgb,var(--ac) 6%,transparent);font:600 14px Archivo,sans-serif}
+.ct-foot[hidden]{display:none}
+.ct-foot>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 12px 20px;min-height:52px}
+.ct-foot span{display:flex;flex-direction:column;min-width:0;line-height:1.2}.ct-foot span b{color:var(--ac);font:800 15px Archivo,sans-serif}.ct-foot span small{font:500 12.5px Archivo,sans-serif;color:var(--mut);margin-top:2px}
+.ct-foot a.pill{flex:none;display:inline-flex;align-items:center;gap:8px;background:var(--ac);color:var(--bgd);border-radius:8px;padding:0 16px;min-height:44px;font:800 15px Archivo,sans-serif;text-decoration:none;white-space:nowrap}
+.ct-foot a.pill svg{width:18px;height:18px;fill:currentColor}
+
+/* vysvetlenie, porovnanie stratégií, pásik s výsledkom na mobile */
+.fld label small{display:block;margin-top:2px}
+.tlx{margin:6px 0 0;font-size:12.5px;line-height:1.4;color:var(--mut)}
+.cmpc{display:flex;align-items:center;gap:12px;margin:18px 0 0;padding:12px 14px;border:1.5px solid color-mix(in srgb,var(--ac) 45%,transparent);border-radius:10px;cursor:pointer;font:700 15px Archivo,sans-serif}
+.cmpc input{width:22px;height:22px;accent-color:var(--ac);flex:none;margin:0}
+.cmpc small{display:block;font:500 12.5px Archivo,sans-serif;color:var(--mut);margin-top:2px}
+.cmpl{margin-top:12px}.cmpl>div{display:flex;justify-content:space-between;align-items:center;padding:9px 2px;border-bottom:1px solid #2c3350}
+.cmpl span{font:700 15px Archivo,sans-serif}.cmpl span small{display:block;font:500 12.5px Archivo,sans-serif;color:var(--mut)}.cmpl b{font:800 17px Archivo,sans-serif}
+.cmpl p{margin:8px 0 0;font-size:12.5px;color:var(--mut)}
+#legS svg{margin-right:8px;vertical-align:middle}
+.stk{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
+.stk[hidden]{display:none}
+.stk button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border:0;border-left:9px solid var(--ac);border-radius:12px;background:var(--crd);color:#fff;box-shadow:0 -4px 24px #000a;cursor:pointer;text-align:left}
+.stk span{font:700 14px Archivo,sans-serif;color:#dfe4f0}.stk span small{display:block;font:500 11.5px Archivo,sans-serif;color:var(--mut);margin-top:1px}
+.stk b{font:900 24px Archivo,sans-serif;color:var(--ac);white-space:nowrap}
+</style>
+</head>
+<body data-page="investicie">
+<div id="hdr"></div>
+
+<section class="ph f-inv" style="--img:url(img/investicie.jpg)"><div class="w">
+  <span class="tst">Skúšobná verzia</span>
+  <h1>Investície</h1>
+  <p>Jednorazová aj pravidelná investícia.</p>
+</div></section>
+
+<div class="w calc">
+  <div class="fields">
+    <div class="seg" id="mode" role="group" aria-label="Typ investície">
+      <button type="button" data-m="one" aria-pressed="true">Jednorazová</button><button type="button" data-m="reg">Pravidelná</button><button type="button" data-m="both">Obe naraz</button>
+    </div>
+    <div class="fld" id="lS"><label for="iS">Jednorazový vklad</label>
+      <div class="seg qv" data-for="iS" role="group" aria-label="Rýchla voľba: jednorazový vklad"><button type="button" data-v="5000">5 000 €</button><button type="button" data-v="10000">10 000 €</button><button type="button" data-v="20000">20 000 €</button></div>
+      <div class="inp"><input id="iS" type="number" inputmode="decimal" min="0" step="100" value="10000"><span>€</span></div></div>
+    <div class="fld" id="lM"><label for="iM">Mesačný vklad</label>
+      <div class="seg qv" data-for="iM" role="group" aria-label="Rýchla voľba: mesačný vklad"><button type="button" data-v="100">100 €</button><button type="button" data-v="200">200 €</button><button type="button" data-v="300">300 €</button></div>
+      <div class="inp"><input id="iM" type="number" inputmode="decimal" min="0" step="10" value="200"><span>€</span></div></div>
+    <div class="fld"><label for="iY">Doba investovania: <b id="iYo"></b></label>
+      <div class="seg qv" data-for="iY" role="group" aria-label="Rýchla voľba: doba investovania"><button type="button" data-v="10">10 rokov</button><button type="button" data-v="20">20 rokov</button><button type="button" data-v="30">30 rokov</button></div>
+      <input id="iY" type="range" min="1" max="40" step="1" value="20"></div>
+    <div class="fld"><label for="iR">Predpokladaný ročný výnos<small>Výnos nie je zaručený, hodnota investície môže aj klesnúť.</small></label>
+      <div class="seg qv" data-for="iR" role="group" aria-label="Rýchla voľba: výnos"><button type="button" data-v="4">4 %</button><button type="button" data-v="8">8 %</button><button type="button" data-v="12">12 %</button></div><p class="ilu">Predvoľby 4 %, 8 % a 12 % sú ilustračné hodnoty.</p>
+      <div class="inp"><input id="iR" type="number" inputmode="decimal" min="-10" max="20" step="0.1" value="8"><span>% ročne</span></div></div>
+    <div class="fld"><label for="iF">Ročné poplatky</label>
+      <div class="seg qv" data-for="iF" role="group" aria-label="Rýchla voľba: poplatky"><button type="button" data-v="0">0 %</button><button type="button" data-v="0.5">0,5 %</button><button type="button" data-v="1">1 %</button></div>
+      <div class="inp"><input id="iF" type="number" inputmode="decimal" min="0" max="5" step="0.05" value="0"><span>% ročne</span></div></div>
+    <div class="fld"><label for="iN">Inflácia</label>
+      <div class="seg qv" data-for="iN" role="group" aria-label="Rýchla voľba: inflácia"><button type="button" data-v="3">3 %</button><button type="button" data-v="4">4 %</button><button type="button" data-v="5">5 %</button></div>
+      <div class="inp"><input id="iN" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="3"><span>% ročne</span></div></div>
+  </div>
+  <div class="res">
+    <span class="lbl">Odhadovaná hodnota na konci</span>
+    <div class="bignum" id="iEnd" style="color:var(--navy)"></div>
+    <p class="note disc0">Výsledok je orientačný a výnos nie je zaručený. Výpočet predpokladá rovnaký výnos každý rok, zohľadňuje zadaný ročný poplatok a nezahŕňa dane. Hodnota investície môže klesnúť aj pod vloženú sumu. Nejde o ponuku ani investičné odporúčanie.</p>
+    <div class="kpis">
+      <div><span>Vložíte spolu</span><b id="iDep"></b></div>
+      <div><span>Zisk</span><b id="iGain" style="color:var(--ac)"></b></div>
+      <div><span>V dnešných cenách</span><b id="iReal"></b></div>
+    </div>
+    <div class="pie" id="iPie">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" class="pb"/><circle cx="60" cy="60" r="46" class="pf" id="iPf" transform="rotate(-90 60 60)"/><text x="60" y="67" text-anchor="middle" id="iPp"></text></svg>
+      <div class="pt"><span class="lbl">Z čoho sa skladá hodnota na konci</span><b class="pn" id="iTot"></b>
+        <ul><li><i class="c1"></i>Vložené<b id="iPA"></b></li><li><i class="c2"></i>Zisk<b id="iPI"></b></li></ul></div>
+    </div>
+    <div class="tl" id="iTl">
+      <div class="tr"><span>Vložíte spolu</span><b id="iTl0"></b></div><div class="tb"><i class="t0" id="iTb0"></i></div>
+      <div class="tr"><span>Hodnota na konci</span><b id="iTl1"></b></div><div class="tb"><i class="t1" id="iTb1"></i></div>
+      <div class="tr"><span>V dnešných cenách (po inflácii)</span><b id="iTl2"></b></div><div class="tb"><i class="t2" id="iTb2"></i></div>
+      <p class="tlx">Ukazuje, akú kúpnu silu by mala celá výsledná suma, vklady aj výnos, po zohľadnení inflácie.</p>
+    </div>
+    <svg class="chart" id="ch" role="img" aria-label="Graf rastu investície po rokoch"></svg>
+    <div class="leg" id="legS"><span><i style="background:#8993a8"></i>Vložené peniaze</span><span><i style="background:var(--ac)"></i>Hodnota investície</span></div>
+    <label class="cmpc"><input type="checkbox" id="cmpC"><span>Porovnať stratégie <small>4 %, 8 % a 12 % ročne</small></span></label>
+    <div class="cmpl" id="cmpL" hidden></div>
+    <div class="act">
+    <div id="shr" hidden></div>
+    </div>
+    <div class="ct-foot" id="ivF" hidden><div><span><b id="ivB"></b><small id="ivS"></small></span><a id="ivT" class="pill"></a></div></div>
+  </div>
+</div>
+
+<div class="stk" id="stk" hidden><button type="button" id="stkB"><span>Odhadovaná hodnota<small>odhad, výnos nie je zaručený</small></span><b id="stkV"></b></button></div>
+<div id="ftr"></div>
+<script src="../poradcovia.js?v=202612200807"></script>
+<script src="common.js?v=202612200807"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const eur = n => new Intl.NumberFormat('sk-SK',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(isFinite(n)?n:0);
+const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+const yrs = n => n + (n===1?' rok':n<5?' roky':' rokov');
+let mode = 'one', series = [];
+function setMode(m){
+  mode = m;
+  document.querySelectorAll('#mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  $('lS').hidden = m === 'reg'; $('lM').hidden = m === 'one';
+  calc();
+}
+function calc(){
+  const S = mode==='reg' ? 0 : num('iS'), M = mode==='one' ? 0 : num('iM'), Y = num('iY'), R = num('iR'), F = num('iF'), N = num('iN');
+  $('iYo').textContent = yrs(Y);
+  const r = (R - F) / 100 / 12;
+  let v = S, d = S; series = [[0, S, S]];
+  for (let m = 1; m <= Y*12; m++) { v = v*(1+r) + M; d += M; if (m % 12 === 0) series.push([m/12, d, v]); }
+  $('iEnd').textContent = eur(v);
+  $('iDep').textContent = eur(d);
+  $('iGain').textContent = eur(v - d);
+  $('iReal').textContent = eur(v / (1 + N/100) ** Y);
+  { const real = v / (1 + N/100) ** Y, g = Math.max(0, v - d), f = v > 0 ? g / v : 0, C = 2 * Math.PI * 46, mx = Math.max(1, v, d, real);   // koláč a pruhy
+    $('iPf').setAttribute('stroke-dasharray', (C * f).toFixed(1) + ' ' + C.toFixed(1));
+    $('iPp').textContent = Math.round(f * 100) + ' %';
+    $('iTot').textContent = eur(v); $('iPA').textContent = eur(d); $('iPI').textContent = eur(v - d);
+    [[d, 0], [v, 1], [real, 2]].forEach(([val, k]) => { $('iTl' + k).textContent = eur(val); $('iTb' + k).style.width = (val / mx * 100).toFixed(1) + '%'; }); }
+  $('stkV').textContent = eur(v);
+  draw();
+}
+/* porovnanie stratégií – pevné ilustračné výnosy, rovnaký vklad, doba a poplatky ako zadal klient */
+const STR = [['Konzervatívna', 4, '2 5'], ['Vyvážená', 8, '8 5'], ['Dynamická', 12, '']];
+const runR = R => { const S = mode==='reg' ? 0 : num('iS'), M = mode==='one' ? 0 : num('iM'), Y = num('iY'), r = (R - num('iF')) / 100 / 12;
+  let v = S, out = [[0, v]]; for (let m = 1; m <= Y*12; m++) { v = v*(1+r) + M; if (m % 12 === 0) out.push([m/12, v]); } return out; };
+window.VSGdraw = (w, h) => draw(w, h);   // pre PDF: graf v pevnej veľkosti
+function draw(fw, fh){
+  if (typeof fw !== 'number') fw = 0; if (typeof fh !== 'number') fh = 0;   // volá ho aj ResizeObserver s inými argumentmi
+  const svg = $('ch'), W = fw || svg.clientWidth || 600, H = fh || 270, pl = fw ? 130 : 70, pb = 26, pt = 10;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const last = series[series.length-1][0];
+  const CMP = $('cmpC') && $('cmpC').checked, SR = CMP ? STR.map(([n, r, d]) => [n, r, d, runR(r)]) : [];
+  const maxV = Math.max(1, ...series.map(s => Math.max(s[1], CMP ? 0 : s[2])), ...SR.map(z => z[3][z[3].length-1][1]));
+  const x = t => pl + (W-pl-12) * t / last, y = v => pt + (H-pt-pb) * (1 - v/maxV);
+  const line = k => series.map((s, i) => (i ? 'L' : 'M') + x(s[0]) + ',' + y(s[k])).join(' ');
+  const area = k => `M${x(0)},${y(0)} ` + series.map(s => `L${x(s[0])},${y(s[k])}`).join(' ') + ` L${x(last)},${y(0)}Z`;
+  const step = Math.max(1, Math.ceil(last / Math.max(2, Math.floor((W-pl)/(fw ? 125 : 70)))));
+  svg.innerHTML = [0,.5,1].map(f => `<line x1="${pl}" x2="${W-12}" y1="${y(maxV*f)}" y2="${y(maxV*f)}" stroke="#dfe2ec"/><text x="${pl-8}" y="${y(maxV*f)+4}" text-anchor="end" font-size="12" fill="#555c72">${eur(maxV*f)}</text>`).join('')
+    + (CMP
+      ? `<path d="${area(1)}" fill="#8993a8" fill-opacity=".9"/>` + SR.map(([n, r, d, sr]) => `<path d="${sr.map((s, i) => (i ? 'L' : 'M') + x(s[0]) + ',' + y(s[1])).join(' ')}" fill="none" style="stroke:var(--ac)" stroke-width="2.5" stroke-dasharray="${d}"/><text x="${x(last)-6}" y="${Math.max(y(sr[sr.length-1][1])-6, pt+14)}" text-anchor="end" font-size="12" font-weight="700" style="fill:var(--ac)">${r} %</text>`).join('')
+      : `<path d="${area(2)}" style="fill:var(--ac)" fill-opacity=".8"/><path d="${area(1)}" fill="#8993a8" fill-opacity=".9"/><path d="${line(2)}" fill="none" style="stroke:var(--ac)" stroke-width="2.5"/>`)
+    + ''
+    + series.filter(s => (s[0] % step === 0 && last - s[0] >= step * 0.9) || s[0] === last).map(s => `<text x="${x(s[0])}" y="${H-6}" text-anchor="${s[0]===last?'end':s[0]===0?'start':'middle'}" font-size="12" fill="#555c72">${s[0]}. rok</text>`).join('');
+}
+const cmpUpd = () => { const on = $('cmpC').checked;
+  $('legS').innerHTML = on ? '<span><i style="background:#8993a8"></i>Vložené peniaze</span>' + STR.map(([n, r, d]) => `<span><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" style="stroke:var(--ac)" stroke-width="2.5" stroke-dasharray="${d}"/></svg>${n} ${r} %</span>`).join('')
+    : '<span><i style="background:#8993a8"></i>Vložené peniaze</span><span><i style="background:var(--ac)"></i>Hodnota investície</span>';
+  $('cmpL').hidden = !on;
+  if (on) $('cmpL').innerHTML = STR.map(([n, r]) => { const sr = runR(r); return `<div><span>${n}<small>${r} % ročne</small></span><b>${eur(sr[sr.length-1][1])}</b></div>`; }).join('') + '<p>Ilustračné scenáre s pevným výnosom, rovnaký vklad, doba a poplatky. Výnos nie je zaručený.</p>';
+  draw(); };
+$('cmpC').addEventListener('change', cmpUpd);
+['iS','iM','iY','iF'].forEach(id => $(id).addEventListener('input', () => { if ($('cmpC').checked) cmpUpd(); }));
+$('mode').addEventListener('click', () => { if ($('cmpC').checked) setTimeout(cmpUpd); });
+document.querySelectorAll('.qv').forEach(g => g.addEventListener('click', () => { if ($('cmpC').checked) setTimeout(cmpUpd); }));
+/* mobil: pásik s výsledkom dole, kým klient nevidí veľké číslo */
+{ const stk = $('stk'), MQ = matchMedia('(max-width:700px)'); let seeEnd = false, seeCalc = false;
+  const upd = () => { stk.hidden = !(MQ.matches && seeCalc && !seeEnd); };
+  new IntersectionObserver(e => { seeEnd = e[0].isIntersecting; upd(); }).observe($('iEnd'));
+  new IntersectionObserver(e => { seeCalc = e[0].isIntersecting; upd(); }, {rootMargin: '0px 0px -40% 0px'}).observe(document.querySelector('.fields'));
+  MQ.addEventListener('change', upd);
+  $('stkB').addEventListener('click', () => $('iEnd').scrollIntoView({behavior: 'smooth', block: 'center'})); }
+$('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); });
+['iS','iM','iY','iR','iF','iN'].forEach(id => $(id).addEventListener('input', calc));
+/* rýchle voľby pri poliach (vklad, výnos, poplatky, inflácia) */
+const rqMark = () => document.querySelectorAll('.qv').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === num(g.dataset.for))));
+document.querySelectorAll('.qv').forEach(g => {
+  g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $(g.dataset.for).value = b.dataset.v; calc(); rqMark(); });
+  $(g.dataset.for).addEventListener('input', rqMark);
+});
+rqMark();
+const ro = new ResizeObserver(draw); ro.observe($('ch'));
+/* simulácia z odkazu: investicie.html?m=both&s=5000&mm=100&y=20&r=7&f=1&n=3 */
+const Q = new URLSearchParams(location.search), F = {s:'iS', mm:'iM', y:'iY', r:'iR', f:'iF', n:'iN'};
+for (const [k, id] of Object.entries(F)) { const v = parseFloat(Q.get(k)); if (isFinite(v)) $(id).value = v; }
+rqMark();
+setMode(['one','reg','both'].includes(Q.get('m')) ? Q.get('m') : 'one');
+const fmt = (n, d=0) => new Intl.NumberFormat('sk-SK',{maximumFractionDigits:d}).format(n);
+const getSim = () => {
+  const u = new URL('investicie.html', location.href);
+  u.search = new URLSearchParams({m:mode, s:num('iS'), mm:num('iM'), y:num('iY'), r:num('iR'), f:num('iF'), n:num('iN')}); if (VSG.isAdv) u.searchParams.set('p', VSG.slug);
+  const F = num('iF'), one = mode !== 'reg', reg = mode !== 'one';
+  const vk = (one ? 'Jednorazovo *' + eur(num('iS')) + '*' : '') + (one && reg ? ' + mesačne *' : reg ? 'Mesačne *' : '') + (reg ? eur(num('iM')) + '*' : '');
+  const lines = ['*Simulácia investície*', vk, yrs(num('iY')) + ' · výnos ' + fmt(num('iR'), 2) + ' %' + (F > 0 ? ' · poplatky ' + fmt(F, 2) + ' %' : ''),
+    'Odhadovaná hodnota: *' + $('iEnd').textContent + '*',
+    '', '_Orientačný výpočet, výnos nie je zaručený._'];
+  return { subject: 'Simulácia investície', text: lines.join('\n'), url: u.href };
+};
+VSG.shareBox($('shr'), 'Poslať simuláciu', getSim);
+window.VSGsim = getSim;   // pre PDF: odkaz späť na túto simuláciu
+}
+</script>
+<script type="module" src="hot.js"></script>
+<script>/* skúšobná verzia: spodný pásik s volaním ako pri poistení (klient cez odkaz poradcu: Zavolajte mi + meno; inak infolinka) */
+{
+  const ALL = window.PORADCOVIA || {}, me = ALL[VSG.slug] || {}, t = String(VSG.tel || '');
+  const pfa = VSG.isTip ? ALL[me.pod] : (VSG.isAdv ? me : null), own = pfa && !pfa.firma && pfa.meno && pfa.telefon;
+  if (t && !VSG.isMe) {
+    const $ = id => document.getElementById(id);
+    $('ivT').href = 'tel:' + t.replace(/\s/g, '');
+    $('ivT').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>' + VSG.esc(t.replace(/^\+421\s?/, '0'));
+    $('ivB').textContent = own ? 'Zavolajte mi' : 'Neviete si rady? Zavolajte';
+    $('ivS').textContent = own ? pfa.meno : 'Infolinka VSG online.sk';
+    $('ivF').hidden = false;
+  }
+}
+</script>
+</body>
+</html>

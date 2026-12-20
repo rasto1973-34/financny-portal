@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
+<script src="paleta.js?v=202612200807"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookies</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Informácie o používaní cookies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=202612200807">
+</head>
+<body data-page="cookies">
+<div id="hdr"></div>
+
+<section class="ph" style="background:var(--navy)"><div class="w"><small>Nastavenia</small><h1>Cookies</h1></div></section>
+<div class="w doc">
+  <ul>
+    <li><b>Nevyhnutné:</b> zapamätajú si vašu voľbu cookies. Sú vždy zapnuté.</li>
+    <li><b>Kalkulačky partnera:</b> kalkulačky poistenia prevádzkuje partner a môžu ukladať vlastné cookies. Načítajú sa len s vaším súhlasom.</li>
+    <li id="anaTxt"><b>Analytické:</b> web zatiaľ žiadne nepoužíva.</li>
+  </ul>
+  <button class="btn t" type="button" id="cOpen">Zmeniť nastavenia cookies</button>
+</div>
+
+<div id="ftr"></div>
+<script src="../poradcovia.js?v=202612200807"></script>
+<script src="common.js?v=202612200807"></script>
+<script>document.getElementById('cOpen').addEventListener('click',()=>VSG.openConsent())</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
+<script src="paleta.js?v=202612200807"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* úvodná stránka sa preskočí, otvorí sa rovno Poistenie online */location.replace('poistenie.html'+location.search+location.hash)</script>
+<title>VSG online.sk</title>
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Poistenie online – rýchlo">
+<meta property="og:description" content="PZP, havarijné, cestovné, dom a domácnosť, zodpovednosť. Porovnajte poisťovne a uzavrite poistenie online za pár minút.">
+<meta property="og:image" content="https://rasto1973-34.github.io/financny-portal/img/og-poistenie.jpg"><!-- po presune: https://vsgonline.sk/img/og-poistenie.jpg -->
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Poistenie online, investičné a hypotekárne kalkulačky. Porovnajte ponuky poisťovní a uzatvorte poistku za pár minút.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=202612200807">
+</head>
+<body data-page="">
+<div id="hdr"></div>
+
+<section class="top heroimg"><div class="w hero">
+  <h1><a href="investicie.html">Investície<span class="har" aria-hidden="true">›</span></a><br><a href="poistenie.html"><i>Poistenie online</i><span class="har" aria-hidden="true">›</span></a><br><a href="hypoteka.html">Hypotéka<span class="har" aria-hidden="true">›</span></a></h1>
+  <div>
+    <p>Investíciu a hypotéku si spočítate sami.<br><b class="hpz">Poistenie</b> si porovnáte a uzavriete online za pár minút z pohodlia svojho domova.</p>
+    <a class="btn w" href="tel:+421948166000">Infolinka 0948 166 000</a>
+  </div>
+</div></section>
+
+<div class="pil">
+  <div class="p f-inv" data-href="investicie.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20M4 16l5-5 4 4 7-8"/><path d="M15 7h5v5"/></svg>
+    <small>Kalkulačky</small><h2>Investície</h2>
+    <p>Pozrite sa, ako môžu rásť vaše úspory v čase.</p>
+    <ul><li><a href="investicie.html?m=one#mode">Jednorazová investícia</a></li><li><a href="investicie.html?m=reg#mode">Pravidelná investícia</a></li><li><a href="investicie.html#iF">Vplyv poplatkov a inflácie</a></li></ul>
+    <a class="btn" style="color:var(--teal)" href="investicie.html">Spočítať investíciu</a>
+  </div>
+  <div class="p f-poist" data-href="poistenie.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 3.5v7c0 5.5-4 9-9 10.5C7 21.5 3 18 3 12.5v-7z"/></svg>
+    <small>Uzatvorenie online</small><h2>Poistenie online</h2>
+    <p>Porovnajte ponuky poisťovní a poistku máte hneď.</p>
+    <ul><li><a href="poistenie.html#pzp">Povinné zmluvné poistenie</a></li><li><a href="poistenie.html#kasko">Havarijné poistenie</a></li><li><a href="poistenie.html#cp">Cestovné poistenie</a></li><li><a href="poistenie.html#dbd">Dom, byt, domácnosť</a></li><li><a href="poistenie.html#pzz">Zodpovednosť za škodu</a></li></ul>
+    <a class="btn" style="color:var(--navy)" href="poistenie.html">Poistenie online</a>
+  </div>
+  <div class="p f-hypo" data-href="hypoteka.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:#11152633"><path d="M2 11L12 3l10 8"/><path d="M5 9v12h14V9"/><path d="M10 21v-6h4v6"/></svg>
+    <small>Kalkulačky</small><h2>Hypotéka</h2>
+    <p>Spočítajte si splátku a o koľko skôr budete bez dlhu.</p>
+    <ul><li><a href="hypoteka.html#hRes">Mesačná splátka</a></li><li><a href="hypoteka.html#hE">Mimoriadne splátky</a></li><li><a href="hypoteka.html#hRes">Úspora na úrokoch</a></li></ul>
+    <a class="btn" style="color:var(--ink)" href="hypoteka.html">Spočítať hypotéku</a>
+  </div>
+</div>
+
+
+<div id="ftr"></div>
+<script src="../poradcovia.js?v=202612200807"></script>
+<script src="common.js?v=202612200807"></script>
+<script type="module" src="hot.js"></script>
+<script>document.querySelectorAll('.p[data-href]').forEach(p => p.addEventListener('click', e => { if (!e.target.closest('a')) location.href = p.dataset.href; }));</script>
+</body>
+</html>

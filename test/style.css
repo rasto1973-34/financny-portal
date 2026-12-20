@@ -1,0 +1,1340 @@
+/* VSG online.sk – spoločný vzhľad (návrh C) */
+:root{--nv:#1a2757;--ac:#5fe0cd;--bgd:#0f1220;--crd:#171c30;--navy:#1c2c78;--teal:#0f9b8b;--teal2:var(--ac);--gold:#e4a637;--green:#2f8a4a;--red:#c43b2e;--ink:#111526;--mut:#555c72;--rule:#e6e8f0;--soft:#f5f6fa;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:17px/1.55 Archivo,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+.w{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+h1,h2,h3{font-weight:900;letter-spacing:-.03em;line-height:1;margin:0}
+p{max-width:68ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:4px;font:800 16px Archivo,sans-serif;border:0;cursor:pointer;text-decoration:none;background:var(--navy);color:#fff}
+.btn.w{background:#fff;color:var(--navy);padding:0 24px}
+.btn.t{background:var(--teal);color:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--teal2);outline-offset:2px}
+.note{font-size:14px;color:var(--mut)}
+#test{background:#c8102e;color:#fff;font-size:14px;line-height:1.4}
+#tT{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;padding:8px 16px;background:none;border:0;color:#fff;font:inherit;font-size:14px;cursor:pointer;text-align:left}
+#tT b{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+#tT em{font-style:normal;font-weight:700;white-space:nowrap;margin-left:4px;padding:3px 10px;border:1.5px solid rgba(255,255,255,.7);border-radius:999px}
+#test i{flex:none;width:10px;height:10px;border-radius:50%;background:#fff;animation:tpulse 1.4s ease-out infinite}
+@keyframes tpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.8)}100%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){#test i{animation:none}}
+#tD{padding:0 16px 14px;text-align:center}#tD p{margin:0 auto;max-width:760px}
+#test .tk{margin-top:6px}
+#tD p+p{margin-top:8px}
+#test .tl{color:#fff;font-weight:700;text-decoration:underline;white-space:nowrap}
+#tT .td{margin-right:8px;opacity:.7}
+@media (max-width:560px){#tT{flex-wrap:wrap;column-gap:10px;row-gap:4px}#tT b{flex:1 0 100%;justify-content:center}#tT .td{display:none}#test.op #tT .ts{display:none}}
+#test .tk a{display:inline-flex;align-items:center;gap:6px;margin:6px 3px 0;padding:5px 12px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;vertical-align:middle}
+#test .tb{display:inline-block;white-space:nowrap}
+#test .tk svg{width:18px;height:18px}
+#test .tw{background:#25d366;color:#fff}#test .tw svg{fill:#fff}
+#test .te{background:#fff;color:#c8102e}#test .te svg{fill:none;stroke:#c8102e;stroke-width:2}
+
+/* header */
+.top{background:var(--navy);color:#fff}
+.hd{display:flex;align-items:center;gap:24px;min-height:88px}
+.lg{display:block;flex:none}
+.lg img{height:46px;width:auto;display:block}
+.hd nav{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:16px}
+.hd nav a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.hd nav a:hover,.hd nav a[aria-current]{border-color:var(--teal2)}
+.tel{background:var(--teal);font-weight:700;padding:11px 18px;border-radius:4px;text-decoration:none;white-space:nowrap}
+#burger{display:none;margin-left:auto;width:48px;height:44px;border:0;background:none;cursor:pointer;padding:8px}
+#burger i{display:block;height:3px;background:#fff;margin:6px 0;border-radius:2px}
+#menu{display:none;border-top:1px solid #ffffff26;padding:8px 0 16px}
+#menu.on{display:block}
+#menu a{display:block;padding:12px max(4vw,16px);font-size:20px;font-weight:700;text-decoration:none}
+#menu a.tel{margin:10px max(4vw,16px) 0;display:inline-block;font-size:17px}
+.me{background:#14215e;color:#cfd6f5;font-size:15px}
+.me .w{padding-top:8px;padding-bottom:8px}
+.me b{color:#fff}.me a{color:#fff;font-weight:700;white-space:nowrap}
+@media(max-width:960px){.hd nav,.hd>.tel{display:none}#burger{display:block}}
+
+/* page hero */
+.ph{color:#fff;padding:56px 0 64px}
+.ph small{font-weight:700;font-size:15px;opacity:.85}
+.ph h1{font-size:clamp(44px,7vw,80px);margin:8px 0 16px}
+.ph p{font-size:20px;margin:0;opacity:.92}
+
+/* home */
+.hero{padding-block:64px 84px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(48px,8vw,88px);line-height:.95}
+.hero h1 i{font-style:normal;color:var(--teal2)}
+.hero p{font-size:20px;color:#cbd3f3;margin:0 0 26px}
+.pil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.p{padding:48px max(3vw,24px) 56px;color:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden;text-decoration:none}
+.p>svg{position:absolute;right:-30px;bottom:-30px;width:250px;height:250px;fill:none;stroke:#ffffff2e;stroke-width:1.4}
+.p small{font-weight:700;font-size:14px;opacity:.85}
+.p h2{font-size:clamp(40px,4.4vw,54px);margin:6px 0 14px}
+.p p{margin:0 0 20px;font-size:18px}
+.p ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:6px;font-weight:600;flex:1}
+.p li::before{content:"→ ";opacity:.7}
+.p .btn{align-self:flex-start;background:#fff;position:relative}
+.join{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:32px;align-items:center;padding:56px 0;border-bottom:2px solid var(--rule)}
+.join h2{font-size:40px;color:var(--navy)}
+.join p{margin:0;color:var(--mut);font-size:18px}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;padding-block:64px}
+.ct h2{font-size:clamp(40px,5vw,56px);color:var(--navy);margin:0 0 22px}
+.big{font-size:clamp(22px,3vw,30px);font-weight:800;color:var(--teal);margin:0 0 6px;text-decoration:none;display:block}
+.ct p{margin:0 0 6px;color:#444b62}
+@media(max-width:900px){.hero,.ct,.pil,.join{grid-template-columns:minmax(0,1fr)}.join{gap:16px}}
+
+/* forms */
+.frm{display:grid;border:2px solid var(--ink);background:#fff}
+.frm input,.frm textarea,.frm select{font:17px Archivo,sans-serif;border:0;border-bottom:2px solid var(--ink);padding:16px 20px;width:100%;background:#fff;color:var(--ink);border-radius:0}
+.frm textarea{height:130px;resize:vertical}
+.frm .btn{border-radius:0;min-height:62px;background:var(--teal);width:100%}
+.frm label.chk{display:flex;gap:10px;align-items:flex-start;padding:14px 20px;border-bottom:2px solid var(--ink);font-size:14px;color:var(--mut)}
+.frm label.chk input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--teal)}
+.msg{font-size:15px;margin:10px 0 0;color:var(--teal);font-weight:600}
+
+/* insurance tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:4px;margin-top:-36px;position:relative}
+.tile{position:relative;overflow:hidden;min-height:150px;padding:22px 22px 20px;border:0;color:#fff;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;font:900 25px/1.02 Archivo,sans-serif;letter-spacing:-.02em;background:var(--c)}
+.tile svg{width:64px;height:40px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.tile small{display:block;font:600 14px Archivo,sans-serif;letter-spacing:0;opacity:.85;margin-top:6px}
+.tile[aria-pressed=true]{box-shadow:inset 0 -8px 0 #ffffffcc}
+.tile:hover{filter:brightness(1.08)}
+#slotwrap{padding:40px 0 64px}
+#slotwrap h2{font-size:clamp(30px,4vw,42px);margin:0 0 6px}
+.slot{border:2px solid var(--ink);min-height:420px;display:grid;place-items:center;padding:24px;margin-top:20px}
+.slot.live{display:block;padding:0;border-color:var(--rule)}
+.slot .__bpo{width:100%;min-height:600px}.__bpo iframe{width:100%;border:none}
+.phd{text-align:center;max-width:460px}.phd b{display:block;font-size:24px;margin-bottom:6px}
+
+/* calculators */
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;padding-block:48px 64px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.fields{display:grid;gap:16px;align-content:start}
+.fields label{display:grid;gap:5px;font-weight:700;font-size:15px}
+.fields label small{font-weight:400;color:var(--mut);font-size:13px}
+.inp{display:flex;align-items:center;border:2px solid var(--ink);background:#fff}
+.inp:focus-within{outline:3px solid var(--teal2);outline-offset:1px}
+.inp input{flex:1;border:0;background:transparent;font:600 17px Archivo,sans-serif;padding:12px 14px;outline:none;width:100%;color:var(--ink)}
+.inp span{padding:0 14px;color:var(--mut);font-size:15px}
+input[type=range]{width:100%;margin:0;accent-color:var(--navy);height:28px}
+.seg{display:flex;flex-wrap:wrap;border:2px solid var(--ink);width:max-content;max-width:100%}
+.seg button{border:0;background:#fff;font:700 15px Archivo,sans-serif;padding:11px 16px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.res{background:var(--soft);padding:28px}
+.lbl{font-size:14px;font-weight:700;color:var(--mut)}
+.bignum{font:900 clamp(44px,6vw,66px)/1 Archivo,sans-serif;letter-spacing:-.03em;margin:6px 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px 20px;margin-bottom:18px}
+.kpis div{border-top:2px solid var(--rule);padding-top:8px}
+.kpis span{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.kpis b{font-size:21px}
+.chart{width:100%;height:270px;display:block}
+.leg{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--mut);margin-top:6px}
+.leg i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.hl{background:var(--teal);color:#fff;padding:16px 20px;margin:0 0 18px;font-weight:700;font-size:18px}
+.hl b{font-size:24px}
+
+/* content pages */
+.doc{padding-block:48px 64px}
+.doc h2{font-size:28px;margin:32px 0 10px;color:var(--navy)}
+.doc ul{max-width:68ch;padding-left:1.2em}
+.doc li{margin-bottom:6px}
+.blank{background:#ffd84a55;border-bottom:1px dashed var(--red);padding:0 4px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin:28px 0}
+.cols div{border-top:4px solid var(--teal);padding-top:14px}
+.cols h3{font-size:22px;margin:0 0 8px;letter-spacing:-.01em}
+
+/* footer */
+footer{background:var(--ink);color:#aab;font-size:14px;padding:30px 0}
+footer .w{display:flex;gap:14px 24px;flex-wrap:wrap;align-items:center}
+footer a{color:#dde;text-decoration:none}footer a:hover{text-decoration:underline}
+footer .law{width:100%;font-size:13px;color:#889;margin:0;max-width:none}
+.pz{margin-left:auto;display:inline-flex;align-items:center;gap:10px;border:2px solid #fff;color:#fff!important;border-radius:4px;padding:10px 20px;font-weight:800;font-size:16px;text-decoration:none!important}
+.pz svg{width:22px;height:22px;fill:#fff}
+@media(max-width:700px){.pz{margin-left:0}}
+
+/* cookie bar */
+#cb{position:fixed;left:16px;right:16px;bottom:16px;z-index:9;max-width:760px;margin:0 auto;background:#fff;border:2px solid var(--ink);padding:18px 20px;display:none;box-shadow:0 10px 40px #0003}
+#cb.on{display:block}
+#cb p{font-size:15px;margin:0 0 12px}
+#cb .opts{display:grid;gap:8px;margin:0 0 12px;font-size:15px}
+#cb .opts label{display:flex;gap:10px;align-items:center}
+#cb .opts input{width:20px;height:20px;accent-color:var(--teal)}
+#cb .bt{display:flex;flex-wrap:wrap;gap:8px}
+#cb .btn{min-height:46px;font-size:15px}
+#cb .btn.s{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+
+/* ===== Verzia s fotkami: tlmenejšie farby, jemnejšie písmo ===== */
+:root{--navy:var(--nv);--teal:#0e8577;--teal2:#7fd9cc;--gold:#b98b46;--green:#3d7a4f;--red:#a8453b}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.02}
+.ph h1{font-size:clamp(40px,5.5vw,64px)}
+.p h2{font-size:clamp(32px,3.4vw,42px)}
+.join h2,.ct h2{font-weight:800}
+.bignum{font-weight:800}
+.btn{font-weight:700}
+.tel{font-weight:600}
+
+/* photo heroes */
+.heroimg{background:linear-gradient(90deg,var(--nv) 0%,color-mix(in srgb,var(--nv) 95%,transparent) 38%,color-mix(in srgb,var(--nv) 60%,transparent) 70%,color-mix(in srgb,var(--nv) 20%,transparent) 100%),url(img/rodina.jpg) 70% 30%/cover}
+.heroimg .hero{padding-block:clamp(72px,10vw,140px)}
+.ph{background-size:cover!important;background-position:center!important}
+.ph.f-poist{background:linear-gradient(90deg,#0b4f48 0%,#0e8577e6 45%,#0e857755 100%),url(img/auto-jazda.jpg)}
+.ph.f-inv{background:linear-gradient(90deg,var(--nv) 0%,color-mix(in srgb,var(--nv) 90%,transparent) 45%,color-mix(in srgb,var(--nv) 33%,transparent) 100%),url(img/investicie.jpg)}
+.ph.f-hypo{background:linear-gradient(90deg,#5a4120 0%,#8a6530e6 45%,#b98b4655 100%),url(img/hypoteka.jpg);color:#fff!important}
+.ph.f-spol{background:linear-gradient(90deg,var(--nv) 0%,color-mix(in srgb,var(--nv) 90%,transparent) 45%,color-mix(in srgb,var(--nv) 40%,transparent) 100%),url(img/spolupraca.jpg)}
+@media(max-width:700px){.heroimg{background:linear-gradient(180deg,color-mix(in srgb,var(--nv) 80%,transparent),color-mix(in srgb,var(--nv) 96%,transparent)),url(img/rodina.jpg) 60% 30%/cover}.ph[class*=f-]{background-image:linear-gradient(180deg,#00000066,#000000aa),var(--img,none)}}
+
+/* photo pillars */
+.p{min-height:460px;background-size:cover!important;background-position:center!important;justify-content:flex-end}
+.p>svg{display:none}
+.p ul{flex:0}
+.p.f-poist{background:linear-gradient(180deg,#0e857733 0%,#0b5a52f2 62%),url(img/auto-jazda.jpg)}
+.p.f-inv{background:linear-gradient(180deg,color-mix(in srgb,var(--nv) 20%,transparent) 0%,#121c45f2 62%),url(img/investicie.jpg)}
+.p.f-hypo{background:linear-gradient(180deg,#b98b4633 0%,#5c4322f2 62%),url(img/hypoteka.jpg);color:#fff!important}
+
+/* insurance bars: full width, low */
+.tiles{grid-template-columns:minmax(0,1fr);gap:8px}
+.tile{min-height:84px;flex-direction:row;align-items:center;justify-content:space-between;padding:12px 26px;font:700 clamp(19px,2.2vw,24px)/1.15 Archivo,sans-serif;letter-spacing:-.01em;color:#fff!important;background:linear-gradient(90deg,var(--c) 0%,var(--c) 38%,color-mix(in srgb,var(--c) 45%,transparent) 100%),var(--img) center/cover}
+.tile svg{display:none}
+.tile small{font-size:14px;font-weight:500;opacity:.9}
+.tile::after{content:"→";font-size:26px;font-weight:400;opacity:.85}
+.tile[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--c)}
+
+/* poradca: iniciály pri logu, Som poradca, kopírovanie odkazu */
+.adv{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;border-left:2px solid rgba(255,255,255,.35);padding-left:16px;margin-left:-6px;font-weight:800;font-size:22px;line-height:1.1;color:#fff;letter-spacing:.04em}
+.adv small{font-size:12px;font-weight:700;color:var(--teal2);letter-spacing:.06em}
+.pz.pa{margin-left:0;background:transparent;border-color:var(--teal2);color:var(--teal2)!important;cursor:pointer;font-family:inherit}
+.pz.pa svg{fill:var(--teal2)}
+#advD{border:0;border-radius:12px;padding:40px 36px 30px;width:min(440px,calc(100% - 32px));background:linear-gradient(160deg,var(--nv) 0%,#0f1a40 60%,#0b5f57 140%);color:#dfe5f7;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#advD::backdrop{background:rgba(10,15,35,.7);backdrop-filter:blur(3px)}
+#advD img{height:56px;width:auto;margin:0 auto 18px;display:block}
+#advD h2{color:#fff;font-size:26px;margin:0 0 8px}
+#advD p{margin:0 0 18px;font-size:15px;line-height:1.5}
+#advD .x{position:absolute;top:10px;right:12px;background:none;border:0;color:#fff;font-size:30px;line-height:1;cursor:pointer;opacity:.7}
+#advD .x:hover{opacity:1}
+.otp{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.otp input{width:56px;height:68px;text-align:center;font:800 34px/1 Inter,Archivo,sans-serif;text-transform:uppercase;border:2px solid rgba(255,255,255,.3);border-radius:8px;background:rgba(255,255,255,.07);color:#fff;padding:0;caret-color:var(--teal2)}
+.otp input:first-child{margin-right:8px;border-color:rgba(127,217,204,.55)}
+.otp input:focus{outline:0;border-color:var(--teal2);background:rgba(255,255,255,.14)}
+.otp.bad input{border-color:#f3a493}.otp.bad{animation:shk .3s}
+@media(max-width:380px){.otp{gap:6px}.otp input{width:48px;height:60px;font-size:28px}}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#advD .btn{width:100%;display:block;font-size:17px;padding:14px}
+#advm{color:#f7b9a9;margin:10px 0 0!important;min-height:1.2em;font-weight:600}
+#advD .kod{font:800 44px/1 Inter,sans-serif;color:#fff;margin:6px 0 14px}
+#advD .kod span{display:block;font-size:18px;letter-spacing:.2em;color:var(--teal2);margin-top:6px}
+#advD .lnk{background:none;border:0;color:#aab6d8;text-decoration:underline;cursor:pointer;margin-top:14px;font:inherit;font-size:14px}
+#advD .pzl{display:block;margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.15);color:#aab6d8;font-size:14px;text-decoration:none}
+#advD .pzl:hover{color:#fff}
+.share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0;padding:14px 16px;border:2px dashed var(--teal);border-radius:6px;background:#f2faf8}
+.share b{margin-right:auto}
+.share input{flex:1 1 260px;min-width:0;padding:9px 10px;border:1px solid #c9d3dc;border-radius:4px;font:inherit;font-size:14px;color:var(--navy)}
+.share .ok{color:var(--teal);font-weight:700}
+@media(max-width:700px){.adv{font-size:18px;padding-left:12px}}
+
+/* investície: rýchla voľba výnosu */
+.rq{display:flex;flex-direction:column;gap:8px}
+.rq label{margin:0}
+.rq .seg button{padding:9px 14px;min-width:58px}
+
+.adv.svg{display:block;padding-left:16px;margin-left:-6px}
+.adv.svg svg{height:46px;width:auto;display:block;overflow:visible}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* kontakt na mobile: kompaktnejší */
+@media(max-width:700px){
+  .ct{gap:24px;padding-block:40px}
+  .ct h2{font-size:34px;margin-bottom:14px}
+  .ct .big{font-size:20px}
+  .frm{border-width:1px;border-radius:6px;overflow:hidden}
+  .frm input,.frm textarea,.frm select{font-size:16px;padding:12px 14px;border-bottom-width:1px}
+  .frm textarea{height:84px}
+  .frm label.chk{padding:10px 14px;font-size:12px;border-bottom-width:1px}
+  .frm .btn{min-height:50px}
+}
+
+/* stránka poradcu: bez menu, telefón viditeľný aj na mobile */
+.am .hd>.tel{margin-left:auto}
+@media(max-width:960px){.am .hd>.tel{display:inline-block;font-size:0;padding:11px 13px}.am .hd>.tel::before{content:"";display:block;width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z'/%3E%3C/svg%3E") center/contain no-repeat}}
+
+/* päta: tlačidlá vedľa seba */
+.fbt{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.fbt .pz{margin-left:0}
+@media(max-width:700px){
+  .fbt{margin-left:0;width:100%;flex-wrap:nowrap}
+  .fbt .pz{flex:1 1 0;justify-content:center;padding:9px 10px;font-size:14px;gap:7px;border-width:1.5px;white-space:nowrap}
+  .fbt .pz svg{width:17px;height:17px}
+}
+
+.share{border:0;background:none;padding:0;margin:14px 0 0}
+
+/* mobilné menu: Partnerská zóna a Pre poradcov */
+#menu .mz{display:flex;gap:10px;margin:18px max(4vw,16px) 0;padding-top:16px;border-top:1px solid #ffffff26}
+#menu .mz a,#menu .mz button{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 8px;font:700 15px Archivo,sans-serif;border-radius:4px;border:1.5px solid #fff;color:#fff;background:none;cursor:pointer;text-decoration:none;white-space:nowrap}
+#menu .mz button{border-color:var(--teal2);color:var(--teal2)}
+#menu .mz svg{width:17px;height:17px;fill:currentColor;flex:none}
+
+
+/* odkaz pre klienta: ikony kopírovať a WhatsApp */
+.share{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;margin:14px 0 0;padding:0;border:0;background:none}
+.share .lbl{font-weight:700;font-size:15px;color:var(--mut);margin-right:2px}
+.share .ic{width:46px;height:46px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;border:0;cursor:pointer;padding:0;text-decoration:none}
+.share .ic svg{width:24px;height:24px}
+.share .cp{background:var(--navy);color:#fff}
+.share .cp:hover{background:#26367a}
+.share .cp svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.share .cp .i-ok{display:none}
+.share .cp.done{background:var(--teal);color:#fff}
+.share .cp.done .i-cp{display:none}.share .cp.done .i-ok{display:block;stroke-width:2.6}
+.share .wa{background:#25d366}
+.share .wa:hover{background:#1ebe5b}
+.share .wa svg{fill:#fff;width:26px;height:26px}
+.share .ok{color:var(--teal);font-weight:700;font-size:14px}
+.share .lbl{white-space:nowrap}
+@media(max-width:480px){.share .ok{display:none}}
+
+.share .ic[hidden]{display:none}
+.share .sms{background:#34a3f5}.share .sms:hover{background:#1f93e8}
+.share .sms svg{fill:#fff}.share .sms .d{fill:#34a3f5}
+.share .em{background:#eef1f6;color:var(--navy)}.share .em:hover{background:#e0e5ee}
+.share .em svg,.share .sh svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.share .sh{background:#eef1f6;color:var(--navy)}.share .sh:hover{background:#e0e5ee}
+.share .sh circle{fill:currentColor;stroke:none}
+@media(max-width:560px){.share .ic{width:50px;height:50px}}
+.res .share{margin-top:20px}
+.share .em,.share .sh{background:#dfe5ef}
+.share .em:hover,.share .sh:hover{background:#d0d8e6}
+.res .share{flex-wrap:wrap}
+
+
+/* investície: polia s rýchlou voľbou; skryté polia naozaj skryť */
+.fields [hidden]{display:none!important}
+.fld{display:flex;flex-direction:column;gap:8px}
+.fld>label{display:grid;gap:5px;font-weight:700;font-size:15px;margin:0}
+.fld>label small{font-weight:400;color:var(--mut);font-size:13px}
+.qv button{padding:9px 14px;min-width:58px}
+
+/* Chcem viac informácií */
+.more{margin-top:18px}
+.more .mo{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.more .mo .btn.s{background:#fff;color:var(--navy);border:2px solid var(--navy);text-decoration:none}
+.more .mo .btn.s:hover{background:#eef1f6}
+.more .mf{flex-basis:100%;display:grid;gap:8px;margin-top:4px}
+.more .mf[hidden]{display:none}
+.more .mf input{font:16px Archivo,sans-serif;padding:12px 14px;border:1px solid #c9d1de;border-radius:6px}
+.more .mf .note{margin:0;font-size:13px}
+
+/* stránka poradcu: celé meno, tlačidlo Poslať stránku */
+.adv.nm{align-items:flex-start;letter-spacing:0;font-size:18px;font-weight:600;line-height:1.1}
+.adv.nm b{font-weight:600;white-space:nowrap}.adv.nm small{margin-top:3px;font-size:11px;font-weight:700;white-space:nowrap}
+.pgb{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border:0;border-radius:4px;background:var(--teal,#0e8a78);color:#fff;font:700 16px Archivo,sans-serif;cursor:pointer}
+.pgb svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2}.pgb svg circle{fill:#fff}
+.pgs{background:#14215e;padding:12px 0}
+.pgs .share{margin:0}.pgs .share .lbl{color:#fff}.pgs .ic.cp{background:#fff;color:var(--navy)}.pgs .ic.cp svg{stroke:var(--navy)}
+.am .hd>.pgb~#burger{margin-left:6px}
+@media(max-width:960px){.pgb{padding:8px;background:none;border:2px solid rgba(255,255,255,.55);border-radius:50%;width:46px;height:46px;justify-content:center}.pgb span{display:none}.adv.nm{font-size:16px;padding-left:12px;min-width:0}.am .hd>.tel{flex:none;width:46px;height:46px;padding:0!important;border-radius:50%;display:inline-flex!important;align-items:center;justify-content:center}.am .hd>.tel{margin-left:auto}.am #burger{margin-left:6px}}
+@media(max-width:380px){.adv.nm{font-size:14.5px}}
+.adv .vz{font-style:normal;margin-left:6px;padding:1px 6px;border-radius:3px;background:var(--gold);color:#1c2c78;font-size:10px;letter-spacing:.06em}
+.hero h1 a{color:inherit;text-decoration:none;text-decoration-thickness:4px;text-underline-offset:8px}.hero h1 a:hover,.hero h1 a:focus-visible{text-decoration:underline}
+footer .fak{width:100%;border-top:1px solid #ffffff1f;padding-top:16px}
+footer .fak summary{cursor:pointer;color:#aab;font-weight:400;list-style:none;font-size:15px}footer .fak summary b{color:#fff;font-weight:800}footer .fak summary i{font-style:normal;margin-left:6px;color:var(--teal2);display:inline-block;transition:transform .2s}footer .fak[open] summary i{transform:rotate(180deg)}footer .fak summary:hover b{text-decoration:underline}footer .fak summary::-webkit-details-marker{display:none}
+footer .fak p{margin:10px 0 12px;color:#dde;line-height:1.6}
+footer .fakc{min-height:40px;padding:0 16px;font-size:14px;background:none;color:#fff;border:1.5px solid #fff}
+footer .fako{margin-left:10px;color:var(--teal2);font-weight:700}
+
+/* pás späť pred pätičkou */
+.bk{background:var(--soft);border-top:1px solid var(--rule);padding:22px 0}
+.bk .w{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bk .bku{background:none;border:0;color:var(--mut);font:600 16px Archivo,sans-serif;cursor:pointer;padding:12px 4px}
+.bk .bku:hover{color:var(--ink);text-decoration:underline}
+
+/* riadok poisťovní (len názvy, bez log) */
+.pzr{padding:20px 0;border-bottom:1px solid var(--rule)}
+.pzr .w,.pzr.in>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px}
+.pzr b{font-size:13px;color:#9aa0b2;font-weight:400}
+.pzr ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.pzr li{font-weight:400;font-size:15px;color:#a9aebd;letter-spacing:.01em}
+.pzr.in{padding:18px 0 4px;border:0}
+@media(max-width:600px){.pzr .w,.pzr.in>div{flex-direction:column;gap:4px}.pzr ul{gap:2px 14px}.pzr li{font-size:14px}}
+
+
+/* vzorový tipér: len štítok VZOR + kód */
+.adv.vzt{gap:3px}.adv.vzt .vz{margin-left:0;font-size:12px;padding:2px 8px}
+@media(max-width:960px){.adv.vzt{padding-left:12px}}
+.adv.vzt small:only-child{font-size:14px}
+/* pätička: prihlásenie hore, pod ním © firma (rozbalí fakturačné údaje), potom odkazy */
+footer .fbt{margin-left:0;width:100%}
+footer .fkb{margin-top:12px;padding:14px 16px;border-left:2px solid var(--teal2);background:#ffffff08}
+footer .fkb small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal2);font-weight:700}
+footer .fkb p{margin:8px 0 12px}
+footer .fl{display:flex;gap:10px 24px;flex-wrap:wrap;width:100%}
+@media(min-width:701px){footer .fbt{justify-content:flex-end}}
+/* poistenie: WhatsApp vpravo vedľa názvu */
+.sth{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.sth h2{margin:0 0 6px}
+.sth .share{margin:0;flex:none}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* hypotéka/investície: WhatsApp zarovnaný vpravo s koncom tlačidla Zavolajte */
+.act{display:inline-flex;flex-direction:column;align-items:stretch;max-width:100%}
+.act .share{justify-content:space-between}
+.act .more .btn{width:100%}
+.share .ok:empty{display:none}
+.pzr .w,.pzr.in>div{justify-content:center}.pzr ul{justify-content:center;text-align:center}
+.pzr li a{color:inherit;text-decoration:none}.pzr li a:hover{color:var(--navy);text-decoration:underline}
+@media(max-width:700px){.heroimg .hero{padding-block:36px 40px;gap:18px}.hero h1{font-size:44px}.hero p{font-size:17px;margin:0 0 18px;line-height:1.5}}
+@media(max-width:700px){.p{min-height:0;padding:32px 24px 36px}.p h2{font-size:34px}.ph{padding:30px 0 34px}.ph h1{font-size:38px;margin:4px 0 10px}.ph p{font-size:16px;line-height:1.5}}
+.p[data-href]{cursor:pointer}.p li a{color:inherit;text-decoration:none}.p li a:hover,.p li a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+/* počítač: druhy poistenia ako kocky vedľa seba */
+@media(min-width:900px){
+  .tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .tile{flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:150px;padding:18px 18px 14px;font-size:19px;background:linear-gradient(180deg,var(--c) 0%,var(--c) 42%,color-mix(in srgb,var(--c) 40%,transparent) 100%),var(--img) center/cover}
+  .tile small{font-size:13px;margin-top:6px}
+  .tile::after{align-self:flex-end;font-size:24px}
+}
+/* počítač: nižšie úvodné bloky podstránok */
+@media(min-width:701px){.ph{padding:36px 0 42px}.ph h1{font-size:clamp(40px,4.6vw,56px);margin:6px 0 10px}.ph p{font-size:18px}}
+/* pätička: © firma → okno s fakturačnými údajmi */
+footer .fakt{width:100%;text-align:left;background:none;border:0;border-top:1px solid #ffffff1f;padding:16px 0 0;font:15px Archivo,sans-serif;color:#aab;cursor:pointer}
+footer .fakt b{color:#fff;font-weight:800}footer .fakt i{font-style:normal;margin-left:6px;color:var(--teal2);font-weight:800}footer .fakt:hover b{text-decoration:underline}
+#fakD{border:0;border-radius:12px;padding:30px 28px 24px;width:min(400px,calc(100% - 32px));background:linear-gradient(160deg,var(--nv) 0%,#0f1a40 70%);color:#dfe5f7;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#fakD::backdrop{background:#0b1230b3}
+#fakD small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal2);font-weight:700}
+#fakD p{margin:10px 0 18px;line-height:1.65;font-size:16px;color:#fff}
+#fakD .x{position:absolute;top:10px;right:12px;background:none;border:0;color:#fff;font-size:28px;cursor:pointer;line-height:1}
+#fakD .fakc{width:100%}#fakD .fako{display:block;margin-top:10px;color:var(--teal2);font-weight:700;text-align:center}
+.ct .ctl{font-size:18px;color:var(--mut);margin:6px 0 0;line-height:1.5}.ct .ctl a{color:var(--teal);font-weight:800;text-decoration:none;white-space:nowrap}
+/* mobil: kalkulačka partnera od kraja po kraj, bez nášho rámčeka */
+@media(max-width:700px){.slot.live{border:0;margin-left:calc(-1*max(4vw,16px));margin-right:calc(-1*max(4vw,16px))}}
+#advD .kod{font-size:26px}#advD .kod .vz{font-size:12px;vertical-align:middle}
+/* ===== JEMNEJŠÍ VZHĽAD (18.12.2026): tenšie písmo, menšie nadpisy, mäkké rámiky ===== */
+h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+.hero h1{font-size:clamp(38px,5.2vw,60px);line-height:1.05}
+.ph h1{font-weight:700}
+.p h2{font-size:clamp(28px,3vw,36px)}
+#slotwrap h2{font-size:clamp(24px,3vw,32px)}
+.btn{font-weight:700;border-radius:8px;min-height:48px}
+.bignum{font-weight:700;font-size:clamp(38px,5vw,54px)}
+.tile{font-weight:700}
+.res{border-radius:12px}
+/* kalkulačky: tenké sivé rámiky a zaoblenie namiesto hrubých čiernych */
+.seg{border:1px solid #cdd3e0;border-radius:10px;overflow:hidden;background:#fff}
+.seg button{font-weight:600;color:var(--ink)}
+.seg button+button{border-left:1px solid #e3e7ef}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.inp{border:1px solid #cdd3e0;border-radius:10px;overflow:hidden}
+.inp input{font-weight:500}
+.fld>label{font-weight:600}
+.frm{border-radius:12px}
+#advD .kod{font-size:24px;font-weight:700}
+@media(max-width:700px){.hero h1{font-size:38px}.ph h1{font-size:32px}.p h2{font-size:28px}.bignum{font-size:40px}}
+/* ===== TMAVÝ REŽIM (html.dark – zapína sa podľa telefónu alebo ručne v pätičke) ===== */
+html.dark{color-scheme:dark}
+html.dark body{background:var(--bgd);color:#e6e9f2}
+html.dark{--mut:#a7afc6;--rule:#2a3150;--soft:var(--crd)}
+html.dark h1,html.dark h2,html.dark h3,html.dark .join h2,html.dark .ct h2,html.dark .doc h2,html.dark #slotwrap h2{color:#f1f3f9}
+html.dark .res,html.dark .bk{background:var(--crd)}
+html.dark .seg,html.dark .inp{background:#141829;border-color:#2c3350}
+html.dark .seg button{background:#141829;color:#dfe4f0}
+html.dark .seg button+button{border-color:#2c3350}
+html.dark .seg button[aria-pressed=true]{background:var(--ac);color:var(--bgd)}
+html.dark .inp input{color:#fff}
+html.dark input[type=range]{accent-color:var(--ac)}
+html.dark .bignum{color:#fff!important}
+html.dark .frm{background:#141829;border-color:#2c3350}
+html.dark .frm input,html.dark .frm textarea,html.dark .frm select{background:#141829;color:#fff;border-color:#2c3350}
+html.dark .frm label.chk{border-color:#2c3350}
+html.dark .slot{border-color:#2c3350}
+html.dark .pzr li{color:#7c849c}html.dark .pzr li a:hover{color:#fff}
+html.dark .pzr{border-color:#2a3150}
+html.dark footer{background:var(--nv)}
+html.dark #cb{background:var(--crd);border-color:#2c3350;color:#e6e9f2}
+html.dark #cb .btn.s{background:var(--crd);color:#fff;box-shadow:inset 0 0 0 2px #fff}
+html.dark .bk .bku:hover{color:#fff}
+html.dark .ct .ctl a{color:var(--ac)}
+html.dark .chart text{fill:#a7afc6}
+html.dark .leg{color:#a7afc6}
+html.dark .btn.t,html.dark .btn:not(.w):not(.s){}
+/* prepínač v pätičke */
+footer .thm{background:none;border:0;color:#aab;font:14px Archivo,sans-serif;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+footer .thm:hover{color:#fff}
+/* počítač: hlavná stránka bez úvodnej fotky – tri stĺpce s veľkými nadpismi hore */
+@media(min-width:901px){
+  .heroimg{display:none}
+  .pil .p{justify-content:flex-start;min-height:520px;padding-top:60px}
+  .pil .p small{display:none}
+  .pil .p h2{font-size:clamp(44px,4.6vw,64px);line-height:1.02;margin:0 0 18px}
+  .pil .p>p{font-size:18px;margin-bottom:22px}
+  .pil .p ul{flex:none;align-content:start;margin-bottom:28px}
+  .pil .p .btn{margin-top:auto}
+}
+/* poistná udalosť */
+.sosbar{display:block;background:#c8102e;color:#fff;text-decoration:none;font-size:16px}
+.sosbar .w{display:flex;gap:8px;align-items:center;padding-top:12px;padding-bottom:12px}
+.sosbar b{font-weight:700}.sosbar i{font-style:normal;margin-left:auto;font-size:20px}
+.sosbar:hover{background:#a90d26}
+.pu-ph{background:linear-gradient(135deg,#8f0c22,#c8102e)}
+.pu{max-width:720px;padding-top:24px;padding-bottom:40px}
+.pu112{background:#fff1f2;border-left:4px solid #c8102e;padding:12px 16px;border-radius:6px;margin:0 0 20px}
+.pu112 a{color:#c8102e;font-weight:800}
+.pu-seg{width:100%}.pu-seg button{flex:1}
+.pu-l{font-weight:600;margin:22px 0 6px}
+.pu-list{list-style:none;margin:0;padding:0}
+.pu-list button{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;border-bottom:1px solid var(--rule);padding:15px 4px;font:600 17px Archivo,sans-serif;color:inherit;cursor:pointer;text-align:left}
+.pu-list button:hover{color:var(--teal)}.pu-list i{font-style:normal;color:var(--mut);font-size:22px}
+.pu-n{margin-top:22px}
+#puD{border:0;border-radius:14px;padding:26px 22px 20px;width:min(420px,calc(100% - 24px));box-shadow:0 30px 80px rgba(0,0,0,.4)}
+#puD::backdrop{background:#0b1230b3}
+#puD h2{font-size:26px;margin:0}#puD .pu-s{color:var(--mut);margin:4px 0 14px}
+#puD .x{position:absolute;top:8px;right:12px;background:none;border:0;font-size:28px;cursor:pointer;color:inherit}
+#puD .btn{display:flex;flex-direction:column;width:100%;margin-top:10px;min-height:60px;text-decoration:none;line-height:1.2}
+#puD .btn small{font-weight:500;font-size:14px;opacity:.9;margin-top:3px}
+#puD .pu-b1{background:#c8102e;color:#fff}#puD .pu-b2{background:var(--navy);color:#fff}
+#puD .pu-b3{background:none;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+html.dark #puD{background:var(--crd);color:#e6e9f2}html.dark #puD .pu-b3{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+html.dark .pu112{background:#2a1218}
+#puD .btn{align-items:center;justify-content:center;text-align:center;padding:10px 16px;gap:0}
+/* počítač: poisťovne rovnomerne v riadkoch (vyvážené zalomenie) */
+@media(min-width:701px){.pzr ul{display:block;text-align:center;text-wrap:balance}.pzr li{display:inline-block;margin:3px 11px}}
+/* menšia ikona WhatsApp všade */
+.share .ic{width:36px;height:36px;border-radius:9px}.share .wa svg{width:20px;height:20px}
+@media(max-width:560px){.share .ic{width:38px;height:38px}}
+/* pätička: © firma hore, pod ňou odkazy, potom tlačidlá */
+footer .fakt{width:auto;border-top:0;padding:0}
+footer .fl{width:auto;flex:1}
+footer .fbt{border-top:1px solid #ffffff1f;padding-top:16px}
+@media(max-width:700px){footer .fakt{width:100%;text-align:left}footer .fl{width:100%;flex:none;gap:8px 20px}}
+@media(min-width:901px){.pil .p.f-poist h2{color:#8ff0df;text-shadow:0 2px 14px rgba(0,30,25,.55)}}
+/* farby: Poistenie modré (zelenkastý nadpis vynikne), Investície zelené */
+.p.f-poist{background:linear-gradient(180deg,color-mix(in srgb,var(--nv) 20%,transparent) 0%,#121c45f2 62%),url(img/auto-jazda.jpg)}
+.p.f-inv{background:linear-gradient(180deg,#0e857733 0%,#0b5a52f2 62%),url(img/investicie.jpg)}
+.ph.f-poist{background:linear-gradient(90deg,var(--nv) 0%,color-mix(in srgb,var(--nv) 90%,transparent) 45%,color-mix(in srgb,var(--nv) 33%,transparent) 100%),url(img/auto-jazda.jpg)}
+.ph.f-inv{background:linear-gradient(90deg,#0b4f48 0%,#0e8577e6 45%,#0e857755 100%),url(img/investicie.jpg)}
+.p.f-poist,.p.f-inv,.ph.f-poist,.ph.f-inv{background-size:cover!important;background-position:center!important}
+.pil .p.f-poist h2{color:#8ff0df}
+/* kalkulačka pred súhlasom s cookies – menší rámček */
+.slot:not(.live){min-height:0;padding:18px 16px}.slot:not(.live) .phd b{font-size:19px}
+#menu .msos{display:block;background:#c8102e;color:#fff!important;border-radius:10px;padding:12px 16px;margin:10px 0;text-decoration:none}
+#menu .msos b{display:block;font-size:18px}#menu .msos span{display:block;font-size:13px;font-weight:400;opacity:.9;margin-top:2px}
+#puD .pu-b4{background:none;color:#c8102e;box-shadow:inset 0 0 0 2px #c8102e;min-height:52px}
+html.dark #puD .pu-b4{color:#ff8a9a;box-shadow:inset 0 0 0 2px #ff8a9a}
+.ct{grid-template-columns:1fr!important;padding-bottom:40px}
+#menu a.msk{display:inline-block;width:auto;background:#c8102e;color:#fff!important;border-radius:8px;padding:8px 14px;margin:4px 0 4px calc(max(4vw,16px) - 14px)}
+#menu a.msk{font-size:20px;font-weight:700;line-height:inherit}
+/* rovnaký štýl horného obrázka na všetkých podstránkach aj na mobile */
+.ph.f-hypo{background:linear-gradient(90deg,#5a4120 0%,#8a6530e6 45%,#b98b4655 100%),url(img/hypoteka.jpg);background-size:cover!important;background-position:center!important}
+.p.f-poist{background:linear-gradient(180deg,color-mix(in srgb,var(--nv) 67%,transparent) 0%,#121c45f2 62%),url(img/auto-jazda.jpg);background-size:cover!important;background-position:center!important}
+.thb{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;margin-left:10px}
+.thb svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.thb:hover{border-color:#fff}
+@media(max-width:960px){.thb{margin-left:auto}.hd>.tel,.hd>.pgb{margin-left:8px!important}.hd{gap:0}}
+.thb + #burger{margin-left:12px!important}
+.hero p .hpz{color:var(--teal2);font-weight:inherit}
+/* mobil: stránka Poistenie začína rovno druhmi poistenia (nadpis ostáva pre vyhľadávače, skrytý) */
+@media(max-width:700px){
+  body[data-page=poistenie] .tiles{margin-top:16px}
+}
+/* hlavička oddelená od obsahu zelenkastou čiarou */
+header.top{border-bottom:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.35);position:relative;z-index:2}
+footer{border-top:2px solid #fff}
+/* pás dole: len nenápadné „Hore" vpravo */
+.bk{padding:10px 0}.bk .w{justify-content:flex-end}.bk .bku{font-size:15px;font-weight:500}
+@media(max-width:700px){
+  /* poistenie: kocky o 25 % nižšie */
+  .tile{min-height:63px;padding-top:8px;padding-bottom:8px}
+  /* horný obrázok podstránok o 25 % nižší */
+  .ph{padding:20px 0 24px}.ph h1{font-size:32px;margin:0 0 6px}.ph p{font-size:15px}
+  /* pätička na stred, tlačidlá navrchu */
+  footer .w{justify-content:center;text-align:center}
+  footer .fbt{order:-1;border-top:0;padding-top:0;padding-bottom:16px;border-bottom:1px solid #ffffff1f}
+  footer .fakt{text-align:center}
+  footer .fl{justify-content:center}
+}
+footer .nbsl{background:none;border:0;padding:0;font:inherit;color:#dde;text-decoration:underline;text-underline-offset:3px;cursor:pointer}footer .nbsl:hover{color:#fff}
+/* okno s údajmi firmy */
+#fakD p{margin:0 0 14px;text-align:left;font-size:15px;line-height:1.6}
+#fakD p b{font-weight:700;font-size:17px}
+#fakD .fkpfa{opacity:.8;font-size:14px}
+#fakD .fkcp{display:flex;align-items:center;gap:10px}
+#fakD .fakc{width:42px;height:42px;min-height:0;padding:0;border-radius:10px;background:#ffffff1a;border:1px solid #ffffff40;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+#fakD .fakc svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fakD .fakc:hover{background:#ffffff33}
+#fakD .fako{display:inline;margin:0;font-size:14px}
+#fakD .fkcp{justify-content:flex-start;flex-direction:row-reverse}
+/* hamburger: „Stala sa vám škoda?" a infolinka ako dve rovnaké tlačidlá pod sebou */
+#menu a.msk,#menu a.tel{display:block;width:auto;margin:10px max(4vw,16px) 0;padding:13px 18px;border-radius:8px;font-size:18px;font-weight:700;text-align:center;line-height:1.2}
+#menu a.msk{background:#c8102e;margin-top:16px}
+/* hamburger: aj hlavné položky v rámčekoch */
+#menu > a:not(.msk):not(.tel){display:block;margin:10px max(4vw,16px) 0;padding:12px 18px;border:1.5px solid rgba(255,255,255,.35);border-radius:8px;font-size:18px;font-weight:700;text-align:center;line-height:1.2}
+#menu > a:not(.msk):not(.tel)[aria-current]{border-color:var(--teal2);color:var(--teal2)}
+#menu{padding-top:14px}
+/* mobil: úvod bez bodiek; slová sú odkazy na podstránky (šípka), bloky pod úvodom skryté */
+.hero h1 .har{display:none}
+@media(max-width:900px){
+  .pil{display:none}
+  .hero h1 .har{display:inline-block;margin-left:10px;font-weight:400;opacity:.55;font-size:.8em;transform:translateY(-.04em)}
+  .hero h1 a{display:inline-block;padding:4px 0}
+  .heroimg .hero{padding-block:44px 52px}
+}
+/* vybraný druh poistenia: rámik dovnútra (rovnaká šírka ako ostatné kocky) */
+.tile[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff,0 4px 14px rgba(0,0,0,.18)}
+/* jemnejší tieň pod hlavičkou */
+header.top{box-shadow:0 2px 8px rgba(0,0,0,.18)}
+/* oblé tvary aj pri kockách poistenia a rámčeku kalkulačky */
+.tile{border-radius:12px;overflow:hidden}
+.slot{border-radius:12px}
+.slot:not(.live){border-width:1.5px}
+.pz{border-radius:8px!important}
+/* mobil: rovnaká horná časť na Investíciách, Poistení aj Hypotéke – fotka a veľké odkazy v štýle úvodu hlavnej stránky (aktuálna zelená) */
+.sn{display:none}
+@media(max-width:700px){
+  body[data-page=poistenie] .ph,body[data-page=investicie] .ph,body[data-page=hypoteka] .ph{position:relative;padding:26px 0 18px!important;min-height:0;background-size:cover!important;background-position:center!important}
+  body[data-page=poistenie] .ph h1,body[data-page=poistenie] .ph p,body[data-page=investicie] .ph h1,body[data-page=investicie] .ph p,body[data-page=hypoteka] .ph h1,body[data-page=hypoteka] .ph p{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+  .sn{display:block}
+  .sn a{display:block;padding:3px 0;color:#fff;text-decoration:none;font-size:44px;line-height:1.08;font-weight:700;letter-spacing:-.02em}
+  .sn a[aria-current]{color:#8ff0df;text-shadow:0 2px 14px rgba(0,30,25,.5)}
+  .sn .har{display:inline-block;margin-left:10px;font-weight:400;opacity:.55;font-size:.8em;transform:translateY(-.04em)}
+}
+/* mobil: všetky tri podstránky v modrom filtri (ako Poistenie), mení sa len fotka; zelená čiara pod hlavičkou */
+@media(max-width:700px){
+  body[data-page=poistenie] .ph{background:linear-gradient(90deg,var(--nv) 0%,color-mix(in srgb,var(--nv) 90%,transparent) 45%,color-mix(in srgb,var(--nv) 33%,transparent) 100%),url(img/auto-jazda.jpg)!important}
+  body[data-page=investicie] .ph{background:linear-gradient(90deg,var(--nv) 0%,color-mix(in srgb,var(--nv) 90%,transparent) 45%,color-mix(in srgb,var(--nv) 33%,transparent) 100%),url(img/investicie.jpg)!important}
+  body[data-page=hypoteka] .ph{background:linear-gradient(90deg,var(--nv) 0%,color-mix(in srgb,var(--nv) 90%,transparent) 45%,color-mix(in srgb,var(--nv) 33%,transparent) 100%),url(img/hypoteka.jpg)!important}
+  body[data-page=poistenie] .ph,body[data-page=investicie] .ph,body[data-page=hypoteka] .ph{background-size:cover!important;background-position:center!important}
+  .sn a[aria-current]{color:var(--teal2);text-shadow:none}
+  body[data-page=poistenie] header.top,body[data-page=investicie] header.top,body[data-page=hypoteka] header.top{border-bottom-color:var(--teal2)}
+}
+/* zelená čiara pod hlavičkou aj na hlavnej stránke (mobil) */
+@media(max-width:700px){body[data-page=""] header.top{border-bottom-color:var(--teal2)}}
+/* hamburger: infolinka v rovnakom rámčeku ako Investície / Poistenie / Hypotéka */
+#menu a.tel{background:none;border:1.5px solid rgba(255,255,255,.35);color:#fff}
+/* hamburger: červené tlačidlo s piktogramom */
+#menu a.msk{display:flex;align-items:center;justify-content:center;gap:10px}
+#menu a.msk svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* počítač: názov „Poistenie online" sa zmestí; nadpisy troch stĺpcov zarovnané */
+@media(min-width:901px){.pil .p h2{font-size:clamp(34px,3.3vw,46px);min-height:2.1em;display:flex;align-items:flex-start}}
+@media(min-width:1200px){.pil .p h2{min-height:0;display:block}}
+/* mobil: kocky poistenia zjednotené – rovnaký modrý filter, farba produktu len ako tenký pásik vľavo, tenký rámik vybraného */
+@media(max-width:700px){
+  .tile{background:linear-gradient(90deg,var(--nv) 0%,color-mix(in srgb,var(--nv) 90%,transparent) 42%,color-mix(in srgb,var(--nv) 40%,transparent) 100%),var(--img) center/cover!important;border-left:5px solid var(--c)}
+  .tile[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--teal2)!important}
+}
+@media(max-width:700px){
+  .tile{border-left:0!important;box-shadow:inset 6px 0 0 var(--c)!important}
+  .tile[aria-pressed=true]{box-shadow:inset 6px 0 0 var(--c),inset 0 0 0 1.5px var(--teal2)!important}
+}
+/* mobil: všetky kocky modré s bielym písmom; vybraná má zelené písmo a zelený rámik */
+@media(max-width:700px){
+  .tile{box-shadow:none!important;border-left:0!important}
+  .tile[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--teal2)!important;color:var(--teal2)!important}
+  .tile[aria-pressed=true] small{color:var(--teal2)}
+  .tile[aria-pressed=true]::after{color:var(--teal2)}
+}
+/* mobil: farebný pásik a jemná animácia len pri vybranom produkte */
+@media(max-width:700px){
+  .tile{box-shadow:none!important}
+  .tile[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--teal2)!important;animation:tileGlow .9s ease-out}
+  .tile[aria-pressed=true]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--c);transform-origin:top;animation:tileBar .55s cubic-bezier(.2,.8,.2,1)}
+  .tile[aria-pressed=true]::after{animation:tileArrow 1.8s ease-in-out .6s infinite}
+}
+@keyframes tileBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes tileArrow{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+@keyframes tileGlow{0%{box-shadow:inset 0 0 0 1.5px var(--teal2),0 0 0 0 rgba(95,224,205,.55)}100%{box-shadow:inset 0 0 0 1.5px var(--teal2),0 0 0 14px rgba(95,224,205,0)}}
+@media(prefers-reduced-motion:reduce){.tile[aria-pressed=true],.tile[aria-pressed=true]::before,.tile[aria-pressed=true]::after{animation:none!important}}
+/* pásik vždy zelený a o 50 % širší */
+@media(max-width:700px){.tile[aria-pressed=true]::before{background:var(--teal2);width:11px}}
+@media(max-width:700px){.tile[aria-pressed=true]::before{width:9px}}
+/* WhatsApp: obrysové tlačidlo bez zelenej výplne (tmavý obrys a ikona, v tmavom režime biele) */
+.share .wa{background:transparent!important;border:1.5px solid var(--ink)!important;color:var(--ink)}
+.share .wa svg{fill:var(--ink)!important}
+.share .wa:hover{background:rgba(17,21,38,.06)!important}
+html.dark .share .wa{border-color:#e6e9f2!important}
+html.dark .share .wa svg{fill:#e6e9f2!important}
+html.dark .share .wa:hover{background:rgba(255,255,255,.08)!important}
+/* WhatsApp o ~15 % menší */
+.share .ic{width:31px;height:31px;border-radius:8px}
+.share .wa svg{width:17px;height:17px}
+@media(max-width:560px){.share .ic{width:33px;height:33px}}
+/* mobil: vybraný produkt posledný v zozname = názov kalkulačky, bez zdvojeného nadpisu; WhatsApp v ňom namiesto šípky */
+@media(max-width:700px){
+  .tiles{margin-bottom:8px}
+  .tile[aria-pressed=true]{order:10}
+  #slotwrap{position:relative;padding-top:0}
+  #slotwrap .sth h2,#slotwrap #sD{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+  .tile[aria-pressed=true]::after{opacity:0}
+  .slot{margin-top:0}
+}
+/* pätička: telefón vedľa firmy */
+footer .fco{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;width:100%;border-top:1px solid #ffffff1f;padding-top:16px}
+footer .fco .fakt{width:auto;border:0;padding:0}
+footer .ftel{display:inline-flex;align-items:center;gap:6px;color:#fff;font:700 15px Archivo,sans-serif;text-decoration:none;white-space:nowrap}
+footer .ftel svg{width:16px;height:16px;fill:none;stroke:var(--teal2);stroke-width:2;stroke-linejoin:round}
+@media(max-width:700px){footer .fco{justify-content:center;border-top:0;padding-top:0}}
+@media(max-width:700px){footer .fco{flex-wrap:nowrap;gap:12px}footer .fco .fakt{font-size:13.5px;white-space:nowrap}footer .fco .fakt i{margin-left:3px}footer .ftel{font-size:14px;gap:5px}footer .ftel svg{width:14px;height:14px}}
+footer .ftel::before{content:'·';color:#aab;font-weight:800;margin-right:12px}
+@media(max-width:700px){footer .fco{gap:0}footer .ftel::before{margin-right:9px}}
+footer .ftel::before{content:none}
+@media(max-width:700px){footer .fco{gap:16px}}
+/* WhatsApp v zvolenom produkte (modrý podklad) je biely aj v svetlej verzii */
+@media(max-width:700px){.sth .share .wa,html:not(.dark) .sth .share .wa{border-color:#fff;color:#fff;background:transparent}.sth .share .wa svg{fill:#fff;color:#fff}}
+@media(max-width:700px){html .sth .share .wa{border-color:#fff!important;background:transparent!important}html .sth .share .wa svg{fill:#fff!important}}
+/* mobil: WhatsApp vo vybranom produkte – plné logo v našej zelenej */
+@media(max-width:700px){html .sth .share .wa{border:0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%235fe0cd' fill-rule='evenodd' d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zM16.5 14.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z'/%3E%3C/svg%3E") center/36px 36px no-repeat!important;width:44px;height:44px}html .sth .share .wa svg{display:none!important}}
+/* „↑ Hore" patrí k pätičke: jedna farba s pätičkou, biela čiara len nad celkom (2 tóny namiesto 3) */
+.bk,html.dark .bk{background:var(--ink);border-top:2px solid #fff;border-bottom:0}
+html.dark .bk{background:var(--nv)}
+.bk+footer,html.dark .bk+footer{border-top:0;padding-top:12px}
+.bk .bku,html.dark .bk .bku{color:#aab}
+.bk .bku:hover,html.dark .bk .bku:hover{color:#fff}
+/* spodok (Hore + pätička) má rovnakú modrú ako hlavička, v oboch verziách */
+.bk,html.dark .bk,footer,html.dark footer{background:var(--nv)}
+/* WhatsApp: všade rovnaké plné logo (bez obrysu); v tmavej našou zelenou, vo svetlej tmavšou zelenou */
+html .share .ic.wa,html .share .wa{border:0!important;background:none!important;width:44px;height:44px;border-radius:0;padding:0;display:inline-flex;align-items:center;justify-content:center}
+html .share .wa svg{display:block!important;width:36px;height:36px;fill:var(--teal,#0f9b8b)!important}
+html.dark .share .wa svg{fill:var(--ac)!important}
+@media(max-width:700px){html .sth .share .wa{background:none!important;width:44px;height:44px}html .sth .share .wa svg{display:block!important;fill:var(--ac)!important}}
+/* hamburger: pod hlavičkou rovnaká zelená čiara */
+#menu{border-top:2px solid var(--teal2)}
+/* prihlásený poradca / tipér: menšie tlačidlá v hlavičke na mobile */
+@media(max-width:700px){.pgb{width:38px!important;height:38px!important;padding:6px!important;border-width:1.5px!important}.pgb svg{width:17px;height:17px}#thm{width:38px!important;height:38px!important}.hd>.pgb{margin-left:auto!important}.hd>.pgb+.thb{margin-left:6px!important}}
+@media(max-width:700px){.thb + #burger{margin-left:8px!important}}
+/* poistná udalosť a ostatné stránky: zelená čiara pod hlavičkou; čitateľné odkazy v tmavej verzii */
+@media(max-width:700px){header.top{border-bottom-color:var(--teal2)}}
+.pu-list button:hover{color:inherit}
+@media(hover:hover){.pu-list button:hover{color:var(--teal)}html.dark .pu-list button:hover{color:var(--teal2)}}
+html.dark .pu112 a{color:#ff8b98}
+/* poistná udalosť: rovnaký modrý pás s fotkou a rovnaké písmo ako Investície / Poistenie / Hypotéka */
+body[data-page=pu] .ph.pu-ph{background:linear-gradient(90deg,var(--nv) 0%,color-mix(in srgb,var(--nv) 90%,transparent) 45%,color-mix(in srgb,var(--nv) 33%,transparent) 100%),url(img/havarijne.jpg) center/cover!important}
+@media(max-width:700px){body[data-page=pu] .ph h1{font-size:44px;line-height:1.08;font-weight:700;letter-spacing:-.02em;margin:0 0 10px}body[data-page=pu] .ph p{font-size:16px}body[data-page=pu] header.top{border-bottom-color:var(--teal2)}}
+/* výber farby stránky: odkaz v pätičke a okno */
+footer .palb{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#palD{border:0;border-radius:16px;padding:24px 22px;max-width:min(92vw,420px);background:var(--crd);color:#fff}
+#palD::backdrop{background:rgba(0,0,0,.6)}
+#palD h2{margin:0 0 6px;font-size:22px}#palD p{margin:0 0 16px;color:#c3c9dc;font-size:15px}
+#palD .x{position:absolute;right:12px;top:8px;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+.pals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pals .sw{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;border:1.5px solid #fff3;background:none;color:#fff;font:600 14px Archivo,sans-serif;cursor:pointer;text-align:left}
+.pals .sw i{flex:none;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--b) 50%,var(--a) 50%);border:2px solid #fff6}
+.pals .sw[aria-pressed=true]{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
+#palD .lnk{display:block;margin:16px auto 0;color:#c3c9dc}
+/* jemný pohyb */
+@media(prefers-reduced-motion:no-preference){
+  html.mo .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease var(--d,0ms),transform .6s ease var(--d,0ms)}
+  html.mo .rv.in{opacity:1;transform:none}
+  .tile.rv.in{transition:opacity .6s ease var(--d,0ms),transform .6s ease var(--d,0ms)}
+  /* pomalý pohyb fotky v hornom páse (mobil) */
+  @media(max-width:700px){
+    body[data-page=poistenie] .ph,body[data-page=investicie] .ph,body[data-page=hypoteka] .ph,body[data-page=pu] .ph{background-size:auto 135%!important;animation:kb 22s ease-in-out infinite alternate}
+    @keyframes kb{from{background-position:15% 50%}to{background-position:85% 50%}}
+  }
+}
+footer .palb{text-decoration:none;display:inline-flex;align-items:center;padding:4px;margin-left:4px;opacity:.85}
+footer .palb:hover{opacity:1}
+footer .palb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+footer .palb svg circle{fill:currentColor;stroke:none}
+#palD .lnk{background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit}
+/* tlačidlo vzhľadu: číslo 1–20 v kruhu */
+.thb{font:800 15px Archivo,sans-serif;color:#fff;letter-spacing:0}
+.pals{grid-template-columns:1fr 1fr}
+.lg svg{height:46px;width:auto;display:block}#advD svg.lgsvg{display:block;margin:0 auto 18px;height:56px;width:auto}
+/* číselné kolieskom vedľa hamburgera: menšie */
+@media(max-width:700px){#thm.thb,.hd>#thm{width:32px!important;height:32px!important;font-size:13px;border-width:1.5px}.thb + #burger{margin-left:6px!important}}
+/* dvojfarebné palety (biele zvýraznenie): vybraný produkt musí byť vidieť aj na bielej stránke */
+@media(max-width:700px){html.acw:not(.dark) .tile[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff,0 0 0 2.5px var(--nv)!important}}
+/* tlačidlo vzhľadu: ešte menšie; paleta, po ťuknutí číslo */
+.thb svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.thb svg circle{fill:#fff;stroke:none}
+@media(max-width:700px){#thm.thb,.hd>#thm{width:28px!important;height:28px!important;font-size:12px}.thb svg{width:14px;height:14px}}
+@media(max-width:700px){#thm.thb{position:relative;top:2.5px}}
+/* „Nahlásiť poistnú udalosť" v hamburgeri: nie červená, ale plné svietiace pozadie vo farbe palety a biely nápis */
+#menu a.msk,html.dark #menu a.msk{background:var(--ac)!important;border:0!important;color:var(--nv)!important;text-shadow:none;box-shadow:0 0 18px color-mix(in srgb,var(--ac) 65%,transparent),0 0 4px var(--ac)!important}
+#menu a.msk svg{stroke:var(--nv)!important}
+/* počítač: rovnaká paleta ako na mobile (hlavička, kocky, bannery, piliere) */
+@media(min-width:701px){
+  body[data-page=poistenie] .ph,body[data-page=investicie] .ph,body[data-page=hypoteka] .ph,body[data-page=pu] .ph{background-image:linear-gradient(90deg,var(--nv) 0%,color-mix(in srgb,var(--nv) 90%,transparent) 45%,color-mix(in srgb,var(--nv) 33%,transparent) 100%),var(--phimg)!important;background-size:cover!important;background-position:center!important}
+  body[data-page=poistenie] .ph{--phimg:url(img/auto-jazda.jpg)}body[data-page=investicie] .ph{--phimg:url(img/investicie.jpg)}body[data-page=hypoteka] .ph{--phimg:url(img/hypoteka.jpg)}body[data-page=pu] .ph{--phimg:url(img/havarijne.jpg)}
+  .pil .p.f-poist,.pil .p.f-inv,.pil .p.f-hypo{background-image:linear-gradient(180deg,color-mix(in srgb,var(--nv) 40%,transparent) 0%,color-mix(in srgb,var(--nv) 95%,transparent) 62%),var(--pimg)!important;background-size:cover!important;background-position:center!important}
+  .pil .p.f-poist{--pimg:url(img/auto-jazda.jpg)}.pil .p.f-inv{--pimg:url(img/investicie.jpg)}.pil .p.f-hypo{--pimg:url(img/hypoteka.jpg)}
+  .pil .p.f-poist h2,.pil .p h2{color:#fff;text-shadow:none}
+  .tile{background:linear-gradient(180deg,var(--nv) 0%,color-mix(in srgb,var(--nv) 88%,transparent) 50%,color-mix(in srgb,var(--nv) 55%,transparent) 100%),var(--img) center/cover!important;border-radius:12px;box-shadow:none!important;border-left:0!important}
+  .tile[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ac)!important;color:var(--ac)!important}
+  .tile[aria-pressed=true] small,.tile[aria-pressed=true]::after{color:var(--ac)}
+  .tile::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+  .hd>.tel,.hd .tel{background:var(--ac);color:var(--nv);border-radius:8px}
+}
+/* počítač: tri slová sa nezobrazujú (sú v hlavičke), banner je nižší, aktuálny oddiel v hlavičke svieti farbou palety */
+@media(min-width:701px){
+  .sn{display:none!important}
+  body[data-page=poistenie] .ph,body[data-page=investicie] .ph,body[data-page=hypoteka] .ph{padding:22px 0 18px!important;min-height:0}
+  body[data-page=poistenie] .ph h1,body[data-page=investicie] .ph h1,body[data-page=hypoteka] .ph h1{font-size:38px;margin:0 0 4px}
+  body[data-page=poistenie] .ph p,body[data-page=investicie] .ph p,body[data-page=hypoteka] .ph p{margin:0;font-size:16px}
+  .hd nav a[aria-current]{color:var(--ac)!important;border-bottom-color:var(--ac)!important;text-shadow:0 0 14px color-mix(in srgb,var(--ac) 55%,transparent)}
+}
+@media(min-width:701px){body[data-page=poistenie] .ph{padding-bottom:22px!important}body[data-page=poistenie] .tiles{margin-top:18px!important}body[data-page=poistenie] .ph p{max-width:none}}
+/* počítač: kocky produktov ako na mobile – jednotný filter, farebný prúžok len pri vybranom v farbe palety */
+@media(min-width:701px){
+  .tile::before{background:transparent}
+  .tile[aria-pressed=true]::before{background:var(--ac)}
+}
+/* počítač: telefón v hlavičke preč, Poistná udalosť ako výrazné tlačidlo (ako v hamburgeri na mobile) */
+@media(min-width:961px){
+  .hd>.tel{display:none!important}
+  .hd nav a[href^="poistna-udalost.html"]{background:var(--ac);color:var(--nv)!important;padding:9px 16px;border-radius:8px;border-bottom:0!important;text-shadow:none!important;font-weight:700;box-shadow:0 0 14px color-mix(in srgb,var(--ac) 45%,transparent)}
+  .hd nav a[href^="poistna-udalost.html"][aria-current]{box-shadow:0 0 0 2px var(--nv),0 0 0 4px var(--ac)}
+}
+/* výsledkový box a grafy v palete (mobil aj počítač) */
+.hl{background:color-mix(in srgb,var(--ac) 18%,var(--crd));color:#fff;border-left:5px solid var(--ac);border-radius:8px}
+.hl b{color:var(--ac)}
+/* Poistná udalosť: šípka bližšie k stredu, vpravo WhatsApp pre prihláseného poradcu */
+.pu-list li{display:flex;align-items:center;border-bottom:1px solid var(--rule)}
+.pu-list li button{flex:1;border-bottom:0!important;padding-right:26px}
+.pu-list li:has(.pu-wa) button{padding-right:34px}
+.pu-wa{flex:none;width:54px;height:48px;display:flex;align-items:center;justify-content:center;color:var(--ac,#2de2d0);border-left:1px solid var(--rule)}
+.pu-wa svg{width:26px;height:26px}
+/* tlačidlá v palete (kalkulačka, formuláre) */
+.btn.t,.frm .btn,.share .cp.done{background:var(--ac)!important;color:var(--nv)!important}
+/* tlačidlo PDF pri simulácii (len počítač) */
+.share .ic.pdf{display:inline-flex;align-items:center;gap:6px;width:auto;height:auto;padding:6px 12px;border:0;border-radius:8px;background:transparent;color:var(--ac,#2de2d0);font:700 15px Archivo,sans-serif;cursor:pointer}
+.share .ic.pdf svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body[data-page=hypoteka] .share .lbl,body[data-page=investicie] .share .lbl{display:none}
+body[data-page=hypoteka] .share,body[data-page=investicie] .share{justify-content:flex-end;gap:14px}
+#prh,#prr{display:none}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body,html.prn,html.prn body,html.dark.prn,html.dark.prn body{background:#fff!important;color:#1a1d24!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html.prn body>*:not(#prr){display:none!important}
+  #prr{display:block;box-sizing:border-box;width:210mm;min-height:296mm;padding:16mm 17mm 14mm;background:#fff;--ac:var(--teal,#109c8c);font:11pt/1.4 Archivo,Arial,sans-serif;color:#1a1d24}
+  #prr *{color:inherit}
+  #prr .ph1{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2pt solid #1a1d24;padding-bottom:3mm;margin-bottom:6mm}
+  #prr h1{font-size:20pt;margin:0;letter-spacing:-.01em}
+  #prr .ph1 span{font-size:10pt;color:#666}
+  #prr h3{font-size:9pt;text-transform:uppercase;letter-spacing:.08em;color:#6b7280!important;margin:0 0 2.5mm;font-weight:700}
+  #prr section{break-inside:avoid;margin:0 0 8mm}
+  #prr .pg2{margin-bottom:9mm}
+  #prr .pg2{display:grid;grid-template-columns:1fr 1fr;gap:10mm}
+  #prr .pg2 section{margin:0}
+  #prr table{width:100%;border-collapse:collapse}
+  #prr td{padding:2.2mm 0;border-bottom:.6pt solid #d9dce3;font-size:10.5pt}
+  #prr td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:4mm}
+  #prr .pnum{font-size:28pt;font-weight:800;line-height:1.1;margin:0 0 2mm;color:var(--ac)!important}
+  #prr svg.chart{width:100%;height:auto;display:block}
+  #prr svg text{font-size:19px!important;fill:#4b5263!important}
+  #prr svg line{stroke:#e3e6ec!important}
+  #prr .pleg{display:flex;gap:8mm;font-size:9.5pt;margin-top:2mm}
+  #prr .pleg i{display:inline-block;width:3mm;height:3mm;border-radius:.6mm;margin-right:1.8mm;vertical-align:-.3mm}
+  #prr .ppie{display:grid;grid-template-columns:38mm 1fr;gap:10mm;align-items:center}
+  #prr .ppie svg{width:38mm;height:38mm}
+  #prr .ppie .pb{fill:none;stroke:#8993a8;stroke-width:22}
+  #prr .ppie .pf{fill:none;stroke:var(--ac);stroke-width:22}
+  #prr .ppie text{fill:#1a1d24!important;font:800 20px Archivo,sans-serif!important}
+  #prr .ppie i{display:inline-block;width:3mm;height:3mm;border-radius:.6mm;margin-right:2mm;vertical-align:-.3mm}
+  #prr .ppie .c1{background:#8993a8}#prr .ppie .c2{background:var(--ac)}
+  #prr .pnt{max-width:none!important;font-size:8.5pt;color:#6b7280!important;border-top:.6pt solid #d9dce3;padding-top:3mm;margin:8mm 0 0}
+  *{animation:none!important;box-shadow:none!important;transition:none!important}
+}
+}
+@media(min-width:701px){.hd>.pgb{background:var(--ac)!important;color:var(--nv)!important}.hd>.pgb svg{stroke:var(--nv)!important}.hd>.pgb svg circle{fill:var(--nv)!important}}
+body[data-page=hypoteka] #shr.share,body[data-page=investicie] #shr.share{width:100%;box-sizing:border-box;border:0;background:none;padding:6px 0 0}
+body[data-page=hypoteka] .act,body[data-page=investicie] .act{display:flex;width:100%}
+body[data-page=hypoteka] .act .share,body[data-page=investicie] .act .share{justify-content:flex-end}
+body[data-page=hypoteka] .share .ic.pdf,body[data-page=investicie] .share .ic.pdf{order:-1}
+/* výsledok „skôr a ušetríte": dva bloky štítok + číslo, číslo vždy na jednom riadku od začiatku */
+.hl{display:grid!important;grid-template-columns:1fr 1fr;gap:4px 18px;font-size:inherit}
+.hl>div{min-width:0}
+.hl .hl-l{display:block;font-size:13px;font-weight:600;line-height:1.3;opacity:.85;margin:0 0 2px}
+.hl b{display:block;font-size:clamp(22px,6vw,30px)!important;line-height:1.15;white-space:nowrap;color:var(--ac)}
+.hl .hl-t{grid-column:1/-1;margin:0;font-size:15px;font-weight:600}
+.kpis b,.bignum{white-space:nowrap}
+.hl .hl-l{white-space:nowrap}
+/* výsledok: dva riadky štítok vľavo, číslo vpravo – nič sa nezalamuje */
+.hl{display:block!important}
+.hl>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0}
+.hl>div+div{border-top:1px solid color-mix(in srgb,var(--ac) 30%,transparent)}
+.hl .hl-l{font-size:14px;opacity:.9;white-space:nowrap}
+.hl b{display:inline!important;font-size:clamp(22px,6.4vw,28px)!important;text-align:right}
+/* počítač: ľavý stĺpec kalkulačky širší, rýchle voľby cez celú šírku */
+@media(min-width:861px){
+  .calc{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px}
+  .calc .fields{gap:24px}
+  .calc .fields .seg{display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;width:100%}
+  .calc .fields .seg button{text-align:center}
+}
+/* počítač: nízka a čistá pätička v jednom bloku */
+@media(min-width:701px){
+  .bk{display:none}
+  footer,html.dark footer,.bk+footer{padding:18px 0 16px!important;border-top:2px solid #fff!important}
+  footer .w{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 22px!important;justify-content:flex-start!important;text-align:left!important}
+  footer .fco{width:auto!important;border-top:0!important;padding-top:0!important;order:1;gap:18px}
+  footer .fl{width:auto!important;flex:none!important;order:2;gap:18px;align-items:center}
+  footer .fbt{order:3;width:auto!important;margin-left:auto!important;border:0!important;padding:0!important;gap:8px}
+  footer .fbt .pz{padding:7px 14px!important;font-size:14px!important;min-height:0!important;border-width:1.5px!important}
+  footer .fbt .pz svg{width:15px!important;height:15px!important}
+  footer .law{order:4;flex-basis:100%;font-size:12px!important;margin:4px 0 0!important;padding-top:10px;border-top:1px solid #ffffff1f;text-align:left!important}
+}
+@media(min-width:701px){.res .leg{display:flex;flex-wrap:wrap;gap:6px 22px}.res .leg span{display:inline-flex;align-items:center;margin:0}}
+.hl>div{flex-wrap:wrap;row-gap:2px}.hl>div b{margin-left:auto}
+/* výsledok: štítok hore, číslo pod ním zarovno vľavo; dva bloky vedľa seba */
+.hl{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.hl>div{display:block!important;padding:2px 0!important;border:0!important}
+.hl .hl-l{display:block;font-size:13px;white-space:nowrap;margin:0 0 3px}
+.hl b{display:block!important;margin:0!important;text-align:left!important;white-space:nowrap;font-size:clamp(20px,5.6vw,28px)!important}
+.hl>div+div{border-left:1px solid color-mix(in srgb,var(--ac) 30%,transparent)!important;padding-left:16px!important}
+/* výsledok: bloky pod sebou, číslo vždy celé na jednom riadku */
+.hl{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+.hl>div+div{border-left:0!important;padding-left:0!important;border-top:1px solid color-mix(in srgb,var(--ac) 30%,transparent)!important;margin-top:8px;padding-top:9px!important}
+.hl b{font-size:clamp(22px,6.6vw,28px)!important}
+footer .fakt .fy{margin-right:.55em}
+/* pätička: telefón sivý, rovnaká medzera ako medzi rokmi a firmou */
+footer .fco,html footer .fco{gap:0!important}
+footer .fco .ftel{margin-left:.55em;color:#aab!important;font-weight:500!important}
+footer .fco .ftel:hover{color:#fff!important}
+@media(min-width:701px){footer .fco .ftel{font-size:14px}footer .fco + .fl{margin-left:6px}}
+/* Hypotéka: koláč pôžička vs. úroky */
+.pie{display:flex;align-items:center;gap:22px;margin:18px 0 22px;padding:16px 0;border-top:1px solid color-mix(in srgb,#fff 12%,transparent);border-bottom:1px solid color-mix(in srgb,#fff 12%,transparent)}
+.pie svg{width:132px;height:132px;flex:none}
+.pie .pb{fill:none;stroke:#8993a8;stroke-width:22}
+.pie .pf{fill:none;stroke:var(--ac);stroke-width:22;transition:stroke-dasharray .5s ease}
+.pie text{fill:#fff;font:800 21px Archivo,sans-serif}
+.pie .pt{min-width:0}
+.pie .lbl{display:block;font-size:14px;color:#a7afc6;margin:0}
+.pie .pn{display:block;font-size:clamp(24px,6.5vw,30px);font-weight:800;white-space:nowrap;margin:2px 0 8px}
+.pie ul{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:14px;color:#c9cfdd}
+.pie li{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.pie li b{margin-left:6px;color:#fff;font-weight:700}
+.pie i{width:11px;height:11px;border-radius:3px;flex:none}.pie .c1{background:#8993a8}.pie .c2{background:var(--ac)}
+@media(max-width:380px){.pie{gap:14px}.pie svg{width:110px;height:110px}}
+@media(prefers-reduced-motion:reduce){.pie .pf{transition:none}}
+@media print{#prr .pie{display:none}}
+.pie ul{grid-template-columns:auto auto auto;justify-content:start;column-gap:8px;row-gap:6px}
+.pie li{display:contents}
+.pie li i{align-self:center}
+.pie li b{margin-left:10px;text-align:right}
+/* Hypotéka: časová os – kedy budete bez dlhu */
+.tl{margin:0 0 22px;padding:0 0 18px;border-bottom:1px solid color-mix(in srgb,#fff 12%,transparent)}
+.tl .tr{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#c9cfdd;margin:10px 0 6px}
+.tl .tr b{color:#fff;white-space:nowrap}
+.tl .tb{height:22px;border-radius:7px;background:color-mix(in srgb,#fff 8%,transparent);overflow:hidden}
+.tl .tb i{display:block;height:100%;border-radius:7px;transition:width .5s ease}
+.tl .t0{background:#8993a8}.tl .t1{background:var(--ac)}
+.tl .tf{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#a7afc6;margin-top:7px}
+.tl .tf span:nth-child(2){text-align:center;color:var(--ac);font-weight:600}
+@media(prefers-reduced-motion:reduce){.tl .tb i{transition:none}}
+.tl .t2{background:color-mix(in srgb,var(--ac) 45%,#8993a8)}
+/* počítač: koláč a pruhy v ľavom stĺpci ako samostatná karta */
+.fx{margin-top:0;padding:22px 24px;border-radius:14px;background:var(--crd)}
+.fx .pie{margin-top:0;border-top:0;padding-top:0}
+.fx .tl{margin-bottom:0;padding-bottom:0;border-bottom:0}
+/* väčšie medzery medzi riadkami zadávania údajov */
+.calc .fields{gap:30px!important}
+@media(min-width:861px){.calc .fields{gap:34px!important}}
+.calc .fld{gap:10px}
+.fx .pie:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
+/* Investície: bez opakovania tých istých čísel – súhrn ukazujú pruhy, koláč len zloženie */
+body[data-page=investicie] .res .kpis{display:none}
+body[data-page=investicie] .pie .pn{display:none}
+body[data-page=investicie] .pie .lbl{margin-bottom:10px}
+body[data-page=investicie] .pie ul{font-size:15px;row-gap:9px}
+/* web pätička: vľavo pod sebou firma a odkazy s paletou, vpravo tlačidlá – nižšia pätička */
+@media(min-width:701px){
+  footer .w{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"a c" "b c" "d d";gap:6px 24px!important;align-items:center}
+  footer .fco{grid-area:a}
+  footer .fl{grid-area:b;justify-content:flex-start}
+  footer .fbt{grid-area:c;align-self:center;margin:0!important;flex-wrap:nowrap}
+  footer .law{grid-area:d;margin-top:8px!important}
+  footer .fl a,footer .fl button{font-size:13.5px}
+}
+/* web pätička – návrh B: všetko v jednom riadku, posledný riadok na stred */
+@media(min-width:701px){
+  footer .w{grid-template-columns:auto 1fr auto!important;grid-template-areas:"a b c" "d d d"!important}
+  footer .fl{justify-content:center!important}
+  footer .law{text-align:center!important}
+}
+/* užší monitor: rovnaké poradie ako na mobile – tlačidlá hore, pod čiarou firma, odkazy a NBS, všetko na stred */
+@media(min-width:701px) and (max-width:1120px){
+  footer .w{grid-template-columns:1fr!important;grid-template-areas:"c" "a" "b" "d"!important;justify-items:center;gap:12px!important}
+  footer .fbt{justify-content:center!important;padding-bottom:14px!important;border-bottom:1px solid #ffffff1f!important;width:100%!important}
+  footer .fco,footer .fl{justify-content:center!important}
+  footer .law{border-top:0!important;padding-top:0!important}
+}
+/* web pätička – jedna verzia pre každú šírku: vľavo firma a pod ňou odkazy s paletkou, vpravo tlačidlá, posledný riadok na stred */
+@media(min-width:701px){
+  footer .w,html footer .w{grid-template-columns:1fr auto!important;grid-template-areas:"a c" "b c" "d d"!important;justify-items:stretch!important;gap:6px 24px!important}
+  footer .fco,footer .fl{justify-content:flex-start!important}
+  footer .fbt{justify-content:flex-end!important;width:auto!important;padding-bottom:0!important;border-bottom:0!important}
+  footer .law{text-align:center!important;border-top:1px solid #ffffff1f!important;padding-top:10px!important;margin-top:8px!important}
+}
+/* hlavička poradcu na užšom monitore: odkazy v jednom riadku, „Poslať stránku" len ako ikona */
+@media(min-width:961px){.hd nav a{white-space:nowrap}}
+@media(min-width:961px) and (max-width:1240px){
+  .am .hd nav{gap:16px!important}
+  .am .hd nav a{font-size:15px}
+  .am .hd>.pgb{padding:9px 14px!important;font-size:14px!important;gap:7px;border-radius:8px!important;white-space:nowrap}
+  .am .hd>.pgb svg{width:17px;height:17px}
+  .am .hd .adv.nm{white-space:nowrap}
+  .am .adv.nm{font-size:15px}
+}
+/* čiara za logom nesmie zasahovať do písmena G */
+.adv{margin-left:12px!important}
+@media(max-width:700px){.adv{margin-left:10px!important;padding-left:10px!important}}
+/* hodnota (napr. 30 rokov) v tom istom riadku ako popis */
+.calc .fld label>b{display:inline!important;margin-left:5px}
+/* mimoriadna splátka: prepínač Nie / Áno, voľby sa ukážu až po „Áno" */
+.fld.opt label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
+.fld.opt label small{flex-basis:100%;order:3}
+.fld.opt .tg{display:inline-flex;border:1px solid color-mix(in srgb,#fff 18%,transparent);border-radius:9px;overflow:hidden;order:2}
+.fld.opt .tg button{background:none;border:0;color:#c9cfdd;font:600 14px Archivo,sans-serif;padding:7px 16px;cursor:pointer}
+.fld.opt .tg button[aria-pressed=true]{background:var(--ac);color:var(--nv)}
+.fld.opt:not(.on) small,.fld.opt:not(.on) .seg,.fld.opt:not(.on) .inp{display:none!important}
+body.noE #hSave,body.noE #hTl,body.noE .res .kE,body.noE .res .leg{display:none!important}
+.calc .fld:not(.opt) label{display:block!important}
+.fld.opt .rv{opacity:1!important;transform:none!important}
+/* voľba mimoriadnej splátky pod koláčom */
+.calc .fld.opt{padding:16px 0 18px;margin:0 0 18px;border-bottom:1px solid color-mix(in srgb,#fff 12%,transparent)}
+.fx .fld.opt{margin:4px 0 0;padding-bottom:0;border-bottom:0}
+.fx .fld.opt.on + .tl,.fx .fld.opt + .tl{margin-top:18px;padding-top:16px;border-top:1px solid color-mix(in srgb,#fff 12%,transparent)}
+.res .pie{margin-bottom:0}
+/* tmavé polia, rámiky a sivé texty podľa palety (nie pevne modré) */
+html.dark{--fld:color-mix(in srgb,var(--crd) 65%,var(--bgd));--fbr:color-mix(in srgb,#fff 13%,var(--crd));--mut:color-mix(in srgb,#fff 64%,var(--crd));--txs:color-mix(in srgb,#fff 80%,var(--crd));--rule:color-mix(in srgb,#fff 12%,var(--crd))}
+html.dark .seg,html.dark .inp,html.dark .seg button,html.dark .frm,html.dark .frm input,html.dark .frm textarea,html.dark .frm select{background:var(--fld)!important;border-color:var(--fbr)!important}
+html.dark .seg button+button,html.dark .frm label.chk,html.dark .slot,html.dark #cb{border-color:var(--fbr)!important}
+html.dark .seg button{color:var(--txs)}
+html.dark .seg button[aria-pressed=true]{background:var(--ac)!important;color:var(--bgd)}
+html.dark .chart text,html.dark .leg,html.dark .pie .lbl,html.dark .tl .tf,html.dark .res .lbl,html.dark .kpis span,html.dark .note,html.dark .fld small,html.dark .inp span{color:var(--mut)!important;fill:var(--mut)!important}
+html.dark .pie ul,html.dark .tl .tr,html.dark .fld.opt .tg button{color:var(--txs)}
+html.dark .fld.opt .tg{border-color:var(--fbr)}
+html.dark .fld.opt .tg button[aria-pressed=true]{color:var(--nv)}
+html.dark .kpis>div{border-color:var(--fbr)!important}
+html.dark input[type=range]{background:transparent}
+/* fotky vo farbe palety (návrh B): pod tmavý závoj ide vrstva farby palety v režime „color" */
+body[data-page=poistenie]{--phimg:url(img/auto-jazda.jpg)}body[data-page=investicie]{--phimg:url(img/investicie.jpg)}body[data-page=hypoteka]{--phimg:url(img/hypoteka.jpg)}body[data-page=pu]{--phimg:url(img/havarijne.jpg)}
+body[data-page] section.ph.ph{background-image:linear-gradient(90deg,var(--nv) 0%,color-mix(in srgb,var(--nv) 88%,transparent) 45%,color-mix(in srgb,var(--nv) 30%,transparent) 100%),linear-gradient(var(--ac),var(--ac)),var(--phimg)!important;background-blend-mode:normal,color,normal!important;background-size:cover!important}
+@media(max-width:700px){.tile{background-image:linear-gradient(90deg,var(--nv) 0%,color-mix(in srgb,var(--nv) 85%,transparent) 42%,color-mix(in srgb,var(--nv) 35%,transparent) 100%),linear-gradient(var(--ac),var(--ac)),var(--img)!important;background-blend-mode:normal,color,normal!important;background-size:cover!important;background-position:center!important}}
+@media(min-width:701px){.tile{background-image:linear-gradient(180deg,var(--nv) 0%,color-mix(in srgb,var(--nv) 85%,transparent) 50%,color-mix(in srgb,var(--nv) 45%,transparent) 100%),linear-gradient(var(--ac),var(--ac)),var(--img)!important;background-blend-mode:normal,color,normal!important;background-size:cover!important;background-position:center!important}}
+/* ===== Výpoveď PZP ===== */
+body[data-page=vp]{--phimg:url(img/pzp.jpg)}
+@media(max-width:700px){body[data-page=vp] .ph h1{font-size:40px;line-height:1.08;margin:0 0 8px}}
+.vp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;padding-block:36px 56px;align-items:start}
+@media(max-width:860px){.vp{grid-template-columns:minmax(0,1fr);gap:26px}}
+.vp .card{background:var(--crd);border-radius:14px;padding:22px 22px 24px}
+.vp h2{font-size:20px;margin:6px 0 6px}
+.vp-k{display:inline-block;background:var(--ac);color:var(--nv);font-weight:800;font-size:11.5px;padding:3px 9px;border-radius:6px}
+.vp label{display:block;font-weight:600;font-size:14px;margin:16px 0 7px}
+.vp-in{width:100%;box-sizing:border-box;background:var(--fld,#141829);border:1px solid var(--fbr,#2c3350);border-radius:10px;padding:12px 13px;color:#fff;font:16px Archivo,sans-serif}
+.vp-in:focus{outline:2px solid var(--ac);outline-offset:1px}
+select.vp-in{appearance:auto}
+.vp-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vp-r{display:grid;gap:8px}
+.vp-o{display:flex!important;gap:10px;align-items:flex-start;margin:0!important;border:1px solid var(--fbr,#2c3350);border-radius:10px;padding:11px 12px;background:var(--fld,#141829);cursor:pointer;font-weight:500!important}
+.vp-o input{accent-color:var(--ac);margin-top:3px}
+.vp-o b{display:block;font-weight:700;font-size:14.5px}.vp-o small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.vp-o:has(input:checked){border-color:var(--ac);box-shadow:inset 4px 0 0 var(--ac)}
+.vp-tip{border-left:4px solid var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--crd));padding:11px 13px;border-radius:9px;font-size:14px;margin:16px 0 0}
+.vp-s{color:var(--mut);font-size:14px;margin:0 0 12px}
+.vp-paper{background:#fff;color:#16181d;border-radius:8px;padding:30px 32px;font:13.5px/1.6 Georgia,'Times New Roman',serif;box-shadow:0 12px 32px #0007}
+.vp-paper .vl-pre{text-align:right;margin:16px 0}.vp-paper .vl-dt{text-align:right}
+.vp-paper .vl-h{font:700 14.5px Archivo,Arial,sans-serif;margin:20px 0 12px}
+.vp-paper .vl-pod{margin-top:22px}.vp-paper .vl-sig{margin-top:34px}
+.vp-ph{color:#9aa0ad;font-style:italic}
+.vp-b{display:flex;justify-content:flex-end;margin-top:16px}
+.vp-pdf{display:inline-flex;align-items:center;gap:8px;background:var(--ac);color:var(--nv);border:0;border-radius:10px;padding:12px 18px;font:800 15px Archivo,sans-serif;cursor:pointer}
+.vp-pdf svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vp-n{margin-top:14px}
+@media(max-width:700px){.vp-paper{padding:20px 18px;font-size:12.5px}}
+@media print{
+  #prr.prr-l{font:12pt/1.6 Georgia,'Times New Roman',serif;padding:25mm 22mm!important}
+  #prr.prr-l .vl-pre{text-align:right;margin:10mm 0 8mm}#prr.prr-l .vl-dt{text-align:right}
+  #prr.prr-l .vl-h{font:700 12.5pt Arial,sans-serif;margin:8mm 0 5mm}
+  #prr.prr-l .vl-pod{margin-top:10mm}#prr.prr-l .vl-sig{margin-top:18mm}
+}
+/* vstupy na výpoveď */
+.vp-lnk{display:inline-flex;align-items:center;gap:6px;color:var(--ac);font-weight:700;text-decoration:none;font-size:14.5px;margin:6px 0 0}
+.vp-lnk:hover{text-decoration:underline}
+.pu-vp{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--crd);border-radius:12px;padding:16px 18px;margin:22px 0 0}
+.pu-vp b{display:block}.pu-vp span{color:var(--mut);font-size:14px}
+#menu a.mvp{display:block;margin:10px max(4vw,16px) 0;padding:12px 18px;border:1.5px solid rgba(255,255,255,.35);border-radius:8px;font-size:18px;font-weight:700;text-align:center;line-height:1.2;color:#fff;text-decoration:none}
+.vp-paper,.vp-paper *{color:#16181d}
+.vp-paper .vp-ph{color:#9aa0ad!important}
+@media print{#prr.prr-l h3.vl-h{text-transform:none!important;letter-spacing:0!important;color:#111!important;font:700 12.5pt Arial,sans-serif!important}#prr.prr-l p{font-size:12pt;margin:0 0 4mm}}
+.vp .vp-paper .vl-h{color:#16181d!important}
+/* automatické dopĺňanie v prehliadači nemení farbu poľa */
+.vp-in:-webkit-autofill,.vp-in:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 100px var(--fld,#141829) inset!important;-webkit-text-fill-color:#fff!important;caret-color:#fff;transition:background-color 9999s}
+/* ===== Poistná udalosť – výber poisťovne a tri okienka ===== */
+.pu2{padding-block:30px 50px}
+.pu2-l{display:block;font-weight:700;margin:0 0 8px}
+.pu2-s{max-width:520px;font-weight:700;font-size:17px}
+.pu2-ch{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px}
+.pu2-ch button{background:none;border:1px solid var(--fbr,#2c3350);border-radius:20px;padding:7px 13px;color:var(--txs,#dfe4f0);font:600 13.5px Archivo,sans-serif;cursor:pointer}
+.pu2-ch button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--nv);font-weight:800}
+.pu2-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+@media(max-width:900px){.pu2-g{grid-template-columns:minmax(0,1fr)}}
+.pu2-c{background:var(--crd);border-radius:14px;padding:18px;border-top:4px solid var(--ac)}
+.pu2-c.off{border-top-color:var(--fbr,#2c3350);opacity:.75}
+.pu2-c h2{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 2px}
+.pu2-c h2 svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pu2-c .s{color:var(--mut);font-size:13px;margin:0 0 12px}
+.pu2-b{display:block;border-radius:10px;padding:11px 13px;margin:8px 0 0;text-decoration:none;color:#fff;border:1px solid var(--fbr,#2c3350);background:var(--fld,#141829)}
+.pu2-b b{display:block;font-size:15px}.pu2-b small{font-size:13px;opacity:.85}
+.pu2-b.pm{background:var(--ac);border-color:var(--ac);color:var(--nv)}
+@media(hover:hover){.pu2-b:not(.pm):hover{border-color:var(--ac)}}
+.pu2-na,.pu2-e{color:var(--mut);font-size:14px;padding:12px;border:1px dashed var(--fbr,#2c3350);border-radius:10px;margin:0}
+.pu2-e{grid-column:1/-1}
+.pu-wa2{margin-left:auto;display:flex;color:var(--ac)}.pu-wa2 svg{width:26px!important;height:26px!important;stroke:none!important}
+.pu2-s{margin-bottom:24px}
+/* Poistná udalosť: výber poisťovne v okienku */
+.pu2-s{display:flex!important;justify-content:space-between;align-items:center;cursor:pointer;text-align:left;max-width:520px}
+.pu2-s i{font-style:normal;color:var(--ac)}
+.pu2-d{border:0;border-radius:16px;padding:22px 20px 20px;background:var(--crd);color:#fff;width:min(460px,calc(100vw - 32px));max-height:86vh}
+.pu2-d::backdrop{background:#000a}
+.pu2-d h2{font-size:20px;margin:0 0 14px}
+.pu2-d .x{position:absolute;top:10px;right:12px;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+.pu2-dl{display:grid;gap:8px;margin-bottom:16px}
+.pu2-dl button{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--fld,#141829);border:1px solid var(--fbr,#2c3350);border-radius:10px;padding:12px 14px;color:#fff;font:700 15.5px Archivo,sans-serif;cursor:pointer;text-align:left}
+.pu2-dl button small{color:var(--mut);font-weight:500;font-size:12px;white-space:nowrap}
+@media(hover:hover){.pu2-dl button:hover{border-color:var(--ac)}}
+.pu2-pa{width:100%;justify-content:center}
+.pu2-pb{margin-top:18px}
+@media print{
+  #prr.prr-pu{font:11pt/1.45 Archivo,Arial,sans-serif;padding:16mm 16mm 12mm!important}
+  #prr.prr-pu h1{font-size:19pt;margin:0 0 1mm}
+  #prr.prr-pu .pu-pd{color:#666!important;font-size:9.5pt;margin:0 0 6mm;border-bottom:1.5pt solid #111;padding-bottom:3mm}
+  #prr.prr-pu section{margin:0 0 6mm;break-inside:avoid}
+  #prr.prr-pu h3{font-size:12pt!important;text-transform:none!important;letter-spacing:0!important;color:#111!important;margin:0 0 2mm!important;border-left:4pt solid var(--teal,#109c8c);padding-left:3mm}
+  #prr.prr-pu ul{margin:0;padding-left:5mm}#prr.prr-pu li{margin:0 0 1mm}
+  #prr.prr-pu i{color:#666!important;font-style:normal}
+  #prr.prr-pu .pu-pn{font-size:8.5pt;color:#666!important;border-top:.6pt solid #ccc;padding-top:2mm;margin-top:4mm}
+  #prr.prr-all{font-size:7.4pt;line-height:1.35;padding:10mm 10mm 8mm!important}
+  #prr.prr-all h1{font-size:14pt}
+  #prr.prr-all .pu-pd{margin-bottom:3mm}
+  #prr.prr-all table{width:100%;border-collapse:collapse}
+  #prr.prr-all th{text-align:left;font-size:8pt;border-bottom:1pt solid #111;padding:1.2mm 1.5mm}
+  #prr.prr-all td{vertical-align:top;border-bottom:.5pt solid #ccc;padding:1.3mm 1.5mm}
+  #prr.prr-all td:first-child{width:17%}
+}
+@media print{
+  #prr.prr-all{font-size:8pt!important;line-height:1.35}
+  #prr.prr-all td,#prr.prr-all td:last-child{text-align:left!important;font-weight:400!important;white-space:normal!important;padding:1.6mm 1.6mm!important;font-size:8pt!important}
+  #prr.prr-all td b{font-weight:700}
+  #prr.prr-all th:nth-child(1){width:13%}#prr.prr-all th:nth-child(n+2){width:29%}
+  #prr.prr-all table{table-layout:fixed}
+}
+@media print{#prr.prr-pu a{color:#0a5f57!important;text-decoration:underline;text-decoration-thickness:.4pt}}
+@media print{#prr a.plnk,#prr .pu-pd a{color:#0a5f57!important;text-decoration:underline;font-weight:700}}
+/* tlačidlo PDF všade rovnaké ako pri kalkulačkách: ikona + „PDF" vo farbe palety, bez výplne */
+.vp-pdf{background:transparent!important;color:var(--ac)!important;padding:6px 12px!important;border-radius:8px;font:700 15px Archivo,sans-serif!important;gap:6px!important}
+.vp-pdf svg{width:24px!important;height:24px!important;stroke-width:1.8!important}
+.vp-pdf b{font-weight:800}
+.pu2-pa{border:1px solid var(--fbr,#2c3350)!important;padding:11px 14px!important;color:var(--txs,#dfe4f0)!important}.pu2-pa svg,.pu2-pa b{color:var(--ac)}
+/* Poistná udalosť: pás s názvami poisťovní – na mobile posúvanie prstom doľava/doprava */
+.pu2-sw{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 2px 10px;margin:0 0 18px;mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.pu2-sw::-webkit-scrollbar{display:none}
+.pu2-sw button{flex:none;scroll-snap-align:center;background:var(--fld,#141829);border:1px solid var(--fbr,#2c3350);border-radius:24px;padding:11px 18px;color:#fff;font:700 15.5px Archivo,sans-serif;cursor:pointer;white-space:nowrap}
+.pu2-sw button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--nv)}
+@media(min-width:861px){.pu2-sw{flex-wrap:wrap;overflow:visible;mask-image:none}}
+.pu2-pb{gap:14px;flex-wrap:wrap}
+.pu2-pb [hidden]{display:none!important}
+/* šípky pri páse poisťovní */
+.pu2-sx{position:relative}
+.pu2-sw{mask-image:none!important}
+.pu2-sw.fr{mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)!important}
+.pu2-sw.fl{mask-image:linear-gradient(90deg,transparent,#000 44px)!important}
+.pu2-sw.fl.fr{mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)!important}
+.pu2-ar{position:absolute;top:4px;z-index:2;width:30px;height:46px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--ac);font:400 34px/1 Archivo,sans-serif;cursor:pointer;opacity:.85;padding:0 0 4px}
+.pu2-ar.l{left:-6px}.pu2-ar.r{right:-6px}
+.pu2-ar[hidden]{display:none}
+@media(min-width:861px){.pu2-ar{display:none!important}.pu2-sw,.pu2-sw.fl,.pu2-sw.fr{mask-image:none!important}}
+.pu2-ar.l{background:linear-gradient(90deg,var(--bgd) 55%,transparent);justify-content:flex-start;padding-left:4px}
+.pu2-ar.r{background:linear-gradient(270deg,var(--bgd) 55%,transparent);justify-content:flex-end;padding-right:4px}
+.pu2-set{display:flex;gap:8px;flex:none;padding-right:8px}
+@media(min-width:861px){.pu2-set{flex-wrap:wrap;flex:1;padding-right:0}}
+#puPb[hidden]{display:none!important}
+.vp-b[hidden]{display:none!important}
+.pu2-c h2{margin-bottom:10px!important}
+/* Poistná udalosť: popis a telefón v jednom riadku – nižšie okienka */
+.pu2-b{display:flex!important;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:10px 13px!important}
+.pu2-b b{font-size:14.5px!important;line-height:1.25}
+.pu2-b b em{display:block;font-style:normal;font-weight:500;font-size:12px;opacity:.75;margin-top:1px}
+.pu2-b .tn{font-weight:700;font-size:14.5px;white-space:nowrap;margin-left:auto}
+.pu2-b b{flex:1 1 auto;min-width:0}
+.pu2-c h2{text-transform:uppercase;letter-spacing:.01em;font-size:16.5px!important}
+@media(max-width:420px){.pu2-c h2{font-size:14.5px!important;letter-spacing:0;white-space:nowrap;gap:8px}.pu2-c h2 svg{width:20px;height:20px}}
+.pu2-c h2{font-size:13.2px!important}
+@media(max-width:420px){.pu2-c h2{font-size:11.6px!important}}
+/* Poistná udalosť na mobile: hore odkazy na podstránky (ako inde), pod nimi menší nadpis */
+@media(max-width:700px){
+  body[data-page=pu] .ph .sn{display:block;margin:0 0 12px}
+  body[data-page=pu] .ph .sn a{font-size:30px}
+  body[data-page=pu] .ph h1{font-size:24px!important;line-height:1.15!important;margin:0!important;color:var(--ac)}
+  body[data-page=pu] .ph p{display:none}
+}
+.bk .w{justify-content:space-between!important}
+.bk .bkl{color:var(--ac);font-weight:700;font-size:15px;text-decoration:none;padding:12px 4px}
+.bk .bku{margin-left:auto}
+.bk .bkl{color:#aab;font-weight:500}
+.bk .bkl:hover{color:#fff}
+.vp-lb{display:block;font-weight:600;font-size:14px;margin:16px 0 7px}
+@media(max-width:700px){
+  body[data-page=vp] .ph .sn{display:block;margin:0 0 12px}
+  body[data-page=vp] .ph .sn a{font-size:30px}
+  body[data-page=vp] .ph h1{font-size:24px!important;line-height:1.15!important;margin:0!important;color:var(--ac)}
+  body[data-page=vp] .ph p{display:none}
+}
+body[data-page=vp] .pu2-ar.l{background:linear-gradient(90deg,var(--crd) 55%,transparent)}body[data-page=vp] .pu2-ar.r{background:linear-gradient(270deg,var(--crd) 55%,transparent)}
+.vp-pc{display:grid;grid-template-columns:96px 1fr;gap:10px}
+.vp-dt1{max-width:220px}
+.vp-pc{display:grid;grid-template-columns:96px 1fr;gap:10px}
+.vp-dt1{max-width:220px}
+.vp-2:has(.vp-pc){grid-template-columns:1fr;gap:0}.vp-pc{grid-template-columns:110px 1fr}
+/* návrh obcí podľa PSČ */
+.vp-ob{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0;font-size:12.5px;color:var(--mut)}
+.vp-ob span{margin-right:2px}
+.vp-ob button{background:var(--fld,#141829);border:1px solid var(--fbr,#2c3350);border-radius:16px;padding:5px 11px;color:#fff;font:600 13px Archivo,sans-serif;cursor:pointer}
+.vp-ob button[aria-pressed=true]{border-color:var(--ac);color:var(--ac)}
+.vp-ob[hidden]{display:none}
+/* ===== hamburger menu: zoznam, poistná udalosť, poradcovia ===== */
+#burger i{transition:transform .2s ease,opacity .2s ease}
+#burger[aria-expanded=true] i:nth-child(1){transform:translateY(9px) rotate(45deg)}
+#burger[aria-expanded=true] i:nth-child(2){opacity:0}
+#burger[aria-expanded=true] i:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+#menu{padding:14px max(4vw,16px) 20px!important}
+#menu .mnav{display:grid;gap:8px}
+#menu .mnav a{display:block;margin:0!important;padding:13px 18px;border:1.5px solid var(--fbr,#ffffff33);border-radius:10px;font-size:18px;font-weight:700;text-align:center;color:#fff;text-decoration:none;background:none}
+#menu .mnav a[aria-current]{border-color:var(--ac);color:var(--ac)}
+#menu .msec{margin-top:16px;padding-top:16px;border-top:1px solid var(--fbr,#ffffff26)}
+#menu .mpu{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;margin:0!important;padding:9px 16px!important;border:1.5px solid #ff6b6b!important;border-radius:9px!important;background:none!important;box-shadow:none!important;color:#ff8a8a!important;font-size:15px!important;font-weight:700;text-decoration:none}
+#menu .mpu[aria-current]{background:color-mix(in srgb,#ff6b6b 14%,transparent)!important}
+#menu .mh{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut,#a7afc6)}
+#menu .mpz{display:block;width:100%;padding:12px 16px;border:1.5px solid var(--fbr,#ffffff33);border-radius:10px;background:none;color:#fff;font:700 16px Archivo,sans-serif;cursor:pointer}
+/* okienko Partnerská zóna */
+.pzd{border:0;border-radius:16px;padding:22px 20px 20px;background:var(--crd,#171c30);color:#fff;width:min(420px,calc(100vw - 32px))}
+.pzd::backdrop{background:#000a}
+.pzd h2{font-size:20px;margin:0 0 14px}
+.pzd .x{position:absolute;top:10px;right:12px;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+.pzd .pzo{display:block;width:100%;box-sizing:border-box;text-align:left;margin:0 0 10px;padding:13px 15px;border:1.5px solid var(--fbr,#2c3350);border-radius:11px;background:var(--fld,#141829);color:#fff;text-decoration:none;cursor:pointer;font:inherit}
+.pzd .pzo b{display:block;font-size:16px}.pzd .pzo span{display:block;font-size:13px;color:var(--mut,#a7afc6);margin-top:2px}
+@media(hover:hover){.pzd .pzo:hover{border-color:var(--ac)}}
+/* svetlý režim */
+html:not(.dark) #menu .mnav a,html:not(.dark) #menu .mpz{color:#111526;border-color:#cdd3e0}
+html:not(.dark) .pzd{background:#fff;color:#111526}html:not(.dark) .pzd .pzo{background:#f4f6fb;color:#111526;border-color:#cdd3e0}html:not(.dark) .pzd .x{color:#111526}
+/* testovací pásik na mobile v jednom riadku */
+@media(max-width:560px){
+  #tT{flex-wrap:nowrap!important;justify-content:center;gap:10px!important}
+  #tT b{flex:none!important}
+  #tT .ts{display:none!important}
+  #test.op #tT .ts{display:none!important}
+}
+#burger[aria-expanded=true] i:nth-child(1){transform:translateY(9px) rotate(45deg) scaleX(.68)}
+#burger[aria-expanded=true] i:nth-child(3){transform:translateY(-9px) rotate(-45deg) scaleX(.68)}
+#menu .mpz{display:flex!important;align-items:center;justify-content:center;gap:9px;background:#fff!important;border-color:#fff!important;color:var(--nv)!important}
+#menu .mpz svg{width:18px;height:18px;fill:currentColor;flex:none}
+#menu .msec:has(.mpu){text-align:center}#menu .mpu{margin:0 auto!important}
+/* pätička: jedno biele tlačidlo Partnerská zóna (ako v menu) */
+footer .fbt .pzw{display:flex;align-items:center;justify-content:center;gap:9px;background:#fff!important;border:1.5px solid #fff!important;color:var(--nv)!important;font:700 16px Archivo,sans-serif;cursor:pointer;border-radius:10px;padding:12px 18px}
+footer .fbt .pzw svg{width:18px;height:18px;fill:currentColor}
+@media(max-width:700px){footer .fbt .pzw{width:100%}}
+/* okienko Partnerská zóna – dve dlaždice s ikonami */
+.pzd .pzg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pzd .pzg .pzo{margin:0!important;padding:18px 10px 16px!important;text-align:center;display:flex!important;flex-direction:column;align-items:center}
+.pzd .pzo i{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--ac);color:var(--nv);margin:0 0 10px}
+.pzd .pzo i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pzd .pzg .pzo b{font-size:16.5px;line-height:1.2}
+.pzd .pzp{justify-content:center}
+.pzd .pzl{display:block;font:300 27px/1 Archivo,Arial,sans-serif!important;letter-spacing:.14em;color:#fff!important;margin:0!important}
+.pzd .pzg .pzo{justify-content:flex-start}
+.pzd .ptl{width:46px;height:46px;margin:0 0 10px;flex:none}
+/* tri dlaždice: Webmail, Portos, Web */
+.pzd{width:min(480px,calc(100vw - 24px))!important}
+.pzd .pzg{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+.pzd .pzg .pzo{padding:16px 6px 14px!important}
+.pzd .pzg .pzo b{font-size:15px!important}
+.pzd .pzg .pzo span{font-size:12px!important}
+.pzd .pzx{opacity:.55;cursor:default}
+.pzd .pzt{text-align:left;line-height:1.35!important}
+.pzd .pzt em{font-style:normal;color:var(--ac);font-size:.6em;margin-right:6px;vertical-align:.18em}
+/* okienká Partnerská zóna a Vstup pre poradcov v jednom štýle – farebný pruh hore (návrh 4) */
+#pzD,#advD{background:var(--crd)!important;border-radius:16px!important;border-top:5px solid var(--ac)!important;text-align:center!important;padding-top:26px!important}
+#pzD h2,#advD h2{font-size:21px!important;margin:0 0 14px!important}
+#pzD::backdrop,#advD::backdrop{background:rgba(5,8,15,.7);backdrop-filter:blur(3px)}
+/* Vstup (Web) v rovnakej veľkosti ako Partnerská zóna */
+#advD{width:min(480px,calc(100vw - 24px))!important;padding:26px 20px 20px!important}
+#advD>svg,#advD .lg svg{height:38px!important;width:auto!important;margin:0 auto 10px!important;display:block}
+#advD h2{font-size:21px!important;margin:0 0 6px!important}
+#advD p{font-size:14px!important;margin:0 0 14px!important;color:var(--mut)!important}
+#advD .otp input{height:52px!important}
+#advD .btn{padding:12px!important;font-size:16px!important}
+#advD .btn.sr{padding:0!important}#advD form{margin-bottom:4px}
+#advD{padding-bottom:18px!important}#advD #advm:empty{display:none}#advD #advm{margin:10px 0 0!important}#advD .otp{margin-bottom:0!important}
+/* okienko ID: políčka hore, „Zadajte svoje ID" pod nimi (ako popisy dlaždíc v Partnerskej zóne) */
+#advD:has(#advf){display:none;flex-direction:column;align-items:center}
+#advD[open]:has(#advf){display:flex}
+#advD:has(#advf) #advf{order:2;width:100%}
+#advD:has(#advf) h2{order:3;font-size:14px!important;font-weight:500!important;color:var(--mut,#a7afc6)!important;margin:12px 0 0!important;letter-spacing:0}
+/* okienko ID: políčka nižšie, okienko rovnako vysoké ako Partnerská zóna */
+#advD:has(#advf){justify-content:flex-start}
+#advD:has(#advf) #advf{margin-top:auto}
+#advD:has(#advf) h2{margin-bottom:auto!important}
+#advD:has(#advf)>svg,#advD:has(#advf) .lgsvg{margin-bottom:0!important}
+#advD:has(#advf) h2{margin-bottom:6px!important}
+/* hláška po odhlásení v Partnerskej zóne */
+.pzd .pzn{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--ac) 16%,transparent);font-size:14px;text-align:left}
+.pzd .pzn button{background:none;border:0;color:var(--ac);font:700 14px Archivo,sans-serif;cursor:pointer;padding:4px 2px}
+#advD .vzm{font-weight:500;color:var(--mut)}
+#advD .kod span{font:800 22px/1 Archivo,sans-serif!important;letter-spacing:.2em}
+/* všetky tri okienka (Partnerská zóna, ID, Farba stránky) v jednej veľkosti a štýle */
+#pzD,#advD,#palD{width:min(480px,calc(100vw - 24px))!important;max-width:none!important;min-height:300px!important;box-sizing:border-box;background:var(--crd)!important;border:0!important;border-top:5px solid var(--ac)!important;border-radius:16px!important;padding:26px 20px 20px!important;text-align:center!important;color:#fff}
+#pzD::backdrop,#advD::backdrop,#palD::backdrop{background:rgba(5,8,15,.7);backdrop-filter:blur(3px)}
+#palD h2{font-size:21px!important;margin:0 0 6px!important}#palD p{font-size:14px!important;color:var(--mut)!important;margin:0 0 14px!important}
+#palD .x,#advD .x,#pzD .x{top:12px!important;right:12px!important}
+/* okienko ID: logo hore, políčka a popis dole, dostatok miesta medzi nimi */
+#advD:has(#advf)>svg{margin:4px auto 0!important;height:44px!important}
+#advD:has(#advf) #advf{margin-top:auto!important;padding-top:22px}
+/* okno Testovací režim a Vyskúšať vzor – rovnaký štýl ako Partnerská zóna */
+#tsD,#tvD{width:min(480px,calc(100vw - 24px))!important;min-height:300px!important;box-sizing:border-box;background:var(--crd)!important;border:0!important;border-top:5px solid #c8102e!important;border-radius:16px!important;padding:26px 20px 20px!important;text-align:center!important;color:#fff}
+#tvD{border-top-color:var(--ac)!important}
+#tsD h2,#tvD h2{display:flex;align-items:center;justify-content:center;gap:9px;font-size:21px!important;margin:0 0 10px!important}
+#tsD .tsdot{width:10px;height:10px;border-radius:50%;background:#ff4d63;animation:tpulse 1.4s ease-out infinite}
+#tsD>p{font-size:14.5px;color:var(--txs,#dfe4f0);margin:0 0 14px;line-height:1.45}
+#tsD .tsg,#tvD .tsg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+#tsD .pzo,#tvD .pzo{margin:0!important;padding:14px 10px!important;text-align:center}
+#tsD .pzo b,#tvD .pzo b{font-size:16px}#tsD .pzo span,#tvD .pzo span{font-size:12.5px}
+#tsD .tsw{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;padding:9px 16px;border-radius:999px}
+#tsD .tsw svg{width:20px;height:20px;fill:#fff}
+#tsD .tsn{font-size:12px;color:var(--mut);margin:12px 0 0}
+#tsD::backdrop,#tvD::backdrop{background:rgba(5,8,15,.7);backdrop-filter:blur(3px)}
+#tT em{font-style:normal}
+/* všetkých 5 okienok rovnako široké aj vysoké */
+dialog#pzD,dialog#advD,dialog#palD,dialog#tsD,dialog#tvD{width:min(480px,calc(100vw - 24px))!important;max-width:none!important;min-height:350px!important;margin:auto!important}
+#tvD .tsg{width:100%}
+#tvD .pzo{padding:22px 10px!important}#tvD .pzo b{font-size:20px!important}
+dialog .x:focus:not(:focus-visible){outline:none}
+#tvD .pzg{grid-template-columns:1fr 1fr!important}#tsD h2:focus{outline:none}
+/* okienko ID kompaktné: logo, primeraná medzera, políčka, popis */
+dialog#advD{min-height:0!important;overflow:hidden}
+#advD:has(#advf) #advf{margin-top:22px!important;padding-top:0!important}
+#advD:has(#advf) h2{margin:12px 0 0!important}
+/* Servis pre klienta */
+@media(min-width:961px){.hd nav a.nsv{background:none!important;color:#fff!important;box-shadow:none!important;border-radius:0!important;padding-left:0!important;padding-right:0!important;font-weight:inherit}.hd nav a.nsv[aria-current]{color:var(--ac)!important}}
+#menu .mnav .msv{display:block;width:100%;margin:0;padding:13px 18px;border:1.5px solid var(--fbr,#ffffff33);border-radius:10px;font:700 18px Archivo,sans-serif;text-align:center;color:#fff;background:none;cursor:pointer}
+#menu .mnav .msv[aria-current]{border-color:var(--ac);color:var(--ac)}
+dialog#svD{width:min(480px,calc(100vw - 24px))!important;max-width:none!important;min-height:0!important;margin:auto!important;box-sizing:border-box;background:var(--crd)!important;border:0!important;border-top:5px solid var(--ac)!important;border-radius:16px!important;padding:26px 20px 20px!important;text-align:center!important;color:#fff}
+#svD::backdrop{background:rgba(5,8,15,.7);backdrop-filter:blur(3px)}
+#svD h2{font-size:21px!important;margin:0 0 14px!important}
+#svD .svg2{display:grid;grid-template-columns:1fr 1fr!important;gap:10px}
+#svD .pzo{margin:0!important;padding:18px 10px 16px!important;display:flex!important;flex-direction:column;align-items:center;text-decoration:none}
+#svD .pzo b{font-size:15.5px;line-height:1.25}
+#tsD .tsk{font-size:13.5px;color:var(--mut);margin:4px 0 8px}
+#tsD .tsc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#tsD .tsw,#tsD .tsm{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14.5px;padding:9px 16px;border-radius:999px}
+#tsD .tsm{background:none;border:1.5px solid var(--fbr,#ffffff40);color:#fff}
+#tsD .tsm svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2}
+#tvD .pzo span{display:block;font-size:12.5px;line-height:1.4;margin-top:6px;color:var(--mut)}
+#tvD .pzo em{display:inline-block;margin-top:10px;font-style:normal;font-weight:700;font-size:12.5px;color:var(--ac);border:1px solid var(--ac);border-radius:999px;padding:2px 10px}
+#tvD .pzo{padding:16px 10px!important}#tvD .pzo b{font-size:17px!important}
+#tvD .tvp{font-size:14px;color:var(--mut);margin:-6px 0 14px}
+#tvD .pzo em{background:var(--ac);color:var(--nv);border-color:var(--ac)}
+/* WhatsApp v okne Testovací režim vo farbe palety */
+#tsD .tsw{background:var(--ac)!important;color:var(--nv)!important}
+#tsD .tsw svg{fill:var(--nv)!important}
+
+/* pomôcka pre PFA: vypýtať údaje od klienta cez WhatsApp */
+.ask{margin-top:18px;display:grid;gap:14px;background:var(--crd);border:1px solid #2c3350;border-radius:16px;padding:18px}
+.ask b{font:800 18px Archivo,sans-serif;color:#fff}.ask p{margin:4px 0 0;color:var(--mut);font-size:15px;line-height:1.4}
+.ask .btn{background:var(--ac);color:var(--bgd);width:100%}.ask .btn svg{width:22px;height:22px;fill:currentColor}
+@media(min-width:760px){.ask{grid-template-columns:1fr auto;align-items:center}.ask .btn{width:auto}}
+.ask[hidden],.ct-help[hidden]{display:none}
