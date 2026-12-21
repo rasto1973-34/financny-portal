@@ -1580,3 +1580,12 @@ dialog#pzD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;heig
 #menu .msec #pzMenu.mpz.tap,#menu .msec #pzMenu.mpz:active{background:var(--ac)!important;border-color:var(--ac)!important;color:var(--bgd,#0b0f14)!important}
 #menu .msec #pzMenu.mpz.tap .pzdot{box-shadow:0 0 0 1.5px var(--bgd,#0b0f14)}
 @media(hover:hover){#menu .msec #pzMenu.mpz:hover{background:var(--ac)!important;border-color:var(--ac)!important;color:var(--bgd,#0b0f14)!important}}
+/* kalkulačky (Hypotéka, Investície): predvolené tlačidlá menšie, upraviteľné pole väčšie */
+:is(body[data-page=hypoteka],body[data-page=investicie]) .calc .seg.qv button{min-height:38px!important;height:38px;padding-top:0!important;padding-bottom:0!important;font-size:14px!important}
+:is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld .inp{min-height:52px}
+:is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld .inp input{font-size:20px!important;font-weight:700!important}
+:is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld .inp span{font-size:17px!important}
+@media(min-width:861px){:is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp){grid-template-columns:minmax(0,2fr) minmax(0,1.3fr)!important}}
+@media(max-width:860px){:is(body[data-page=hypoteka],body[data-page=investicie]) .calc .seg.qv button{font-size:13.5px!important;height:36px;min-height:36px!important}
+  :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld .inp{min-height:54px}
+  :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld .inp input{font-size:20px!important}}
