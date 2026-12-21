@@ -74,7 +74,7 @@ window.PORADCOVIA = {
   'V0001': { rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
   'V1172': { rola: 'PFA', inicialy: 'AL', meno: 'Andrea Lackovičová', promo: '3713-P3659', kody: KODY_VSG },
   'V0009': { rola: 'PFA', inicialy: 'RC', meno: 'Roman Chilý', promo: '3710-P3659', kody: KODY_VSG },
-  'V0015': { rola: 'PFA', inicialy: 'JŠ', meno: 'Jaroslav Švantner', promo: '3714-P3659', kody: KODY_VSG },
+  'V0015': { rola: 'PFA', inicialy: 'JŠ', meno: 'Jaroslav Švantner', promo: '3473-V0015', kody: KODY_VSG },
   'V0022': { rola: 'PFA', inicialy: 'JT', meno: 'Jaroslav Tunák', promo: '3715-P3659', kody: KODY_VSG },
   'V1111': { rola: 'PFA', inicialy: 'RH', meno: 'Richard Hudec', promo: '3716-P3659', kody: KODY_VSG },
   'V0018': { aktivny: false, rola: 'PFA', inicialy: 'VM', meno: 'Vladimír Mulík', promo: '3717-P3659', kody: KODY_VSG },
