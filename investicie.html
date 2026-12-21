@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612210743"></script>
+<script src="paleta.js?v=202612210744"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Investičná kalkulačka</title>
 <meta name="description" content="Spočítajte si, ako môže rásť jednorazová aj pravidelná investícia. Vplyv poplatkov a inflácie, graf rastu.">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612210743">
+<link rel="stylesheet" href="style.css?v=202612210744">
 <style>
 .tst{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .disc{margin:16px 0 0;font-size:13px;line-height:1.5}
@@ -77,28 +77,28 @@ footer .palb{position:relative;top:-4px}
     </div>
     <div class="fld" id="lT" hidden><label for="iT">Cieľová suma</label>
       <div class="seg qv" data-for="iT" role="group" aria-label="Rýchla voľba: cieľová suma"><button type="button" data-v="50000">50 000 €</button><button type="button" data-v="100000">100 000 €</button><button type="button" data-v="200000">200 000 €</button></div>
-      <div class="inp"><input id="iT" type="number" inputmode="decimal" min="0" step="1000" value="100000"><span>€</span></div></div>
+      <div class="inp"><input id="iT" type="number" autocomplete="off" inputmode="decimal" min="0" step="1000" value="100000"><span>€</span></div></div>
     <div class="fld" id="lS0" hidden><label for="iS0">Počiatočný vklad</label>
       <div class="seg qv" data-for="iS0" role="group" aria-label="Rýchla voľba: počiatočný vklad"><button type="button" data-v="0">0 €</button><button type="button" data-v="5000">5 000 €</button><button type="button" data-v="10000">10 000 €</button></div>
-      <div class="inp"><input id="iS0" type="number" inputmode="decimal" min="0" step="100" value="0"><span>€</span></div></div>
+      <div class="inp"><input id="iS0" type="number" autocomplete="off" inputmode="decimal" min="0" step="100" value="0"><span>€</span></div></div>
     <div class="fld" id="lS"><label for="iS">Jednorazový vklad</label>
       <div class="seg qv" data-for="iS" role="group" aria-label="Rýchla voľba: jednorazový vklad"><button type="button" data-v="5000">5 000 €</button><button type="button" data-v="10000">10 000 €</button><button type="button" data-v="20000">20 000 €</button></div>
-      <div class="inp"><input id="iS" type="number" inputmode="decimal" min="0" step="100" value="10000"><span>€</span></div></div>
+      <div class="inp"><input id="iS" type="number" autocomplete="off" inputmode="decimal" min="0" step="100" value="10000"><span>€</span></div></div>
     <div class="fld" id="lM"><label for="iM">Mesačný vklad</label>
       <div class="seg qv" data-for="iM" role="group" aria-label="Rýchla voľba: mesačný vklad"><button type="button" data-v="100">100 €</button><button type="button" data-v="200">200 €</button><button type="button" data-v="300">300 €</button></div>
-      <div class="inp"><input id="iM" type="number" inputmode="decimal" min="0" step="10" value="200"><span>€</span></div></div>
+      <div class="inp"><input id="iM" type="number" autocomplete="off" inputmode="decimal" min="0" step="10" value="200"><span>€</span></div></div>
     <div class="fld"><label for="iY">Doba investovania: <b id="iYo"></b></label>
       <div class="seg qv" data-for="iY" role="group" aria-label="Rýchla voľba: doba investovania"><button type="button" data-v="10">10 rokov</button><button type="button" data-v="20">20 rokov</button><button type="button" data-v="30">30 rokov</button></div>
-      <input id="iY" type="range" min="1" max="40" step="1" value="20"></div>
+      <input id="iY" type="range" autocomplete="off" min="1" max="40" step="1" value="20"></div>
     <div class="fld"><label for="iR">Predpokladaný ročný výnos</label>
       <div class="seg qv" data-for="iR" role="group" aria-label="Rýchla voľba: výnos"><button type="button" data-v="4">4 %</button><button type="button" data-v="8">8 %</button><button type="button" data-v="12">12 %</button></div>
-      <div class="inp"><input id="iR" type="number" inputmode="decimal" min="-10" max="20" step="0.1" value="8"><span>% ročne</span></div></div>
+      <div class="inp"><input id="iR" type="number" autocomplete="off" inputmode="decimal" min="-10" max="20" step="0.1" value="8"><span>% ročne</span></div></div>
     <div class="fld"><label for="iF">Ročné poplatky</label>
       <div class="seg qv" data-for="iF" role="group" aria-label="Rýchla voľba: poplatky"><button type="button" data-v="0">0 %</button><button type="button" data-v="0.5">0,5 %</button><button type="button" data-v="1">1 %</button></div>
-      <div class="inp"><input id="iF" type="number" inputmode="decimal" min="0" max="5" step="0.05" value="0"><span>% ročne</span></div></div>
+      <div class="inp"><input id="iF" type="number" autocomplete="off" inputmode="decimal" min="0" max="5" step="0.05" value="0"><span>% ročne</span></div></div>
     <div class="fld"><label for="iN">Inflácia</label>
       <div class="seg qv" data-for="iN" role="group" aria-label="Rýchla voľba: inflácia"><button type="button" data-v="3">3 %</button><button type="button" data-v="4">4 %</button><button type="button" data-v="5">5 %</button></div>
-      <div class="inp"><input id="iN" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="3"><span>% ročne</span></div></div>
+      <div class="inp"><input id="iN" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.1" value="3"><span>% ročne</span></div></div>
   </div>
   <div class="res">
     <span class="lbl" id="iLbl">Odhadovaná hodnota na konci</span>
@@ -134,8 +134,8 @@ footer .palb{position:relative;top:-4px}
 
 <div class="stk" id="stk" hidden><button type="button" id="stkB"><span id="stkL">Odhadovaná hodnota<small>odhad, výnos nie je zaručený</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612210743"></script>
-<script src="common.js?v=202612210743"></script>
+<script src="poradcovia.js?v=202612210744"></script>
+<script src="common.js?v=202612210744"></script>
 <script>
 {
 const $ = id => document.getElementById(id);

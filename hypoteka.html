@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612210743"></script>
+<script src="paleta.js?v=202612210744"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hypotekárna kalkulačka</title>
 <meta name="description" content="Spočítajte si splátku hypotéky a o koľko skôr ju splatíte s mimoriadnymi splátkami. Úspora na úrokoch a graf zostatku.">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612210743">
+<link rel="stylesheet" href="style.css?v=202612210744">
 <style>
 /* mobil: pásik s mesačnou splátkou dole, kým klient nastavuje hypotéku */
 .stk{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
@@ -76,24 +76,24 @@
   <div class="fields">
     <div class="fld"><label for="hA">Výška úveru</label>
       <div class="seg qv" data-for="hA" role="group" aria-label="Rýchla voľba: výška úveru"><button type="button" data-v="90000">90 000 €</button><button type="button" data-v="140000">140 000 €</button><button type="button" data-v="190000">190 000 €</button></div>
-      <div class="inp"><input id="hA" type="number" inputmode="decimal" min="1000" step="1000" value="90000"><span>€</span></div></div>
+      <div class="inp"><input id="hA" type="number" autocomplete="off" inputmode="decimal" min="1000" step="1000" value="90000"><span>€</span></div></div>
     <div class="fld"><label for="hR">Úroková sadzba</label>
       <div class="seg qv" data-for="hR" role="group" aria-label="Rýchla voľba: úroková sadzba"><button type="button" data-v="3.9">3,9 %</button><button type="button" data-v="4.4">4,4 %</button><button type="button" data-v="4.9">4,9 %</button></div>
-      <div class="inp"><input id="hR" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="3.9"><span>% ročne</span></div></div>
+      <div class="inp"><input id="hR" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.05" value="3.9"><span>% ročne</span></div></div>
     <div class="fld"><label for="hY">Doba splácania: <b id="hYo"></b></label>
       <div class="seg qv" data-for="hY" role="group" aria-label="Rýchla voľba: doba splácania"><button type="button" data-v="20">20 rokov</button><button type="button" data-v="25">25 rokov</button><button type="button" data-v="30">30 rokov</button></div>
-      <input id="hY" type="range" min="5" max="40" step="1" value="30"></div>
+      <input id="hY" type="range" autocomplete="off" min="5" max="40" step="1" value="30"></div>
     <div class="fld" id="fX"><label>Mimoriadne splátky<small>Mesačná splátka ostáva rovnaká, skracuje sa doba splácania.</small></label>
       <div class="seg" id="hEx" role="group" aria-label="Mimoriadne splátky"><button type="button" data-x="0" aria-pressed="true">Bez</button><button type="button" data-x="m" aria-pressed="false">Mesačne</button><button type="button" data-x="y" aria-pressed="false">Ročne</button><button type="button" data-x="j" aria-pressed="false">Jednorazovo</button></div></div>
     <div class="fld" id="fEm" hidden><label for="hEm">Mimoriadna splátka každý mesiac</label>
       <div class="seg qv" data-for="hEm" role="group" aria-label="Rýchla voľba: mesačná mimoriadna splátka"><button type="button" data-v="50">50 €</button><button type="button" data-v="100">100 €</button><button type="button" data-v="200">200 €</button></div>
-      <div class="inp"><input id="hEm" type="number" inputmode="decimal" min="0" step="any" value="100" data-money data-rg="0,2000,10"><span>€</span></div></div>
+      <div class="inp"><input id="hEm" type="number" autocomplete="off" inputmode="decimal" min="0" step="any" value="100" data-money data-rg="0,2000,10"><span>€</span></div></div>
     <div class="fld" id="fE" hidden><label for="hE">Mimoriadna splátka raz ročne</label>
       <div class="seg qv" data-for="hE" role="group" aria-label="Rýchla voľba: mimoriadna splátka"><button type="button" data-v="1000">1 000 €</button><button type="button" data-v="2000">2 000 €</button><button type="button" data-v="4000">4 000 €</button></div>
-      <div class="inp"><input id="hE" type="number" inputmode="decimal" min="0" step="100" value="2000"><span>€</span></div></div>
+      <div class="inp"><input id="hE" type="number" autocomplete="off" inputmode="decimal" min="0" step="100" value="2000"><span>€</span></div></div>
     <div class="fld" id="fEj" hidden><label for="hEj">Jednorazová mimoriadna splátka</label>
       <div class="seg qv" data-for="hEj" role="group" aria-label="Rýchla voľba: jednorazová mimoriadna splátka"><button type="button" data-v="5000">5 000 €</button><button type="button" data-v="10000">10 000 €</button><button type="button" data-v="20000">20 000 €</button></div>
-      <div class="inp"><input id="hEj" type="number" inputmode="decimal" min="0" step="any" value="10000" data-money data-rg="0,200000,500"><span>€</span></div>
+      <div class="inp"><input id="hEj" type="number" autocomplete="off" inputmode="decimal" min="0" step="any" value="10000" data-money data-rg="0,200000,500"><span>€</span></div>
       <div class="hdt"><label for="hJm">Kedy</label><select id="hJm" aria-label="Mesiac mimoriadnej splátky"></select><select id="hJy" aria-label="Rok mimoriadnej splátky"></select></div></div>
     <p class="note" id="hWarn" style="margin:0"></p>
   </div>
@@ -129,13 +129,13 @@
   <div class="fields">
     <div class="fld"><label for="pP">Mesačná splátka</label>
       <div class="seg qv" data-for="pP" role="group" aria-label="Rýchla voľba: mesačná splátka"><button type="button" data-v="400">400 €</button><button type="button" data-v="600">600 €</button><button type="button" data-v="800">800 €</button></div>
-      <div class="inp"><input id="pP" type="number" inputmode="decimal" min="0" step="any" value="600" data-money data-rg="100,3000,10"><span>€</span></div></div>
+      <div class="inp"><input id="pP" type="number" autocomplete="off" inputmode="decimal" min="0" step="any" value="600" data-money data-rg="100,3000,10"><span>€</span></div></div>
     <div class="fld"><label for="pR">Úroková sadzba</label>
       <div class="seg qv" data-for="pR" role="group" aria-label="Rýchla voľba: úroková sadzba"><button type="button" data-v="3.9">3,9 %</button><button type="button" data-v="4.4">4,4 %</button><button type="button" data-v="4.9">4,9 %</button></div>
-      <div class="inp"><input id="pR" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="3.9" data-dec data-rg="0,10,0.05"><span>% ročne</span></div></div>
+      <div class="inp"><input id="pR" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.05" value="3.9" data-dec data-rg="0,10,0.05"><span>% ročne</span></div></div>
     <div class="fld"><label for="pY">Doba splácania: <b id="pYo"></b></label>
       <div class="seg qv" data-for="pY" role="group" aria-label="Rýchla voľba: doba splácania"><button type="button" data-v="20">20 rokov</button><button type="button" data-v="25">25 rokov</button><button type="button" data-v="30">30 rokov</button></div>
-      <input id="pY" type="range" min="5" max="40" step="1" value="30" data-yrs></div>
+      <input id="pY" type="range" autocomplete="off" min="5" max="40" step="1" value="30" data-yrs></div>
   </div>
   <div class="res vstripe" id="pRes">
     <span class="lbl">Orientačná výška hypotéky</span>
@@ -158,22 +158,22 @@
   <div class="fields">
     <div class="fld"><label for="rB">Aktuálny zostatok hypotéky</label>
       <div class="seg qv" data-for="rB" role="group" aria-label="Rýchla voľba: zostatok hypotéky"><button type="button" data-v="70000">70 000 €</button><button type="button" data-v="100000">100 000 €</button><button type="button" data-v="150000">150 000 €</button></div>
-      <div class="inp"><input id="rB" type="number" inputmode="decimal" min="0" step="any" value="100000" data-money data-rg="5000,500000,1000"><span>€</span></div></div>
+      <div class="inp"><input id="rB" type="number" autocomplete="off" inputmode="decimal" min="0" step="any" value="100000" data-money data-rg="5000,500000,1000"><span>€</span></div></div>
     <div class="fld"><label for="rR0">Súčasná úroková sadzba</label>
       <div class="seg qv" data-for="rR0" role="group" aria-label="Rýchla voľba: súčasná sadzba"><button type="button" data-v="4.4">4,4 %</button><button type="button" data-v="4.9">4,9 %</button><button type="button" data-v="5.4">5,4 %</button></div>
-      <div class="inp"><input id="rR0" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="4.9" data-dec data-rg="0,10,0.05"><span>% ročne</span></div></div>
+      <div class="inp"><input id="rR0" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.05" value="4.9" data-dec data-rg="0,10,0.05"><span>% ročne</span></div></div>
     <div class="fld"><label for="rR1">Nová úroková sadzba</label>
       <div class="seg qv" data-for="rR1" role="group" aria-label="Rýchla voľba: nová sadzba"><button type="button" data-v="3.4">3,4 %</button><button type="button" data-v="3.9">3,9 %</button><button type="button" data-v="4.4">4,4 %</button></div>
-      <div class="inp"><input id="rR1" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="3.9" data-dec data-rg="0,10,0.05"><span>% ročne</span></div></div>
+      <div class="inp"><input id="rR1" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.05" value="3.9" data-dec data-rg="0,10,0.05"><span>% ročne</span></div></div>
     <div class="fld"><label for="rY">Zostávajúca splatnosť: <b id="rYo"></b></label>
       <div class="seg qv" data-for="rY" role="group" aria-label="Rýchla voľba: zostávajúca splatnosť"><button type="button" data-v="15">15 rokov</button><button type="button" data-v="20">20 rokov</button><button type="button" data-v="25">25 rokov</button></div>
-      <input id="rY" type="range" min="1" max="40" step="1" value="25" data-yrs></div>
+      <input id="rY" type="range" autocomplete="off" min="1" max="40" step="1" value="25" data-yrs></div>
     <div class="fld"><label for="rC">Jednorazové náklady refinancovania</label>
       <div class="seg qv" data-for="rC" role="group" aria-label="Rýchla voľba: náklady refinancovania"><button type="button" data-v="0">0 €</button><button type="button" data-v="300">300 €</button><button type="button" data-v="1000">1 000 €</button></div>
-      <div class="inp"><input id="rC" type="number" inputmode="decimal" min="0" step="any" value="0" data-money data-rg="0,10000,50"><span>€</span></div></div>
+      <div class="inp"><input id="rC" type="number" autocomplete="off" inputmode="decimal" min="0" step="any" value="0" data-money data-rg="0,10000,50"><span>€</span></div></div>
     <div class="fld"><label for="rF">Rozdiel mesačných poplatkov<small>O koľko je mesačný poplatok v novej banke vyšší. Ak je nižší, zadajte zápornú hodnotu.</small></label>
       <div class="seg qv" data-for="rF" role="group" aria-label="Rýchla voľba: rozdiel poplatkov"><button type="button" data-v="0">0 €</button><button type="button" data-v="2">+2 €</button><button type="button" data-v="5">+5 €</button></div>
-      <div class="inp"><input id="rF" type="number" inputmode="decimal" min="-50" max="50" step="0.5" value="0" data-dec data-rg="-20,20,0.5"><span>€ mesačne</span></div></div>
+      <div class="inp"><input id="rF" type="number" autocomplete="off" inputmode="decimal" min="-50" max="50" step="0.5" value="0" data-dec data-rg="-20,20,0.5"><span>€ mesačne</span></div></div>
   </div>
   <div class="res vstripe" id="rRes">
     <span class="lbl" id="rLbl">Mesačne môžete ušetriť</span>
@@ -191,16 +191,16 @@
   <div class="fields">
     <div class="fld"><label for="fB">Zostatok hypotéky ku koncu fixácie</label>
       <div class="seg qv" data-for="fB" role="group" aria-label="Rýchla voľba: zostatok"><button type="button" data-v="70000">70 000 €</button><button type="button" data-v="100000">100 000 €</button><button type="button" data-v="150000">150 000 €</button></div>
-      <div class="inp"><input id="fB" type="number" inputmode="decimal" min="0" step="any" value="100000" data-money data-rg="5000,500000,1000"><span>€</span></div></div>
+      <div class="inp"><input id="fB" type="number" autocomplete="off" inputmode="decimal" min="0" step="any" value="100000" data-money data-rg="5000,500000,1000"><span>€</span></div></div>
     <div class="fld"><label for="fR0">Pôvodný úrok</label>
       <div class="seg qv" data-for="fR0" role="group" aria-label="Rýchla voľba: pôvodný úrok"><button type="button" data-v="1">1 %</button><button type="button" data-v="1.5">1,5 %</button><button type="button" data-v="2">2 %</button></div>
-      <div class="inp"><input id="fR0" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="1.5" data-dec data-rg="0,10,0.05"><span>% ročne</span></div></div>
+      <div class="inp"><input id="fR0" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.05" value="1.5" data-dec data-rg="0,10,0.05"><span>% ročne</span></div></div>
     <div class="fld"><label for="fR1">Nový úrok</label>
       <div class="seg qv" data-for="fR1" role="group" aria-label="Rýchla voľba: nový úrok"><button type="button" data-v="3.5">3,5 %</button><button type="button" data-v="3.9">3,9 %</button><button type="button" data-v="4.5">4,5 %</button></div>
-      <div class="inp"><input id="fR1" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="3.9" data-dec data-rg="0,10,0.05"><span>% ročne</span></div></div>
+      <div class="inp"><input id="fR1" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.05" value="3.9" data-dec data-rg="0,10,0.05"><span>% ročne</span></div></div>
     <div class="fld"><label for="fY">Zostávajúca splatnosť po fixácii: <b id="fYo"></b></label>
       <div class="seg qv" data-for="fY" role="group" aria-label="Rýchla voľba: zostávajúca splatnosť po fixácii"><button type="button" data-v="15">15 rokov</button><button type="button" data-v="20">20 rokov</button><button type="button" data-v="25">25 rokov</button></div>
-      <input id="fY" type="range" min="1" max="40" step="1" value="25" data-yrs></div>
+      <input id="fY" type="range" autocomplete="off" min="1" max="40" step="1" value="25" data-yrs></div>
   </div>
   <div class="res vstripe" id="fRes">
     <span class="lbl">Vaša nová mesačná splátka</span>
@@ -217,8 +217,8 @@
 
 <div class="stk" id="stk" hidden><button type="button" id="stkB"><span id="stkL">Mesačná splátka<small>orientačný výpočet</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612210743"></script>
-<script src="common.js?v=202612210743"></script>
+<script src="poradcovia.js?v=202612210744"></script>
+<script src="common.js?v=202612210744"></script>
 <script>
 {
 const $ = id => document.getElementById(id);

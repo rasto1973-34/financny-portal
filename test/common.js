@@ -204,6 +204,8 @@ if (page === 'pu' || page === 'vp') { const ph = document.querySelector('.ph');
   const DEC = ['hR', 'iR', 'iF', 'iN', ...[...document.querySelectorAll('.calc input[data-dec]')].map(e => e.id)];   // percentá: desatinná čiarka (3,9)
   const fm = inp => { if (!matchMedia('(min-width:861px)').matches) return; const m = MONEY.includes(inp.id); if (!m && !DEC.includes(inp.id)) return; const v = pn(inp.value);
     if (isFinite(v)) inp.value = (m ? Math.round(v) : v).toLocaleString('sk-SK', {maximumFractionDigits: 2}).replace(/[\u00a0\u202f]/g, ' '); };
+  /* po obnovení stránky prehliadač niekedy vráti do číselného poľa neplatnú hodnotu (napr. „54 500“) a pole ostane prázdne – doplníme pôvodnú */
+  document.querySelectorAll('.calc .inp input').forEach(i => { i.setAttribute('autocomplete', 'off'); if (i.value === '' && i.defaultValue !== '') { i.value = i.defaultValue; setTimeout(() => i.dispatchEvent(new Event('input', {bubbles: true}))); } });
   const DESK = matchMedia('(min-width:861px)').matches;   // mobil ostáva bez zmeny (číselné pole)
   if (DESK) [...MONEY, ...DEC].forEach(id => { const i = $(id); if (!i) return; i.type = 'text'; i.setAttribute('inputmode', 'numeric'); fm(i); i.addEventListener('blur', () => fm(i)); });
   const fit = inp => { inp.style.setProperty('--w', Math.max(1, String(inp.value).length) + 0.3 + 'ch'); };
