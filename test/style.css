@@ -1504,7 +1504,7 @@ html .share .ic{flex:none!important;position:relative;margin:0!important}
 html .share .ic svg{flex:none}
 /* počítač: štítok TEST nad menu, neprekrýva ho */
 @media(min-width:861px){#test.mini:not([hidden]) + header.top{padding-top:34px}}
-@media(min-width:861px){#pgWa,.pgwa{display:none!important}}   /* počítač: bez tlačidla „Poslať celú stránku“ v pätičke */
+#pgWa,.pgwa{display:none!important}   /* bez tlačidla „Poslať celú stránku“ v pätičke (počítač aj mobil) */
 
 /* PARTNERSKÁ ZÓNA – tlačidlo v pätičke: decentné outline, pri prejdení / dotyku vyplnené farbou motívu */
 footer .fbt #pzFoot.pz{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;width:auto!important;flex:0 0 auto!important;
