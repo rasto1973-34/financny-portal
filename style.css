@@ -1589,3 +1589,7 @@ dialog#pzD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;heig
 @media(max-width:860px){:is(body[data-page=hypoteka],body[data-page=investicie]) .calc .seg.qv button{font-size:13.5px!important;height:36px;min-height:36px!important}
   :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld .inp{min-height:54px}
   :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld .inp input{font-size:20px!important}}
+
+/* PDF simulácie: logo VSG online v hlavičke */
+@media print{#prr .plogo{display:flex;align-items:center;justify-content:space-between;margin:0 0 5mm}#prr .plogo svg{height:13mm;width:auto;display:block}#prr .plogo span{font:600 9.5pt Archivo,Arial,sans-serif;color:#667}}
+#prr .plogo svg{height:13mm;width:auto}
