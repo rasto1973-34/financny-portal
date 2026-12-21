@@ -301,7 +301,7 @@ $('pzX')?.addEventListener('click', () => $('pzD').close());
 $('pzD')?.addEventListener('click', e => { if (e.target === $('pzD')) $('pzD').close(); });
 /* Web: neprihlásený → okienko na ID; prihlásený → ťuknutie odhlási (s možnosťou Vrátiť) */
 let outK = '';
-const pubUrl = () => location.pathname.split('/').pop() || 'poistenie.html';
+const pubUrl = () => (location.pathname.split('/').pop() || 'poistenie.html') + (outK ? '?p=' + encodeURIComponent(outK) : '');   // po odhlásení ostáva stránka poradcu (jeho meno a kód) – zmluvy idú naďalej jemu
 $('pzW')?.addEventListener('click', () => {
   if (outK) { location.href = pubUrl() + '#poradca'; return; }   // po odhlásení: prihlásiť sa znova / iným kódom
   if (!isMe) { const h = $('pzD').offsetHeight; $('pzD').close();  advOpen(); return; }
@@ -310,7 +310,7 @@ $('pzW')?.addEventListener('click', () => {
     [$('pzFoot'), $('pzMenu')].forEach(fb => { if (fb) { fb.querySelector('span').textContent = 'Partnerská zóna' + (on ? ' · ' + slug : ''); const d = fb.querySelector('.pzdot'); if (d) d.hidden = !on; } }); };
   pzSet(false);
   const n = document.createElement('p'); n.className = 'pzn'; n.setAttribute('role', 'status');
-  n.innerHTML = `<span>Odhlásili ste sa (${esc(outK)}).</span><button type="button">Vrátiť</button>`;
+  n.innerHTML = `<span><b>Poradca ${!isTip && RAW.meno ? esc(RAW.meno) + ' ' : ''}(${esc(outK)}) je odhlásený.</b> Stránka ostáva jeho – kalkulačky aj kontakt sa nemenia.</span><button type="button">Vrátiť</button>`;
   $('pzD').appendChild(n);
   n.querySelector('button').addEventListener('click', () => { try { localStorage.setItem('vsgPoradca', outK); } catch (_) {}
     outK = ''; n.remove(); pzSet(true); });
@@ -500,7 +500,7 @@ $('fakC')?.addEventListener('click', async () => {
 const callBar = el => { if (!el || isMe || !tel) return;
   const own = !isTip && isAdv && RAW.meno && RAW.telefon, pp = isTip ? ALL[RAW.pod] : null, ownT = pp && !pp.firma && pp.meno && pp.telefon;
   const nm = own ? RAW.meno : ownT ? pp.meno : '';
-  el.insertAdjacentHTML('beforeend', `<div class="vcall"><span><b>${nm ? 'Zavolajte mi' : (page === 'hypoteka' || page === 'investicie') ? 'Potrebujete poradiť?' : 'Infolinka vsgonline.sk'}</b>${nm ? '<small>' + esc(nm) + '</small>' : ''}</span><a class="pill" href="${telHref(tel)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>${esc(loc(tel))}</a></div>`); };
+  el.insertAdjacentHTML('beforeend', `<div class="vcall"><span><b>${nm ? 'Zavolajte mi' : (isAdv || page === 'hypoteka' || page === 'investicie') ? 'Potrebujete poradiť?' : 'Infolinka vsgonline.sk'}</b>${nm ? '<small>' + esc(nm) + '</small>' : ''}</span><a class="pill" href="${telHref(tel)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>${esc(loc(tel))}</a></div>`); };
 window.VSG = {ASK,
   AG, S, slug, isAdv, isMe, isTip, stat, link, tel, esc, shareBox, moreInfo, callBar, zLink, svcShare,
   consent: () => consent,
