@@ -497,7 +497,7 @@ $('fakC')?.addEventListener('click', async () => {
   document.querySelector('.fako').textContent = 'Skopírované'; setTimeout(() => { document.querySelector('.fako').textContent = ''; }, 2000);
 });
 /* pásik „Zavolajte mi“ (klient cez odkaz poradcu s vlastným číslom) alebo „Neviete si rady? Zavolajte“ (infolinka); prihlásenému poradcovi sa neukazuje */
-const callBar = el => { if (!el || isMe || !tel) return;
+const callBar = el => { if (!el || !tel) return;   // aj prihlásený poradca vidí svoj pásik
   const own = !isTip && isAdv && RAW.meno && RAW.telefon, pp = isTip ? ALL[RAW.pod] : null, ownT = pp && !pp.firma && pp.meno && pp.telefon;
   const nm = own ? RAW.meno : ownT ? pp.meno : '';
   el.insertAdjacentHTML('beforeend', `<div class="vcall"><span><b>${nm ? 'Zavolajte mi' : (isAdv || page === 'hypoteka' || page === 'investicie') ? 'Potrebujete poradiť?' : 'Infolinka vsgonline.sk'}</b>${nm ? '<small>' + esc(nm) + '</small>' : ''}</span><a class="pill" href="${telHref(tel)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>${esc(loc(tel))}</a></div>`); };
