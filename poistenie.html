@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612210746"></script>
+<script src="paleta.js?v=202612210753"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Poistenie online – rýchlo | VSG online.sk</title>
 <meta name="description" content="PZP, havarijné, cestovné poistenie, poistenie domu, bytu a domácnosti a zodpovednosti. Porovnajte poisťovne a uzatvorte poistku online.">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612210746">
+<link rel="stylesheet" href="style.css?v=202612210753">
 <style>.ct-tag{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .ct-box{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 10%,transparent),0 18px 50px #0008;background:var(--crd)}
 .ct-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #2c3350;font:800 16px Archivo,sans-serif;color:#fff}
@@ -218,6 +218,19 @@ html .ct-bar .share .ic.cp,html .ct-bar .share .ic.em{width:44px;height:44px;bac
 #ldr .ldr-x{pointer-events:auto;margin-top:8px;background:none;border:1.5px solid #8993a8;color:#c3c9d6;border-radius:9px;padding:7px 16px;font:700 14px Archivo,sans-serif;cursor:pointer}
 #ldr .ldr-x:hover{border-color:var(--ac);color:var(--ac)}
 @media(max-width:860px){#ldr{display:none!important}}
+
+/* hlavička rámika: pri PZP prejde auto, pri cestovnom lietadlo (pomaly, typy sa striedajú pri každom návrate) */
+.ct-bar #ctTile > span{position:relative;z-index:2}
+#ctTile .drv{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+#ctTile .drv i{position:absolute;bottom:6px;left:0;width:112px;height:42px;animation:drvGo 6.5s cubic-bezier(.4,.1,.45,1) forwards;filter:drop-shadow(0 4px 6px #0008)}
+#ctTile .drv.cp i{bottom:auto;top:10%;width:130px;height:46px;animation:flyGo 8s cubic-bezier(.35,.1,.5,1) forwards}
+#ctTile .drv svg,.ct-bar #ctTile .drv svg{display:block!important;position:static!important;width:100%!important;height:100%!important;overflow:visible;opacity:1!important;margin:0!important;stroke:none!important}
+#ctTile .drv .ln{stroke:var(--ac);stroke-width:2;stroke-linecap:round;opacity:.7;fill:none}
+#ctTile .drv .ct{stroke:#fff;stroke-width:2.5;stroke-linecap:round;opacity:.35;fill:none}
+@keyframes drvGo{0%{transform:translateX(-150px)}100%{transform:translateX(calc(100vw + 60px))}}
+@keyframes flyGo{0%{transform:translate(-170px,18px) rotate(-4deg)}100%{transform:translate(calc(100vw + 80px),-6px) rotate(-6deg)}}
+#ctTile .drv.out{opacity:0;transition:opacity .6s}
+@media(prefers-reduced-motion:reduce){#ctTile .drv{display:none}}
 </style>
 </head>
 <body data-page="poistenie">
@@ -267,8 +280,8 @@ html .ct-bar .share .ic.cp,html .ct-bar .share .ic.em{width:44px;height:44px;bac
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612210746"></script>
-<script src="common.js?v=202612210746"></script>
+<script src="poradcovia.js?v=202612210753"></script>
+<script src="common.js?v=202612210753"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -304,7 +317,8 @@ const OTAZKY = {   // podľa skutočných polí 1. kroku kalkulačiek (overené 
   dbd:   ['Čo chcete poistiť (nehnuteľnosť, domácnosť alebo oboje)', 'Byt, rodinný dom alebo chata. Je skolaudovaná?', 'Adresa vrátane čísla bytu a PSČ', 'Z čoho je stavba (murovaná, drevená) a či je trvalo obývaná', 'Rok kolaudácie a rok poslednej rekonštrukcie', 'Podlahová plocha v m², pivnica a balkón v m², pri byte poschodie', 'Chcete poistiť aj garáž? Máte alarm?', 'Počet škôd na tomto mieste za posledných 10 rokov', 'Bývate tam vy, alebo nehnuteľnosť prenajímate? Je na nej hypotéka?', 'Kto bude zmluvu uzatvárať: meno, priezvisko, dátum narodenia', 'Odkedy má poistenie platiť', 'E-mail, na ktorý pošlem ponuku'],
   pzz:   ['Vaša profesia', 'Druh pracovného pomeru (trvalý pomer, dohoda, brigáda)', 'Ste profesionálny vodič? Používate služobné vozidlo alebo pracovný stroj?', 'Priemerný mesačný zárobok', 'Akú poistnú sumu chcete', 'Kde má poistenie platiť (Slovensko, aj Česko, Európa, svet)', 'Meno, priezvisko a dátum narodenia', 'Odkedy má poistenie platiť', 'E-mail, na ktorý pošlem ponuku']
 };
-let cur = TABS[0]?.[0], built = false, picked = false;   // picked = klient sám vybral produkt (klik / odkaz #pzp…)
+let cur = TABS[0]?.[0], built = false, picked = false;
+const VEH = {"pzp": [["sedan", "<svg viewBox=\"0 0 120 44\" aria-hidden=\"true\"><path class=\"ln\" d=\"M-30 22h22M-36 30h26M-24 14h16\"/><path d=\"M6 32c0-6 2-9 8-10l18-3 14-10c3-2 6-3 10-3h26c5 0 8 2 11 5l9 8 10 2c5 1 7 4 7 9v2H6z\" style=\"fill:var(--ac)\"/><path d=\"M47 18l12-9h14l-1 9zM76 18l1-9h7c2 0 4 1 5 2l7 7z\" fill=\"#0b1a1e\" opacity=\".75\"/><circle cx=\"30\" cy=\"34\" r=\"7.5\" fill=\"#0b1a1e\"/><circle cx=\"30\" cy=\"34\" r=\"3.0\" style=\"fill:var(--ac)\"/><circle cx=\"94\" cy=\"34\" r=\"7.5\" fill=\"#0b1a1e\"/><circle cx=\"94\" cy=\"34\" r=\"3.0\" style=\"fill:var(--ac)\"/><path d=\"M116 24h4\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M120 24l26-6v12z\" fill=\"#fff\" opacity=\".3\"/></svg>"], ["hatchback", "<svg viewBox=\"0 0 120 44\" aria-hidden=\"true\"><path class=\"ln\" d=\"M-30 22h22M-36 30h26M-24 14h16\"/><path d=\"M10 32c0-6 2-9 8-10l14-3 14-11c3-2 6-3 10-3h20c6 0 9 2 12 6l8 9 8 1c5 1 7 4 7 9v2H10z\" style=\"fill:var(--ac)\"/><path d=\"M47 18l11-9h11l-1 9zM72 18l1-9h5c2 0 4 1 5 3l6 6z\" fill=\"#0b1a1e\" opacity=\".75\"/><circle cx=\"32\" cy=\"34\" r=\"7.5\" fill=\"#0b1a1e\"/><circle cx=\"32\" cy=\"34\" r=\"3.0\" style=\"fill:var(--ac)\"/><circle cx=\"92\" cy=\"34\" r=\"7.5\" fill=\"#0b1a1e\"/><circle cx=\"92\" cy=\"34\" r=\"3.0\" style=\"fill:var(--ac)\"/><path d=\"M116 24h4\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M120 24l26-6v12z\" fill=\"#fff\" opacity=\".3\"/></svg>"], ["suv", "<svg viewBox=\"0 0 120 44\" aria-hidden=\"true\"><path class=\"ln\" d=\"M-30 22h22M-36 30h26M-24 14h16\"/><path d=\"M6 32c0-8 2-11 8-12l14-2 10-12c2-2 5-3 8-3h40c4 0 7 2 9 5l7 10 10 2c5 1 7 4 7 10v2H6z\" style=\"fill:var(--ac)\"/><path d=\"M40 17l9-10h16v10zM68 17V7h10c2 0 3 1 4 2l6 8z\" fill=\"#0b1a1e\" opacity=\".75\"/><circle cx=\"30\" cy=\"34\" r=\"8.5\" fill=\"#0b1a1e\"/><circle cx=\"30\" cy=\"34\" r=\"3.4\" style=\"fill:var(--ac)\"/><circle cx=\"94\" cy=\"34\" r=\"8.5\" fill=\"#0b1a1e\"/><circle cx=\"94\" cy=\"34\" r=\"3.4\" style=\"fill:var(--ac)\"/><path d=\"M116 24h4\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M120 24l26-6v12z\" fill=\"#fff\" opacity=\".3\"/></svg>"], ["dodávka", "<svg viewBox=\"0 0 120 44\" aria-hidden=\"true\"><path class=\"ln\" d=\"M-30 22h22M-36 30h26M-24 14h16\"/><path d=\"M4 33V8c0-3 2-5 5-5h70c3 0 5 1 7 3l14 13 14 3c4 1 6 4 6 8v3H4z\" style=\"fill:var(--ac)\"/><path d=\"M80 19V7h4c2 0 3 1 4 2l11 10z\" fill=\"#0b1a1e\" opacity=\".75\"/><path d=\"M10 9h62\" stroke=\"#0b1a1e\" stroke-width=\"1.5\" opacity=\".35\"/><circle cx=\"26\" cy=\"34\" r=\"8\" fill=\"#0b1a1e\"/><circle cx=\"26\" cy=\"34\" r=\"3.2\" style=\"fill:var(--ac)\"/><circle cx=\"96\" cy=\"34\" r=\"8\" fill=\"#0b1a1e\"/><circle cx=\"96\" cy=\"34\" r=\"3.2\" style=\"fill:var(--ac)\"/><path d=\"M116 24h4\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M120 24l26-6v12z\" fill=\"#fff\" opacity=\".3\"/></svg>"], ["športové", "<svg viewBox=\"0 0 120 44\" aria-hidden=\"true\"><path class=\"ln\" d=\"M-30 22h22M-36 30h26M-24 14h16\"/><path d=\"M4 32c0-4 2-7 7-8l26-6 18-8c3-1 6-2 9-2h14c6 0 10 2 14 5l9 7 13 3c4 1 6 3 6 7v2H4z\" style=\"fill:var(--ac)\"/><path d=\"M56 17l10-6h10l3 6zM82 17l-2-6c3 0 6 1 8 3l4 3z\" fill=\"#0b1a1e\" opacity=\".75\"/><circle cx=\"28\" cy=\"34\" r=\"7\" fill=\"#0b1a1e\"/><circle cx=\"28\" cy=\"34\" r=\"2.8\" style=\"fill:var(--ac)\"/><circle cx=\"94\" cy=\"34\" r=\"7\" fill=\"#0b1a1e\"/><circle cx=\"94\" cy=\"34\" r=\"2.8\" style=\"fill:var(--ac)\"/><path d=\"M116 24h4\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M120 24l26-6v12z\" fill=\"#fff\" opacity=\".3\"/></svg>"]], "cp": [["dopravné lietadlo", "<svg viewBox=\"0 0 140 50\" aria-hidden=\"true\"><path class=\"ct\" d=\"M-70 27h60M-60 32h48\"/><path d=\"M8 26c0-4 3-6 8-6h96c8 0 14 3 18 7-4 4-10 6-18 6H16c-5 0-8-3-8-7z\" style=\"fill:var(--ac)\"/><path d=\"M12 21l-6-15h9l14 15z\" style=\"fill:var(--ac)\"/><path d=\"M52 27l-16 18h10l26-18zM52 25l-10-14h8l20 14z\" style=\"fill:var(--ac)\" opacity=\".85\"/><circle cx=\"36\" cy=\"24\" r=\"1.5\" fill=\"#0b1a1e\"/><circle cx=\"44\" cy=\"24\" r=\"1.5\" fill=\"#0b1a1e\"/><circle cx=\"52\" cy=\"24\" r=\"1.5\" fill=\"#0b1a1e\"/><circle cx=\"60\" cy=\"24\" r=\"1.5\" fill=\"#0b1a1e\"/><circle cx=\"68\" cy=\"24\" r=\"1.5\" fill=\"#0b1a1e\"/><circle cx=\"76\" cy=\"24\" r=\"1.5\" fill=\"#0b1a1e\"/><circle cx=\"84\" cy=\"24\" r=\"1.5\" fill=\"#0b1a1e\"/><circle cx=\"92\" cy=\"24\" r=\"1.5\" fill=\"#0b1a1e\"/><circle cx=\"100\" cy=\"24\" r=\"1.5\" fill=\"#0b1a1e\"/><path d=\"M116 22c4 0 8 2 10 4h-12z\" fill=\"#0b1a1e\" opacity=\".75\"/></svg>"], ["vrtuľové", "<svg viewBox=\"0 0 140 50\" aria-hidden=\"true\"><path class=\"ct\" d=\"M-50 26h44\"/><path d=\"M14 26c0-3 2-5 6-5h58c6 0 10 2 13 5-3 3-7 5-13 5H20c-4 0-6-2-6-5z\" style=\"fill:var(--ac)\"/><path d=\"M18 22l-5-12h7l10 12z\" style=\"fill:var(--ac)\"/><path d=\"M42 21h30l-6-6H50z\" style=\"fill:var(--ac)\" opacity=\".9\"/><path d=\"M74 24c3 0 5 1 7 2h-9z\" fill=\"#0b1a1e\" opacity=\".75\"/><rect x=\"92\" y=\"14\" width=\"2.5\" height=\"24\" rx=\"1.2\" fill=\"#fff\" opacity=\".7\"/><circle cx=\"93\" cy=\"26\" r=\"2.5\" fill=\"#0b1a1e\"/></svg>"], ["tryskové", "<svg viewBox=\"0 0 140 50\" aria-hidden=\"true\"><path class=\"ct\" d=\"M-70 25h62M-64 29h54\"/><path d=\"M10 26c0-4 3-6 7-6h78c7 0 13 3 17 6-4 3-10 6-17 6H17c-4 0-7-3-7-6z\" style=\"fill:var(--ac)\"/><path d=\"M14 21l-7-13h8l14 13z\" style=\"fill:var(--ac)\"/><path d=\"M56 27l-12 13h8l18-13z\" style=\"fill:var(--ac)\" opacity=\".85\"/><rect x=\"22\" y=\"18\" width=\"14\" height=\"5\" rx=\"2.5\" style=\"fill:var(--ac)\"/><rect x=\"46\" y=\"22.5\" width=\"4\" height=\"2.5\" rx=\"1\" fill=\"#0b1a1e\"/><rect x=\"55\" y=\"22.5\" width=\"4\" height=\"2.5\" rx=\"1\" fill=\"#0b1a1e\"/><rect x=\"64\" y=\"22.5\" width=\"4\" height=\"2.5\" rx=\"1\" fill=\"#0b1a1e\"/><rect x=\"73\" y=\"22.5\" width=\"4\" height=\"2.5\" rx=\"1\" fill=\"#0b1a1e\"/><rect x=\"82\" y=\"22.5\" width=\"4\" height=\"2.5\" rx=\"1\" fill=\"#0b1a1e\"/><rect x=\"91\" y=\"22.5\" width=\"4\" height=\"2.5\" rx=\"1\" fill=\"#0b1a1e\"/><path d=\"M98 22c4 0 8 2 10 4H96z\" fill=\"#0b1a1e\" opacity=\".75\"/></svg>"]]};   // picked = klient sám vybral produkt (klik / odkaz #pzp…)
 /* počítač: indikátor načítavania nad kalkulačkou partnera (kalkulačka sa nemení).
    Partner nám neoznamuje pripravenosť (jeho správy idú len na universal.sk), preto: zmizne 2,5 s po iframe.onload,
    najneskôr po 12 s; od 4 s sa dá zavrieť; klikanie neblokuje. Pri už načítanej kalkulačke sa nezobrazí. */
@@ -352,6 +366,11 @@ function tab(k){
   if (!picked) hb?.remove();   // bez výberu klienta: všetkých 5 dlaždíc ostáva v zozname
   else { if (!hb) { hb = document.createElement('div'); hb.id = 'ctTile'; document.querySelector('.ct-bar').prepend(hb); }
   hb.className = 'tile'; hb.setAttribute('aria-pressed', 'true'); hb.style.cssText = tl.style.cssText; hb.innerHTML = tl.innerHTML; }
+
+  if (picked && (k === 'pzp' || k === 'cp') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {   // auto / lietadlo prejde cez hlavičku; typ sa strieda pri každom zobrazení
+    hb.querySelector('.drv')?.remove(); const L = VEH[k]; let n = 0; try { n = (+localStorage.getItem('vsgVeh_' + k) || 0) % L.length; localStorage.setItem('vsgVeh_' + k, n + 1); } catch (_) {}
+    const dv = document.createElement('div'); dv.className = 'drv ' + k; dv.innerHTML = '<i title="' + L[n][0] + '">' + L[n][1] + '</i>'; hb.appendChild(dv);
+    const T = k === 'cp' ? 8000 : 6500; setTimeout(() => dv.classList.add('out'), T - 400); setTimeout(() => dv.remove(), T + 400); }
   crop();
   { const q = VSG.isAdv ? '?p=' + encodeURIComponent(VSG.slug) : '';   // dole: ostatné poistenia celými názvami + vždy výpoveď a poistná udalosť
     const sv = [['vypoved.html', 'Výpoveď PZP', 'pzp'], ['poistna-udalost.html', 'Nahlásiť poistnú udalosť', 'havarijne']];   // servis pri každom poistení
