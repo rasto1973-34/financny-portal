@@ -500,7 +500,7 @@ $('fakC')?.addEventListener('click', async () => {
 const callBar = el => { if (!el || isMe || !tel) return;
   const own = !isTip && isAdv && RAW.meno && RAW.telefon, pp = isTip ? ALL[RAW.pod] : null, ownT = pp && !pp.firma && pp.meno && pp.telefon;
   const nm = own ? RAW.meno : ownT ? pp.meno : '';
-  el.insertAdjacentHTML('beforeend', `<div class="vcall"><span><b>${nm ? 'Zavolajte mi' : 'Infolinka vsgonline.sk'}</b>${nm ? '<small>' + esc(nm) + '</small>' : ''}</span><a class="pill" href="${telHref(tel)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>${esc(loc(tel))}</a></div>`); };
+  el.insertAdjacentHTML('beforeend', `<div class="vcall"><span><b>${nm ? 'Zavolajte mi' : (page === 'hypoteka' || page === 'investicie') ? 'Potrebujete poradiť?' : 'Infolinka vsgonline.sk'}</b>${nm ? '<small>' + esc(nm) + '</small>' : ''}</span><a class="pill" href="${telHref(tel)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>${esc(loc(tel))}</a></div>`); };
 window.VSG = {ASK,
   AG, S, slug, isAdv, isMe, isTip, stat, link, tel, esc, shareBox, moreInfo, callBar, zLink, svcShare,
   consent: () => consent,
