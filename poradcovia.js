@@ -72,18 +72,18 @@ window.PORADCOVIA = {
   // Keď poradca dodá svoje kódy, nahraďte KODY_VSG jeho kódmi: kody: { pzp:'...', kasko:'...', cp:'...', dbd:'...', pzz:'...' }
   'V0002': { rola: 'PFA', inicialy: 'RU', meno: 'Rastislav Uhlíř', telefon: '0905 910 910', email: 'rastislav.uhlir@universal.sk', promo: '3471-V0002', kody: KODY_VSG },
   'V0001': { rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
-  'V1172': { rola: 'PFA', inicialy: 'AL', meno: 'Andrea Lackovičová', promo: '3713-P3659', kody: KODY_VSG },
-  'V0009': { rola: 'PFA', inicialy: 'RC', meno: 'Roman Chilý', promo: '3474-V0009', kody: KODY_VSG },
-  'V0015': { rola: 'PFA', inicialy: 'JŠ', meno: 'Jaroslav Švantner', promo: '3473-V0015', kody: KODY_VSG },
-  'V0022': { rola: 'PFA', inicialy: 'JT', meno: 'Jaroslav Tunák', promo: '3715-P3659', kody: KODY_VSG },
-  'V1111': { rola: 'PFA', inicialy: 'RH', meno: 'Richard Hudec', promo: '3716-P3659', kody: KODY_VSG },
-  'V0018': { aktivny: false, rola: 'PFA', inicialy: 'VM', meno: 'Vladimír Mulík', promo: '3717-P3659', kody: KODY_VSG },
+  'V1172': { rola: 'PFA', inicialy: 'AL', meno: 'Andrea Lackovičová', telefon: '0915 337 323', promo: '3713-P3659', kody: KODY_VSG },
+  'V0009': { rola: 'PFA', inicialy: 'RC', meno: 'Roman Chilý', telefon: '0915 883 425', promo: '3474-V0009', kody: KODY_VSG },
+  'V0015': { rola: 'PFA', inicialy: 'JŠ', meno: 'Jaroslav Švantner', telefon: '0915 983 819', promo: '3473-V0015', kody: KODY_VSG },
+  'V0022': { rola: 'PFA', inicialy: 'JT', meno: 'Jaroslav Tunák', telefon: '0907 663 920', promo: '3715-P3659', kody: KODY_VSG },
+  'V1111': { rola: 'PFA', inicialy: 'RH', meno: 'Richard Hudec', telefon: '0905 910 986', promo: '3716-P3659', kody: KODY_VSG },
+  'V0018': { aktivny: false, rola: 'PFA', inicialy: 'VM', meno: 'Vladimír Mulík', telefon: '0905 240 927', promo: '3717-P3659', kody: KODY_VSG },
   'V1601': { aktivny: false, rola: 'PFA', inicialy: 'RB', meno: 'Richard Buzinkai', promo: '3718-P3659', kody: KODY_VSG },
   'V1679': { aktivny: false, rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
   'V2022': { aktivny: false, rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
-  'V1198': { aktivny: false, rola: 'PFA', inicialy: 'MV', meno: 'Miloš Vágner', promo: '3721-P3659', kody: KODY_VSG },
-  'V1194': { aktivny: false, rola: 'PFA', inicialy: 'LC', meno: 'Lívia Csóka', promo: '3722-P3659', kody: KODY_VSG },
-  'V1792': { rola: 'PFA', inicialy: 'AP', meno: 'Andrii Poida', promo: '3723-P3659', kody: KODY_VSG },
+  'V1198': { aktivny: false, rola: 'PFA', inicialy: 'MV', meno: 'Miloš Vágner', telefon: '0911 542 450', promo: '3721-P3659', kody: KODY_VSG },
+  'V1194': { aktivny: false, rola: 'PFA', inicialy: 'LC', meno: 'Lívia Csóka', telefon: '0907 218 457', promo: '3722-P3659', kody: KODY_VSG },
+  'V1792': { rola: 'PFA', inicialy: 'AP', meno: 'Andrii Poida', telefon: '0950 773 196', promo: '3723-P3659', kody: KODY_VSG },
 
   // VZOROVÝ PORADCA na skúšanie (napr. pre tých, čo čakajú na registráciu) – firemný promo kód, zmluvy idú firme
   'V9999': { rola: 'tiper', pod: 'vsg', vzor: true },   // vzorový tipér – na ukážku, ako stránka vyzerá pre tipéra
