@@ -1596,13 +1596,14 @@ dialog#pzD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;heig
 
 /* mobil (Hypotéka, Investície): rýchla voľba vľavo, vedľa nej pole so sumou – ako na počítači */
 @media(min-width:370px) and (max-width:860px){
-  :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp){display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);column-gap:8px;align-items:center}
+  :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp){display:grid;grid-template-columns:minmax(0,1fr) 128px;column-gap:8px;align-items:center}
   :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp)>label,
   :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp)>.rg,
   :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp)>input[type=range]{grid-column:1/-1;width:100%}
   :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp)>.seg{width:100%!important;margin:0!important;display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
   :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp) .seg button{white-space:nowrap;padding-left:2px!important;padding-right:2px!important;font-size:13px!important;min-width:0!important}
   :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp)>.inp{margin:0!important;min-width:0}
-  :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp)>.inp input{padding-left:12px!important;padding-right:4px!important;min-width:0;font-size:18px!important}
-  :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp)>.inp span{font-size:14px!important;padding-right:10px!important;white-space:nowrap}
+  :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp)>.inp{justify-content:center;gap:4px;padding:0 6px!important}
+  :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp)>.inp input{flex:0 0 auto;width:var(--w,100%)!important;min-width:1.7ch;text-align:center;padding:12px 0!important;font-size:18px!important}
+  :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp)>.inp span{padding:0!important;font-size:14px!important;white-space:nowrap}
 }

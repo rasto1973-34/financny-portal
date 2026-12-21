@@ -202,12 +202,11 @@ if (page === 'pu' || page === 'vp') { const ph = document.querySelector('.ph');
   const pn = v => parseFloat(String(v).replace(/[\s\u00a0]/g, '').replace(',', '.'));
   const MONEY = ['hA', 'iS', 'iM', 'hE', 'iT', 'iS0', ...[...document.querySelectorAll('.calc input[data-money]')].map(e => e.id)];   // sumy v eurách: zobrazenie s medzerami (54 500)
   const DEC = ['hR', 'iR', 'iF', 'iN', ...[...document.querySelectorAll('.calc input[data-dec]')].map(e => e.id)];   // percentá: desatinná čiarka (3,9)
-  const fm = inp => { if (!matchMedia('(min-width:861px)').matches) return; const m = MONEY.includes(inp.id); if (!m && !DEC.includes(inp.id)) return; const v = pn(inp.value);
+  const fm = inp => { const m = MONEY.includes(inp.id); if (!m && !DEC.includes(inp.id)) return; const v = pn(inp.value);
     if (isFinite(v)) inp.value = (m ? Math.round(v) : v).toLocaleString('sk-SK', {maximumFractionDigits: 2}).replace(/[\u00a0\u202f]/g, ' '); };
   /* po obnovení stránky prehliadač niekedy vráti do číselného poľa neplatnú hodnotu (napr. „54 500“) a pole ostane prázdne – doplníme pôvodnú */
   document.querySelectorAll('.calc .inp input').forEach(i => { i.setAttribute('autocomplete', 'off'); if (i.value === '' && i.defaultValue !== '') { i.value = i.defaultValue; setTimeout(() => i.dispatchEvent(new Event('input', {bubbles: true}))); } });
-  const DESK = matchMedia('(min-width:861px)').matches;   // mobil ostáva bez zmeny (číselné pole)
-  if (DESK) [...MONEY, ...DEC].forEach(id => { const i = $(id); if (!i) return; i.type = 'text'; i.setAttribute('inputmode', 'numeric'); fm(i); i.addEventListener('blur', () => fm(i)); });
+  [...MONEY, ...DEC].forEach(id => { const i = $(id); if (!i) return; i.type = 'text'; i.setAttribute('inputmode', DEC.includes(id) ? 'decimal' : 'numeric'); fm(i); i.addEventListener('blur', () => fm(i)); });   // sumy s medzerami (10 000) na počítači aj mobile
   const fit = inp => { inp.style.setProperty('--w', Math.max(1, String(inp.value).length) + 0.3 + 'ch'); };
   if (matchMedia('(min-width:861px)').matches) document.querySelectorAll('.calc .inp span').forEach(x => { if (x.textContent.trim() === '% ročne') x.textContent = '%'; });   // „ročne“ je už v nadpise poľa
   document.querySelectorAll('.calc .inp input').forEach(i => { fit(i); i.closest('.inp').addEventListener('click', e => { if (e.target !== i) i.focus(); }); i.addEventListener('input', () => fit(i)); i.addEventListener('blur', () => setTimeout(() => fit(i), 0)); });
