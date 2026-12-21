@@ -83,7 +83,7 @@ const telHref = v => 'tel:' + String(v).replace(/\s/g, '');
 const $ = id => document.getElementById(id);
 
 const SHARE_PAGE = false;
-const PDF_ON = isMe;   /* PDF zo simulácie len pre prihláseného poradcu PFA aj tipéra */   // tlačidlá PDF vypnuté na celom webe (Hypotéka, Investície; Poistná udalosť a Výpoveď majú vlastné)   // tlačidlo „Poslať stránku" v hlavičke vypnuté – zdieľajú sa len odkazy (WhatsApp pri kalkulačkách a poisťovniach)
+const PDF_ON = true;   /* PDF zo simulácie (Hypotéka, Investície) pre každého – návštevník, klient aj poradca */ //   /* PDF zo simulácie len pre prihláseného poradcu PFA aj tipéra */   // tlačidlá PDF vypnuté na celom webe (Hypotéka, Investície; Poistná udalosť a Výpoveď majú vlastné)   // tlačidlo „Poslať stránku" v hlavičke vypnuté – zdieľajú sa len odkazy (WhatsApp pri kalkulačkách a poisťovniach)
 const NAV = [['poistenie.html','Poistenie online','poistenie'],['investicie.html','Investície','investicie'],['hypoteka.html','Hypotéka','hypoteka'],['poistna-udalost.html','Poistná udalosť','pu']];
 const navHtml = NAV.slice(0, 3).map(([h,l,k]) => `<a href="${h}"${k===page?' aria-current="page"':''}>${l}</a>`).join('') + `<a href="vypoved.html" class="nsv" id="svNav"${page === 'pu' || page === 'vp' ? ' aria-current="page"' : ''}>Servis pre klienta</a>`;
 
@@ -529,16 +529,17 @@ window.VSG = {ASK,
 /* tlač / PDF zo simulácie – nezávislé od animácií */
   /* tlač / PDF: záhlavie s údajmi firmy a dátumom */
 function buildPrint(){
-  const R = document.querySelector('.res'); if (!R || !document.querySelector('.calc') || !(PK === 'hypoteka' || PK === 'investicie')) return;   // iné stránky (napr. výpoveď) si tlač riešia samy
+  const R = document.querySelector('.calc:not([hidden]) .res') || document.querySelector('.res'); if (!R || !document.querySelector('.calc') || !(PK === 'hypoteka' || PK === 'investicie')) return;   // iné stránky (napr. výpoveď) si tlač riešia samy
   document.getElementById('prh')?.remove(); document.getElementById('prr')?.remove();
   const dt = new Date().toLocaleDateString('sk-SK');
   let simU = ''; try { simU = window.VSGsim ? window.VSGsim().url || '' : ''; if (simU) { const u = new URL(simU); u.searchParams.set('z', 'pdf'); simU = u.href; } } catch (_) {}   // odkaz späť na simuláciu (rovnaký ako vo WhatsApp)
   const t = e => e ? e.textContent.replace(/\s+/g, ' ').trim() : '';
-  const nf = v => { const n = parseFloat(v); return isFinite(n) ? new Intl.NumberFormat('sk-SK', {maximumFractionDigits: 2}).format(n) : v; };
+  const nf = v => { const n = parseFloat(String(v).replace(/[\s\u00a0\u202f]/g, '').replace(',', '.')); return isFinite(n) ? new Intl.NumberFormat('sk-SK', {maximumFractionDigits: 2}).format(n) : v; };
   const rows = [...document.querySelectorAll('.calc .fld')].map(f => {
     const lb = f.querySelector('label'); if (!lb || f.closest('[hidden]') || lb.closest('[hidden]')) return ''; const c = lb.cloneNode(true); c.querySelectorAll('small,b,.tg').forEach(x => x.remove());
-    const inp = f.querySelector('input[type=number]'), b = lb.querySelector('b');
-    const val = f.classList.contains('opt') && !f.classList.contains('on') ? 'nie' : inp ? nf(inp.value) + ' ' + t(inp.parentElement.querySelector('span')) : t(b);
+    const inp = f.querySelector('.inp input') || f.querySelector('input[type=number]'), b = lb.querySelector('b');
+    const sel = f.querySelector('.seg:not(.qv) button[aria-pressed="true"]');
+    const val = f.classList.contains('opt') && !f.classList.contains('on') ? 'nie' : inp ? nf(inp.value) + ' ' + t(inp.parentElement.querySelector('span')) : t(b) || (sel ? t(sel) : '');
     return `<tr><td>${esc(t(c).replace(/:$/, ''))}</td><td>${esc(val)}</td></tr>`; }).join('');
   const pick = s => R.querySelector(s), hl = pick('.hl');
   const res = [...(hl ? hl.querySelectorAll(':scope > div') : []), ...[...R.querySelectorAll('.kpis > div')].filter(d => d.offsetParent)]
