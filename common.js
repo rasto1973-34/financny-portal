@@ -29,7 +29,11 @@ const stat = (e, x, k) => { try {
   const b = JSON.stringify({e, x: x || '', k: kk, r, pg: statPg, p: !isMe && slug ? slug : '', ref: statRef, f, z: statZ});
   if (!(navigator.sendBeacon && navigator.sendBeacon(S.pocitadlo, new Blob([b], {type: 'text/plain'})))) fetch(S.pocitadlo, {method: 'POST', body: b, keepalive: true, headers: {'Content-Type': 'text/plain'}}).catch(() => {});
 } catch (_) {} };
-stat('navsteva', isMe ? '' : (location.hash || '').slice(1));   // klient z odkazu: ktoré poistenie (prázdne = celá stránka)
+stat('navsteva', isMe ? '' : (location.hash || '').slice(1));
+{ let vis = Date.now(), gone = false;   // odchod: zatvorí stránku / prehliadač, prepne kartu alebo aplikáciu (mobil); návrat späť
+  const out = () => { if (gone) return; gone = true; stat('odchod', Math.round((Date.now() - vis) / 1000) + ' s'); };
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') out(); else if (gone) { gone = false; vis = Date.now(); stat('navrat'); } });
+  addEventListener('pagehide', out); }   // klient z odkazu: ktoré poistenie (prázdne = celá stránka)
 if (window.VSGPaleta) { const ps = VSGPaleta.set; VSGPaleta.set = n => { ps(n); stat('farba', (VSGPaleta.list[n] || [])[0] || ''); }; }   // zmena farebnej palety
 document.addEventListener('click', ev => { const t = ev.target.closest ? ev.target : ev.target.parentElement; if (!t) return;
   const txt = el => (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40);
