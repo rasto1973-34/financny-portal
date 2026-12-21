@@ -529,33 +529,35 @@ window.VSG = {ASK,
 /* tlač / PDF zo simulácie – nezávislé od animácií */
   /* tlač / PDF: záhlavie s údajmi firmy a dátumom */
 function buildPrint(){
-  const R = document.querySelector('.calc:not([hidden]) .res') || document.querySelector('.res'); if (!R || !document.querySelector('.calc') || !(PK === 'hypoteka' || PK === 'investicie')) return;   // iné stránky (napr. výpoveď) si tlač riešia samy
+  const C = document.querySelector('.calc:not([hidden])') || document.querySelector('.calc'), HM = (C && C.dataset.hm) || 'new', R = (C && C.querySelector('.res')) || document.querySelector('.res'); if (!R || !document.querySelector('.calc') || !(PK === 'hypoteka' || PK === 'investicie')) return;   // iné stránky (napr. výpoveď) si tlač riešia samy
   document.getElementById('prh')?.remove(); document.getElementById('prr')?.remove();
   const dt = new Date().toLocaleDateString('sk-SK');
-  let simU = ''; try { simU = window.VSGsim ? window.VSGsim().url || '' : ''; if (simU) { const u = new URL(simU); u.searchParams.set('z', 'pdf'); simU = u.href; } } catch (_) {}   // odkaz späť na simuláciu (rovnaký ako vo WhatsApp)
+  let simU = ''; try { simU = HM !== 'new' && window.VSGsimFor ? window.VSGsimFor(HM).url || '' : window.VSGsim ? window.VSGsim().url || '' : ''; if (simU) { const u = new URL(simU); u.searchParams.set('z', 'pdf'); simU = u.href; } } catch (_) {}   // odkaz späť na simuláciu (rovnaký ako vo WhatsApp)
   const t = e => e ? e.textContent.replace(/\s+/g, ' ').trim() : '';
   const nf = v => { const n = parseFloat(String(v).replace(/[\s\u00a0\u202f]/g, '').replace(',', '.')); return isFinite(n) ? new Intl.NumberFormat('sk-SK', {maximumFractionDigits: 2}).format(n) : v; };
-  const rows = [...document.querySelectorAll('.calc .fld')].map(f => {
+  const rows = [...C.querySelectorAll('.fld')].map(f => {
     const lb = f.querySelector('label'); if (!lb || f.closest('[hidden]') || lb.closest('[hidden]')) return ''; const c = lb.cloneNode(true); c.querySelectorAll('small,b,.tg').forEach(x => x.remove());
     const inp = f.querySelector('.inp input') || f.querySelector('input[type=number]'), b = lb.querySelector('b');
     const sel = f.querySelector('.seg:not(.qv) button[aria-pressed="true"]');
     const val = f.classList.contains('opt') && !f.classList.contains('on') ? 'nie' : inp ? nf(inp.value) + ' ' + t(inp.parentElement.querySelector('span')) : t(b) || (sel ? t(sel) : '');
     return `<tr><td>${esc(t(c).replace(/:$/, ''))}</td><td>${esc(val)}</td></tr>`; }).join('');
   const pick = s => R.querySelector(s), hl = pick('.hl');
-  const res = [...(hl ? hl.querySelectorAll(':scope > div') : []), ...[...R.querySelectorAll('.kpis > div')].filter(d => d.offsetParent)]
+  const res = [...(hl ? hl.querySelectorAll(':scope > div') : []), ...[...R.querySelectorAll('.kpis > div')].filter(d => d.offsetParent), ...R.querySelectorAll('.hk:not(#pCmp) > div')]
     .map(d => `<tr><td>${esc(t(d.querySelector('span')))}</td><td>${esc(t(d.querySelector('b')))}</td></tr>`).join('');
   let svg = '';   // graf nakreslený nanovo v pevnej veľkosti, potom vrátený späť
-  if (window.VSGdraw) { window.VSGdraw(1000, 420); svg = pick('.chart')?.outerHTML || ''; window.VSGdraw(); }
-  const leg = pick('.leg'), pie = document.querySelector('.calc .pie');
+  if (window.VSGdraw && HM === 'new') { window.VSGdraw(1000, 420); svg = pick('.chart')?.outerHTML || ''; window.VSGdraw(); }
+  const leg = HM === 'new' ? pick('.leg') : null, pie = C.querySelector('.pie');
   const pieH = pie ? `<div class="ppie">${pie.querySelector('svg').outerHTML}<table>
       <tr><td>${esc(t(pie.querySelector('.lbl')))}</td><td>${esc(t(pie.querySelector('.pn')))}</td></tr>
       ${[...pie.querySelectorAll('li')].map(li => `<tr><td><i class="${li.querySelector('i').className}"></i>${esc(t(li.firstChild.nextSibling))}</td><td>${esc(t(li.querySelector('b')))}</td></tr>`).join('')}</table></div>` : '';
   const r = document.createElement('div'); r.id = 'prr';
-  r.innerHTML = `<div class="ph1"><h1>${PK === 'hypoteka' ? 'Hypotéka' : 'Investícia'} – orientačná simulácia</h1><span>${simU ? `<a class="plnk" href="${esc(simU)}">Simulácia ↗</a> · ` : ''}${dt}</span></div>
+  r.innerHTML = `<div class="ph1"><h1>${PK === 'hypoteka' ? ({new: 'Hypotéka', pay: 'Hypotéka podľa splátky', ref: 'Refinancovanie hypotéky', fix: 'Koniec fixácie hypotéky'})[HM] || 'Hypotéka' : 'Investícia'} – orientačná simulácia</h1><span>${simU ? `<a class="plnk" href="${esc(simU)}">Simulácia ↗</a> · ` : ''}${dt}</span></div>
     <div class="pg2"><section><h3>Zadané údaje</h3><table>${rows}</table></section>
-      <section><h3>${esc(t(pick('.lbl')))}</h3><div class="pnum">${esc(t(pick('.bignum')))}</div><table>${res}</table></section></div>
-    <section><h3>${PK === 'hypoteka' ? 'Zostatok úveru v čase' : 'Vývoj hodnoty investície'}</h3>${svg}${leg ? `<div class="pleg">${leg.innerHTML}</div>` : ''}</section>
-    ${pieH ? `<section><h3>${PK === 'hypoteka' ? 'Celkové náklady' : 'Vložené a zisk'}</h3>${pieH}</section>` : ''}
+      <section><h3>${esc(t(pick('.lbl')))}</h3><div class="pnum">${esc(t(pick('.bignum')))}</div>${pick('.htx') ? `<p>${esc(t(pick('.htx')))}</p>` : ''}<table>${res}</table></section></div>
+    ${svg ? `<section><h3>${PK === 'hypoteka' ? 'Zostatok úveru v čase' : 'Vývoj hodnoty investície'}</h3>${svg}${leg ? `<div class="pleg">${leg.innerHTML}</div>` : ''}</section>` : ''}
+    ${C.querySelector('#pCmp') ? `<section><h3>Výška hypotéky podľa doby splácania</h3><table>${[...C.querySelectorAll('#pCmp > div')].map(d => `<tr><td>${esc(t(d.querySelector('span')))}</td><td>${esc(t(d.querySelector('b')))}</td></tr>`).join('')}</table></section>` : ''}
+    ${C.querySelector('.htab table') ? `<section><h3>${HM === 'fix' ? 'Čo ak banka ponúkne inú sadzbu (modelové sadzby)' : 'Porovnanie súčasnej a novej hypotéky'}</h3>${C.querySelector('.htab table').outerHTML}</section>` : ''}
+    ${pieH ? `<section><h3>${PK === 'hypoteka' ? (HM === 'pay' ? 'Istina a úroky' : 'Celkové náklady') : 'Vložené a zisk'}</h3>${pieH}</section>` : ''}
     <p class="pnt">Ide o orientačný výpočet. Skutočné hodnoty sa môžu líšiť a výpočet nemusí presne zodpovedať podmienkam banky ani zmluvy. Nie je ponukou ani odporúčaním.</p>`;
   document.body.appendChild(r);
   document.documentElement.classList.add('prn'); }

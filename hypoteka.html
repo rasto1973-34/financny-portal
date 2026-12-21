@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612210741"></script>
+<script src="paleta.js?v=202612210743"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hypotekárna kalkulačka</title>
 <meta name="description" content="Spočítajte si splátku hypotéky a o koľko skôr ju splatíte s mimoriadnymi splátkami. Úspora na úrokoch a graf zostatku.">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612210741">
+<link rel="stylesheet" href="style.css?v=202612210743">
 <style>
 /* mobil: pásik s mesačnou splátkou dole, kým klient nastavuje hypotéku */
 .stk{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
@@ -217,8 +217,8 @@
 
 <div class="stk" id="stk" hidden><button type="button" id="stkB"><span id="stkL">Mesačná splátka<small>orientačný výpočet</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612210741"></script>
-<script src="common.js?v=202612210741"></script>
+<script src="poradcovia.js?v=202612210743"></script>
+<script src="common.js?v=202612210743"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -432,7 +432,8 @@ const SH = {
     text: ['*Refinancovanie hypotéky*', 'Zostatok *' + eur(val('rB')) + '* · ' + yrs(val('rY')), 'Úrok ' + pc(val('rR0'), 2) + ' → ' + pc(val('rR1'), 2), $('rLbl').textContent + ': *' + $('rBig').textContent + '*', $('rTx').textContent, '', '_Orientačný výpočet, podmienky závisia od banky._'].join('\n') }),
   fix: () => ({ subject: 'Koniec fixácie hypotéky', url: link('fix', {fb: val('fB'), f0: val('fR0'), f1: val('fR1'), fy: val('fY')}),
     text: ['*Koniec fixácie*', 'Zostatok *' + eur(val('fB')) + '* · ' + yrs(val('fY')), 'Úrok ' + pc(val('fR0'), 2) + ' → ' + pc(val('fR1'), 2), 'Nová mesačná splátka: *' + $('fBig').textContent + '*', $('fTx').textContent, '', '_Modelový výpočet, nejde o ponuku banky._'].join('\n') })};
-[['shrP','pay'],['shrR','ref'],['shrF','fix']].forEach(([id, k]) => { VSG.shareBox($(id), 'Poslať výpočet', SH[k]); $(id).querySelector('.pdf')?.remove(); });
+[['shrP','pay'],['shrR','ref'],['shrF','fix']].forEach(([id, k]) => VSG.shareBox($(id), 'Poslať výpočet', SH[k]));
+window.VSGsimFor = k => SH[k]();   // pre PDF: odkaz späť na výpočet v danom režime
 
 /* prepínanie režimov */
 const setHm = m => { hm = ['new','pay','ref','fix'].includes(m) ? m : 'new';
