@@ -1607,3 +1607,4 @@ dialog#pzD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;heig
   :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp)>.inp input{flex:0 0 auto;width:var(--w,100%)!important;min-width:1.7ch;text-align:center;padding:12px 0!important;font-size:18px!important}
   :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp)>.inp span{padding:0!important;font-size:14px!important;white-space:nowrap}
 }
+@media print{#prr:not(.prr-pu):not(.prr-l):not(.prr-all) th{font-size:9.5pt;font-weight:700;color:#4b5263!important;text-align:right;padding:0 0 2mm;border-bottom:1pt solid #1a1d24}#prr:not(.prr-pu):not(.prr-l) th:first-child{text-align:left}#prr:not(.prr-pu):not(.prr-l) tr:has(>td:nth-child(3))>td:nth-child(2){text-align:right;font-weight:700}#prr tr.on td{font-weight:800;color:#0a5f57!important;background:#e8f6f3;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
