@@ -1626,8 +1626,14 @@ dialog#pzD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;heig
 @media(min-width:961px){.adv.ft{--d:60px}}
 @media(max-width:389px){.adv.ft{--d:48px}}
 @media(max-width:350px){.adv.ft{--d:46px}}
-@media(prefers-reduced-motion:reduce){.adv.ft img,.adv.ft .fp,.adv.ft .fg,.adv.ft .fk,.adv.ft .fk::before{animation:none}}
-#ftD{text-align:center}#ftD .ftb{display:block;width:104px;height:104px;margin:6px auto 16px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--crd),0 0 0 6px var(--ac)}#ftD h2{margin:0 0 4px}#ftD p{margin:0 0 18px;font-size:15px;color:var(--mut)}#ftD .pzo i.fl svg{fill:currentColor;stroke:none}
+/* obmedzený pohyb (napr. šetrič batérie): fotka / telefón sa len prelínajú, malý krúžok žiary obieha ďalej */
+@media(prefers-reduced-motion:reduce){.adv.ft img{animation-name:ftFo}.adv.ft .fp{animation-name:ftPo}}
+@keyframes ftFo{0%,35%{opacity:1}42%,84%{opacity:0}91%,100%{opacity:1}}
+@keyframes ftPo{0%,35%{opacity:0}42%,84%{opacity:1}91%,100%{opacity:0}}
+#ftD{text-align:center}#ftD .ftw{position:relative;display:block;width:104px;height:104px;margin:10px auto 22px;border-radius:50%;box-shadow:0 0 0 3px var(--crd),0 0 0 6px color-mix(in srgb,var(--ac) 28%,var(--crd)),0 0 22px 6px color-mix(in srgb,var(--ac) 45%,transparent)}#ftD .ftb{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+#ftD .ftw i{position:absolute;inset:-11px;border-radius:50%;background:conic-gradient(transparent 0 30%,var(--ac) 70%,#fff 90%,#fff 99%,transparent);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));animation:ftO 2.6s linear infinite}
+@keyframes ftO{to{transform:rotate(360deg)}}
+#ftD h2{margin:0 0 4px}#ftD p{margin:0 0 18px;font-size:15px;color:var(--mut)}#ftD .pzo i.fl svg{fill:currentColor;stroke:none}
 dialog#ftD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;box-sizing:border-box;margin:auto!important}
 #ftD .pzg{grid-template-columns:1fr 1fr!important}
 /* mobil: štítok TEST nad hamburgerom, aby nezakrýval fotku poradcu */
