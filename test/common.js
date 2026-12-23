@@ -18,7 +18,7 @@ const link = (k, promo) => (S.kalkulacka || '') + ((window.ODKAZY || {})[k] || k
 let me = null; try { me = localStorage.getItem('vsgPoradca'); } catch(_) {}
 const isMe = isAdv && me === slug;              // poradca prihlásený na svojej stránke
 // anonymné počítadlo udalostí (Cloudflare Worker): žiadne osobné údaje, len kód poradcu, stránka a názov udalosti
-const statPg = '' + (location.pathname.split('/').pop() || 'index.html').replace('.html', '');
+const statPg = (location.pathname.split('/').pop() || 'index.html').replace('.html', '');
 const statRef = (() => { try { const h = document.referrer ? new URL(document.referrer).hostname : ''; return h && h !== location.hostname ? h : ''; } catch (_) { return ''; } })();
 const statZ = isMe ? '' : String(q.get('z') || '').replace(/[^a-z-]/g, '').slice(0, 8);   // odkiaľ poradca odkaz poslal: wa/em/kp + m(obil)/p(očítač)
 /* doplní do odkazu, ako bol poslaný: kanál (wa = WhatsApp, em = e-mail, kp = kopírovanie) a zariadenie (m = mobil, p = počítač) */
@@ -26,6 +26,7 @@ const zLink = (u, ch) => { try { const x = new URL(u, location.href); if (x.host
   x.searchParams.set('z', ch + '-' + (matchMedia('(pointer:coarse)').matches ? 'm' : 'p')); return x.href; } catch (_) { return u; } };
 const stat = (e, x, k) => { try {
   if (!S.pocitadlo || (location.protocol === 'file:' && !window.__statTest)) return;
+  if (/\/test\//.test(location.pathname) && e !== 'suhlas-foto') return;   // záloha webu sa do štatistiky nepočíta (okrem súhlasu s fotkou)
   const kk = k || (isMe ? slug : ''), r = kk ? ((ALL[kk] || {}).vzor ? 'test ' : '') + ((ALL[kk] || {}).rola === 'tiper' ? 'tiper' : 'PFA') : '';
   const pal = window.VSGPaleta, f = pal ? ((pal.list[pal.get()] || [])[0] || '') : '';
   const b = JSON.stringify({e, x: x || '', k: kk, r, pg: statPg, p: !isMe && slug ? slug : '', ref: statRef, f, z: statZ});
@@ -612,7 +613,7 @@ addEventListener('afterprint', () => { document.getElementById('prh')?.remove();
 })();
 
 // štatistika návštev: Cloudflare Web Analytics (bez cookies, bez osobných údajov) – zapne sa vyplnením S.statistika
-if (S.statistika) {
+if (S.statistika && !/\/test\//.test(location.pathname)) {
   const b = document.createElement('script');
   b.defer = true; b.src = 'https://static.cloudflareinsights.com/beacon.min.js';
   b.dataset.cfBeacon = JSON.stringify({token: S.statistika});
