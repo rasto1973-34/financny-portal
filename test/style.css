@@ -1464,7 +1464,7 @@ html.dark .calc .inp span{color:#fff!important}
 /* paleta v hlavičke: len počas semafora (poistenie, prvá návšteva), inak skrytá – hrať sa dá v pätičke */
 
 .fld.opt:not(.on)>.rg{display:none!important}
-@media(max-width:860px){footer .pgcp.pgv{display:none!important}}
+
 @media(min-width:861px){.svt .tiles>a[href^="vypoved"]{order:-1}}
 /* servis (výpoveď, poistná udalosť): vpravo PDF + e-mail + kopírovanie, len počítač */
 @media(max-width:860px){.svrow{display:none!important}}
@@ -1655,3 +1655,5 @@ dialog#fsD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;box-
 @media(max-width:350px){#pzD .pzg.pz3 .pzo span{font-size:9px!important;letter-spacing:.02em!important}}
 @media(max-width:405px){#pzD .pzn b{font-size:13px;letter-spacing:-.02em}#pzD .pzn button{padding:0 9px!important}#pzD .pzn{padding:10px!important;gap:8px}}
 #fsD .fsu{width:100%;margin-top:10px;padding:13px;border:1px solid var(--ac);border-radius:10px;background:none;color:var(--ac);font:700 16px Archivo,sans-serif;cursor:pointer}#fsD .fsb.one{grid-template-columns:1fr}#fsD [hidden]{display:none!important}
+/* pätička: kým sa nezmestí do jedného riadka, všetko na stred (N, PFA aj T rovnako) */
+@media(max-width:1024px){html body footer .w:has(#pzFoot) > .fco,html body footer .w:has(#pzFoot) > .fl{justify-content:center!important}}
