@@ -1,7 +1,7 @@
 /* Pomocník: postavička príde po hornej lište, opýta sa v bublinke a po odchode ostane otáznik s video návodom.
    Zadanie: súkromné úložisko, navody/ZADANIE.md. Zatiaľ len na zálohe webu (test/). Videá sa doplnia do VIDEO. */
 (() => {
-const VIDEO = {poistenie: '', hypoteka: '', investicie: '', servis: ''};   // cesta k videu; prázdne = „video pripravujeme“
+const VIDEO = {poistenie: 'video/poistenie.mp4?v=1', hypoteka: 'video/hypoteka.mp4?v=1', investicie: 'video/investicie.mp4?v=1', servis: 'video/servis.mp4?v=1'};   // zatiaľ 5-sekundové ukážky; prázdne = „video pripravujeme“
 const MENO = {poistenie: 'Poistenie online', hypoteka: 'Hypotéka', investicie: 'Investície', servis: 'Servis pre klienta'}, PORADIE = Object.keys(MENO);
 const f = (location.pathname.split('/').pop() || '').replace('.html', '');
 const AN = ['Áno, pustiť', 'video'], NIE = ['Nie, ďakujem', 'nie'], TEL = ['Zavolať', 'tel'];
@@ -51,6 +51,8 @@ css.textContent = `
 #pv .x{position:absolute;right:10px;top:8px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:28px;cursor:pointer}
 #pv .vv{aspect-ratio:16/9;width:100%;border-radius:12px;background:var(--nv);display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;color:#dfe8ec;font:500 15px/1.4 Archivo,sans-serif;overflow:hidden}
 #pv .vv i{font-style:normal;font-size:34px;color:var(--ac)}#pv video{width:100%;height:100%;display:block}
+#pv .vv{position:relative}#pvk{position:absolute;inset:0;background:rgba(6,16,20,.86);display:grid;place-content:center;gap:14px;padding:12px}#pvk p{margin:0;color:#fff;font:700 18px/1.3 Archivo,sans-serif}#pvk div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#pvk button{font:700 14px/1.2 Archivo,sans-serif;border-radius:10px;padding:11px 14px;min-height:44px;border:1.5px solid var(--ac);background:var(--ac);color:#06120f;cursor:pointer;margin:0;width:auto}#pvk button+button{background:none;color:#fff;border-color:rgba(255,255,255,.5)}
 #pv .pvb{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 #pr{display:block;margin:14px auto 0;padding:10px 16px;min-height:44px;border-radius:10px;border:1px dashed rgba(255,255,255,.4);background:none;color:#dfe8ec;font:600 13px Archivo,sans-serif;cursor:pointer}
 .pnx::after,.pnx>svg,.pnx>i{visibility:hidden!important}
@@ -77,8 +79,11 @@ const pv = el('dialog', 'pv'); document.body.append(pv);
 const video = n => { const d = PORADIE[(PORADIE.indexOf(n) + 1) % PORADIE.length];
   pv.setAttribute('aria-label', 'Video návod: ' + MENO[n]);
   pv.innerHTML = `<button type="button" class="x" aria-label="Zavrieť">×</button><h2>Video návod: ${MENO[n]}</h2><div class="vv">${VIDEO[n] ? `<video src="${VIDEO[n]}" controls playsinline autoplay></video>` : '<i>▶</i>Tu bude video návod.<br>Pripravujeme ho.'}</div><div class="pvb"><button type="button" data-d="${d}">Ďalší návod: ${MENO[d]}</button><a href="${tel()}">Zavolať</a></div>`;
-  if (!pv.open) pv.showModal(); stat('video ' + n); };
-pv.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) video(b.dataset.d); else if (e.target === pv || e.target.closest('.x')) pv.close(); });
+  if (!pv.open) pv.showModal(); stat('video ' + n);
+  const v = pv.querySelector('video'); if (!v) return;
+  v.play?.().catch(() => {});   // keď prehliadač automatické spustenie nedovolí, ostane tlačidlo prehrať
+  v.addEventListener('ended', () => { stat('dopozerane ' + n); const k = el('div', 'pvk', `<p>Chcete si pozrieť ďalší návod?</p><div><button type="button" data-d="${d}">Áno, ${MENO[d]}</button><button type="button" data-d="${n}">Prehrať znova</button></div>`); pv.querySelector('.vv')?.append(k); }); };
+pv.addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) video(b.dataset.d); else if (e.target === pv || e.target.closest('.x')) { pv.querySelector('video')?.pause(); pv.close(); pv.innerHTML = ''; } });
 pv.addEventListener('close', () => { pv.innerHTML = ''; });
 
 /* ---- otáznik pri názve sekcie ---- */
