@@ -64,11 +64,12 @@ if (isAdv && !['poistenie','investicie','hypoteka','pu','vp','ochrana','cookies'
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const NM = (AG.meno || '').trim().split(/\s+/);
 const advLbl = isMe ? 'Prihlásený: ' + esc(slug) : 'Pre poradcov';   // rovnaký text v pätičke aj v menu
+const FT_TEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
 const badge = !isAdv ? '' : isTip
   ? (RAW.vzor ? `<span class="adv vzt" id="adv" title="Vzorová stránka tipéra ${esc(slug)}"><em class="vz">VZOR</em><small>${esc(slug)}</small></span>`
      : isMe ? `<span class="adv vzt" id="adv" title="Prihlásený tipér ${esc(slug)}"><small>${esc(slug)}</small></span>` : '')   // tipér: kód vidí len on sám (prihlásený); vzor so štítkom
   : AG.foto   // fotka namiesto mena (len kto ju má v poradcovia.js)
-  ? `<span class="adv ft" id="adv"><img src="${esc(AG.foto)}" alt="${esc(AG.meno)}" title="${esc(AG.meno)}" width="56" height="56"></span>`
+  ? `<button type="button" class="adv ft" id="adv" aria-haspopup="dialog" aria-label="Kontakt: ${esc(AG.meno)}, ${esc(telL)}"><span class="fk"><img src="${esc(AG.foto)}" alt="" width="56" height="56"><i class="fp">${FT_TEL}</i><i class="fg"></i></span><span class="fkt" aria-hidden="true"><em>Poradím vám?</em><b>${esc(telL)}</b></span></button>`
   : AG.meno
   ? `<span class="adv nm" id="adv"><b>${esc(NM[0])}</b><b>${esc(NM.slice(1).join(' '))}</b><small>${esc(slug)}${AG.vzor ? ' <em class="vz">VZOR</em>' : ''}</small></span>`
   : `<span class="adv" id="adv" title="Stránka poradcu ${esc(slug)}"><b>${esc(AG.inicialy || '')}</b><small>${esc(slug)}</small></span>`;
@@ -158,6 +159,7 @@ if (ftr) ftr.outerHTML = back + `
   <div class="pzg pz3">${S.webmail ? `<a class="pzo" href="${esc(S.webmail)}" rel="noopener">` : '<span class="pzo pzx" aria-disabled="true">'}<i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></i><b>Webmail</b>${S.webmail ? '</a>' : '<span>adresa sa doplní</span></span>'}<a class="pzo" href="${esc(S.partnerskaZona)}" rel="noopener"><svg class="ptl" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" style="fill:var(--ac)"/><g style="fill:var(--nv)"><rect x="16.3" y="24.6" width="37.4" height="8.3" rx="4.15"/><rect x="45.7" y="24.6" width="8.6" height="37.6" rx="4.3"/><rect x="61.7" y="24.6" width="22" height="8.3" rx="4.15"/><path d="M39.1 65.2 50 69.4l10.7-4.4L50 91.3z"/></g></svg><b class="pzt"><em>●</em>Portos<br><em>●</em>Tiport</b></a>
   <button type="button" class="pzo${isMe ? ' pzout' : ''}" id="pzW">${isMe ? PZ_OUT : PZ_IN}</button></div>
 </dialog>
+${AG.foto && isAdv && !isTip ? `<dialog id="ftD" class="pzd" aria-labelledby="ftT"><button class="x" type="button" id="ftX" aria-label="Zavrieť">×</button><img class="ftb" src="${esc(AG.foto)}" alt="" width="104" height="104"><h2 id="ftT">${esc(AG.meno)}</h2><p>Poradím vám? Zavolajte alebo napíšte.</p><div class="pzg"><a class="pzo" href="tel:${esc(String(tel).replace(/\s/g, ''))}"><i class="fl">${FT_TEL}</i><b>Zavolať</b><span>${esc(telL)}</span></a><a class="pzo" href="https://wa.me/${esc(String(tel).replace(/\D/g, '').replace(/^0(?!0)/, '421').replace(/^00/, ''))}?text=${encodeURIComponent('Dobrý deň, píšem vám zo stránky VSG ONLINE. ')}" target="_blank" rel="noopener"><i class="fl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zM16.5 14.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg></i><b>Napísať</b><span>WhatsApp</span></a></div></dialog>` : ''}
 <dialog id="advD" aria-labelledby="advT">
   <button class="x" type="button" id="advX" aria-label="Zavrieť">×</button>
   ${LOGO}
@@ -321,6 +323,7 @@ $('pzW')?.addEventListener('click', () => {
     outK = ''; n.remove(); pzSet(true); });
 });
 $('pzD')?.addEventListener('close', () => { if (outK) location.href = pubUrl(); });   // po zatvorení odhlásenému ukáž verejnú stránku   // okienko ID rovnako vysoké ako Partnerská zóna
+if ($('ftD')) { const d = $('ftD'); $('adv').addEventListener('click', () => d.showModal()); $('ftX').addEventListener('click', () => d.close()); d.addEventListener('click', e => { if (e.target === d || e.target.closest('a')) d.close(); }); }
 $('advX').addEventListener('click', () => $('advD').close());
 $('advD').addEventListener('click', e => { if (e.target === $('advD')) $('advD').close(); });
 /* 5 okienok: písmeno + 4 číslice, posun kurzora, vloženie celého kódu */
