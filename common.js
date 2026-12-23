@@ -289,7 +289,7 @@ if (S.test && !isMe && !location.hash) { let seen = false; try { seen = localSto
 if ($('palB')) {   // kopírovanie odkazu: poradca aj návštevník
   $('palB').insertAdjacentHTML('beforebegin', '<button type="button" id="pgCp" class="palb pgcp' + (isMe ? '' : ' pgv') + '" title="Kopírovať odkaz na túto stránku" aria-label="Kopírovať odkaz na túto stránku"><svg class="i-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>');
   $('pgCp').addEventListener('click', async () => {
-    const f = (location.pathname.split('/').pop() || 'poistenie.html'), v = isMe ? (isTip ? link('rozcestnik') : zLink(new URL(f + '?p=' + encodeURIComponent(slug), location.href).href, 'kp')) : zLink(new URL(f + (slug ? '?p=' + encodeURIComponent(slug) : ''), location.href).href, 'kv');
+    const f = (location.pathname.split('/').pop() || 'poistenie.html'), v = isMe ? zLink(new URL(f + '?p=' + encodeURIComponent(slug), location.href).href, 'kp') : zLink(new URL(f + (slug ? '?p=' + encodeURIComponent(slug) : ''), location.href).href, 'kv');
     try { await navigator.clipboard.writeText(v); } catch (_) { const t = document.createElement('textarea'); t.value = v; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
     stat('zdielanie', isMe ? 'kopia stranka' : 'kopia stranka navstevnik'); $('pgCp').classList.add('done'); setTimeout(() => $('pgCp').classList.remove('done'), 2000); });
 }
@@ -420,23 +420,17 @@ const plain = t => t.replace(/[*_]/g, '');
 const tidy = t => t.replace(/(\d)[ \u00a0](\d{3})/g, '$1\u202f$2');
 /* kontakt do správ: PFA s vlastným číslom → jeho číslo, inak infolinka firmy (tá neprijíma SMS) */
 const loc = t => (t || '').replace(/^\+421\s?/, '0');
-/* tri štýly správ podľa toho, kto posiela (WhatsApp – je jasné od koho, preto bez telefónov):
-   tip  = prihlásený tipér: kamarátsky, tyká
+/* dva štýly správ podľa toho, kto posiela (WhatsApp – je jasné od koho, preto bez telefónov):
    pfa  = prihlásený PFA: zdvorilo, vyká
-   host = ktokoľvek iný (klient, návštevník): kamarátsky, tyká, „pozri sa na to sám" */
-const SEG = isMe ? (isTip ? 'tip' : 'pfa') : 'host';
+   host = návštevník, klient aj tipér: kamarátsky, tyká, „pozri sa na to sám" */
+const SEG = isMe && !isTip ? 'pfa' : 'host';
 const PK = page === 'hypoteka' || page === 'investicie' ? page : 'poistenie';
 const INTRO = {
-  tip:  { hypoteka: 'Ahoj,\n\nPýtal si sa, koľko by sa platilo za hypotéku. Našiel som stránku, kde si to vieš spočítať sám – tu je príklad:\n\n',
-          investicie: 'Ahoj,\n\nBavili sme sa o investovaní. Našiel som stránku, kde si vieš spočítať, ako by ti rástli peniaze – tu je príklad:\n\n' },
   pfa:  { hypoteka: 'Dobrý deň,\n\nposielam vám simuláciu hypotéky:\n\n', investicie: 'Dobrý deň,\n\nposielam vám simuláciu investície:\n\n' },
   host: { hypoteka: 'Ahoj,\n\nNašiel som stránku, kde si vieš spočítať hypotéku – tu je môj príklad:\n\n',
           investicie: 'Ahoj,\n\nNašiel som stránku, kde si vieš spočítať, ako by ti rástli peniaze – tu je môj príklad:\n\n' }
 }[SEG][PK] || '';
 const ASK = () => ({
-  tip: ({ hypoteka: 'Majú to dobre urobené – nastavíš si, koľko potrebuješ, a hneď vidíš splátku.',
-          investicie: 'Dá sa s tým pohrať – nastavíš si vklad aj výnos a hneď vidíš graf. Fakt pecka.',
-          poistenie: 'Porovnáš si ponuky poisťovní a vyberieš si podľa seba, kľudne aj tú najlacnejšiu. Nikam nemusíš chodiť, spravíš to aj cez telefón – zadáš pár údajov a máš to.' })[PK] + '\n\nPotom mi daj vedieť, čo na to hovoríš.',
   pfa: 'Ak budete mať otázky, kľudne mi odpíšte.',
   host: PK === 'poistenie' ? 'Pozri sa na to.' : 'Pozri sa na to sám, dá sa s tým pohrať.'
 })[SEG];
@@ -489,7 +483,7 @@ if ($('pgB')) {
   }[page] || 'Ahoj,\n\nposielam ti odkaz na rýchle poistenie online – PZP, havarijné, cestovné aj domácnosť:';
   const PG = () => ({ subject: PGT[0], cta: '', page: true,
     text: isTip ? TPG : 'Dobrý deň,\n\n' + PGT[2],
-    url: isTip && PGT[1] === 'poistenie' ? link('rozcestnik') : new URL(PGT[1] + '.html?p=' + encodeURIComponent(slug), location.href).href });
+    url: new URL(PGT[1] + '.html?p=' + encodeURIComponent(slug), location.href).href });
   $('pgB').addEventListener('click', () => window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(msg(PG(), true)), '_blank', 'noopener'));   // rovno WhatsApp
 }
 /* fakturačné údaje: kopírovať všetko */
