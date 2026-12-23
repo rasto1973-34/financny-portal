@@ -1654,3 +1654,4 @@ dialog#fsD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;box-
 #pzD:has(.pzn) .pzf{display:none}
 @media(max-width:350px){#pzD .pzg.pz3 .pzo span{font-size:9px!important;letter-spacing:.02em!important}}
 @media(max-width:405px){#pzD .pzn b{font-size:13px;letter-spacing:-.02em}#pzD .pzn button{padding:0 9px!important}#pzD .pzn{padding:10px!important;gap:8px}}
+#fsD .fsu{width:100%;margin-top:10px;padding:13px;border:1px solid var(--ac);border-radius:10px;background:none;color:var(--ac);font:700 16px Archivo,sans-serif;cursor:pointer}#fsD .fsb.one{grid-template-columns:1fr}#fsD [hidden]{display:none!important}
