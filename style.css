@@ -1612,7 +1612,7 @@ dialog#pzD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;heig
 /* fotka poradcu v hlavičke: kruh vo farbe webu, tenká žiara obieha stále dookola a po každom kole sa fotka vystrieda s telefónom; ťuknutie = okno Zavolať / Napísať */
 .adv.ft{--d:56px;position:relative;display:block;flex:none;border:0!important;background:none;padding:0 0 0 8px!important;cursor:pointer;color:#fff;font:inherit;text-align:left;letter-spacing:0}
 .adv.ft .fk{position:relative;display:block;width:var(--d);height:var(--d);border-radius:50%;box-shadow:0 0 0 2px var(--nv),0 0 0 4.5px color-mix(in srgb,var(--ac) 30%,var(--nv))}
-.adv.ft img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;animation:ftF 10s infinite}
+.adv.ft img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}.adv.ft img,.adv.ft .fi{animation:ftF 10s infinite}
 .adv.ft .fp{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;background:var(--ac);opacity:0;animation:ftP 10s infinite}
 .adv.ft .fp svg{width:50%;height:50%;fill:var(--nv)}
 .adv.ft .fg{position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(transparent 0 30%,var(--ac) 75%,#fff 96%,transparent);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));mask:radial-gradient(closest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));animation:ftO 5s linear infinite}
@@ -1623,7 +1623,7 @@ dialog#pzD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;heig
 @media(max-width:389px){.adv.ft{--d:48px}}
 @media(max-width:350px){.adv.ft{--d:46px}}
 /* obmedzený pohyb (napr. šetrič batérie): fotka / telefón sa len prelínajú, malý krúžok žiary obieha ďalej */
-@media(prefers-reduced-motion:reduce){.adv.ft img{animation-name:ftFo}.adv.ft .fp{animation-name:ftPo}}
+@media(prefers-reduced-motion:reduce){.adv.ft img,.adv.ft .fi{animation-name:ftFo}.adv.ft .fp{animation-name:ftPo}}
 @keyframes ftFo{0%,46%{opacity:1}52%,94%{opacity:0}100%{opacity:1}}
 @keyframes ftPo{0%,46%{opacity:0}52%,94%{opacity:1}100%{opacity:0}}
 #ftD{text-align:center}#ftD .ftw{position:relative;display:block;width:104px;height:104px;margin:10px auto 22px;border-radius:50%;box-shadow:0 0 0 3px var(--crd),0 0 0 6px color-mix(in srgb,var(--ac) 28%,var(--crd))}#ftD .ftb{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
@@ -1634,3 +1634,11 @@ dialog#ftD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;box-
 #ftD .pzg{grid-template-columns:1fr 1fr!important}
 /* mobil: štítok TEST nad hamburgerom, aby nezakrýval fotku poradcu */
 @media(max-width:860px){#test.mini{left:auto;right:6px;transform:none}}
+/* poradca bez fotky: iniciály v kruhu a vedľa meno; návštevník: len telefón so žiarou */
+.adv.ft .fi,#ftD .ftw .fi{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:color-mix(in srgb,var(--nv) 88%,#fff);color:#fff;font:800 21px/1 Archivo,sans-serif;letter-spacing:.02em}#ftD .ftw .fi{font-size:38px}
+.adv.ft.in{display:flex!important;flex-direction:row!important;align-items:center;gap:13px}.adv.ft .fm{font:600 15px/1.15 Archivo,sans-serif;white-space:nowrap}.adv.ft .fm b{display:block;font-weight:600}
+.adv.ft.nv .fp{opacity:1;animation:none!important}
+@media(min-width:1100px){.adv.ft .fm{font-size:18px}}
+@media(max-width:389px){.adv.ft.in{gap:10px}.adv.ft .fm{font-size:12.5px}.adv.ft .fi{font-size:18px}}
+@media(max-width:345px){.adv.ft .fm{display:none}}
+#ftD .pzg.one{grid-template-columns:1fr!important}#ftD .ftl svg{display:block;width:150px;height:auto;margin:14px auto 20px}
