@@ -1657,3 +1657,6 @@ dialog#fsD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;box-
 #fsD .fsu{width:100%;margin-top:10px;padding:13px;border:1px solid var(--ac);border-radius:10px;background:none;color:var(--ac);font:700 16px Archivo,sans-serif;cursor:pointer}#fsD .fsb.one{grid-template-columns:1fr}#fsD [hidden]{display:none!important}
 /* pätička: kým sa nezmestí do jedného riadka, všetko na stred (N, PFA aj T rovnako) */
 @media(max-width:1024px){html body footer .w:has(#pzFoot) > .fco,html body footer .w:has(#pzFoot) > .fl{justify-content:center!important}}
+/* pätička na webe: Partnerská zóna rovnako veľká pre N, T aj PFA; po prihlásení skrátený text s kódom */
+#pzFoot s,#pzMenu s{text-decoration:none}
+@media(min-width:701px){html body footer .fbt #pzFoot.pz{width:150px!important;min-width:0!important;height:32px!important;padding:0 6px!important;gap:6px}#pzFoot s{display:none}}
