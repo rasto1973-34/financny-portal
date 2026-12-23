@@ -562,6 +562,7 @@ function buildPrint(){
       <section><h3>${esc(t(pick('.lbl')))}</h3><div class="pnum">${esc(t(pick('.bignum')))}</div>${pick('.htx') ? `<p>${esc(t(pick('.htx')))}</p>` : ''}<table>${res}</table></section></div>
     ${svg ? `<section><h3>${PK === 'hypoteka' ? 'Zostatok úveru v čase' : 'Vývoj hodnoty investície'}</h3>${svg}${leg ? `<div class="pleg">${leg.innerHTML}</div>` : ''}</section>` : ''}
     ${C.querySelector('#pCmp') ? `<section><h3>Výška hypotéky podľa doby splácania</h3><table>${[...C.querySelectorAll('#pCmp > div')].map(d => `<tr><td>${esc(t(d.querySelector('span')))}</td><td>${esc(t(d.querySelector('b')))}</td></tr>`).join('')}</table></section>` : ''}
+    ${HM === 'fix' && C.querySelector('.hbars') ? `<section><h3>Porovnanie mesačnej splátky</h3><div class="pbars">${C.querySelector('.hbars').innerHTML}</div></section>` : ''}
     ${C.querySelector('.htab table') ? `<section><h3>${HM === 'fix' ? 'Čo ak banka ponúkne inú sadzbu (modelové sadzby)' : 'Porovnanie súčasnej a novej hypotéky'}</h3>${C.querySelector('.htab table').outerHTML}</section>` : ''}
     ${pieH ? `<section><h3>${PK === 'hypoteka' ? (HM === 'pay' ? 'Istina a úroky' : 'Celkové náklady') : 'Vložené a zisk'}</h3>${pieH}</section>` : ''}
     <p class="pnt">Ide o orientačný výpočet. Skutočné hodnoty sa môžu líšiť a výpočet nemusí presne zodpovedať podmienkam banky ani zmluvy. Nie je ponukou ani odporúčaním.</p>`;
