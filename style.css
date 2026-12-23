@@ -1609,29 +1609,25 @@ dialog#pzD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;heig
 }
 @media print{#prr:not(.prr-pu):not(.prr-l):not(.prr-all) th{font-size:9.5pt;font-weight:700;color:#4b5263!important;text-align:right;padding:0 0 2mm;border-bottom:1pt solid #1a1d24}#prr:not(.prr-pu):not(.prr-l) th:first-child{text-align:left}#prr:not(.prr-pu):not(.prr-l) tr:has(>td:nth-child(3))>td:nth-child(2){text-align:right;font-weight:700}#prr tr.on td{font-weight:800;color:#0a5f57!important;background:#e8f6f3;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media print{#prr .pbars .tr{display:flex;justify-content:space-between;font-size:10.5pt;margin:2.5mm 0 1.2mm}#prr .pbars .tb{height:5mm;border-radius:1.5mm;background:#eceef2;overflow:hidden}#prr .pbars .tb i{display:block;height:100%;border-radius:1.5mm}#prr .pbars .t0{background:#8993a8}#prr .pbars .t1{background:var(--ac)}#prr .pbars .tb,#prr .pbars .tb i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-/* fotka poradcu v hlavičke: kruh vo farbe webu, žiara obehne okolo a fotka sa strieda s telefónom; ťuknutie = okno Zavolať / Napísať */
+/* fotka poradcu v hlavičke: kruh vo farbe webu, tenká žiara obieha stále dookola a po každom kole sa fotka vystrieda s telefónom; ťuknutie = okno Zavolať / Napísať */
 .adv.ft{--d:56px;position:relative;display:block;flex:none;border:0!important;background:none;padding:0 0 0 8px!important;cursor:pointer;color:#fff;font:inherit;text-align:left;letter-spacing:0}
-.adv.ft .fk{position:relative;display:block;width:var(--d);height:var(--d);border-radius:50%;box-shadow:0 0 0 2px var(--nv),0 0 0 4.5px var(--ac);animation:ftR 12s infinite}
-.adv.ft img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;animation:ftF 12s infinite}
-.adv.ft .fp{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;background:var(--ac);opacity:0;animation:ftP 12s infinite}
+.adv.ft .fk{position:relative;display:block;width:var(--d);height:var(--d);border-radius:50%;box-shadow:0 0 0 2px var(--nv),0 0 0 4.5px color-mix(in srgb,var(--ac) 30%,var(--nv))}
+.adv.ft img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;animation:ftF 6s infinite}
+.adv.ft .fp{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;background:var(--ac);opacity:0;animation:ftP 6s infinite}
 .adv.ft .fp svg{width:50%;height:50%;fill:var(--nv)}
-.adv.ft .fg{position:absolute;inset:-9px;border-radius:50%;opacity:0;background:conic-gradient(transparent 0 35%,var(--ac) 72%,#fff 90%,#fff 99%,transparent);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 8px),#000 calc(100% - 7px));mask:radial-gradient(closest-side,transparent calc(100% - 8px),#000 calc(100% - 7px));animation:ftG 12s linear infinite}
-.adv.ft .fk::before{content:"";position:absolute;inset:-5px;border-radius:50%;opacity:0;box-shadow:0 0 16px 5px var(--ac);animation:ftS 12s infinite}
+.adv.ft .fg{position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(transparent 0 30%,var(--ac) 75%,#fff 96%,transparent);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));mask:radial-gradient(closest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));animation:ftO 3s linear infinite}
 .adv.ft:focus-visible{outline:2px solid var(--ac);outline-offset:8px;border-radius:12px}
-@keyframes ftF{0%,35%{opacity:1;transform:none}39%,85%{opacity:0;transform:scale(.8)}89%,100%{opacity:1;transform:none}}
-@keyframes ftP{0%,35%{opacity:0;transform:scale(.8)}39%,85%{opacity:1;transform:none}89%,100%{opacity:0;transform:scale(.8)}}
-@keyframes ftG{0%,15%{opacity:0;transform:rotate(0)}17%{opacity:1}35%{opacity:1;transform:rotate(360deg)}38%,65%{opacity:0;transform:rotate(360deg)}67%{opacity:1}85%{opacity:1;transform:rotate(720deg)}88%,100%{opacity:0;transform:rotate(720deg)}}
-@keyframes ftR{0%,14%,38%,64%,88%,100%{box-shadow:0 0 0 2px var(--nv),0 0 0 4.5px var(--ac)}18%,33%,68%,83%{box-shadow:0 0 0 2px var(--nv),0 0 0 4.5px color-mix(in srgb,var(--ac) 28%,var(--nv))}}
-@keyframes ftS{0%,30%,44%,80%,94%,100%{opacity:0}36%,86%{opacity:.9}}
+@keyframes ftF{0%,46%{opacity:1;transform:none}52%,94%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:none}}
+@keyframes ftP{0%,46%{opacity:0;transform:scale(.8)}52%,94%{opacity:1;transform:none}100%{opacity:0;transform:scale(.8)}}
 @media(min-width:961px){.adv.ft{--d:60px}}
 @media(max-width:389px){.adv.ft{--d:48px}}
 @media(max-width:350px){.adv.ft{--d:46px}}
 /* obmedzený pohyb (napr. šetrič batérie): fotka / telefón sa len prelínajú, malý krúžok žiary obieha ďalej */
 @media(prefers-reduced-motion:reduce){.adv.ft img{animation-name:ftFo}.adv.ft .fp{animation-name:ftPo}}
-@keyframes ftFo{0%,35%{opacity:1}42%,84%{opacity:0}91%,100%{opacity:1}}
-@keyframes ftPo{0%,35%{opacity:0}42%,84%{opacity:1}91%,100%{opacity:0}}
-#ftD{text-align:center}#ftD .ftw{position:relative;display:block;width:104px;height:104px;margin:10px auto 22px;border-radius:50%;box-shadow:0 0 0 3px var(--crd),0 0 0 6px color-mix(in srgb,var(--ac) 28%,var(--crd)),0 0 22px 6px color-mix(in srgb,var(--ac) 45%,transparent)}#ftD .ftb{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
-#ftD .ftw i{position:absolute;inset:-11px;border-radius:50%;background:conic-gradient(transparent 0 30%,var(--ac) 70%,#fff 90%,#fff 99%,transparent);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));animation:ftO 2.6s linear infinite}
+@keyframes ftFo{0%,46%{opacity:1}52%,94%{opacity:0}100%{opacity:1}}
+@keyframes ftPo{0%,46%{opacity:0}52%,94%{opacity:1}100%{opacity:0}}
+#ftD{text-align:center}#ftD .ftw{position:relative;display:block;width:104px;height:104px;margin:10px auto 22px;border-radius:50%;box-shadow:0 0 0 3px var(--crd),0 0 0 6px color-mix(in srgb,var(--ac) 28%,var(--crd))}#ftD .ftb{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+#ftD .ftw i{position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(transparent 0 30%,var(--ac) 75%,#fff 96%,transparent);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 4.5px),#000 calc(100% - 4px));mask:radial-gradient(closest-side,transparent calc(100% - 4.5px),#000 calc(100% - 4px));animation:ftO 3s linear infinite}
 @keyframes ftO{to{transform:rotate(360deg)}}
 #ftD h2{margin:0 0 4px}#ftD p{margin:0 0 18px;font-size:15px;color:var(--mut)}#ftD .pzo i.fl svg{fill:currentColor;stroke:none}
 dialog#ftD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;box-sizing:border-box;margin:auto!important}
