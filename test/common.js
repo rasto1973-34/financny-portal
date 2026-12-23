@@ -69,6 +69,7 @@ const FT_TEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1
 let ftV = AG.fotoSuhlas || ''; if (isMe && !isTip) try { ftV = localStorage.getItem('vsgFoto' + slug) || ftV; } catch (_) {}
 const ftNie = isAdv && !isTip && ftV === 'nie';   // nesúhlasí = v hlavičke len telefón
 if (ftNie) AG.foto = '';
+const menoK = m => { const w = String(m || '').trim().split(/\s+/); return w.length > 1 ? w[0][0] + '.\u00a0' + w.slice(1).join(' ') : w[0]; };   // Partnerská zóna: krstné meno len iniciála
 const INI = AG.inicialy || NM.map(x => x[0] || '').join('').toUpperCase();
 const ftOwn = !!AG.telefon;   // poradca má vlastný telefón (inak naša infolinka, len Zavolať)
 const badge = !isAdv ? `<button type="button" class="adv ft nv" id="adv" aria-haspopup="dialog" aria-label="Zavolať na infolinku ${esc(telL)}"><span class="fk"><i class="fp">${FT_TEL}</i><i class="fg"></i></span></button>` : isTip
@@ -159,7 +160,7 @@ if (ftr) ftr.outerHTML = back + `
   <div class="pzg svg2"><a class="pzo" href="poistna-udalost.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.4v.1"/></svg></i><b>Nahlásiť poistnú udalosť</b></a>
   <a class="pzo" href="vypoved.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></i><b>Výpoveď PZP</b></a></div>
 </dialog>
-<dialog id="pzD" class="pzd" aria-labelledby="pzT"><button class="x" type="button" id="pzX" aria-label="Zavrieť">×</button><h2 id="pzT" tabindex="-1" autofocus>Partnerská zóna</h2>${isMe ? `<p class="pzst" id="pzSt"><i class="pzdot" aria-hidden="true"></i>Prihlásený: ${!isTip && RAW.meno ? esc(RAW.meno) + ' · ' : ''}${esc(slug)}</p>` : ''}${isMe && !isTip && !AG.vzor ? `<p class="pzf">Zverejnenie fotky: <b>${ftV === 'ano' ? 'súhlasím' : ftV === 'nie' ? 'nesúhlasím' : 'zatiaľ bez odpovede'}</b> <button type="button" class="lnk" id="fsO">Zmeniť</button></p>` : ''}
+<dialog id="pzD" class="pzd" aria-labelledby="pzT"><button class="x" type="button" id="pzX" aria-label="Zavrieť">×</button><h2 id="pzT" tabindex="-1" autofocus>Partnerská zóna</h2>${isMe ? `<p class="pzst" id="pzSt"><i class="pzdot" aria-hidden="true"></i>Prihlásené: ${!isTip && RAW.meno ? esc(menoK(RAW.meno)) + ' · ' : ''}${esc(slug)}</p>` : ''}${isMe && !isTip && !AG.vzor ? `<p class="pzf">Zverejnenie fotky: <b>${ftV === 'ano' ? 'súhlasím' : ftV === 'nie' ? 'nesúhlasím' : 'zatiaľ bez odpovede'}</b> <button type="button" class="lnk" id="fsO">Zmeniť</button></p>` : ''}
   <div class="pzg pz3">${S.webmail ? `<a class="pzo" href="${esc(S.webmail)}" rel="noopener">` : '<span class="pzo pzx" aria-disabled="true">'}<i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></i><b>Webmail</b>${S.webmail ? '</a>' : '<span>adresa sa doplní</span></span>'}<a class="pzo" href="${esc(S.partnerskaZona)}" rel="noopener"><svg class="ptl" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" style="fill:var(--ac)"/><g style="fill:var(--nv)"><rect x="16.3" y="24.6" width="37.4" height="8.3" rx="4.15"/><rect x="45.7" y="24.6" width="8.6" height="37.6" rx="4.3"/><rect x="61.7" y="24.6" width="22" height="8.3" rx="4.15"/><path d="M39.1 65.2 50 69.4l10.7-4.4L50 91.3z"/></g></svg><b class="pzt"><em>●</em>Portos<br><em>●</em>Tiport</b></a>
   <button type="button" class="pzo${isMe ? ' pzout' : ''}" id="pzW">${isMe ? PZ_OUT : PZ_IN}</button></div>
 </dialog>
@@ -322,7 +323,7 @@ $('pzW')?.addEventListener('click', () => {
     [$('pzFoot'), $('pzMenu')].forEach(fb => { if (fb) { fb.querySelector('span').textContent = 'Partnerská zóna' + (on ? ' · ' + slug : ''); const d = fb.querySelector('.pzdot'); if (d) d.hidden = !on; } }); };
   pzSet(false);
   const n = document.createElement('p'); n.className = 'pzn'; n.setAttribute('role', 'status');
-  n.innerHTML = `<span><b>Odhlásené: ${!isTip && RAW.meno ? esc(RAW.meno) + ' · ' : ''}${esc(outK)}</b>Stránka ostáva poradcovi, kalkulačky aj kontakt sa nemenia.</span><button type="button">Vrátiť</button>`;
+  n.innerHTML = `<span><b>Odhlásené: ${!isTip && RAW.meno ? esc(menoK(RAW.meno)) + ' · ' : ''}${esc(outK)}</b>Stránka ostáva poradcovi, kalkulačky aj kontakt sa nemenia.</span><button type="button">Vrátiť</button>`;
   $('pzD').appendChild(n);
   n.querySelector('button').addEventListener('click', () => { try { localStorage.setItem('vsgPoradca', outK); } catch (_) {}
     outK = ''; n.remove(); pzSet(true); });

@@ -1653,3 +1653,4 @@ dialog#fsD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;box-
 #pzD .pzn button{position:static!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;margin:0!important;min-height:40px;padding:0 12px!important;border:1px solid var(--ac)!important;border-radius:8px;white-space:nowrap}
 #pzD:has(.pzn) .pzf{display:none}
 @media(max-width:350px){#pzD .pzg.pz3 .pzo span{font-size:9px!important;letter-spacing:.02em!important}}
+@media(max-width:405px){#pzD .pzn b{font-size:13px;letter-spacing:-.02em}#pzD .pzn button{padding:0 9px!important}#pzD .pzn{padding:10px!important;gap:8px}}
