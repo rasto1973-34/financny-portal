@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612231744"></script>
+<script src="paleta.js?v=202612231745"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hypotekárna kalkulačka</title>
 <meta name="description" content="Spočítajte si splátku hypotéky a o koľko skôr ju splatíte s mimoriadnymi splátkami. Úspora na úrokoch a graf zostatku.">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612231744">
+<link rel="stylesheet" href="style.css?v=202612231745">
 <style>
 /* mobil: pásik s mesačnou splátkou dole, kým klient nastavuje hypotéku */
 .stk{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
@@ -217,8 +217,8 @@
 
 <div class="stk" id="stk" hidden><button type="button" id="stkB"><span id="stkL">Mesačná splátka<small>orientačný výpočet</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612231744"></script>
-<script src="common.js?v=202612231744"></script>
+<script src="poradcovia.js?v=202612231745"></script>
+<script src="common.js?v=202612231745"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -401,8 +401,8 @@ function cFix(){ const B = val('fB'), R0 = val('fR0', 0, 20), R1 = val('fR1', 0,
   $('fC0r').textContent = pc(R0, 2); $('fC0p').textContent = eur(P0, 2); $('fC1r').textContent = pc(R1, 2); $('fC1p').textContent = eur(P1, 2);
   $('fKp').innerHTML = rows([['Rozdiel mesačnej splátky', (d > 0 ? '+' : d < 0 ? '−' : '') + eur(Math.abs(d), 2), d > 0 ? 'hwarn' : 'ac'], ['Rozdiel v percentách', (d > 0 ? '+' : d < 0 ? '−' : '') + pc(Math.abs(dp)), ''], ['Rozdiel za jeden rok', (d > 0 ? '+' : d < 0 ? '−' : '') + eur(Math.abs(d) * 12), '']]);
   $('fBars').innerHTML = bars([['Pôvodná modelová splátka (' + pc(R0, 2) + ')', P0, 0], ['Nová splátka (' + pc(R1, 2) + ')', P1, 1]], Math.max(P0, P1));
-  $('fTab').innerHTML = '<table><tr><th>Úroková sadzba</th><th>Mesačná splátka</th><th>Rozdiel oproti pôvodnej</th></tr>' + [-2, -1, 0, 1, 2].map(o => Math.round((R1 + o) * 100) / 100).filter(R => R >= 0).map(R => { const P = ann(B, R, n), x = P - P0;
-    return `<tr${Math.abs(R - R1) < 1e-9 ? ' class="on"' : ''}><td>${pc(R, 2)}</td><td>${eur(P, 2)}</td><td>${(x > 0 ? '+' : x < 0 ? '−' : '') + eur(Math.abs(x), 2)}</td></tr>`; }).join('') + '</table>';
+  $('fTab').innerHTML = '<table><tr><th>Úroková sadzba</th><th>Mesačná splátka</th><th>Rozdiel oproti pôvodnej</th></tr>' + [-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3].map(o => Math.round((R1 + o) * 100) / 100).filter(R => R >= 0).map(R => { const P = ann(B, R, n), x = P - P0;
+    return `<tr${Math.abs(R - R1) < 1e-9 ? ' class="on"' : ''}><td>${Math.abs(R1 * 10 - Math.round(R1 * 10)) < 1e-6 ? pc(R) : pc(R, 2)}</td><td>${eur(P, 2)}</td><td>${(x > 0 ? '+' : x < 0 ? '−' : '') + eur(Math.abs(x), 2)}</td></tr>`; }).join('') + '</table>';
   return [eur(P1, 2), 'Nová mesačná splátka']; }
 
 const CALC = {pay: cPay, ref: cRef, fix: cFix};
