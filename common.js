@@ -67,6 +67,8 @@ const advLbl = isMe ? 'Prihlásený: ' + esc(slug) : 'Pre poradcov';   // rovnak
 const badge = !isAdv ? '' : isTip
   ? (RAW.vzor ? `<span class="adv vzt" id="adv" title="Vzorová stránka tipéra ${esc(slug)}"><em class="vz">VZOR</em><small>${esc(slug)}</small></span>`
      : isMe ? `<span class="adv vzt" id="adv" title="Prihlásený tipér ${esc(slug)}"><small>${esc(slug)}</small></span>` : '')   // tipér: kód vidí len on sám (prihlásený); vzor so štítkom
+  : AG.foto   // fotka namiesto mena (len kto ju má v poradcovia.js)
+  ? `<span class="adv ft" id="adv"><img src="${esc(AG.foto)}" alt="${esc(AG.meno)}" title="${esc(AG.meno)}" width="56" height="56"></span>`
   : AG.meno
   ? `<span class="adv nm" id="adv"><b>${esc(NM[0])}</b><b>${esc(NM.slice(1).join(' '))}</b><small>${esc(slug)}${AG.vzor ? ' <em class="vz">VZOR</em>' : ''}</small></span>`
   : `<span class="adv" id="adv" title="Stránka poradcu ${esc(slug)}"><b>${esc(AG.inicialy || '')}</b><small>${esc(slug)}</small></span>`;
