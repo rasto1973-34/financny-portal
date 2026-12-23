@@ -322,7 +322,7 @@ $('pzW')?.addEventListener('click', () => {
     [$('pzFoot'), $('pzMenu')].forEach(fb => { if (fb) { fb.querySelector('span').textContent = 'Partnerská zóna' + (on ? ' · ' + slug : ''); const d = fb.querySelector('.pzdot'); if (d) d.hidden = !on; } }); };
   pzSet(false);
   const n = document.createElement('p'); n.className = 'pzn'; n.setAttribute('role', 'status');
-  n.innerHTML = `<span><b>Poradca ${!isTip && RAW.meno ? esc(RAW.meno) + ' ' : ''}(${esc(outK)}) je odhlásený.</b> Stránka ostáva jeho – kalkulačky aj kontakt sa nemenia.</span><button type="button">Vrátiť</button>`;
+  n.innerHTML = `<span><b>Odhlásené: ${!isTip && RAW.meno ? esc(RAW.meno) + ' · ' : ''}${esc(outK)}</b>Stránka ostáva poradcovi, kalkulačky aj kontakt sa nemenia.</span><button type="button">Vrátiť</button>`;
   $('pzD').appendChild(n);
   n.querySelector('button').addEventListener('click', () => { try { localStorage.setItem('vsgPoradca', outK); } catch (_) {}
     outK = ''; n.remove(); pzSet(true); });

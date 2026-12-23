@@ -1648,3 +1648,8 @@ dialog#fsD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;box-
 #fsD .fsw{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding:14px;border-radius:10px;background:var(--ac);color:var(--nv);text-decoration:none;font-size:17px}#fsD .fsw svg{width:24px;height:24px;fill:currentColor}
 .pzd .pzf{font-size:14px;margin:0 0 14px}.pzd .pzf .lnk{display:inline;width:auto;margin:0 0 0 6px;padding:4px;font-size:14px;color:var(--ac);background:none;border:0;text-decoration:underline;cursor:pointer}
 #fsD h2:focus{outline:none}
+/* hlásenie po odhlásení: text a tlačidlo Vrátiť vždy vnútri rámika */
+#pzD .pzn{box-sizing:border-box;width:100%;max-width:none}#pzD .pzn span{flex:1 1 auto;min-width:0;line-height:1.4}#pzD .pzn b{display:block;margin-bottom:2px}
+#pzD .pzn button{position:static!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;margin:0!important;min-height:40px;padding:0 12px!important;border:1px solid var(--ac)!important;border-radius:8px;white-space:nowrap}
+#pzD:has(.pzn) .pzf{display:none}
+@media(max-width:350px){#pzD .pzg.pz3 .pzo span{font-size:9px!important;letter-spacing:.02em!important}}
