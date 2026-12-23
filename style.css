@@ -1642,3 +1642,9 @@ dialog#ftD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;box-
 /* okno kontaktu: čitateľnejší malý text */
 #ftD h2{font-size:22px}#ftD p{font-size:16px;line-height:1.4;color:color-mix(in srgb,#fff 82%,var(--crd));text-wrap:balance}#ftD .pzo b{font-size:17px}#ftD .pzg .pzo span{font-size:15px!important;font-weight:600;color:color-mix(in srgb,#fff 86%,var(--crd));white-space:nowrap}#ftD .pzg.one .pzo span{font-size:20px!important;font-weight:700;color:#fff}
 @media(max-width:345px){#ftD p{font-size:15px}#ftD .pzg:not(.one) .pzo span{font-size:13.5px!important}}
+/* súhlas PFA so zverejnením fotky */
+dialog#fsD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;box-sizing:border-box;margin:auto!important}#fsD h2{font-size:22px;margin:4px 36px 12px 0}#fsD p{font-size:16px;line-height:1.45;margin:0 0 12px}#fsD .fsn{font-size:14px;color:color-mix(in srgb,#fff 74%,var(--crd))}
+#fsD .fsb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}#fsD .fsb .btn{width:100%;margin:0;padding:14px 8px;font-size:16px;text-align:center;justify-content:center}
+#fsD .fsw{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding:14px;border-radius:10px;background:var(--ac);color:var(--nv);text-decoration:none;font-size:17px}#fsD .fsw svg{width:24px;height:24px;fill:currentColor}
+.pzd .pzf{font-size:14px;margin:0 0 14px}.pzd .pzf .lnk{display:inline;width:auto;margin:0 0 0 6px;padding:4px;font-size:14px;color:var(--ac);background:none;border:0;text-decoration:underline;cursor:pointer}
+#fsD h2:focus{outline:none}

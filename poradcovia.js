@@ -75,9 +75,9 @@ window.PORADCOVIA = {
   'V1172': { rola: 'PFA', inicialy: 'AL', meno: 'Andrea Lackovičová', telefon: '0915 337 323', promo: '3477-V1172', kody: KODY_VSG },
   'V0009': { rola: 'PFA', inicialy: 'RC', meno: 'Roman Chilý', telefon: '0915 883 425', promo: '3474-V0009', kody: KODY_VSG },
   'V0015': { rola: 'PFA', inicialy: 'JŠ', meno: 'Jaroslav Švantner', telefon: '0915 983 819', promo: '3473-V0015', kody: KODY_VSG },
-  'V0022': { rola: 'PFA', inicialy: 'JT', meno: 'Jaroslav Tunák', foto: 'foto/V0022.jpg?v=3', telefon: '0907 663 920', promo: '3478-V0022', kody: KODY_VSG },
+  'V0022': { rola: 'PFA', inicialy: 'JT', meno: 'Jaroslav Tunák', foto: 'foto/V0022.jpg?v=3', fotoSuhlas: 'ano', telefon: '0907 663 920', promo: '3478-V0022', kody: KODY_VSG },
   'V1111': { rola: 'PFA', inicialy: 'RH', meno: 'Richard Hudec', telefon: '0905 910 986', promo: '3716-P3659', kody: KODY_VSG },
-  'V0018': { aktivny: false, rola: 'PFA', inicialy: 'VM', meno: 'Vladimír Mulík', telefon: '0905 240 927', promo: '3717-P3659', kody: KODY_VSG },
+  'V0018': { rola: 'PFA', inicialy: 'VM', meno: 'Vladimír Mulík', telefon: '0905 240 927', promo: '3717-P3659', kody: KODY_VSG },
   'V1601': { aktivny: false, rola: 'PFA', inicialy: 'RB', meno: 'Richard Buzinkai', promo: '3718-P3659', kody: KODY_VSG },
   'V1679': { aktivny: false, rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
   'V2022': { aktivny: false, rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
