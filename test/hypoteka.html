@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612262137d"></script>
+<script src="paleta.js?v=202612262140e"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <title>TESTOVACIA – Hypotekárna kalkulačka</title>
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612262137d">
+<link rel="stylesheet" href="style.css?v=202612262140e">
 <style>
 /* mobil: pásik s mesačnou splátkou dole, kým klient nastavuje hypotéku */
 .stk{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
@@ -61,6 +61,7 @@
 .vct + .vcall{margin-top:10px}
 .vct{margin:22px 0 0;font:600 14.5px/1.4 Archivo,sans-serif;color:#dfe4f0}
 /* prepínač štýlu grafu – rovnaké tlačidlá ako Mesačne / Ročne / Jednorazovo; rok a zostatok bežia vpravo hore v grafe */
+#hT1{white-space:normal!important;overflow-wrap:normal}.seg#hEx{display:flex}.seg#hEx button{flex:1 1 0!important;min-width:0!important;padding:0 1px!important}
 .gsw{position:relative;margin:18px 0 14px}.gsw .seg{width:100%;margin:0;display:flex}.gsw .seg button{flex:1 1 0!important;min-width:0!important;padding-inline:1px!important}
 .gyr{position:absolute;right:12px;top:calc(100% + 28px);font:600 14px Archivo,sans-serif;color:var(--mut);white-space:nowrap;background:var(--crd);padding:4px 8px;border-radius:8px;pointer-events:none}.gyr[hidden]{display:none}.gyr b{color:var(--ac);font-size:18px;margin-left:4px}
 </style>
@@ -223,8 +224,8 @@
 
 <div class="stk" id="stk" hidden><button type="button" id="stkB"><span id="stkL">Mesačná splátka<small>orientačný výpočet</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612262137d"></script>
-<script src="common.js?v=202612262137d"></script>
+<script src="../poradcovia.js?v=202612262140e"></script>
+<script src="common.js?v=202612262140e"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -270,7 +271,7 @@ function calc(){
   $('hI0').textContent = eur(s0.int);
   $('hI0l').textContent = E > 0 ? 'Úroky bez mimoriadnych splátok' : 'Úroky spolu';
   $('hI1').textContent = eur(s1.int);
-  $('hT1').textContent = dur(s1.m);
+  $('hT1').innerHTML = dur(s1.m).split(' a ').map(t => `<span style="white-space:nowrap">${t.replace(/mesiac(ov|e)?/, 'mes.')}</span>`).join(' ');
   { const y0 = new Date().getFullYear(), sm2 = s0.m - s1.m;   // časová os: kedy budete bez dlhu
     $('hTl0').textContent = dur(s0.m); $('hTl1').textContent = dur(s1.m);
     $('hTb0').style.width = '100%'; $('hTb1').style.width = (s0.m ? s1.m / s0.m * 100 : 100).toFixed(1) + '%';
@@ -326,7 +327,8 @@ const gMark = () => $('gSt').querySelectorAll('button').forEach(b => b.setAttrib
 gMark();
 /* okienka rovnako veľké ako rýchle voľby vľavo (90 000 € / 140 000 € / 190 000 €); na mobile cez celú šírku grafu */
 const gSize = () => { const b = document.querySelector('.qv[data-for=hA] button'), w = b.getBoundingClientRect().width, g = $('gSt'), n = g.children.length, mx = g.parentElement.clientWidth; if (!w || !mx) return;
-  g.style.width = n * w + 2 <= mx ? Math.round(n * w + 2) + 'px' : '100%'; const c = getComputedStyle(b); g.querySelectorAll('button').forEach(x => { x.style.setProperty('font-size', n * w + 2 <= mx || mx > 400 ? c.fontSize : mx < 280 ? '12px' : '13px', 'important'); x.style.setProperty('height', matchMedia('(min-width:861px)').matches ? c.height : '44px', 'important'); x.style.setProperty('min-height', '0', 'important'); }); };
+  g.style.width = n * w + 2 <= mx ? Math.round(n * w + 2) + 'px' : '100%'; const c = getComputedStyle(b); g.querySelectorAll('button').forEach(x => { x.style.setProperty('font-size', n * w + 2 <= mx || mx > 400 ? c.fontSize : mx < 240 ? '10px' : mx < 280 ? '12px' : '13px', 'important'); x.style.setProperty('height', c.height, 'important'); x.style.setProperty('min-height', '0', 'important'); });
+  $('hEx').querySelectorAll('button').forEach(x => { x.style.setProperty('height', c.height, 'important'); x.style.setProperty('min-height', '0', 'important'); x.style.setProperty('font-size', innerWidth < 340 ? '10.5px' : innerWidth < 380 ? '12.5px' : c.fontSize, 'important'); }); };
 new ResizeObserver(gSize).observe($('hEx')); addEventListener('resize', gSize); gSize();
 const gPlay = () => { draw(); if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const W = $('ch').clientWidth, last = A0[A0.length-1][0], T = 2800, r = document.getElementById('gCr'); let t0 = 0;
@@ -499,6 +501,6 @@ document.querySelector('.calc[data-hm="new"]').addEventListener('click', () => s
 }
 </script>
 <script type="module" src="hot.js"></script>
-<script src="pomocnik.js?v=202612262137d"></script>
+<script src="pomocnik.js?v=202612262140e"></script>
 </body>
 </html>
