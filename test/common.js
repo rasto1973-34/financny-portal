@@ -561,7 +561,7 @@ window.VSG = {ASK,
 /* jemný pohyb (vypnutý pri „obmedziť pohyb"): zjavovanie prvkov pri posúvaní a počítadlo čísel */
 /* koláč (s voľbou mimoriadnej splátky hneď pod ním) a pruhy: na mobile pri výsledku, na počítači v ľavom stĺpci, ak to vyrovná stĺpce */
 (() => {
-  const F = document.querySelector('.calc .fields'), R = document.querySelector('.calc .res'), ch = R && R.querySelector('.chart');
+  const F = document.querySelector('.calc .fields'), R = document.querySelector('.calc .res'), ch = R && (R.querySelector('.gsw') || R.querySelector('.chart'));
   const pie = document.querySelector('.calc .pie'), opt = document.querySelector('.calc .fld.opt'), tl = document.querySelector('.calc .tl');
   const units = [[pie, opt].filter(Boolean), [tl].filter(Boolean)].filter(u => u.length && u[0]); if (!F || !ch || !units.length) return;
   const box = document.createElement('div'); box.className = 'fx';

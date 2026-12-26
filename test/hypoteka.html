@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612262121"></script>
+<script src="paleta.js?v=202612262127"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <title>TESTOVACIA – Hypotekárna kalkulačka</title>
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612262121">
+<link rel="stylesheet" href="style.css?v=202612262127">
 <style>
 /* mobil: pásik s mesačnou splátkou dole, kým klient nastavuje hypotéku */
 .stk{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
@@ -60,6 +60,20 @@
 .hk>div,.hbars .tr{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
 .vct + .vcall{margin-top:10px}
 .vct{margin:22px 0 0;font:600 14.5px/1.4 Archivo,sans-serif;color:#dfe4f0}
+/* prepínač štýlu grafu + prehratie */
+.gsw{display:flex;align-items:center;gap:10px;margin:18px 0 8px;min-height:36px}
+.gst{display:flex;margin-left:auto;border:1px solid #ffffff2e;border-radius:9px;overflow:hidden;flex:none}
+.gsw button{font:600 13px Archivo,sans-serif;height:36px;padding:0 12px;background:none;border:0;color:var(--mut);cursor:pointer;white-space:nowrap}
+.gst button+button{border-left:1px solid #ffffff2e}
+.gst button[aria-pressed=true]{background:var(--ac);color:var(--bgd,#0b0f14)}
+.gsw .gpl{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ac);border-radius:9px;color:var(--ac);flex:none}
+.gpl svg{width:14px;height:14px;fill:currentColor}.gpl.on svg{display:none}
+.gyr{font:600 13px Archivo,sans-serif;color:var(--mut);white-space:nowrap}.gyr b{color:var(--ac);font-size:15px;margin-left:4px}
+html:not(.dark) .gst,html:not(.dark) .gst button+button{border-color:#c9cede}
+.gsw button:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+@media(max-width:700px){.gsw{flex-wrap:wrap;gap:8px}.gsw button{height:44px;padding:0 10px}}
+@media(max-width:380px){.gsw{gap:6px}.gsw button{padding:0 7px}.gsw .gpl{gap:4px}}
+@media(max-width:700px){.gyr{order:3;width:100%;text-align:center}}
 </style>
 </head>
 <body data-page="hypoteka">
@@ -118,6 +132,8 @@
       <div class="tr"><span>S mimoriadnymi splátkami</span><b id="hTl1"></b></div><div class="tb"><i class="t1" id="hTb1"></i></div>
       <div class="tf"><span id="hTf0"></span><span id="hTfm"></span><span id="hTf1"></span></div>
     </div>
+    <div class="gsw"><button type="button" class="gpl" id="gPl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Prehrať</span></button><output class="gyr" id="gYr" hidden></output>
+      <div class="gst" id="gSt" role="group" aria-label="Štýl grafu"><button type="button" data-g="plocha">Plocha</button><button type="button" data-g="stlpce">Stĺpce</button><button type="button" data-g="ciary">Čiary</button></div></div>
     <svg class="chart" id="ch" role="img" aria-label="Graf zostatku hypotéky bez a s mimoriadnymi splátkami"></svg>
     <div class="leg" id="hLeg"><span><i style="background:#9aa1b5"></i>Zostatok bez mimoriadnych splátok</span><span><i style="background:var(--ac)"></i>Zostatok s mimoriadnymi splátkami</span></div>
     <p class="note" style="margin:18px 0 0">Výpočet je orientačný a predpokladá rovnakú úrokovú sadzbu počas celej doby splácania. Pri úveroch na bývanie môžete bez poplatku uskutočniť mimoriadnu splátku raz za kalendárny mesiac, pričom ich celková výška nesmie v rámci tohto bezplatného limitu presiahnuť 30 % istiny úveru za kalendárny rok. Presné podmienky si overte vo svojej banke.</p>
@@ -219,8 +235,8 @@
 
 <div class="stk" id="stk" hidden><button type="button" id="stkB"><span id="stkL">Mesačná splátka<small>orientačný výpočet</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612262121"></script>
-<script src="common.js?v=202612262121"></script>
+<script src="../poradcovia.js?v=202612262127"></script>
+<script src="common.js?v=202612262127"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -285,7 +301,10 @@ function calc(){
   draw();
 }
 window.VSGdraw = (w, h) => draw(w, h);   // pre PDF: graf v pevnej veľkosti
+let gT = 'plocha', gRun = 0; try { const v = localStorage.getItem('vsgGrafH'); if (['plocha', 'stlpce', 'ciary'].includes(v)) gT = v; } catch (_) {}   // štýl grafu, zapamätá sa v prehliadači
+const balAt = (a, t) => { for (let i = 1; i < a.length; i++) if (a[i][0] >= t) { const p = a[i-1], q = a[i]; return p[1] + (q[1] - p[1]) * (t - p[0]) / ((q[0] - p[0]) || 1); } return 0; };
 function draw(fw, fh){
+  gStop();
   if (typeof fw !== 'number') fw = 0; if (typeof fh !== 'number') fh = 0;   // volá ho aj ResizeObserver s inými argumentmi
   const svg = $('ch'), W = fw || svg.clientWidth || 600, H = fh || 270, pl = fw ? 130 : 70, pb = 26, pt = 10;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -296,10 +315,32 @@ function draw(fw, fh){
   const step = Math.max(1, Math.ceil(last / Math.max(2, Math.floor((W-pl)/(fw ? 125 : 70)))));
   const xt = []; for (let t = 0; t <= last; t += step) xt.push(t);
   const off = document.body.classList.contains('noE');   // bez mimoriadnej splátky: len jedna plocha
+  const xb = t => gT === 'stlpce' ? pl + bw / 2 + (W-pl-12-bw) * t / last : x(t), bw = (W-pl-12) / (Math.ceil(last) + 1);
+  const bars = (a, f) => Array.from({length: Math.ceil(last) + 1}, (_, t) => { const v = balAt(a, t) || (t ? 0 : a[0][1]), h = H-pb - y(v), w = Math.max(2, bw * .72); return v > 0 && h > .5 ? `<rect x="${(xb(t)-w/2).toFixed(1)}" y="${y(v).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(3, w/3, h/2).toFixed(1)}" ${f}/>` : ''; }).join('');
+  const l0 = `<path d="${line(A0)}" fill="none" stroke="#9aa1b5" stroke-width="2"/>`, l1 = `<path d="${line(A1)}" fill="none" style="stroke:var(--ac)" stroke-width="${gT === 'ciary' ? 3.5 : 2.5}"/>`;
+  const body = gT === 'stlpce' ? (off ? '' : bars(A0, 'fill="#8993a8" fill-opacity=".55"')) + bars(A1, 'style="fill:var(--ac)"')
+    : gT === 'ciary' ? (off ? '' : l0) + l1
+    : (off ? '' : `<path d="${area(A0)}" fill="#8993a8" fill-opacity=".45"/>`) + `<path d="${area(A1)}" style="fill:var(--ac)" fill-opacity=".8"/>` + (off ? '' : l0) + l1;
   svg.innerHTML = [0,.5,1].map(f => `<line x1="${pl}" x2="${W-12}" y1="${y(maxV*f)}" y2="${y(maxV*f)}" stroke="#dfe2ec"/><text x="${pl-8}" y="${y(maxV*f)+4}" text-anchor="end" font-size="12" fill="#555c72">${eur(maxV*f)}</text>`).join('')
-    + (off ? `<path d="${area(A1)}" style="fill:var(--ac)" fill-opacity=".8"/><path d="${line(A1)}" fill="none" style="stroke:var(--ac)" stroke-width="2.5"/>` : `<path d="${area(A0)}" fill="#8993a8" fill-opacity=".45"/><path d="${area(A1)}" style="fill:var(--ac)" fill-opacity=".8"/><path d="${line(A0)}" fill="none" stroke="#9aa1b5" stroke-width="2"/><path d="${line(A1)}" fill="none" style="stroke:var(--ac)" stroke-width="2.5"/>`)
-    + xt.map(t => `<text x="${x(t)}" y="${H-6}" text-anchor="${t===0?'start':t+step>last?'end':'middle'}" font-size="12" fill="#555c72">${t}. rok</text>`).join('');
+    + '<defs><clipPath id="gCl"><rect id="gCr" x="0" y="0" width="' + W + '" height="' + H + '"/></clipPath></defs><g clip-path="url(#gCl)">' + body + '</g>'
+    + xt.map(t => `<text x="${xb(t)}" y="${H-6}" text-anchor="${t===0?'start':t+step>last?'end':'middle'}" font-size="12" fill="#555c72">${t}. rok</text>`).join('');
 }
+/* štýl grafu a prehratie po rokoch */
+function gStop(){ if (gRun) cancelAnimationFrame(gRun); gRun = 0; $('gYr').hidden = true; $('gPl').classList.remove('on'); $('gPl').querySelector('span').textContent = 'Prehrať'; }
+const gMark = () => $('gSt').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === gT));
+gMark();
+$('gSt').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; gT = b.dataset.g; try { localStorage.setItem('vsgGrafH', gT); } catch (_) {} gMark(); draw(); });
+$('gPl').addEventListener('click', () => {
+  if (gRun) { draw(); return; }
+  draw();
+  const W = $('ch').clientWidth, last = A0[A0.length-1][0], T = 4500; let t0 = 0;
+  $('gYr').hidden = false; $('gPl').classList.add('on'); $('gPl').querySelector('span').textContent = 'Zastaviť';
+  const krok = n => { t0 = t0 || n; const k = Math.min(1, (n - t0) / T), r = document.getElementById('gCr'), t = Math.round(last * k);
+    if (r) r.setAttribute('width', 70 + (W - 70) * k);
+    $('gYr').innerHTML = `${t}. rok <b>${eur(t ? balAt(A1, t) : A1[0][1])}</b>`;
+    if (k < 1) gRun = requestAnimationFrame(krok); else { gRun = 0; $('gPl').classList.remove('on'); $('gPl').querySelector('span').textContent = 'Prehrať'; } };
+  gRun = requestAnimationFrame(krok);
+});
 /* simulácia z odkazu: hypoteka.html?a=90000&r=3.9&y=30&e=2000 */
 const Q = new URLSearchParams(location.search), F = {a:'hA', r:'hR', y:'hY', e:'hE', em:'hEm', ej:'hEj',
   pp:'pP', pr:'pR', py:'pY', rb:'rB', r0:'rR0', r1:'rR1', ry:'rY', rc:'rC', rf:'rF', fb:'fB', f0:'fR0', f1:'fR1', fy:'fY'};
@@ -462,6 +503,6 @@ document.querySelector('.calc[data-hm="new"]').addEventListener('click', () => s
 }
 </script>
 <script type="module" src="hot.js"></script>
-<script src="pomocnik.js?v=202612262121"></script>
+<script src="pomocnik.js?v=202612262127"></script>
 </body>
 </html>
