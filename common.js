@@ -12,7 +12,7 @@ const slug = findKey(q.get('p'));
 const RAW = ALL[slug] || ALL.vsg || Object.values(ALL)[0] || {kody:{}};
 const isTip = !!slug && RAW.rola === 'tiper';
 const PFA = isTip ? (ALL[RAW.pod] || ALL.vsg) : RAW;     // tipér používa promo a kalkulačky svojho PFA
-const TLM_H = '<label class="tlm"><span>Tlmené</span><input type="range" min="0" max="100" step="5" value="100" aria-label="Sila farieb"><span>Plné</span></label>';   // posuvník tlmenia farieb
+const TLM_H = '<label class="tlm"><span>ČB</span><input type="range" min="0" max="100" step="10" value="100" aria-label="Sila farieb"><span>Plné</span></label>';   // posuvník tlmenia farieb
 const AG = isTip ? Object.assign({}, PFA, RAW, {promo: PFA.promo, kody: PFA.kody, inicialy: '', meno: '', firma: false}) : RAW;
 const isAdv = !!slug && !AG.firma;
 const link = (k, promo) => (S.kalkulacka || '') + ((window.ODKAZY || {})[k] || k) + '?promo_kod=' + encodeURIComponent(promo || AG.promo || '');
@@ -37,7 +37,7 @@ stat('navsteva', isMe ? '' : (location.hash || '').slice(1));
   const out = () => { if (gone) return; gone = true; stat('odchod', Math.round((Date.now() - vis) / 1000) + ' s'); };
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') out(); else if (gone) { gone = false; vis = Date.now(); stat('navrat'); } });
   addEventListener('pagehide', out); }   // klient z odkazu: ktoré poistenie (prázdne = celá stránka)
-if (window.VSGPaleta) { const ps = VSGPaleta.set; VSGPaleta.set = n => { ps(n); stat('farba', (VSGPaleta.list[n] || [])[0] || ''); }; }   // zmena farebnej palety
+if (window.VSGPaleta) { const ps = VSGPaleta.set.bind(VSGPaleta); VSGPaleta.set = n => { ps(n); stat('farba', (VSGPaleta.list[n] || [])[0] || ''); }; }   // zmena farebnej palety
 document.addEventListener('click', ev => { const t = ev.target.closest ? ev.target : ev.target.parentElement; if (!t) return;
   const txt = el => (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40);
   let m;
@@ -514,7 +514,7 @@ if (window.VSGPaleta?.tlm && $('palB')) {
   document.body.insertAdjacentHTML('beforeend', `<div id="tlP" hidden>${TLM_H}</div>`);
   const box = $('tlP'), all = document.querySelectorAll('.tlm input'); let tT = 0, drzi = false;
   const hide = () => { clearTimeout(tT); box.hidden = true; }, wait = () => { clearTimeout(tT); if (!drzi) tT = setTimeout(hide, 3000); };
-  const sync = () => all.forEach(x => { x.value = PV.tlm(); x.setAttribute('aria-valuetext', x.value === '100' ? 'plné farby' : x.value + ' %'); });
+  const sync = () => all.forEach(x => { x.value = PV.tlm(); x.setAttribute('aria-valuetext', x.value === '100' ? 'plné farby' : x.value === '0' ? 'čiernobiela' : x.value + ' %'); });
   const show = e => { const t = e.currentTarget.getBoundingClientRect(), W = document.documentElement.clientWidth; box.hidden = false;
     const w = box.offsetWidth, h = box.offsetHeight, dole = t.bottom + h + 14 < innerHeight;   // pod paletou, keď tam nie je miesto, tak nad ňou
     box.style.left = Math.max(10, Math.min(W - w - 10, t.left + t.width / 2 - w / 2)) + scrollX + 'px';
