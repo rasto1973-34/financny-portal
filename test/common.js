@@ -591,7 +591,7 @@ function buildPrint(){
     const lb = f.querySelector('label'); if (!lb || f.dataset.pdf === 'no' || f.closest('[hidden]') || lb.closest('[hidden]')) return ''; const c = lb.cloneNode(true); c.querySelectorAll('small,b,.tg').forEach(x => x.remove());
     const inp = f.querySelector('.inp input') || f.querySelector('input[type=number]'), b = lb.querySelector('b');
     const sel = f.querySelector('.seg:not(.qv) button[aria-pressed="true"]');
-    const val = f.classList.contains('opt') && !f.classList.contains('on') ? 'nie' : inp ? nf(inp.value) + ' ' + t(inp.parentElement.querySelector('span')) : t(b) || (sel ? t(sel) + (f.dataset.zi && sel.dataset.z === 'v' ? ', ' + t(f.nextElementSibling.querySelector('button[aria-pressed="true"]')).toLowerCase().slice(0, 4) + '. výdavky' : '') : '');
+    const val = f.classList.contains('opt') && !f.classList.contains('on') ? 'nie' : inp ? nf(inp.value) + ' ' + t(inp.parentElement.querySelector('span')) : t(b) || (sel ? t(sel) + (f.dataset.zi && sel.dataset.z === 'v' && f.nextElementSibling.querySelector('[data-z=p]').getAttribute('aria-pressed') === 'true' ? ', paušál' : '') : '');
     return `<tr><td>${esc(t(c).replace(/:$/, ''))}</td><td>${esc(val)}</td></tr>`; }).join('');
   const pick = s => R.querySelector(s), hl = pick('.hl');
   const res = [...C.querySelectorAll('#inc:not([hidden]) .incm'), ...(hl ? hl.querySelectorAll(':scope > div') : []), ...[...R.querySelectorAll('.kpis > div')].filter(d => d.offsetParent), ...R.querySelectorAll('.hk > div'), ...R.querySelectorAll('.gkp:not([hidden]) > div')]
