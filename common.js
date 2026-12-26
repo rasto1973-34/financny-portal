@@ -512,8 +512,8 @@ $('palL')?.addEventListener('click', () => setTimeout(thmL, 0));
 if (window.VSGPaleta?.tlm && $('palB')) {
   const PV = window.VSGPaleta;
   document.body.insertAdjacentHTML('beforeend', `<div id="tlP" hidden>${TLM_H}</div>`);
-  const box = $('tlP'), all = document.querySelectorAll('.tlm input'); let tT = 0;
-  const hide = () => { clearTimeout(tT); box.hidden = true; }, wait = () => { clearTimeout(tT); tT = setTimeout(hide, 5000); };
+  const box = $('tlP'), all = document.querySelectorAll('.tlm input'); let tT = 0, drzi = false;
+  const hide = () => { clearTimeout(tT); box.hidden = true; }, wait = () => { clearTimeout(tT); if (!drzi) tT = setTimeout(hide, 3000); };
   const sync = () => all.forEach(x => { x.value = PV.tlm(); x.setAttribute('aria-valuetext', x.value === '100' ? 'plné farby' : x.value + ' %'); });
   const show = e => { const t = e.currentTarget.getBoundingClientRect(), W = document.documentElement.clientWidth; box.hidden = false;
     const w = box.offsetWidth, h = box.offsetHeight, dole = t.bottom + h + 14 < innerHeight;   // pod paletou, keď tam nie je miesto, tak nad ňou
@@ -522,6 +522,8 @@ if (window.VSGPaleta?.tlm && $('palB')) {
   $('thm')?.addEventListener('click', show); $('palB').addEventListener('click', show);
   all.forEach(x => x.addEventListener('input', () => { PV.tlm(x.value); sync(); if (!box.hidden) wait(); }));
   document.addEventListener('pointerdown', e => { if (!box.hidden && !e.target.closest('#tlP,#thm,#palB')) hide(); });
+  box.addEventListener('pointerdown', () => { drzi = true; clearTimeout(tT); });   // kým ho drží, nezmizne; 3 s po pustení áno
+  ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, () => { if (drzi) { drzi = false; wait(); } }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
   sync();
 }
