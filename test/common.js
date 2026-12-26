@@ -597,14 +597,17 @@ function buildPrint(){
   const res = [...C.querySelectorAll('#inc:not([hidden]) .incm'), ...(hl ? hl.querySelectorAll(':scope > div') : []), ...[...R.querySelectorAll('.kpis > div')].filter(d => d.offsetParent), ...R.querySelectorAll('.hk > div'), ...R.querySelectorAll('.gkp:not([hidden]) > div')]
     .map(d => `<tr><td>${esc(t(d.querySelector('span')))}</td><td>${esc(t(d.querySelector('b')))}</td></tr>`).join('');
   let svg = '';   // graf nakreslený nanovo v pevnej veľkosti, potom vrátený späť
-  if (window.VSGdraw && HM === 'new') { window.VSGdraw(1000, 420); svg = pick('.chart')?.outerHTML || ''; window.VSGdraw(); }
+  if (window.VSGdraw && HM === 'new') { { const inc = C.querySelector('#inc:not([hidden])'); window.VSGdraw(1000, !inc ? 420 : inc.querySelector('[data-ext]:not([hidden])') ? 215 : 330); } svg = pick('.chart')?.outerHTML || ''; window.VSGdraw(); }
   const leg = HM === 'new' && !document.body.classList.contains('noE') ? pick('.leg') : null, pie = C.querySelector('.pie');
   const pieH = pie ? `<div class="ppie">${pie.querySelector('svg').outerHTML}<table>
       <tr><td>${esc(t(pie.querySelector('.lbl')))}</td><td>${esc(t(pie.querySelector('.pn')))}</td></tr>
       ${[...pie.querySelectorAll('li')].map(li => `<tr><td><i class="${li.querySelector('i').className}"></i>${esc(t(li.firstChild.nextSibling))}</td><td>${esc(t(li.querySelector('b')))}</td></tr>`).join('')}</table></div>` : '';
   const r = document.createElement('div'); r.id = 'prr';
   const LG = LOGO.replace(/fill="#fff"/g, 'fill="#14242a"').replace(/var\(--ac,#fff\)/g, '#109c8c').replace('class="lgsvg"', 'class="plg"');
-  r.innerHTML = `<div class="plogo">${LG}<span>vsgonline.sk</span></div><div class="ph1"><h1>${PK === 'hypoteka' ? ({new: C.querySelector('#inc:not([hidden])') ? 'Hypotéka podľa príjmu' : 'Hypotéka', ref: 'Refinancovanie hypotéky', fix: 'Koniec fixácie hypotéky'})[HM] || 'Hypotéka' : 'Investícia'} – orientačná simulácia</h1><span>${simU ? `<a class="plnk" href="${esc(simU)}">Simulácia ↗</a> · ` : ''}${dt}</span></div>
+  /* vizitka: poradca z odkazu (alebo prihlásený), inak VSG – ÚVERY s infolinkou; tipér sa neuvádza */
+  const vz = jeN || !AG.meno ? null : AG;
+  const VZ = `<div class="pvz">${vz ? (vz.foto ? `<img src="../${esc(vz.foto)}" alt="">` : `<b class="pvi">${esc(INI)}</b>`) : ''}<div><b>${esc(vz ? vz.meno : 'VSG – ÚVERY s.r.o.')}</b><a class="pvt" href="${esc(telHref(tel))}">${esc(telL)}</a><small>${vz ? 'VSG – ÚVERY s.r.o. · ' : ''}vsgonline.sk</small></div></div>`;
+  r.innerHTML = `<div class="plogo">${LG}${VZ}</div><div class="ph1"><h1>${PK === 'hypoteka' ? ({new: C.querySelector('#inc:not([hidden])') ? 'Hypotéka podľa príjmu' : 'Hypotéka', ref: 'Refinancovanie hypotéky', fix: 'Koniec fixácie hypotéky'})[HM] || 'Hypotéka' : 'Investícia'} – orientačná simulácia</h1><span>${simU ? `<a class="plnk" href="${esc(simU)}">Simulácia ↗</a> · ` : ''}${dt}</span></div>
     <div class="pg2"><section><h3>Zadané údaje</h3><table>${rows}</table></section>
       <section><h3>${esc(t(pick('.lbl')))}</h3><div class="pnum">${esc(t(pick('.bignum')))}</div>${pick('.htx') ? `<p>${esc(t(pick('.htx')))}</p>` : ''}<table>${res}</table></section></div>
     ${svg ? `<section><h3>${PK === 'hypoteka' ? 'Zostatok hypotéky v čase' : 'Vývoj hodnoty investície'}</h3>${svg}${leg ? `<div class="pleg">${leg.innerHTML}</div>` : ''}</section>` : ''}
@@ -612,7 +615,7 @@ function buildPrint(){
     ${C.querySelector('.htab table') ? `<section><h3>${HM === 'fix' ? 'Čo ak banka ponúkne inú sadzbu (modelové sadzby)' : 'Porovnanie súčasnej a novej hypotéky'}</h3>${C.querySelector('.htab table').outerHTML}</section>` : ''}
     ${pieH ? `<section><h3>${PK === 'hypoteka' ? 'Celkové náklady' : 'Vložené a zisk'}</h3>${pieH}</section>` : ''}
     ${C.querySelector('#nNote:not([hidden])') ? `<p class="pnt">${esc(t(C.querySelector('#nNote')))}</p>` : ''}
-    <p class="pnt">Ide o orientačný výpočet. Skutočné hodnoty sa môžu líšiť a výpočet nemusí presne zodpovedať podmienkam banky ani zmluvy. Nie je ponukou ani odporúčaním.</p>`;
+    <p class="pnt pn2">Ide o orientačný výpočet. Skutočné hodnoty sa môžu líšiť a výpočet nemusí presne zodpovedať podmienkam banky ani zmluvy. Nie je ponukou ani odporúčaním.</p>`;
   document.body.appendChild(r);
   document.documentElement.classList.add('prn'); }
 addEventListener('beforeprint', buildPrint);

@@ -1697,3 +1697,9 @@ footer .fbt .pomR.pz:focus-visible{outline:2px solid var(--ac);outline-offset:2p
 /* posuvník bližšie k okienkam, na počítači len pod rýchlou voľbou */
 :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp)>input[type=range]{margin-top:-7px}
 @media(min-width:861px){:is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp)>input[type=range]{grid-column:1/2;width:100%}}
+
+/* vizitka v PDF: poradca alebo VSG – ÚVERY */
+@media print{#prr .pvz{display:flex;align-items:center;gap:3.5mm;border:.8pt solid #cfd4dd;border-left:3pt solid var(--ac);border-radius:2mm;padding:2mm 4.5mm 2mm 3.5mm}
+#prr .pvz img,#prr .pvi{width:14mm;height:14mm;border-radius:50%;object-fit:cover;flex:none}#prr .pvi{display:grid;place-items:center;background:var(--ac);color:#fff!important;font-size:12pt}
+#prr .pvz div>b,#prr .pvz a,#prr .pvz small{display:block;line-height:1.25;white-space:nowrap}#prr .pvz div>b{font-size:11pt}#prr .pvz a.pvt{font-size:13pt;font-weight:800;color:var(--ac)!important;text-decoration:none}#prr .pvz small{font-size:8.5pt;color:#6b7280!important}}
+@media print{#prr .ph1 span{white-space:nowrap;padding-left:6mm}#prr .ph1 h1{font-size:16.5pt;white-space:nowrap}#prr .pg2 td{padding:1.8mm 0}#prr .pnt + .pn2{border:0;padding:0;margin-top:1.5mm}}
