@@ -8,5 +8,14 @@ window.NBS_PRAVIDLA = {
   maxRokov: 30,          // najdlhšia bežná doba splácania
   maxVek: 70,            // vek, do ktorého má byť hypotéka splatená (prieskum 26. 12. 2026: SLSP, Tatra banka, mBank, 365.bank 70; VÚB 72 / 70 / 68 podľa veku; ČSOB 65; UniCredit 65 alebo 70; Prima banka 75)
   minimum: {od: '2026-07-01', do: '2027-06-30', dospely: 295.22, dalsi: 205.96, dieta: 134.80},
-  dti: {zaklad: 8, odVeku: 40, krok: 0.25, najmenej: 3, dochodok: 65}   // najviac 8 ročných príjmov; nad 40 rokov o 0,25 menej za každý rok, ak splácanie presahuje 65 rokov
+  dti: {zaklad: 8, odVeku: 40, krok: 0.25, najmenej: 3, dochodok: 65},   // najviac 8 ročných príjmov; nad 40 rokov o 0,25 menej za každý rok, ak splácanie presahuje 65 rokov
+  /* živnostník: suma „od“ = (základ dane − daň) / 12, suma „do“ = podiel z ročných tržieb / 12.
+     Zdroje: podiel z tržieb slsp.sk (hypotéka pre živnosť a s. r. o., 26. 12. 2026), daň financnasprava.sk (rok 2026) */
+  zivnost: {
+    podielPausal: 0.6, podielSkutocne: 0.4,      // najvyšší podiel z tržieb, ktorý banka uzná (paušálne / skutočné výdavky)
+    pausal: 0.6, pausalMax: 20000,               // paušálne výdavky: 60 % z tržieb, najviac 20 000 € ročne
+    dan: 0.15, danDo: 100000,                    // sadzba 15 % pri ročných príjmoch do 100 000 €
+    danNad: 0.19, danPasmo: 43983.32, danVyssia: 0.25,   // nad 100 000 €: 19 % / 25 % (zjednodušene)
+    nczd: 5966.73, nczdKratenie: 14661.11        // nezdaniteľná časť; pri vyššom základe 14 661,11 − základ / 3
+  }
 };

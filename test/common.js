@@ -588,16 +588,16 @@ function buildPrint(){
   const t = e => e ? e.textContent.replace(/\s+/g, ' ').trim() : '';
   const nf = v => { const n = parseFloat(String(v).replace(/[\s\u00a0\u202f]/g, '').replace(',', '.')); return isFinite(n) ? new Intl.NumberFormat('sk-SK', {maximumFractionDigits: 2}).format(n) : v; };
   const rows = [...C.querySelectorAll('.fld')].map(f => {
-    const lb = f.querySelector('label'); if (!lb || f.closest('[hidden]') || lb.closest('[hidden]')) return ''; const c = lb.cloneNode(true); c.querySelectorAll('small,b,.tg').forEach(x => x.remove());
+    const lb = f.querySelector('label'); if (!lb || f.dataset.pdf === 'no' || f.closest('[hidden]') || lb.closest('[hidden]')) return ''; const c = lb.cloneNode(true); c.querySelectorAll('small,b,.tg').forEach(x => x.remove());
     const inp = f.querySelector('.inp input') || f.querySelector('input[type=number]'), b = lb.querySelector('b');
     const sel = f.querySelector('.seg:not(.qv) button[aria-pressed="true"]');
-    const val = f.classList.contains('opt') && !f.classList.contains('on') ? 'nie' : inp ? nf(inp.value) + ' ' + t(inp.parentElement.querySelector('span')) : t(b) || (sel ? t(sel) : '');
+    const val = f.classList.contains('opt') && !f.classList.contains('on') ? 'nie' : inp ? nf(inp.value) + ' ' + t(inp.parentElement.querySelector('span')) : t(b) || (sel ? t(sel) + (f.dataset.zi && sel.dataset.z === 'v' ? ', ' + t(f.nextElementSibling.querySelector('button[aria-pressed="true"]')).toLowerCase().slice(0, 4) + '. výdavky' : '') : '');
     return `<tr><td>${esc(t(c).replace(/:$/, ''))}</td><td>${esc(val)}</td></tr>`; }).join('');
   const pick = s => R.querySelector(s), hl = pick('.hl');
   const res = [...C.querySelectorAll('#inc:not([hidden]) .incm'), ...(hl ? hl.querySelectorAll(':scope > div') : []), ...[...R.querySelectorAll('.kpis > div')].filter(d => d.offsetParent), ...R.querySelectorAll('.hk > div'), ...R.querySelectorAll('.gkp:not([hidden]) > div')]
     .map(d => `<tr><td>${esc(t(d.querySelector('span')))}</td><td>${esc(t(d.querySelector('b')))}</td></tr>`).join('');
   let svg = '';   // graf nakreslený nanovo v pevnej veľkosti, potom vrátený späť
-  if (window.VSGdraw && HM === 'new') { { const inc = C.querySelector('#inc:not([hidden])'); window.VSGdraw(1000, !inc ? 420 : inc.querySelector('[data-ext]:not([hidden])') ? 215 : 330); } svg = pick('.chart')?.outerHTML || ''; window.VSGdraw(); }
+  if (window.VSGdraw && HM === 'new') { { const inc = C.querySelector('#inc:not([hidden])'); window.VSGdraw(1000, !inc ? 420 : inc.querySelector('[data-ext]:not([hidden]),[data-zi$=t]:not([hidden]),[data-zi="1s"]:not([hidden])') ? 215 : 330); } svg = pick('.chart')?.outerHTML || ''; window.VSGdraw(); }
   const leg = HM === 'new' && !document.body.classList.contains('noE') ? pick('.leg') : null, pie = C.querySelector('.pie');
   const pieH = pie ? `<div class="ppie">${pie.querySelector('svg').outerHTML}<table>
       <tr><td>${esc(t(pie.querySelector('.lbl')))}</td><td>${esc(t(pie.querySelector('.pn')))}</td></tr>
@@ -607,6 +607,7 @@ function buildPrint(){
   /* vizitka: poradca z odkazu (alebo prihlásený), inak VSG – ÚVERY s infolinkou; tipér sa neuvádza */
   const vz = jeN || !AG.meno ? null : AG;
   const VZ = `<div class="pvz">${vz ? (vz.foto ? `<img src="../${esc(vz.foto)}" alt="">` : `<b class="pvi">${esc(INI)}</b>`) : ''}<div><b>${esc(vz ? vz.meno : 'VSG – ÚVERY s.r.o.')}</b><a class="pvt" href="${esc(telHref(tel))}">${esc(telL)}</a><small>${vz ? 'VSG – ÚVERY s.r.o. · ' : ''}vsgonline.sk</small></div></div>`;
+  r.classList.toggle('dl', rows.split('<tr>').length > 12);   // veľa údajov: tesnejšie riadky, aby PDF ostalo na 1 strane
   r.innerHTML = `<div class="plogo">${LG}${VZ}</div><div class="ph1"><h1>${PK === 'hypoteka' ? ({new: C.querySelector('#inc:not([hidden])') ? 'Hypotéka podľa príjmu' : 'Hypotéka', ref: 'Refinancovanie hypotéky', fix: 'Koniec fixácie hypotéky'})[HM] || 'Hypotéka' : 'Investícia'} – orientačná simulácia</h1><span>${simU ? `<a class="plnk" href="${esc(simU)}">Simulácia ↗</a> · ` : ''}${dt}</span></div>
     <div class="pg2"><section><h3>Zadané údaje</h3><table>${rows}</table></section>
       <section><h3>${esc(t(pick('.lbl')))}</h3><div class="pnum">${esc(t(pick('.bignum')))}</div>${pick('.htx') ? `<p>${esc(t(pick('.htx')))}</p>` : ''}<table>${res}</table></section></div>
