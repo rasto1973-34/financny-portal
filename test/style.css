@@ -1675,3 +1675,11 @@ dialog#fsD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;box-
 .tlm input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,#8a8a8a,var(--ac))}
 .tlm input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;margin-top:-4px;border:0;border-radius:50%;background:var(--ac)}
 .tlm input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:var(--ac)}
+/* TESTOVACIA verzia: oranžové označenie (originál má červené), aby sa nedali pomýliť */
+#test{background:repeating-linear-gradient(135deg,#ffb020 0 14px,#f39a00 14px 28px);color:#1a1200}
+#test i{background:#1a1200}#test .tl{color:#1a1200}
+#test.mini #tT b::after{content:"Testovacia · príprava noviniek"!important;font-size:15px!important;letter-spacing:.04em}
+#test #tT,#test #tT b,#test #tT em{color:#1a1200}
+body::before{content:"";position:fixed;inset:0 0 auto;height:4px;background:#ffb020;z-index:70;pointer-events:none}
+@media(max-width:860px){#test.mini #tT{padding:3px 10px 4px!important}#test.mini #tT b::after{content:"Testovacia"!important;font-size:11px!important}#test.mini #tT b{gap:5px!important}#test.mini i{width:6px!important;height:6px!important}}
+#tsD{border-top-color:#ffb020!important}#tsD .tsdot{background:#ffb020;animation:none}#tsD .tsv{border:1.5px solid #ffb020;border-radius:10px;padding:10px 12px;margin-bottom:14px}#tsD .tsv a{color:#ffb020;font-weight:700;display:inline-block;padding:6px 0 0}
