@@ -64,6 +64,12 @@ footer .palb{position:relative;top:-4px}
 #mode{grid-template-columns:repeat(4,minmax(0,1fr))}
 #mode button{white-space:normal;line-height:1.15}
 @media(max-width:700px){#mode button{font-size:13.5px!important;padding-left:4px!important;padding-right:4px!important}}
+/* úvod ako pri hypotéke: prepínač cez celú šírku, mince vpravo v páse */
+.hmw{margin-top:26px}
+#mode{width:100%;display:grid}
+.hmw + .calc{margin-top:18px}
+@media(max-width:860px){.hmw + .calc{margin-top:0}}
+@media(min-width:861px){body[data-page=investicie] section.ph.ph{--phimg:url(img/investicie-pas.jpg)!important;background-position:right 62%!important}}
 </style>
 </head>
 <body data-page="investicie">
@@ -71,14 +77,15 @@ footer .palb{position:relative;top:-4px}
 
 <section class="ph f-inv" style="--img:url(img/investicie.jpg)"><div class="w">
   <h1>Investície</h1>
-  <p>Vypočítajte si budúcu hodnotu investície alebo koľko potrebujete investovať na dosiahnutie svojho cieľa.</p>
+  <p>Budúca hodnota investície alebo vklad potrebný na váš cieľ.</p>
 </div></section>
+
+<div class="w hmw"><div class="seg" id="mode" role="group" aria-label="Typ investície">
+      <button type="button" data-m="one" aria-pressed="true">Jednorazová</button><button type="button" data-m="reg">Pravidelná</button><button type="button" data-m="both">Obe naraz</button><button type="button" data-m="goal">Cieľová suma</button>
+    </div></div>
 
 <div class="w calc">
   <div class="fields">
-    <div class="seg" id="mode" role="group" aria-label="Typ investície">
-      <button type="button" data-m="one" aria-pressed="true">Jednorazová</button><button type="button" data-m="reg">Pravidelná</button><button type="button" data-m="both">Obe naraz</button><button type="button" data-m="goal">Cieľová suma</button>
-    </div>
     <div class="fld" id="lT" hidden><label for="iT">Cieľová suma</label>
       <div class="seg qv" data-for="iT" role="group" aria-label="Rýchla voľba: cieľová suma"><button type="button" data-v="50000">50 000 €</button><button type="button" data-v="100000">100 000 €</button><button type="button" data-v="200000">200 000 €</button></div>
       <div class="inp"><input id="iT" type="number" autocomplete="off" inputmode="decimal" min="0" step="1000" value="100000"><span>€</span></div></div>
