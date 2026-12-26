@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612262227n"></script>
+<script src="paleta.js?v=202612262228o"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <title>TESTOVACIA – Hypotekárna kalkulačka</title>
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612262227n">
+<link rel="stylesheet" href="style.css?v=202612262228o">
 <style>
 /* mobil: pásik s mesačnou splátkou dole, kým klient nastavuje hypotéku */
 .stk{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
@@ -63,7 +63,7 @@
 /* prepínač štýlu grafu – rovnaké tlačidlá ako Mesačne / Ročne / Jednorazovo; rok a zostatok bežia vpravo hore v grafe */
 #hT1{white-space:normal!important;overflow-wrap:normal}.seg#hEx{display:flex}.seg#hEx button{flex:1 1 0!important;min-width:0!important;padding:0 1px!important}
 /* veľký kruh na počítači */
-.pie .pz{display:none}
+.pz{display:none}
 @media(min-width:861px){.fx .pie{gap:clamp(16px,2vw,28px)}.fx .pie svg{width:clamp(160px,17.5vw,214px);height:auto;aspect-ratio:1}.fx .pie circle{stroke-width:18}.fx .pie .pz{display:block;font:600 9px Archivo,sans-serif;fill:#a7afc6}.fx .pie #hPp{font-size:22px;transform:translateY(4px)}
 .fx .pie .pn{font-size:clamp(24px,2.6vw,32px);margin:4px 0 14px}.fx .pie ul{font-size:15px;row-gap:11px}}
 /* Podľa príjmu */
@@ -242,9 +242,9 @@
 
 <div class="stk" id="stk" hidden><button type="button" id="stkB"><span id="stkL">Mesačná splátka<small>orientačný výpočet</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612262227n"></script>
-<script src="nbs-pravidla.js?v=202612262227n"></script>
-<script src="common.js?v=202612262227n"></script>
+<script src="../poradcovia.js?v=202612262228o"></script>
+<script src="nbs-pravidla.js?v=202612262228o"></script>
+<script src="common.js?v=202612262228o"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -574,6 +574,6 @@ document.querySelector('.calc[data-hm="new"]').addEventListener('click', () => s
 }
 </script>
 <script type="module" src="hot.js"></script>
-<script src="pomocnik.js?v=202612262227n"></script>
+<script src="pomocnik.js?v=202612262228o"></script>
 </body>
 </html>
