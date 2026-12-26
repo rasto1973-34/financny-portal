@@ -139,5 +139,5 @@ else { let ok = 0, n = 0; const t = setInterval(() => { n++;
     ok = volno ? ok + 1 : 0; if (ok >= 4) { clearInterval(t); prichod(); } }, 500); }
 
 /* len na zálohe: skúšanie znova od začiatku */
-if (/\/test\//.test(location.pathname)) { const r = el('button', 'pr', '↻ Postavičky odznova (len záloha)'); r.type = 'button'; r.addEventListener('click', () => { try { localStorage.removeItem('vsgPom'); sessionStorage.removeItem('vsgPomC'); } catch (_) {} scrollTo(0, 0); location.reload(); }); document.querySelector('footer .w')?.append(r); }
+if (/\/test\//.test(location.pathname)) { const r = el('button', 'pomR', '<span>Postavičky odznova</span>'); r.className = 'pz pomR'; r.type = 'button'; r.addEventListener('click', () => { try { localStorage.removeItem('vsgPom'); sessionStorage.removeItem('vsgPomC'); } catch (_) {} scrollTo(0, 0); location.reload(); }); document.querySelector('footer .fbt')?.prepend(r); }
 })();
