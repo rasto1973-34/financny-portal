@@ -12,6 +12,7 @@ const slug = findKey(q.get('p'));
 const RAW = ALL[slug] || ALL.vsg || Object.values(ALL)[0] || {kody:{}};
 const isTip = !!slug && RAW.rola === 'tiper';
 const PFA = isTip ? (ALL[RAW.pod] || ALL.vsg) : RAW;     // tipér používa promo a kalkulačky svojho PFA
+const TLM_H = '<label class="tlm"><span>Tlmené</span><input type="range" min="0" max="100" step="5" value="100" aria-label="Sila farieb"><span>Plné</span></label>';   // posuvník tlmenia farieb
 const AG = isTip ? Object.assign({}, PFA, RAW, {promo: PFA.promo, kody: PFA.kody, inicialy: '', meno: '', firma: false}) : RAW;
 const isAdv = !!slug && !AG.firma;
 const link = (k, promo) => (S.kalkulacka || '') + ((window.ODKAZY || {})[k] || k) + '?promo_kod=' + encodeURIComponent(promo || AG.promo || '');
@@ -134,7 +135,7 @@ if (ftr) ftr.outerHTML = back + `
   <dialog id="fakD" aria-label="Údaje o firme"><button class="x" type="button" id="fakX" aria-label="Zavrieť">×</button><p><b>${esc(S.fakturacne[0])}</b><br>${S.fakturacne.slice(1).filter(Boolean).map(esc).join('<br>')}</p>${S.orZapis ? `<p>${esc(S.orZapis)}</p>` : ''}${S.pfaText ? `<p class="fkpfa">${esc(S.pfaText)}</p>` : ''}<div class="fkcp"><button class="fakc" type="button" id="fakC" title="Kopírovať údaje" aria-label="Kopírovať údaje"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></button><span class="fako" role="status"></span></div></dialog>`
     : `<span class="cpy">© 2007–${new Date().getFullYear()} ${esc(S.firma)}</span>`}
   <nav class="fl" aria-label="Pätička"><a href="ochrana-udajov.html">Ochrana osobných údajov</a><a href="cookies.html">Cookies</a><button type="button" id="palB" class="palb" title="Farba stránky" aria-label="Farba stránky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11.5" r="1.9" style="fill:#ff6577"/><circle cx="10.5" cy="7.2" r="1.9" style="fill:#ffd24a"/><circle cx="15" cy="7.5" r="1.9" style="fill:#2ee68a"/></svg></button></nav>
-  <dialog id="palD" aria-labelledby="palT"><button class="x" type="button" id="palX" aria-label="Zavrieť">×</button><h2 id="palT">Farba stránky</h2><p>Vyberte si farbu, ktorú budete mať na tomto zariadení pri každej návšteve.</p><div class="pals" id="palL"></div><button class="lnk" type="button" id="palN">Neskôr</button></dialog>
+  <dialog id="palD" aria-labelledby="palT"><button class="x" type="button" id="palX" aria-label="Zavrieť">×</button><h2 id="palT">Farba stránky</h2><p>Vyberte si farbu, ktorú budete mať na tomto zariadení pri každej návšteve.</p><div class="pals" id="palL"></div>${TLM_H}<button class="lnk" type="button" id="palN">Neskôr</button></dialog>
   <div class="fbt"><button class="pz pzw" type="button" id="pzFoot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg><span>${isMe ? `Partner<s>ská zóna</s> · ${esc(slug)}` : 'Partnerská zóna'}</span>${isMe ? '<i class="pzdot" title="Prihlásený" aria-label="Prihlásený"></i>' : ''}</button></div>
   <p class="law">${isAdv && AG.meno && AG.nbs
     ? `${esc(AG.meno)}, finančný agent${AG.nbs ? ', registrácia NBS č. ' + esc(AG.nbs) : ''}. Finančné sprostredkovanie vykonáva v mene samostatného finančného agenta ${esc(S.sfa)}`.replace(/\.?$/, '.')
@@ -507,6 +508,23 @@ $('thm')?.addEventListener('click', () => {
 });
 thmL();
 $('palL')?.addEventListener('click', () => setTimeout(thmL, 0));
+/* posuvník tlmenia farieb: pri palete v hlavičke aj v pätičke (po ťuknutí na ňu) */
+if (window.VSGPaleta?.tlm && $('palB')) {
+  const PV = window.VSGPaleta;
+  document.body.insertAdjacentHTML('beforeend', `<div id="tlP" hidden>${TLM_H}</div>`);
+  const box = $('tlP'), all = document.querySelectorAll('.tlm input'); let tT = 0;
+  const hide = () => { clearTimeout(tT); box.hidden = true; }, wait = () => { clearTimeout(tT); tT = setTimeout(hide, 5000); };
+  const sync = () => all.forEach(x => { x.value = PV.tlm(); x.setAttribute('aria-valuetext', x.value === '100' ? 'plné farby' : x.value + ' %'); });
+  const show = e => { const t = e.currentTarget.getBoundingClientRect(), W = document.documentElement.clientWidth; box.hidden = false;
+    const w = box.offsetWidth, h = box.offsetHeight, dole = t.bottom + h + 14 < innerHeight;   // pod paletou, keď tam nie je miesto, tak nad ňou
+    box.style.left = Math.max(10, Math.min(W - w - 10, t.left + t.width / 2 - w / 2)) + scrollX + 'px';
+    box.style.top = (dole ? t.bottom + 8 : t.top - h - 8) + scrollY + 'px'; sync(); wait(); };
+  $('thm')?.addEventListener('click', show); $('palB').addEventListener('click', show);
+  all.forEach(x => x.addEventListener('input', () => { PV.tlm(x.value); sync(); if (!box.hidden) wait(); }));
+  document.addEventListener('pointerdown', e => { if (!box.hidden && !e.target.closest('#tlP,#thm,#palB')) hide(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+  sync();
+}
 /* fakturačné údaje: okno uprostred obrazovky (nezroluje stránku) */
 $('fakT')?.addEventListener('click', () => $('fakD').showModal());
 $('fakX')?.addEventListener('click', () => $('fakD').close());
