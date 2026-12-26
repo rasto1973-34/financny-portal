@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612262220k"></script>
+<script src="paleta.js?v=202612262226m"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <title>TESTOVACIA – Hypotekárna kalkulačka</title>
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612262220k">
+<link rel="stylesheet" href="style.css?v=202612262226m">
 <style>
 /* mobil: pásik s mesačnou splátkou dole, kým klient nastavuje hypotéku */
 .stk{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
@@ -69,6 +69,10 @@
 .incp{display:flex;flex-wrap:wrap;gap:2px 24px;margin:12px 0 0}.incp button{background:none;border:0;padding:8px 0;color:var(--ac);font:700 14.5px Archivo,sans-serif;cursor:pointer}
 .incm{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;margin-top:10px;border-radius:12px;padding:14px 20px;background:color-mix(in srgb,var(--ac) 16%,var(--crd));border:1.5px solid var(--ac);font:700 16px/1.35 Archivo,sans-serif;color:#fff}
 .incm b{font:800 28px/1.1 Archivo,sans-serif;color:var(--ac);white-space:nowrap}.incm b:empty{display:none}
+.incm.ok{display:none}
+.hv2{display:flex;flex-wrap:wrap;gap:0 34px;align-items:flex-end}.hvt[hidden]{display:none}.hvl{display:block;margin-bottom:9px;font:600 14px/1.4 Archivo,sans-serif;color:var(--mut)}.hvt b{display:block;font:800 clamp(38px,5vw,54px)/1 Archivo,sans-serif;letter-spacing:-.03em;margin:0 0 18px;color:var(--ac);white-space:nowrap}
+@media(max-width:700px){.hvt b{font-size:40px}}@media(min-width:861px){.hv2:has(.hvt:not([hidden])) :is(.bignum,.hvt b){font-size:clamp(34px,3.5vw,44px)}}
+#hAn b{color:#fff;font-weight:700;white-space:nowrap}
 .incm.zle{background:#4a1a20;border-color:#ff6b76}.incm.caka{border-color:#3a4260;background:var(--crd)}
 .lm{grid-column:1/-1;margin:0;font:500 13px/1.45 Archivo,sans-serif;color:var(--mut)}.lm[hidden]{display:none}
 .calc.nie .fields,.calc.nie #hRes>*:not(.vct):not(.vcall){display:none!important}.calc.nie #hRes{grid-column:1/-1}
@@ -142,8 +146,8 @@
     <p class="note" id="hWarn" style="margin:0"></p>
   </div>
   <div class="res vstripe" id="hRes">
-    <span class="lbl">Mesačná splátka</span>
-    <div class="bignum" id="hPay"></div>
+    <div class="hv2"><div class="hvt" id="hVt" hidden><span class="hvl">Výška hypotéky</span><b id="hVb"></b></div><div><span class="lbl">Mesačná splátka</span>
+    <div class="bignum" id="hPay"></div></div></div>
     <div class="hl" id="hSave"></div>
     <div class="kpis">
       <div><span id="hI0l">Úroky bez mimoriadnych splátok</span><b id="hI0"></b></div>
@@ -234,9 +238,9 @@
 
 <div class="stk" id="stk" hidden><button type="button" id="stkB"><span id="stkL">Mesačná splátka<small>orientačný výpočet</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612262220k"></script>
-<script src="nbs-pravidla.js?v=202612262220k"></script>
-<script src="common.js?v=202612262220k"></script>
+<script src="../poradcovia.js?v=202612262226m"></script>
+<script src="nbs-pravidla.js?v=202612262226m"></script>
+<script src="common.js?v=202612262226m"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -286,35 +290,39 @@ function limit(R){
   return {P, T, max: mx, vek, S, Y0: A => { let y = 5; while (y < T && ann0(A, R, y * 12) > P + 0.005) y++; return y; }}; }
 const putV = (id, v, t) => { const e = $(id); e.value = t || v; e.style.setProperty('--w', String(e.value).length + 0.3 + 'ch'); };
 const qBtn = (id, a, f) => { const b = document.querySelectorAll('.qv[data-for=' + id + '] button'); b.forEach((x, i) => { x.hidden = a[i] == null; if (a[i] != null) { x.dataset.v = a[i]; x.textContent = f(a[i]); } }); };
+let posl = 'a'; const MINR = 5;   // najkratšia ponúkaná doba v rokoch
 const uniq = a => a.filter((v, i) => a.indexOf(v) === i);
 function incLim(){   // drží sumu a roky v povolenom rozsahu; kým klient nič nezmení, sú na maxime
   const A = num('hA'), Y = +$('hY').value, R = Math.min(20, Math.max(0, num('hR'))), rg = $('hA').closest('.fld').querySelector('.rg'), bar = $('nBar');
-  if (aPut !== null && A !== aPut) aFix = lim && lim.max && A >= lim.max ? null : A;
-  if (yPut !== null && Y !== yPut) yFix = lim && lim.T && Y >= lim.T ? null : Y;
+  if (aPut !== null && A !== aPut) aFix = lim && lim.max && A >= lim.max ? null : A, posl = 'a';
+  if (yPut !== null && Y !== yPut) yFix = lim && lim.T && Y >= lim.T ? null : Y, posl = 'y';
   const L = lim = limit(R), ok = !L.zle && !L.caka;
-  bar.classList.toggle('zle', !!L.zle); bar.classList.toggle('caka', !!L.caka); $('hRes').closest('.calc').classList.toggle('nie', !ok);
+  bar.classList.toggle('ok', ok); bar.classList.toggle('zle', !!L.zle); bar.classList.toggle('caka', !!L.caka); $('hRes').closest('.calc').classList.toggle('nie', !ok);
   $('nTx').textContent = L.zle ? 'Pri týchto údajoch hypotéku zrejme nezískate, kontaktujte nás.' : L.caka ? 'Vyplňte údaje a hneď uvidíte, akú hypotéku môžete získať.' : 'Najviac môžete získať';
   $('nMax').textContent = ok ? sk(L.max) + ' €' : '';
   if (!ok) return;
-  const a = aFix === null ? L.max : Math.min(aFix, L.max), y0 = L.Y0(a), y = yFix === null ? L.T : Math.min(L.T, Math.max(y0, yFix));
+  /* kratšia doba = nižšia hypotéka; vyššia hypotéka = dlhšia doba (platí to, čo klient zmenil naposledy) */
+  const r = R / 1200, dY = Math.min(MINR, L.T), cap = y => Math.max(500, Math.min(L.max, Math.floor((r ? L.P * (1 - (1 + r) ** (-y * 12)) / r : L.P * y * 12) / 500 + 1e-6) * 500));
+  const yW = yFix === null ? L.T : Math.min(L.T, Math.max(dY, yFix)), aW = aFix === null ? L.max : Math.min(aFix, L.max);
+  const a = posl === 'y' ? Math.min(aW, cap(yW)) : aW, y = posl === 'y' ? yW : Math.max(yW, L.Y0(a)), yM = L.Y0(L.max);
   if (a !== A || aPut === null) putV('hA', a, sk(a)); aPut = a;
   if (rg) { rg.min = Math.min(10000, L.max - 500); rg.max = L.max; rg.step = 500; rg.value = a; }
   const kr = L.max >= 45000 ? 5000 : 1000, dn = v => Math.floor(v / kr) * kr; qBtn('hA', uniq([dn(L.max * 2 / 3), dn(L.max * 5 / 6), L.max]), v => sk(v) + ' €');
-  const h = $('hY'); h.min = y0; h.max = L.T; h.value = y; yPut = y; if ($('hYn')) { $('hYn').min = y0; $('hYn').max = L.T; if (document.activeElement !== $('hYn')) putV('hYn', y); }
-  let m5 = Math.round((y0 + L.T) / 10) * 5; if (m5 <= y0 || m5 >= L.T) m5 = Math.round((y0 + L.T) / 2); qBtn('hY', uniq([y0, m5, L.T]), v => yrs(v));
-  $('hAn').textContent = 'Najviac ' + sk(L.max) + ' € podľa vášho príjmu.';
-  $('hYl').textContent = (y0 < L.T ? `Pri tejto sume najmenej ${yrs(y0)}, najviac ${yrs(L.T)}.` : `Pri tejto sume ${yrs(L.T)}.`) + (L.T === N.maxRokov && L.vek <= 35 ? ` Niektoré banky vedia dať aj viac ako ${N.maxRokov} rokov, opýtajte sa ${VSG.isAdv ? 'ma' : 'nás'}.` : '');
+  const h = $('hY'); h.min = dY; h.max = L.T; h.value = y; yPut = y; if ($('hYn')) { $('hYn').min = dY; $('hYn').max = L.T; if (document.activeElement !== $('hYn')) putV('hYn', y); }
+  qBtn('hY', L.T >= 20 ? [L.T - 10, L.T - 5, L.T] : uniq([dY, Math.round((dY + L.T) / 2), L.T]), v => yrs(v));
+  $('hAn').innerHTML = cap(y) < L.max ? `Pri dobe ${yrs(y)} môžete získať najviac <b>${sk(cap(y))} €</b>, pri dlhšej dobe až <b>${sk(L.max)} €</b>.` : `Podľa príjmu môžete získať najviac <b>${sk(L.max)} €</b>.`;
+  $('hYl').textContent = (yM > dY ? 'Čím kratšia doba, tým vyššia splátka a nižšia hypotéka, ktorú môžete získať.' : `Najviac ${yrs(L.T)}.`) + (L.T === N.maxRokov && L.vek <= 35 ? ` Niektoré banky vedia dať aj viac ako ${N.maxRokov} rokov, opýtajte sa ${VSG.isAdv ? 'ma' : 'nás'}.` : '');
   $('nNote').textContent = `Orientačný výpočet podľa pravidiel NBS, údaje platné k ${N.platneK}. Limit NBS: splátky najviac ${eur(L.P)} mesačne pri zvýšenej sadzbe.${L.S > 0 ? ' Zostatky iných úverov nie sú započítané, presne to posúdi banka.' : ''} Presné podmienky určí banka.`;
 }
 /* prepnutie Nová hypotéka / Podľa príjmu: každá záložka si pamätá svoje hodnoty */
 const ST = {new: null, inc: {a: null, r: 3.9, y: null}};
 window.HYmode = m => { m = m === 'inc' ? 'inc' : 'new'; if (m === mod) return;
   const rg = $('hA').closest('.fld').querySelector('.rg'), h = $('hY'), inc = m === 'inc';
-  ST[mod] = mod === 'inc' ? {a: aFix, r: num('hR'), y: yFix} : {a: num('hA'), r: num('hR'), y: +h.value, ex};
+  ST[mod] = mod === 'inc' ? {a: aFix, r: num('hR'), y: yFix, p: posl} : {a: num('hA'), r: num('hR'), y: +h.value, ex};
   mod = m; const s = ST[m]; aPut = yPut = lim = null;
-  ['inc', 'hAn', 'hYl', 'nNote'].forEach(i => $(i).hidden = !inc); $('fX').hidden = inc; $('hRes').closest('.calc').classList.remove('nie');
+  ['inc', 'hAn', 'hYl', 'nNote'].forEach(i => $(i).hidden = !inc); $('fX').hidden = inc; $('hVt').hidden = !inc; $('hRes').closest('.calc').classList.remove('nie');
   putV('hR', s.r, String(s.r).replace('.', ',')); $('hR').closest('.fld').querySelector('.rg').value = s.r;
-  if (inc) { aFix = s.a; yFix = s.y; setEx('0'); }
+  if (inc) { aFix = s.a; yFix = s.y; posl = s.p || 'a'; setEx('0'); }
   else { qBtn('hA', [90000, 140000, 190000], v => sk(v) + ' €'); qBtn('hY', [20, 25, 30], yrs); rg.min = 10000; rg.max = 500000; rg.step = 1000; h.min = 5; h.max = 40; $('hYn').min = 5; $('hYn').max = 40;
     putV('hA', s.a, sk(s.a)); rg.value = s.a; h.value = s.y; putV('hYn', s.y); setEx(s.ex); }
   calc(); rqMark(); };
@@ -325,7 +333,7 @@ function calc(){
   const r = R/100/12, n = Y*12, P = A <= 0 ? 0 : r ? A*r/(1-(1+r)**-n) : A/n;
   const s0 = sim(A, r, P, 0), s1 = sim(A, r, P, X());
   A0 = s0.bal; A1 = s1.bal;
-  $('hPay').textContent = eur(P, 2);
+  $('hPay').textContent = eur(P, 2); $('hVb').textContent = sk(A) + ' €';
   { const k = document.getElementById('stkV'); if (k) k.textContent = eur(P, 2); }
   $('hI0').textContent = eur(s0.int);
   $('hI0l').textContent = E > 0 ? 'Úroky bez mimoriadnych splátok' : 'Úroky spolu';
@@ -562,6 +570,6 @@ document.querySelector('.calc[data-hm="new"]').addEventListener('click', () => s
 }
 </script>
 <script type="module" src="hot.js"></script>
-<script src="pomocnik.js?v=202612262220k"></script>
+<script src="pomocnik.js?v=202612262226m"></script>
 </body>
 </html>
