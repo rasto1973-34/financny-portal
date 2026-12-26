@@ -58,6 +58,7 @@
 .hk>div,.hbars .tr{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:12px}
 .vct + .vcall{margin-top:10px}
 .vct{margin:22px 0 0;font:600 14.5px/1.4 Archivo,sans-serif;color:#dfe4f0}
+#hT1{white-space:normal!important;overflow-wrap:normal}
 </style>
 </head>
 <body data-page="hypoteka">
@@ -264,7 +265,7 @@ function calc(){
   $('hI0').textContent = eur(s0.int);
   $('hI0l').textContent = E > 0 ? 'Úroky bez mimoriadnych splátok' : 'Úroky spolu';
   $('hI1').textContent = eur(s1.int);
-  $('hT1').textContent = dur(s1.m);
+  $('hT1').textContent = dur(s1.m).split(' a ').map(t => t.replace(/mesiac(ov|e)?/, 'mes.').replace(' ', '\u00a0')).join(' ');
   { const y0 = new Date().getFullYear(), sm2 = s0.m - s1.m;   // časová os: kedy budete bez dlhu
     $('hTl0').textContent = dur(s0.m); $('hTl1').textContent = dur(s1.m);
     $('hTb0').style.width = '100%'; $('hTb1').style.width = (s0.m ? s1.m / s0.m * 100 : 100).toFixed(1) + '%';
