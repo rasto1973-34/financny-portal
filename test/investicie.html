@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612262008"></script>
+<script src="paleta.js?v=202612262050"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZÁLOHA – Investičná kalkulačka</title>
 <meta name="robots" content="noindex">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612262008">
+<link rel="stylesheet" href="style.css?v=202612262050">
 <style>
 .tst{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .disc{margin:16px 0 0;font-size:13px;line-height:1.5}
@@ -65,6 +65,12 @@ footer .palb{position:relative;top:-4px}
 #mode{grid-template-columns:repeat(4,minmax(0,1fr))}
 #mode button{white-space:normal;line-height:1.15}
 @media(max-width:700px){#mode button{font-size:13.5px!important;padding-left:4px!important;padding-right:4px!important}}
+/* úvod ako pri hypotéke: prepínač cez celú šírku, mince vpravo v páse */
+.hmw{margin-top:26px}
+#mode{width:100%;display:grid}
+.hmw + .calc{margin-top:18px}
+@media(max-width:860px){.hmw + .calc{margin-top:0}}
+@media(min-width:861px){body[data-page=investicie] section.ph.ph{--phimg:url(img/investicie-pas.jpg)!important;background-position:right 62%!important}}
 </style>
 </head>
 <body data-page="investicie">
@@ -72,14 +78,15 @@ footer .palb{position:relative;top:-4px}
 
 <section class="ph f-inv" style="--img:url(img/investicie.jpg)"><div class="w">
   <h1>Investície</h1>
-  <p>Vypočítajte si budúcu hodnotu investície alebo koľko potrebujete investovať na dosiahnutie svojho cieľa.</p>
+  <p>Budúca hodnota investície alebo vklad potrebný na váš cieľ.</p>
 </div></section>
+
+<div class="w hmw"><div class="seg" id="mode" role="group" aria-label="Typ investície">
+      <button type="button" data-m="one" aria-pressed="true">Jednorazová</button><button type="button" data-m="reg">Pravidelná</button><button type="button" data-m="both">Obe naraz</button><button type="button" data-m="goal">Cieľová suma</button>
+    </div></div>
 
 <div class="w calc">
   <div class="fields">
-    <div class="seg" id="mode" role="group" aria-label="Typ investície">
-      <button type="button" data-m="one" aria-pressed="true">Jednorazová</button><button type="button" data-m="reg">Pravidelná</button><button type="button" data-m="both">Obe naraz</button><button type="button" data-m="goal">Cieľová suma</button>
-    </div>
     <div class="fld" id="lT" hidden><label for="iT">Cieľová suma</label>
       <div class="seg qv" data-for="iT" role="group" aria-label="Rýchla voľba: cieľová suma"><button type="button" data-v="50000">50 000 €</button><button type="button" data-v="100000">100 000 €</button><button type="button" data-v="200000">200 000 €</button></div>
       <div class="inp"><input id="iT" type="number" autocomplete="off" inputmode="decimal" min="0" step="1000" value="100000"><span>€</span></div></div>
@@ -139,8 +146,8 @@ footer .palb{position:relative;top:-4px}
 
 <div class="stk" id="stk" hidden><button type="button" id="stkB"><span id="stkL">Odhadovaná hodnota<small>odhad, výnos nie je zaručený</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612262008"></script>
-<script src="common.js?v=202612262008"></script>
+<script src="../poradcovia.js?v=202612262050"></script>
+<script src="common.js?v=202612262050"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -269,6 +276,6 @@ window.VSGsim = getSim;   // pre PDF: odkaz späť na túto simuláciu
 </script>
 <script type="module" src="hot.js"></script>
 <script>VSG.callBar(document.querySelector('.calc .res'));</script>
-<script src="pomocnik.js?v=202612262008"></script>
+<script src="pomocnik.js?v=202612262050"></script>
 </body>
 </html>
