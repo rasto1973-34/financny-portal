@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612262103"></script>
+<script src="paleta.js?v=202612262107"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TESTOVACIA – Poistenie online – rýchlo | VSG online.sk</title>
 <meta name="robots" content="noindex">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612262103">
+<link rel="stylesheet" href="style.css?v=202612262107">
 <style>.ct-tag{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .ct-box{margin-top:26px;border-radius:18px;overflow:hidden;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 10%,transparent),0 18px 50px #0008;background:var(--crd)}
 .ct-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #2c3350;font:800 16px Archivo,sans-serif;color:#fff}
@@ -335,8 +335,8 @@ html .ct-bar .share .ic.cp,html .ct-bar .share .ic.em{width:44px;height:44px;bac
 </div>
 
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612262103"></script>
-<script src="common.js?v=202612262103"></script>
+<script src="../poradcovia.js?v=202612262107"></script>
+<script src="common.js?v=202612262107"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -358,7 +358,7 @@ const I = {
 };
 const TABS = [
   ['pzp',  'Povinné zmluvné poistenie', 'PZP pre auto, motorku aj prívesný vozík',  '#1a2757', '#fff', 'car',   'pzp'],
-  ['kasko','Havarijné poistenie',       'Ochrana vášho auta pri nehode a krádeži',   '#0e6f66', '#fff', 'crash', 'havarijne'],
+  ['kasko','Havarijné poistenie',       'Ochrana vášho auta pri nehode a krádeži',   '#0e6f66', '#fff', 'crash', 'octavia'],
   ['cp',   'Cestovné poistenie',        'Liečebné náklady a asistencia v zahraničí', '#9a7136', '#fff', 'plane', 'cestovne'],
   ['dbd',  'Dom, byt, domácnosť',       'Poistenie nehnuteľnosti a vecí v nej',      '#3d7a4f', '#fff', 'house', 'dom'],
   ['pzz',  'Zodpovednosť za škodu',     'Keď spôsobíte škodu niekomu inému',         '#a8453b', '#fff', 'burst', 'zodpovednost']
@@ -447,7 +447,7 @@ function tab(k){
     hb.appendChild(dv); setTimeout(() => dv.classList.add('out'), T - 500); setTimeout(() => dv.remove(), T + 400); }
   crop();
   { const q = VSG.isAdv ? '?p=' + encodeURIComponent(VSG.slug) : '';   // dole: ostatné poistenia celými názvami + vždy výpoveď a poistná udalosť
-    const sv = [['vypoved.html', 'Výpoveď PZP', 'pzp'], ['poistna-udalost.html', 'Nahlásiť poistnú udalosť', 'havarijne']];   // servis pri každom poistení
+    const sv = [['vypoved.html', 'Výpoveď PZP', 'pzp'], ['poistna-udalost.html', 'Nahlásiť poistnú udalosť', 'octavia']];   // servis pri každom poistení
     $('ctSw').innerHTML = TABS.filter(x => x[0] !== k).map(([id, l, d, c, tc, ic, im]) => `<button type="button" data-k="${id}" style="--img:url(img/${im}.jpg)"><span>${l}</span></button>`).join('')
       + sv.map(([h, l, im]) => `<a class="svc" href="${h}${q}" style="--img:url(img/${im}.jpg)"><span>${l}</span></a>`).join('');
     $('ctSw').style.setProperty('--n', 4 + sv.length); }
@@ -637,6 +637,6 @@ if (VSG.tel) {   // aj prihlásený poradca vidí svoj pásik
   }, force ? 800 : 3000);
 }
 </script>
-<script src="pomocnik.js?v=202612262103"></script>
+<script src="pomocnik.js?v=202612262107"></script>
 </body>
 </html>

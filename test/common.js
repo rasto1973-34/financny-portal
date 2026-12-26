@@ -141,7 +141,7 @@ if (ftr) ftr.outerHTML = back + `
   <p class="law">${isAdv && AG.meno && AG.nbs
     ? `${esc(AG.meno)}, finančný agent${AG.nbs ? ', registrácia NBS č. ' + esc(AG.nbs) : ''}. Finančné sprostredkovanie vykonáva v mene samostatného finančného agenta ${esc(S.sfa)}`.replace(/\.?$/, '.')
     : `Podriadený finančný agent ${esc(S.sfa)}${S.nbsFirmy ? ', NBS č. <button class="nbsl" type="submit" form="nbsF" title="Overiť v registri NBS">' + esc(S.nbsFirmy) + ' ↗</button>' : ''}`.replace(/\.?$/, '.')}
-    <span class="calcd">Výpočty na tomto webe sú orientačné a nie sú ponukou ani odporúčaním.</span></p>
+    <span class="calcd">Výpočty na tomto webe sú orientačné a nie sú ponukou ani odporúčaním.</span>${['poistenie', 'pu', 'vp'].includes(page) ? ' <span class="fotoc">Foto auta (upravené): <a href="https://commons.wikimedia.org/wiki/File:Skoda_Octavia_IV_Combi_IMG_2795.jpg" target="_blank" rel="noopener">Alexander Migl</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener license">CC BY-SA 4.0</a></span>' : ''}</p>
 <form id="nbsF" action="https://regfap.nbs.sk/search.php" method="post" target="_blank" hidden><input type="hidden" name="search_val" value="50160087"><input type="hidden" name="search_set" value="Hľadaj"></form>
 </div></footer>
 <div id="cb" role="dialog" aria-label="Nastavenia cookies">
@@ -206,7 +206,7 @@ if (['investicie','poistenie','hypoteka','pu','vp'].includes(page)) {
 
 /* Servis pre klienta: namiesto úvodnej fotky dlaždice – poistná udalosť, výpoveď PZP a ďalšie (pripravujeme) */
 if (page === 'pu' || page === 'vp') { const ph = document.querySelector('.ph');
-  const SV = [['pu', 'poistna-udalost.html', 'Nahlásiť poistnú udalosť', 'Kam volať a kde nahlásiť škodu', 'havarijne'],
+  const SV = [['pu', 'poistna-udalost.html', 'Nahlásiť poistnú udalosť', 'Kam volať a kde nahlásiť škodu', 'octavia'],
               ['vp', 'vypoved.html', 'Výpoveď PZP', 'Hotový vzor výpovede za pár minút', 'pzp'],
               ['x', 'poistenie.html', 'Poistenie online', 'Porovnajte ponuky poisťovní', 'pzp'],   // zatiaľ – neskôr ďalšie služby servisu
               ['x', 'investicie.html', 'Investície', 'Spočítajte si, ako rastú peniaze', 'investicie'],
