@@ -1690,3 +1690,6 @@ footer .fbt .pomR.pz:active{background:var(--ac)!important;border-color:var(--ac
 @media(hover:hover){footer .fbt .pomR.pz:hover{background:var(--ac)!important;border-color:var(--ac)!important;color:var(--bgd,#0b0f14)!important}}
 footer .fbt .pomR.pz:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 @media(max-width:700px){footer .fbt .pomR.pz{width:160px!important;height:40px!important}}
+/* úzke mobily (do 369 px): rýchla voľba na celú šírku, všetky okienka rovnako široké */
+@media(max-width:369px){:is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld>.seg.qv{width:100%!important;display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+  :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld>.seg.qv button{padding-inline:2px!important;min-width:0!important;white-space:nowrap}}
