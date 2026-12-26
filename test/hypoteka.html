@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612262226m"></script>
+<script src="paleta.js?v=202612262227n"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <title>TESTOVACIA – Hypotekárna kalkulačka</title>
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612262226m">
+<link rel="stylesheet" href="style.css?v=202612262227n">
 <style>
 /* mobil: pásik s mesačnou splátkou dole, kým klient nastavuje hypotéku */
 .stk{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
@@ -62,6 +62,10 @@
 .vct{margin:22px 0 0;font:600 14.5px/1.4 Archivo,sans-serif;color:#dfe4f0}
 /* prepínač štýlu grafu – rovnaké tlačidlá ako Mesačne / Ročne / Jednorazovo; rok a zostatok bežia vpravo hore v grafe */
 #hT1{white-space:normal!important;overflow-wrap:normal}.seg#hEx{display:flex}.seg#hEx button{flex:1 1 0!important;min-width:0!important;padding:0 1px!important}
+/* veľký kruh na počítači */
+.pie .pz{display:none}
+@media(min-width:861px){.fx .pie{gap:clamp(16px,2vw,28px)}.fx .pie svg{width:clamp(160px,17.5vw,214px);height:auto;aspect-ratio:1}.fx .pie circle{stroke-width:18}.fx .pie .pz{display:block;font:600 9px Archivo,sans-serif;fill:#a7afc6}.fx .pie #hPp{font-size:22px;transform:translateY(4px)}
+.fx .pie .pn{font-size:clamp(24px,2.6vw,32px);margin:4px 0 14px}.fx .pie ul{font-size:15px;row-gap:11px}}
 /* Podľa príjmu */
 @media(max-width:420px){.pie{gap:16px}.pie ul{column-gap:6px;font-size:13.5px}.pie li b{margin-left:2px}}
 .incb{grid-column:1/-1;min-width:0;margin-bottom:-14px}.incb[hidden]{display:none}
@@ -155,7 +159,7 @@
       <div><span>Splatené za</span><b id="hT1"></b></div>
     </div>
     <div class="pie" id="hPie">
-      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" class="pb"/><circle cx="60" cy="60" r="46" class="pf" id="hPf" transform="rotate(-90 60 60)"/><text x="60" y="67" text-anchor="middle" id="hPp"></text></svg>
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" class="pb"/><circle cx="60" cy="60" r="46" class="pf" id="hPf" transform="rotate(-90 60 60)"/><text x="60" y="50" text-anchor="middle" class="pz">Úroky</text><text x="60" y="67" text-anchor="middle" id="hPp"></text></svg>
       <div class="pt"><span class="lbl">Celkom zaplatíte</span><b class="pn" id="hTot"></b>
         <ul><li><i class="c1"></i>Hypotéka<b id="hPA"></b></li><li><i class="c2"></i>Úroky<b id="hPI"></b></li></ul></div>
     </div>
@@ -238,9 +242,9 @@
 
 <div class="stk" id="stk" hidden><button type="button" id="stkB"><span id="stkL">Mesačná splátka<small>orientačný výpočet</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612262226m"></script>
-<script src="nbs-pravidla.js?v=202612262226m"></script>
-<script src="common.js?v=202612262226m"></script>
+<script src="../poradcovia.js?v=202612262227n"></script>
+<script src="nbs-pravidla.js?v=202612262227n"></script>
+<script src="common.js?v=202612262227n"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -570,6 +574,6 @@ document.querySelector('.calc[data-hm="new"]').addEventListener('click', () => s
 }
 </script>
 <script type="module" src="hot.js"></script>
-<script src="pomocnik.js?v=202612262226m"></script>
+<script src="pomocnik.js?v=202612262227n"></script>
 </body>
 </html>
