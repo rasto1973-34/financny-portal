@@ -1671,8 +1671,8 @@ dialog#fsD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;box-
 #tlP .tlm input{height:20px;width:100%}
 /* tenká lišta: vľavo sivá (tlmené), vpravo farba stránky; dotyková plocha ostáva 20 px */
 .tlm input[type=range]{-webkit-appearance:none;appearance:none;background:none}
-.tlm input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,#8a8a8a,var(--ac))}
-.tlm input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,#8a8a8a,var(--ac))}
+.tlm input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 45%,#5f6670),var(--ac))}
+.tlm input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 45%,#5f6670),var(--ac))}
 .tlm input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;margin-top:-4px;border:0;border-radius:50%;background:var(--ac)}
 .tlm input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:var(--ac)}
 /* TESTOVACIA verzia: oranžové označenie (originál má červené), aby sa nedali pomýliť */
