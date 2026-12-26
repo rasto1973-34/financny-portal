@@ -1666,5 +1666,6 @@ dialog#fsD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;box-
 .tlm{display:flex;align-items:center;gap:7px;margin:0;font:600 12px Archivo,sans-serif;color:#c3c9d6;cursor:default}
 .tlm input[type=range]{flex:1;min-width:0;height:24px;margin:0;accent-color:var(--ac);cursor:pointer;touch-action:pan-y}
 #palD .tlm{margin:16px 0 0;font-size:14px}
-#tlP{position:absolute;z-index:60;width:158px;max-width:calc(100vw - 20px);box-sizing:border-box;padding:6px 10px;border-radius:12px;background:var(--crd);border:1px solid var(--ac);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#tlP{position:absolute;z-index:60;width:72px;box-sizing:border-box;padding:0 4px}
 #tlP[hidden]{display:none}
+#tlP .tlm input{height:20px;width:100%}

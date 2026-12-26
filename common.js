@@ -12,7 +12,7 @@ const slug = findKey(q.get('p'));
 const RAW = ALL[slug] || ALL.vsg || Object.values(ALL)[0] || {kody:{}};
 const isTip = !!slug && RAW.rola === 'tiper';
 const PFA = isTip ? (ALL[RAW.pod] || ALL.vsg) : RAW;     // tipér používa promo a kalkulačky svojho PFA
-const TLM_H = '<label class="tlm"><span>ČB</span><input type="range" min="0" max="100" step="10" value="100" aria-label="Sila farieb"><span>Plné</span></label>';   // posuvník tlmenia farieb
+const TLM_H = '<label class="tlm"><input type="range" min="0" max="100" step="10" value="100" aria-label="Sila farieb: vľavo čiernobiela, vpravo plné farby"></label>';   // posuvník tlmenia farieb
 const AG = isTip ? Object.assign({}, PFA, RAW, {promo: PFA.promo, kody: PFA.kody, inicialy: '', meno: '', firma: false}) : RAW;
 const isAdv = !!slug && !AG.firma;
 const link = (k, promo) => (S.kalkulacka || '') + ((window.ODKAZY || {})[k] || k) + '?promo_kod=' + encodeURIComponent(promo || AG.promo || '');
@@ -517,8 +517,13 @@ if (window.VSGPaleta?.tlm && $('palB')) {
   const sync = () => all.forEach(x => { x.value = PV.tlm(); x.setAttribute('aria-valuetext', x.value === '100' ? 'plné farby' : x.value === '0' ? 'čiernobiela' : x.value + ' %'); });
   const show = e => { const t = e.currentTarget.getBoundingClientRect(), W = document.documentElement.clientWidth; box.hidden = false;
     const w = box.offsetWidth, h = box.offsetHeight, dole = t.bottom + h + 14 < innerHeight;   // pod paletou, keď tam nie je miesto, tak nad ňou
-    box.style.left = Math.max(10, Math.min(W - w - 10, t.left + t.width / 2 - w / 2)) + scrollX + 'px';
-    box.style.top = (dole ? t.bottom + 8 : t.top - h - 8) + scrollY + 'px'; sync(); wait(); };
+    if (e.currentTarget.id === 'palB' && innerWidth > 860) {   // pätička na počítači: vedľa palety
+      box.style.left = t.right + 8 + scrollX + 'px'; box.style.top = t.top + t.height / 2 - h / 2 + scrollY + 'px';
+    } else {
+      box.style.left = Math.max(4, Math.min(W - w - 4, t.left + t.width / 2 - w / 2)) + scrollX + 'px';
+      const hb = e.currentTarget.id === 'thm' ? e.currentTarget.closest('header')?.getBoundingClientRect().bottom : 0;   // hlavička: v strede medzi paletou a spodným okrajom
+      box.style.top = (hb ? (t.top + t.height / 2 + 13 + hb - 2) / 2 - h / 2 : dole ? t.bottom : t.top - h) + scrollY + 'px';
+    } sync(); wait(); };
   $('thm')?.addEventListener('click', show); $('palB').addEventListener('click', show);
   all.forEach(x => x.addEventListener('input', () => { PV.tlm(x.value); sync(); if (!box.hidden) wait(); }));
   document.addEventListener('pointerdown', e => { if (!box.hidden && !e.target.closest('#tlP,#thm,#palB')) hide(); });
