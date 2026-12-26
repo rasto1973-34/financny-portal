@@ -1693,3 +1693,7 @@ footer .fbt .pomR.pz:focus-visible{outline:2px solid var(--ac);outline-offset:2p
 /* úzke mobily (do 369 px): rýchla voľba na celú šírku, všetky okienka rovnako široké */
 @media(max-width:369px){:is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld>.seg.qv{width:100%!important;display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
   :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld>.seg.qv button{padding-inline:2px!important;min-width:0!important;white-space:nowrap}}
+
+/* posuvník bližšie k okienkam, na počítači len pod rýchlou voľbou */
+:is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp)>input[type=range]{margin-top:-7px}
+@media(min-width:861px){:is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp)>input[type=range]{grid-column:1/2;width:100%}}

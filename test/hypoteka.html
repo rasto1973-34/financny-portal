@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612262145f"></script>
+<script src="paleta.js?v=202612262211g"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <title>TESTOVACIA – Hypotekárna kalkulačka</title>
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612262145f">
+<link rel="stylesheet" href="style.css?v=202612262211g">
 <style>
 /* mobil: pásik s mesačnou splátkou dole, kým klient nastavuje hypotéku */
 .stk{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
@@ -62,6 +62,20 @@
 .vct{margin:22px 0 0;font:600 14.5px/1.4 Archivo,sans-serif;color:#dfe4f0}
 /* prepínač štýlu grafu – rovnaké tlačidlá ako Mesačne / Ročne / Jednorazovo; rok a zostatok bežia vpravo hore v grafe */
 #hT1{white-space:normal!important;overflow-wrap:normal}.seg#hEx{display:flex}.seg#hEx button{flex:1 1 0!important;min-width:0!important;padding:0 1px!important}
+/* Podľa príjmu */
+@media(max-width:420px){.pie{gap:16px}.pie ul{column-gap:6px;font-size:13.5px}.pie li b{margin-left:2px}}
+.incb{grid-column:1/-1;min-width:0;margin-bottom:-14px}.incb[hidden]{display:none}
+.incg{display:grid;gap:26px}.incg .fld[hidden]{display:none!important}
+.incp{display:flex;flex-wrap:wrap;gap:2px 24px;margin:12px 0 0}.incp button{background:none;border:0;padding:8px 0;color:var(--ac);font:700 14.5px Archivo,sans-serif;cursor:pointer}
+.incm{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;margin-top:10px;border-radius:12px;padding:14px 20px;background:color-mix(in srgb,var(--ac) 16%,var(--crd));border:1.5px solid var(--ac);font:700 16px/1.35 Archivo,sans-serif;color:#fff}
+.incm b{font:800 28px/1.1 Archivo,sans-serif;color:var(--ac);white-space:nowrap}.incm b:empty{display:none}
+.incm.zle{background:#4a1a20;border-color:#ff6b76}.incm.caka{border-color:#3a4260;background:var(--crd)}
+.lm{grid-column:1/-1;margin:0;font:500 13px/1.45 Archivo,sans-serif;color:var(--mut)}.lm[hidden]{display:none}
+.calc.nie .fields,.calc.nie #hRes>*:not(.vct):not(.vcall){display:none!important}.calc.nie #hRes{grid-column:1/-1}
+@media(min-width:861px){.incg{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 34px}
+  body[data-page=hypoteka] .calc .incg .fld:has(>.seg.qv):has(>.inp){grid-template-columns:minmax(0,1fr) 88px!important;column-gap:10px}
+  body[data-page=hypoteka] .calc .incg .inp{padding:0 4px;min-width:0}body[data-page=hypoteka] .calc .incg .inp input{font-size:17px!important}body[data-page=hypoteka] .calc .incg .inp span{font-size:14px!important}
+  body[data-page=hypoteka] .calc .incg .seg.qv{display:flex;width:100%;max-width:none}.noE .fx .pie{border-bottom:0;padding-bottom:0;margin-bottom:0}body[data-page=hypoteka] .calc .incg .seg.qv button{flex:1 1 0;min-width:0;padding-inline:2px!important}}
 .gsw{position:relative;margin:18px 0 14px}.gsw .seg{width:100%;margin:0;display:flex}.gsw .seg button{flex:1 1 0!important;min-width:0!important;padding-inline:1px!important}
 .gyr{position:absolute;right:12px;top:calc(100% + 28px);font:600 14px Archivo,sans-serif;color:var(--mut);white-space:nowrap;background:var(--crd);padding:4px 8px;border-radius:8px;pointer-events:none}.gyr[hidden]{display:none}.gyr b{color:var(--ac);font-size:18px;margin-left:4px}
 </style>
@@ -75,20 +89,44 @@
 </div></section>
 
 <div class="w hmw"><div class="seg" id="hMode" role="group" aria-label="Typ výpočtu">
-  <button type="button" data-hm="new" aria-pressed="true">Nová hypotéka</button><button type="button" data-hm="pay" aria-pressed="false">Podľa splátky</button><button type="button" data-hm="ref" aria-pressed="false">Refinancovanie</button><button type="button" data-hm="fix" aria-pressed="false">Koniec fixácie</button>
+  <button type="button" data-hm="new" aria-pressed="true">Nová hypotéka</button><button type="button" data-hm="inc" aria-pressed="false">Podľa príjmu</button><button type="button" data-hm="ref" aria-pressed="false">Refinancovanie</button><button type="button" data-hm="fix" aria-pressed="false">Koniec fixácie</button>
 </div></div>
 
 <div class="w calc" data-hm="new">
+  <div class="incb" id="inc" hidden>
+    <div class="incg">
+      <div class="fld"><label for="nI">Čistý mesačný príjem</label>
+        <div class="seg qv" data-for="nI" role="group" aria-label="Rýchla voľba: čistý mesačný príjem"><button type="button" data-v="800">800 €</button><button type="button" data-v="1200">1 200 €</button><button type="button" data-v="1600">1 600 €</button></div>
+        <div class="inp"><input id="nI" type="number" autocomplete="off" inputmode="numeric" min="0" step="any" value="1200" data-money data-rg="400,6000,50"><span>€</span></div></div>
+      <div class="fld"><label for="nV">Váš vek</label>
+        <div class="seg qv" data-for="nV" role="group" aria-label="Rýchla voľba: váš vek"><button type="button" data-v="25">25</button><button type="button" data-v="30">30</button><button type="button" data-v="35">35</button><button type="button" data-v="40">40</button><button type="button" data-v="45">45</button></div>
+        <div class="inp"><input id="nV" type="number" autocomplete="off" inputmode="numeric" min="0" step="any" value="35" data-rg="18,69,1"><span>rokov</span></div></div>
+      <div class="fld"><label for="nS">Iné mesačné splátky</label>
+        <div class="seg qv" data-for="nS" role="group" aria-label="Rýchla voľba: iné mesačné splátky"><button type="button" data-v="0">0 €</button><button type="button" data-v="100">100 €</button><button type="button" data-v="200">200 €</button></div>
+        <div class="inp"><input id="nS" type="number" autocomplete="off" inputmode="numeric" min="0" step="any" value="0" data-money data-rg="0,2000,10"><span>€</span></div></div>
+      <div class="fld" data-ext="det" hidden><label for="nD">Počet detí</label>
+        <div class="seg qv" data-for="nD" role="group" aria-label="Rýchla voľba: počet detí"><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div>
+        <div class="inp"><input id="nD" type="number" autocomplete="off" inputmode="numeric" min="0" step="any" value="1" data-rg="1,8,1"><span></span></div></div>
+      <div class="fld" data-ext="par" hidden><label for="nP">Čistý príjem partnera</label>
+        <div class="seg qv" data-for="nP" role="group" aria-label="Rýchla voľba: čistý príjem partnera"><button type="button" data-v="800">800 €</button><button type="button" data-v="1200">1 200 €</button><button type="button" data-v="1600">1 600 €</button></div>
+        <div class="inp"><input id="nP" type="number" autocomplete="off" inputmode="numeric" min="0" step="any" value="1200" data-money data-rg="0,6000,50"><span>€</span></div></div>
+      <div class="fld" data-ext="par" hidden><label for="nW">Vek partnera</label>
+        <div class="seg qv" data-for="nW" role="group" aria-label="Rýchla voľba: vek partnera"><button type="button" data-v="25">25</button><button type="button" data-v="30">30</button><button type="button" data-v="35">35</button><button type="button" data-v="40">40</button><button type="button" data-v="45">45</button></div>
+        <div class="inp"><input id="nW" type="number" autocomplete="off" inputmode="numeric" min="0" step="any" value="35" data-rg="18,69,1"><span>rokov</span></div></div>
+    </div>
+    <div class="incp"><button type="button" id="nDb" aria-expanded="false">+ Mám deti</button><button type="button" id="nPb" aria-expanded="false">+ Žiadam s partnerom (spoludlžník)</button></div>
+    <div class="incm" id="nBar" role="status"><span id="nTx">Najviac môžete získať</span><b id="nMax"></b></div>
+  </div>
   <div class="fields">
-    <div class="fld"><label for="hA">Výška úveru</label>
-      <div class="seg qv" data-for="hA" role="group" aria-label="Rýchla voľba: výška úveru"><button type="button" data-v="90000">90 000 €</button><button type="button" data-v="140000">140 000 €</button><button type="button" data-v="190000">190 000 €</button></div>
-      <div class="inp"><input id="hA" type="number" autocomplete="off" inputmode="decimal" min="1000" step="1000" value="90000"><span>€</span></div></div>
-    <div class="fld"><label for="hR">Úroková sadzba</label>
-      <div class="seg qv" data-for="hR" role="group" aria-label="Rýchla voľba: úroková sadzba"><button type="button" data-v="3.9">3,9 %</button><button type="button" data-v="4.4">4,4 %</button><button type="button" data-v="4.9">4,9 %</button></div>
-      <div class="inp"><input id="hR" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.05" value="3.9"><span>% ročne</span></div></div>
+    <div class="fld"><label for="hA">Výška hypotéky</label>
+      <div class="seg qv" data-for="hA" role="group" aria-label="Rýchla voľba: výška hypotéky"><button type="button" data-v="90000">90 000 €</button><button type="button" data-v="140000">140 000 €</button><button type="button" data-v="190000">190 000 €</button></div>
+      <div class="inp"><input id="hA" type="number" autocomplete="off" inputmode="decimal" min="1000" step="500" value="140000"><span>€</span></div><p class="lm" id="hAn" hidden></p></div>
+    <div class="fld"><label for="hR">Ročná úroková sadzba</label>
+      <div class="seg qv" data-for="hR" role="group" aria-label="Rýchla voľba: ročná úroková sadzba"><button type="button" data-v="3.7">3,7 %</button><button type="button" data-v="3.9">3,9 %</button><button type="button" data-v="4.1">4,1 %</button></div>
+      <div class="inp"><input id="hR" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.05" value="3.9"><span>%</span></div></div>
     <div class="fld"><label for="hY">Doba splácania: <b id="hYo"></b></label>
       <div class="seg qv" data-for="hY" role="group" aria-label="Rýchla voľba: doba splácania"><button type="button" data-v="20">20 rokov</button><button type="button" data-v="25">25 rokov</button><button type="button" data-v="30">30 rokov</button></div>
-      <input id="hY" type="range" autocomplete="off" min="5" max="40" step="1" value="30"></div>
+      <input id="hY" type="range" autocomplete="off" min="5" max="40" step="1" value="30"><p class="lm" id="hYl" hidden></p></div>
     <div class="fld" id="fX"><label>Mimoriadne splátky<small>Mesačná splátka ostáva rovnaká, skracuje sa doba splácania.</small></label>
       <div class="seg" id="hEx" role="group" aria-label="Mimoriadne splátky"><button type="button" data-x="0" aria-pressed="true">Bez</button><button type="button" data-x="m" aria-pressed="false">Mesačne</button><button type="button" data-x="y" aria-pressed="false">Ročne</button><button type="button" data-x="j" aria-pressed="false">Jednorazovo</button></div></div>
     <div class="fld" id="fEm" hidden><label for="hEm">Mimoriadna splátka každý mesiac</label>
@@ -115,7 +153,7 @@
     <div class="pie" id="hPie">
       <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" class="pb"/><circle cx="60" cy="60" r="46" class="pf" id="hPf" transform="rotate(-90 60 60)"/><text x="60" y="67" text-anchor="middle" id="hPp"></text></svg>
       <div class="pt"><span class="lbl">Celkom zaplatíte</span><b class="pn" id="hTot"></b>
-        <ul><li><i class="c1"></i>Pôžička<b id="hPA"></b></li><li><i class="c2"></i>Úroky<b id="hPI"></b></li></ul></div>
+        <ul><li><i class="c1"></i>Hypotéka<b id="hPA"></b></li><li><i class="c2"></i>Úroky<b id="hPI"></b></li></ul></div>
     </div>
     <div class="tl" id="hTl">
       <div class="tr"><span>Bez mimoriadnych splátok</span><b id="hTl0"></b></div><div class="tb"><i class="t0" id="hTb0"></i></div>
@@ -125,39 +163,11 @@
     <div class="gsw"><div class="seg" id="gSt" role="group" aria-label="Štýl grafu"><button type="button" data-g="plocha">Plocha</button><button type="button" data-g="stlpce">Stĺpce</button><button type="button" data-g="ciary">Čiary</button><button type="button" data-g="schody">Schody</button><button type="button" data-g="mince">Mince</button></div><output class="gyr" id="gYr" hidden></output></div>
     <svg class="chart" id="ch" role="img" aria-label="Graf zostatku hypotéky bez a s mimoriadnymi splátkami"></svg>
     <div class="leg" id="hLeg"><span><i style="background:#9aa1b5"></i>Zostatok bez mimoriadnych splátok</span><span><i style="background:var(--ac)"></i>Zostatok s mimoriadnymi splátkami</span></div>
+    <p class="note" id="nNote" style="margin:18px 0 0" hidden></p>
     <p class="note" style="margin:18px 0 0">Výpočet je orientačný a predpokladá rovnakú úrokovú sadzbu počas celej doby splácania. Pri úveroch na bývanie môžete bez poplatku uskutočniť mimoriadnu splátku raz za kalendárny mesiac, pričom ich celková výška nesmie v rámci tohto bezplatného limitu presiahnuť 30 % istiny úveru za kalendárny rok. Presné podmienky si overte vo svojej banke.</p>
     <div class="act">
     <div id="shr" hidden></div>
     </div>
-  </div>
-</div>
-
-<div class="w calc" data-hm="pay" hidden>
-  <div class="fields">
-    <div class="fld"><label for="pP">Mesačná splátka</label>
-      <div class="seg qv" data-for="pP" role="group" aria-label="Rýchla voľba: mesačná splátka"><button type="button" data-v="400">400 €</button><button type="button" data-v="600">600 €</button><button type="button" data-v="800">800 €</button></div>
-      <div class="inp"><input id="pP" type="number" autocomplete="off" inputmode="decimal" min="0" step="any" value="600" data-money data-rg="100,3000,10"><span>€</span></div></div>
-    <div class="fld"><label for="pR">Úroková sadzba</label>
-      <div class="seg qv" data-for="pR" role="group" aria-label="Rýchla voľba: úroková sadzba"><button type="button" data-v="3.9">3,9 %</button><button type="button" data-v="4.4">4,4 %</button><button type="button" data-v="4.9">4,9 %</button></div>
-      <div class="inp"><input id="pR" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.05" value="3.9" data-dec data-rg="0,10,0.05"><span>% ročne</span></div></div>
-    <div class="fld"><label for="pY">Doba splácania: <b id="pYo"></b></label>
-      <div class="seg qv" data-for="pY" role="group" aria-label="Rýchla voľba: doba splácania"><button type="button" data-v="20">20 rokov</button><button type="button" data-v="25">25 rokov</button><button type="button" data-v="30">30 rokov</button></div>
-      <input id="pY" type="range" autocomplete="off" min="5" max="40" step="1" value="30" data-yrs></div>
-  </div>
-  <div class="res vstripe" id="pRes">
-    <span class="lbl">Orientačná výška hypotéky</span>
-    <div class="bignum" id="pBig"></div>
-    <div class="hk" id="pKp"></div>
-    <div class="pie">
-      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" class="pb"/><circle cx="60" cy="60" r="46" class="pf" id="pPf" transform="rotate(-90 60 60)"/><text x="60" y="67" text-anchor="middle" id="pPp"></text></svg>
-      <div class="pt"><span class="lbl">Celkom zaplatíte</span><b class="pn" id="pTot"></b>
-        <ul><li><i class="c1"></i>Istina<b id="pPA"></b></li><li><i class="c2"></i>Úroky<b id="pPI"></b></li></ul></div>
-    </div>
-    <span class="lbl hsub">Výška hypotéky podľa doby splácania</span>
-    <div class="hk" id="pCmp"></div>
-    <p class="note hnote">Výpočet nezohľadňuje váš príjem, existujúce záväzky, hodnotu nehnuteľnosti ani pravidlá posudzovania úverovej schopnosti bankou. Výsledok nepredstavuje schválenú výšku úveru.</p>
-    <p class="note hnote">Výpočet je orientačný a predpokladá nemennú úrokovú sadzbu počas celej doby splácania.</p>
-    <div class="act"><div id="shrP" hidden></div></div>
   </div>
 </div>
 
@@ -166,14 +176,14 @@
     <div class="fld"><label for="rB">Aktuálny zostatok hypotéky</label>
       <div class="seg qv" data-for="rB" role="group" aria-label="Rýchla voľba: zostatok hypotéky"><button type="button" data-v="70000">70 000 €</button><button type="button" data-v="100000">100 000 €</button><button type="button" data-v="150000">150 000 €</button></div>
       <div class="inp"><input id="rB" type="number" autocomplete="off" inputmode="decimal" min="0" step="any" value="100000" data-money data-rg="5000,500000,1000"><span>€</span></div></div>
-    <div class="fld"><label for="rR0">Súčasná úroková sadzba</label>
+    <div class="fld"><label for="rR0">Súčasná ročná úroková sadzba</label>
       <div class="seg qv" data-for="rR0" role="group" aria-label="Rýchla voľba: súčasná sadzba"><button type="button" data-v="4.4">4,4 %</button><button type="button" data-v="4.9">4,9 %</button><button type="button" data-v="5.4">5,4 %</button></div>
-      <div class="inp"><input id="rR0" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.05" value="4.9" data-dec data-rg="0,10,0.05"><span>% ročne</span></div></div>
-    <div class="fld"><label for="rR1">Nová úroková sadzba</label>
+      <div class="inp"><input id="rR0" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.05" value="4.9" data-dec data-rg="0,10,0.05"><span>%</span></div></div>
+    <div class="fld"><label for="rR1">Nová ročná úroková sadzba</label>
       <div class="seg qv" data-for="rR1" role="group" aria-label="Rýchla voľba: nová sadzba"><button type="button" data-v="3.4">3,4 %</button><button type="button" data-v="3.9">3,9 %</button><button type="button" data-v="4.4">4,4 %</button></div>
-      <div class="inp"><input id="rR1" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.05" value="3.9" data-dec data-rg="0,10,0.05"><span>% ročne</span></div></div>
-    <div class="fld"><label for="rY">Zostávajúca splatnosť: <b id="rYo"></b></label>
-      <div class="seg qv" data-for="rY" role="group" aria-label="Rýchla voľba: zostávajúca splatnosť"><button type="button" data-v="15">15 rokov</button><button type="button" data-v="20">20 rokov</button><button type="button" data-v="25">25 rokov</button></div>
+      <div class="inp"><input id="rR1" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.05" value="3.9" data-dec data-rg="0,10,0.05"><span>%</span></div></div>
+    <div class="fld"><label for="rY">Zostávajúca doba splácania: <b id="rYo"></b></label>
+      <div class="seg qv" data-for="rY" role="group" aria-label="Rýchla voľba: zostávajúca doba splácania"><button type="button" data-v="15">15 rokov</button><button type="button" data-v="20">20 rokov</button><button type="button" data-v="25">25 rokov</button></div>
       <input id="rY" type="range" autocomplete="off" min="1" max="40" step="1" value="25" data-yrs></div>
     <div class="fld"><label for="rC">Jednorazové náklady refinancovania</label>
       <div class="seg qv" data-for="rC" role="group" aria-label="Rýchla voľba: náklady refinancovania"><button type="button" data-v="0">0 €</button><button type="button" data-v="300">300 €</button><button type="button" data-v="1000">1 000 €</button></div>
@@ -199,21 +209,21 @@
     <div class="fld"><label for="fB">Zostatok hypotéky ku koncu fixácie</label>
       <div class="seg qv" data-for="fB" role="group" aria-label="Rýchla voľba: zostatok"><button type="button" data-v="70000">70 000 €</button><button type="button" data-v="100000">100 000 €</button><button type="button" data-v="150000">150 000 €</button></div>
       <div class="inp"><input id="fB" type="number" autocomplete="off" inputmode="decimal" min="0" step="any" value="100000" data-money data-rg="5000,500000,1000"><span>€</span></div></div>
-    <div class="fld"><label for="fR0">Pôvodný úrok</label>
-      <div class="seg qv" data-for="fR0" role="group" aria-label="Rýchla voľba: pôvodný úrok"><button type="button" data-v="1">1 %</button><button type="button" data-v="1.5">1,5 %</button><button type="button" data-v="2">2 %</button></div>
-      <div class="inp"><input id="fR0" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.05" value="1.5" data-dec data-rg="0,10,0.05"><span>% ročne</span></div></div>
-    <div class="fld"><label for="fR1">Nový úrok</label>
-      <div class="seg qv" data-for="fR1" role="group" aria-label="Rýchla voľba: nový úrok"><button type="button" data-v="3.5">3,5 %</button><button type="button" data-v="3.9">3,9 %</button><button type="button" data-v="4.5">4,5 %</button></div>
-      <div class="inp"><input id="fR1" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.05" value="3.9" data-dec data-rg="0,10,0.05"><span>% ročne</span></div></div>
-    <div class="fld"><label for="fY">Zostávajúca splatnosť po fixácii: <b id="fYo"></b></label>
-      <div class="seg qv" data-for="fY" role="group" aria-label="Rýchla voľba: zostávajúca splatnosť po fixácii"><button type="button" data-v="15">15 rokov</button><button type="button" data-v="20">20 rokov</button><button type="button" data-v="25">25 rokov</button></div>
+    <div class="fld"><label for="fR0">Pôvodná ročná úroková sadzba</label>
+      <div class="seg qv" data-for="fR0" role="group" aria-label="Rýchla voľba: pôvodná sadzba"><button type="button" data-v="1">1 %</button><button type="button" data-v="1.5">1,5 %</button><button type="button" data-v="2">2 %</button></div>
+      <div class="inp"><input id="fR0" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.05" value="1.5" data-dec data-rg="0,10,0.05"><span>%</span></div></div>
+    <div class="fld"><label for="fR1">Nová ročná úroková sadzba</label>
+      <div class="seg qv" data-for="fR1" role="group" aria-label="Rýchla voľba: nová sadzba"><button type="button" data-v="3.5">3,5 %</button><button type="button" data-v="3.9">3,9 %</button><button type="button" data-v="4.5">4,5 %</button></div>
+      <div class="inp"><input id="fR1" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.05" value="3.9" data-dec data-rg="0,10,0.05"><span>%</span></div></div>
+    <div class="fld"><label for="fY">Zostávajúca doba splácania po fixácii: <b id="fYo"></b></label>
+      <div class="seg qv" data-for="fY" role="group" aria-label="Rýchla voľba: zostávajúca doba splácania po fixácii"><button type="button" data-v="15">15 rokov</button><button type="button" data-v="20">20 rokov</button><button type="button" data-v="25">25 rokov</button></div>
       <input id="fY" type="range" autocomplete="off" min="1" max="40" step="1" value="25" data-yrs></div>
   </div>
   <div class="res vstripe" id="fRes">
     <span class="lbl">Vaša nová mesačná splátka</span>
     <div class="bignum" id="fBig"></div>
     <p class="htx" id="fTx"></p>
-    <div class="hcards"><div><span class="lbl">Pred fixáciou</span><small>Pôvodný úrok</small><b id="fC0r"></b><small>Pôvodná modelová splátka</small><b id="fC0p"></b></div><div class="on"><span class="lbl">Po fixácii</span><small>Nový úrok</small><b id="fC1r"></b><small>Nová splátka</small><b id="fC1p"></b></div></div>
+    <div class="hcards"><div><span class="lbl">Pred fixáciou</span><small>Pôvodná ročná úroková sadzba</small><b id="fC0r"></b><small>Pôvodná modelová splátka</small><b id="fC0p"></b></div><div class="on"><span class="lbl">Po fixácii</span><small>Nová ročná úroková sadzba</small><b id="fC1r"></b><small>Nová splátka</small><b id="fC1p"></b></div></div>
     <div class="hk" id="fKp"></div>
     <div class="tl hbars" id="fBars"></div>
     <details class="hwhat"><summary>Čo ak mi banka ponúkne inú úrokovú sadzbu?</summary><div class="htab" id="fTab"></div></details>
@@ -224,8 +234,9 @@
 
 <div class="stk" id="stk" hidden><button type="button" id="stkB"><span id="stkL">Mesačná splátka<small>orientačný výpočet</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612262145f"></script>
-<script src="common.js?v=202612262145f"></script>
+<script src="../poradcovia.js?v=202612262211g"></script>
+<script src="nbs-pravidla.js?v=202612262211g"></script>
+<script src="common.js?v=202612262211g"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -260,7 +271,55 @@ const J0 = new Date(), JY0 = J0.getFullYear(), JM0 = J0.getMonth() + 1;   // spl
 const jIdx = () => Math.max(1, (+$('hJy').value - JY0) * 12 + (+$('hJm').value - JM0));
 const X = () => ex === 'm' ? {m: Math.max(0, num('hEm'))} : ex === 'y' ? {y: Math.max(0, num('hE'))} : ex === 'j' ? {j: Math.max(0, num('hEj')), jm: jIdx()} : {};
 const xOn = () => { const x = X(); return (x.m || x.y || x.j || 0) > 0; };
+/* PODĽA PRÍJMU: rovnaká kalkulačka, len s hornou hranicou podľa pravidiel NBS (nbs-pravidla.js) */
+const N = window.NBS_PRAVIDLA, sk = n => Math.round(n).toLocaleString('sk-SK').replace(/[\u00a0\u202f]/g, ' ');
+let mod = 'new', det = false, par = false, aFix = null, yFix = null, aPut = null, yPut = null, lim = null;   // aFix / yFix = hodnota, ktorú si zvolil klient (inak maximum)
+const ann0 = (B, R, n) => { const r = R/1200; return r ? B*r/(1-(1+r)**-n) : B/n; }, pv0 = (P, R, n) => { const r = R/1200; return r ? P*(1-(1+r)**-n)/r : P*n; };
+function limit(R){
+  const I1 = Math.max(0, num('nI')), I = I1 + (par ? Math.max(0, num('nP')) : 0), S = Math.max(0, num('nS')), d = det ? Math.min(15, Math.max(0, Math.round(num('nD')))) : 0;
+  const v1 = num('nV'), v2 = par ? num('nW') : 0; if (!I1 || !v1 || par && !v2) return {caka: true};
+  const vek = Math.max(18, v1, v2), M = N.minimum, zm = M.dospely + (par ? M.dalsi : 0) + d * M.dieta;
+  const P = N.dsti * (I - zm) - S, T = Math.min(N.maxRokov, Math.floor(N.maxVek - vek)); if (P <= 0 || T < 5) return {zle: true};
+  const st = Math.max(R, Math.min(R + N.stres, N.stresStrop)), D = N.dti;
+  const k = vek > D.odVeku && vek + T > D.dochodok ? Math.max(D.najmenej, D.zaklad - D.krok * (vek - D.odVeku)) : D.zaklad;
+  const mx = Math.floor(Math.min(pv0(P, st, T * 12), k * 12 * I) / 500) * 500; if (mx < 10000) return {zle: true};
+  return {P, T, max: mx, vek, S, Y0: A => { let y = 5; while (y < T && ann0(A, R, y * 12) > P + 0.005) y++; return y; }}; }
+const putV = (id, v, t) => { const e = $(id); e.value = t || v; e.style.setProperty('--w', String(e.value).length + 0.3 + 'ch'); };
+const qBtn = (id, a, f) => { const b = document.querySelectorAll('.qv[data-for=' + id + '] button'); b.forEach((x, i) => { x.hidden = a[i] == null; if (a[i] != null) { x.dataset.v = a[i]; x.textContent = f(a[i]); } }); };
+const uniq = a => a.filter((v, i) => a.indexOf(v) === i);
+function incLim(){   // drží sumu a roky v povolenom rozsahu; kým klient nič nezmení, sú na maxime
+  const A = num('hA'), Y = +$('hY').value, R = Math.min(20, Math.max(0, num('hR'))), rg = $('hA').closest('.fld').querySelector('.rg'), bar = $('nBar');
+  if (aPut !== null && A !== aPut) aFix = lim && lim.max && A >= lim.max ? null : A;
+  if (yPut !== null && Y !== yPut) yFix = lim && lim.T && Y >= lim.T ? null : Y;
+  const L = lim = limit(R), ok = !L.zle && !L.caka;
+  bar.classList.toggle('zle', !!L.zle); bar.classList.toggle('caka', !!L.caka); $('hRes').closest('.calc').classList.toggle('nie', !ok);
+  $('nTx').textContent = L.zle ? 'Pri týchto údajoch hypotéku zrejme nezískate, kontaktujte nás.' : L.caka ? 'Vyplňte údaje a hneď uvidíte, akú hypotéku môžete získať.' : 'Najviac môžete získať';
+  $('nMax').textContent = ok ? sk(L.max) + ' €' : '';
+  if (!ok) return;
+  const a = aFix === null ? L.max : Math.min(aFix, L.max), y0 = L.Y0(a), y = yFix === null ? L.T : Math.min(L.T, Math.max(y0, yFix));
+  if (a !== A || aPut === null) putV('hA', a, sk(a)); aPut = a;
+  if (rg) { rg.min = Math.min(10000, L.max - 500); rg.max = L.max; rg.step = 500; rg.value = a; }
+  const kr = L.max >= 45000 ? 5000 : 1000, dn = v => Math.floor(v / kr) * kr; qBtn('hA', uniq([dn(L.max * 2 / 3), dn(L.max * 5 / 6), L.max]), v => sk(v) + ' €');
+  const h = $('hY'); h.min = y0; h.max = L.T; h.value = y; yPut = y; if ($('hYn')) { $('hYn').min = y0; $('hYn').max = L.T; if (document.activeElement !== $('hYn')) putV('hYn', y); }
+  let m5 = Math.round((y0 + L.T) / 10) * 5; if (m5 <= y0 || m5 >= L.T) m5 = Math.round((y0 + L.T) / 2); qBtn('hY', uniq([y0, m5, L.T]), v => yrs(v));
+  $('hAn').textContent = 'Najviac ' + sk(L.max) + ' € podľa vášho príjmu.';
+  $('hYl').textContent = (y0 < L.T ? `Pri tejto sume najmenej ${yrs(y0)}, najviac ${yrs(L.T)}.` : `Pri tejto sume ${yrs(L.T)}.`) + (L.T === N.maxRokov && L.vek <= 35 ? ` Niektoré banky vedia dať aj viac ako ${N.maxRokov} rokov, opýtajte sa ${VSG.isAdv ? 'ma' : 'nás'}.` : '');
+  $('nNote').textContent = `Orientačný výpočet podľa pravidiel NBS, údaje platné k ${N.platneK}. Limit NBS: splátky najviac ${eur(L.P)} mesačne pri zvýšenej sadzbe.${L.S > 0 ? ' Zostatky iných úverov nie sú započítané, presne to posúdi banka.' : ''} Presné podmienky určí banka.`;
+}
+/* prepnutie Nová hypotéka / Podľa príjmu: každá záložka si pamätá svoje hodnoty */
+const ST = {new: null, inc: {a: null, r: 3.9, y: null}};
+window.HYmode = m => { m = m === 'inc' ? 'inc' : 'new'; if (m === mod) return;
+  const rg = $('hA').closest('.fld').querySelector('.rg'), h = $('hY'), inc = m === 'inc';
+  ST[mod] = mod === 'inc' ? {a: aFix, r: num('hR'), y: yFix} : {a: num('hA'), r: num('hR'), y: +h.value, ex};
+  mod = m; const s = ST[m]; aPut = yPut = lim = null;
+  ['inc', 'hAn', 'hYl', 'nNote'].forEach(i => $(i).hidden = !inc); $('fX').hidden = inc; $('hRes').closest('.calc').classList.remove('nie');
+  putV('hR', s.r, String(s.r).replace('.', ',')); $('hR').closest('.fld').querySelector('.rg').value = s.r;
+  if (inc) { aFix = s.a; yFix = s.y; setEx('0'); }
+  else { qBtn('hA', [90000, 140000, 190000], v => sk(v) + ' €'); qBtn('hY', [20, 25, 30], yrs); rg.min = 10000; rg.max = 500000; rg.step = 1000; h.min = 5; h.max = 40; $('hYn').min = 5; $('hYn').max = 40;
+    putV('hA', s.a, sk(s.a)); rg.value = s.a; h.value = s.y; putV('hYn', s.y); setEx(s.ex); }
+  calc(); rqMark(); };
 function calc(){
+  if (mod === 'inc') { incLim(); if (lim.zle || lim.caka) return; }
   const A = Math.max(0, num('hA')), R = Math.max(0, num('hR')), Y = Math.max(1, num('hY')), E = xOn() ? 1 : 0;
   $('hYo').textContent = yrs(Y);
   const r = R/100/12, n = Y*12, P = A <= 0 ? 0 : r ? A*r/(1-(1+r)**-n) : A/n;
@@ -341,8 +400,11 @@ const gPlay = () => { draw(); if (matchMedia('(prefers-reduced-motion:reduce)').
 $('gSt').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; gT = b.dataset.g; try { localStorage.setItem('vsgGrafH', gT); } catch (_) {} gMark(); gPlay(); });
 /* simulácia z odkazu: hypoteka.html?a=90000&r=3.9&y=30&e=2000 */
 const Q = new URLSearchParams(location.search), F = {a:'hA', r:'hR', y:'hY', e:'hE', em:'hEm', ej:'hEj',
-  pp:'pP', pr:'pR', py:'pY', rb:'rB', r0:'rR0', r1:'rR1', ry:'rY', rc:'rC', rf:'rF', fb:'fB', f0:'fR0', f1:'fR1', fy:'fY'};
-for (const [k, id] of Object.entries(F)) { const v = parseFloat(Q.get(k)); if (isFinite(v)) $(id).value = v; }
+  inc:'nI', vek:'nV', spl:'nS', inc2:'nP', vek2:'nW', det:'nD', rb:'rB', r0:'rR0', r1:'rR1', ry:'rY', rc:'rC', rf:'rF', fb:'fB', f0:'fR0', f1:'fR1', fy:'fY'};
+const qf = k => { const v = parseFloat(Q.get(k)); return isFinite(v) ? v : null; }, qi = Q.get('hm') === 'inc';
+if (Q.get('hm') === 'pay' && qf('pp') > 0) { const R = qf('pr') ?? 3.9, Y = qf('py') || 30; Q.set('a', Math.round(pv0(qf('pp'), R, Y * 12))); Q.set('r', R); Q.set('y', Y); }   // starý odkaz „Podľa splátky“ → Nová hypotéka v rovnakej výške
+if (qi) { ST.inc = {a: qf('a'), r: qf('r') ?? 3.9, y: qf('y')}; ['a', 'r', 'y'].forEach(k => Q.delete(k)); }
+for (const [k, id] of Object.entries(F)) { const v = qf(k); if (v !== null) { const e = $(id); e.value = e.type === 'text' ? v.toLocaleString('sk-SK', {maximumFractionDigits: 2}).replace(/[\u00a0\u202f]/g, ' ') : v; e.style.setProperty('--w', String(e.value).length + 0.3 + 'ch'); const g = e.closest('.fld').querySelector('.rg'); if (g) g.value = v; } }
 { const MN = ['január','február','marec','apríl','máj','jún','júl','august','september','október','november','december'];
   $('hJm').innerHTML = MN.map((n, i) => `<option value="${i+1}">${n}</option>`).join('');
   $('hJy').innerHTML = Array.from({length: 41}, (_, i) => `<option>${JY0 + i}</option>`).join('');
@@ -350,6 +412,13 @@ for (const [k, id] of Object.entries(F)) { const v = parseFloat(Q.get(k)); if (i
   $('hJm').value = jm >= 1 && jm <= 12 ? jm : JM0; $('hJy').value = jy >= JY0 && jy <= JY0 + 40 ? jy : JY0 + 1; }
 ['hA','hR','hY','hE','hEm','hEj','hJm','hJy'].forEach(id => $(id).addEventListener('input', calc));
 ['hJm','hJy'].forEach(id => $(id).addEventListener('change', calc));
+/* Podľa príjmu: polia a pluská (deti, spoludlžník); čo klient nedoplní, sa nepočíta */
+['nI','nV','nS','nD','nP','nW'].forEach(id => $(id).addEventListener('input', calc));
+const ext = () => { document.querySelectorAll('[data-ext]').forEach(f => f.hidden = !(f.dataset.ext === 'det' ? det : par));
+  $('nDb').textContent = det ? '− Nemám deti' : '+ Mám deti'; $('nPb').textContent = par ? '− Žiadam bez partnera' : '+ Žiadam s partnerom (spoludlžník)'; $('nDb').setAttribute('aria-expanded', det); $('nPb').setAttribute('aria-expanded', par); };
+$('nDb').addEventListener('click', () => { det = !det; ext(); calc(); rqMark(); }); $('nPb').addEventListener('click', () => { par = !par; ext(); calc(); rqMark(); });
+det = qf('det') > 0; par = qf('inc2') !== null; ext();
+['nV','nW'].forEach(id => $(id).addEventListener('blur', () => { const v = num(id); if (v && v < 18) { $(id).value = 18; $(id).dispatchEvent(new Event('input', {bubbles: true})); } }));
 /* mimoriadne splátky: Bez / Mesačne / Ročne / Jednorazovo */
 const setEx = x => { ex = x; $('hEx').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.x === x));
   $('fEm').hidden = x !== 'm'; $('fE').hidden = x !== 'y'; $('fEj').hidden = x !== 'j'; document.body.classList.toggle('noE', x === '0'); };
@@ -359,24 +428,28 @@ if (num('hE') <= 0) $('hE').value = 2000;
 /* rýchle voľby */
 const rqMark = () => document.querySelectorAll('.qv').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === num(g.dataset.for))));
 document.querySelectorAll('.qv').forEach(g => {
-  g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $(g.dataset.for).value = b.dataset.v; calc(); rqMark(); });
+  g.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $(g.dataset.for).value = b.dataset.v; if (g.dataset.for === 'hY') yPut ??= 0; calc(); rqMark(); });
   $(g.dataset.for).addEventListener('input', rqMark);
 });
 rqMark();
 const fmt = (n, d=0) => new Intl.NumberFormat('sk-SK',{maximumFractionDigits:d}).format(n);
 const getSim = () => {
+  if (mod === 'inc') { const u = new URL('hypoteka.html', location.href), A = num('hA'), R = num('hR'), Y = num('hY');
+    u.search = new URLSearchParams(Object.assign({hm: 'inc', inc: num('nI'), vek: num('nV'), spl: num('nS')}, det ? {det: num('nD')} : {}, par ? {inc2: num('nP'), vek2: num('nW')} : {}, {a: A, r: R, y: Y}));
+    if (VSG.isAdv) u.searchParams.set('p', VSG.slug);
+    return {subject: 'Hypotéka podľa príjmu', url: u.href, text: ['*Hypotéka podľa príjmu*', 'Najviac môžete získať: *' + $('nMax').textContent + '*', '', 'Výška hypotéky *' + eur(A) + '*', 'Ročná úroková sadzba ' + fmt(R, 2) + ' % · doba splácania ' + yrs(Y), 'Mesačná splátka: *' + $('hPay').textContent + '*', '', '_Orientačný výpočet podľa pravidiel NBS, presné podmienky určí banka._'].join('\n')}; }
   const A = num('hA'), R = num('hR'), Y = num('hY'), E = ex === 'y' ? num('hE') : 0;
   const u = new URL('hypoteka.html', location.href);
   u.search = new URLSearchParams(Object.assign({a:A, r:R, y:Y, e:E}, ex !== '0' && ex !== 'y' ? {ex} : {}, ex === 'm' ? {em: num('hEm')} : {}, ex === 'j' ? {ej: num('hEj'), jm: $('hJm').value, jy: $('hJy').value} : {}));
   if (VSG.isAdv) u.searchParams.set('p', VSG.slug);
   const r = R/100/12, n = Y*12, P = r ? A*r/(1-(1+r)**-n) : A/n, s0 = sim(A, r, P, 0);
-  const lines = ['*Simulácia hypotéky*', 'Hypotéka *' + eur(A) + '*', 'Úrok ' + fmt(R, 2) + ' % · ' + yrs(Y), 'Mesačná splátka: *' + eur(P, 2) + '*'];
+  const lines = ['*Simulácia hypotéky*', 'Výška hypotéky *' + eur(A) + '*', 'Ročná úroková sadzba ' + fmt(R, 2) + ' % · doba splácania ' + yrs(Y), 'Mesačná splátka: *' + eur(P, 2) + '*'];
   const exl = [...new Set([E, 2000, 4000])].filter(v => v > 0).sort((x, y) => x - y).map(v => {
     const s1 = sim(A, r, P, v), sm = s0.m - s1.m;
-    return sm > 0 ? 'S mimoriadnou splátkou ' + eur(v) + ' ročne splatíte úver o ' + dur(sm) + ' skôr a na úrokoch ušetríte *' + eur(s0.int - s1.int) + '*.' : '';
+    return sm > 0 ? 'S mimoriadnou splátkou ' + eur(v) + ' ročne splatíte hypotéku o ' + dur(sm) + ' skôr a na úrokoch ušetríte *' + eur(s0.int - s1.int) + '*.' : '';
   }).filter(Boolean);
   const s1x = sim(A, r, P, X()), smx = s0.m - s1x.m;
-  if (ex !== '0' && ex !== 'y' && smx > 0) lines.push('', 'S mimoriadnymi splátkami (' + (ex === 'm' ? eur(num('hEm')) + ' mesačne' : eur(num('hEj')) + ' jednorazovo') + ') splatíte úver o ' + dur(smx) + ' skôr a na úrokoch ušetríte *' + eur(s0.int - s1x.int) + '*.');
+  if (ex !== '0' && ex !== 'y' && smx > 0) lines.push('', 'S mimoriadnymi splátkami (' + (ex === 'm' ? eur(num('hEm')) + ' mesačne' : eur(num('hEj')) + ' jednorazovo') + ') splatíte hypotéku o ' + dur(smx) + ' skôr a na úrokoch ušetríte *' + eur(s0.int - s1x.int) + '*.');
   if (exl.length) lines.push('', ...exl);
   lines.push('', '_Orientačný výpočet, podmienky závisia od banky._');
   return { subject: 'Simulácia hypotéky', text: lines.join('\n'), url: u.href };
@@ -388,7 +461,7 @@ calc();
 window.HYcalc = calc;
 }
 </script>
-<script>/* režimy: Podľa splátky, Refinancovanie, Koniec fixácie + prepínanie, kontakt, zdieľanie, pásik na mobile */
+<script>/* režimy: Podľa príjmu, Refinancovanie, Koniec fixácie + prepínanie, kontakt, zdieľanie, pásik na mobile */
 {
 const $ = id => document.getElementById(id);
 const eur = (n, d=0) => new Intl.NumberFormat('sk-SK',{style:'currency',currency:'EUR',maximumFractionDigits:d,minimumFractionDigits:d}).format(isFinite(n)?n:0);
@@ -401,16 +474,6 @@ const rows = a => a.map(([l, x, c]) => `<div><span>${l}</span><b${c ? ' class="'
 const bars = (a, mx) => a.map(([l, v, k]) => `<div class="tr"><span>${l}</span><b>${eur(v, 2)}</b></div><div class="tb"><i class="t${k}" style="width:${(mx > 0 ? v / mx * 100 : 0).toFixed(1)}%"></i></div>`).join('');
 const pie = (pf, pp, f) => { const C = 2 * Math.PI * 46; $(pf).setAttribute('stroke-dasharray', (C * f).toFixed(1) + ' ' + C.toFixed(1)); $(pp).textContent = Math.round(f * 100) + ' %'; };
 
-/* PODĽA SPLÁTKY: akú hypotéku utiahnem */
-function cPay(){ const P = val('pP'), R = val('pR', 0, 20), Y = val('pY', 1, 40), n = Y * 12;
-  $('pYo').textContent = yrs(Y);
-  const A = pv(P, R, n), tot = P * n, I = Math.max(0, tot - A);
-  $('pBig').textContent = eur(A);
-  $('pKp').innerHTML = rows([['Mesačná splátka', eur(P, 2)], ['Výška hypotéky', eur(A), 'ac'], ['Celkové zaplatené úroky', eur(I)], ['Celková zaplatená suma', eur(tot)]]);
-  pie('pPf', 'pPp', tot > 0 ? I / tot : 0); $('pTot').textContent = eur(tot); $('pPA').textContent = eur(A); $('pPI').textContent = eur(I);
-  $('pCmp').innerHTML = rows([20, 25, 30].map(y => [yrs(y), eur(pv(P, R, y * 12)), y === Y ? 'ac' : '']));
-  return [eur(A), 'Orientačná výška hypotéky']; }
-
 /* REFINANCOVANIE: oplatí sa preniesť hypotéku? */
 function cRef(){ const B = val('rB'), R0 = val('rR0', 0, 20), R1 = val('rR1', 0, 20), Y = val('rY', 1, 40), C = val('rC'), Fd = val('rF', -100, 100), n = Y * 12;
   $('rYo').textContent = yrs(Y);
@@ -422,14 +485,14 @@ function cRef(){ const B = val('rB'), R0 = val('rR0', 0, 20), R1 = val('rR1', 0,
   $('rTx').textContent = net > 0.005 ? `Po odpočítaní nákladov refinancovania ušetríte za zostávajúcich ${yrs(Y)} spolu ${eur(net)}.`
     : net < -0.005 ? `Refinancovanie by vás za zostávajúcich ${yrs(Y)} stálo spolu o ${eur(-net)} viac.` : 'Celkové náklady vychádzajú rovnako.';
   $('rTab').innerHTML = `<table><tr><th></th><th>Súčasná hypotéka</th><th>Nová hypotéka</th></tr>
-    <tr><td>Úroková sadzba</td><td>${pc(R0, 2)}</td><td>${pc(R1, 2)}</td></tr>
+    <tr><td>Ročná úroková sadzba</td><td>${pc(R0, 2)}</td><td>${pc(R1, 2)}</td></tr>
     <tr><td>Mesačná splátka</td><td>${eur(P0, 2)}</td><td>${eur(P1, 2)}</td></tr>
     <tr><td>Zostávajúce úroky</td><td>${eur(I0)}</td><td>${eur(I1)}</td></tr>
     <tr><td>Celkové zostávajúce náklady</td><td>${eur(T0)}</td><td>${eur(T1)}</td></tr></table>`;
   const pb = dm > 0 && C > 0 ? Math.ceil(C / dm) : 0;
   $('rKp').innerHTML = rows([[up ? 'Mesačná úspora' : 'Mesačné zvýšenie nákladov', eur(Math.abs(dm), 2), up ? 'ac' : 'hwarn'], [up ? 'Ročná úspora' : 'Ročné zvýšenie nákladov', eur(Math.abs(dm) * 12), up ? 'ac' : 'hwarn'],
     [net >= 0 ? 'Celková čistá úspora po odpočítaní nákladov' : 'Celkové zvýšenie nákladov', eur(Math.abs(net)), net >= 0 ? 'ac' : 'hwarn'],
-    ['Návratnosť nákladov refinancovania', C <= 0 ? 'bez nákladov' : dm <= 0 ? 'nevráti sa' : pb > n ? 'nevráti sa počas splatnosti' : pb + (pb === 1 ? ' mesiac' : pb < 5 ? ' mesiace' : ' mesiacov')]]);
+    ['Návratnosť nákladov refinancovania', C <= 0 ? 'bez nákladov' : dm <= 0 ? 'nevráti sa' : pb > n ? 'nevráti sa počas splácania' : pb + (pb === 1 ? ' mesiac' : pb < 5 ? ' mesiace' : ' mesiacov')]]);
   $('rBars').innerHTML = bars([['Súčasná mesačná splátka', P0, 0], ['Nová splátka vrátane rozdielu poplatkov', M1, 1]], Math.max(P0, M1));
   return [eur(Math.abs(dm), 2), up ? 'Mesačná úspora' : 'Mesačne viac']; }
 
@@ -442,14 +505,14 @@ function cFix(){ const B = val('fB'), R0 = val('fR0', 0, 20), R1 = val('fR1', 0,
   $('fC0r').textContent = pc(R0, 2); $('fC0p').textContent = eur(P0, 2); $('fC1r').textContent = pc(R1, 2); $('fC1p').textContent = eur(P1, 2);
   $('fKp').innerHTML = rows([['Rozdiel mesačnej splátky', (d > 0 ? '+' : d < 0 ? '−' : '') + eur(Math.abs(d), 2), d > 0 ? 'hwarn' : 'ac'], ['Rozdiel v percentách', (d > 0 ? '+' : d < 0 ? '−' : '') + pc(Math.abs(dp)), ''], ['Rozdiel za jeden rok', (d > 0 ? '+' : d < 0 ? '−' : '') + eur(Math.abs(d) * 12), '']]);
   $('fBars').innerHTML = bars([['Pôvodná modelová splátka (' + pc(R0, 2) + ')', P0, 0], ['Nová splátka (' + pc(R1, 2) + ')', P1, 1]], Math.max(P0, P1));
-  $('fTab').innerHTML = '<table><tr><th>Úroková sadzba</th><th>Mesačná splátka</th><th>Rozdiel oproti pôvodnej</th></tr>' + [-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3].map(o => Math.round((R1 + o) * 100) / 100).filter(R => R >= 0).map(R => { const P = ann(B, R, n), x = P - P0;
+  $('fTab').innerHTML = '<table><tr><th>Ročná úroková sadzba</th><th>Mesačná splátka</th><th>Rozdiel oproti pôvodnej</th></tr>' + [-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3].map(o => Math.round((R1 + o) * 100) / 100).filter(R => R >= 0).map(R => { const P = ann(B, R, n), x = P - P0;
     return `<tr${Math.abs(R - R1) < 1e-9 ? ' class="on"' : ''}><td>${Math.abs(R1 * 10 - Math.round(R1 * 10)) < 1e-6 ? pc(R) : pc(R, 2)}</td><td>${eur(P, 2)}</td><td>${(x > 0 ? '+' : x < 0 ? '−' : '') + eur(Math.abs(x), 2)}</td></tr>`; }).join('') + '</table>';
   return [eur(P1, 2), 'Nová mesačná splátka']; }
 
-const CALC = {pay: cPay, ref: cRef, fix: cFix};
-const ID = {pay: ['pP','pR','pY'], ref: ['rB','rR0','rR1','rY','rC','rF'], fix: ['fB','fR0','fR1','fY']};
+const CALC = {ref: cRef, fix: cFix};
+const ID = {ref: ['rB','rR0','rR1','rY','rC','rF'], fix: ['fB','fR0','fR1','fY']};
 let hm = 'new';
-const stkSet = () => { const r = hm === 'new' ? [$('hPay').textContent, 'Mesačná splátka'] : CALC[hm]();
+const stkSet = () => { const r = hm === 'new' || hm === 'inc' ? [$('hPay').textContent, 'Mesačná splátka'] : CALC[hm]();
   $('stkV').textContent = r[0]; $('stkL').innerHTML = r[1] + '<small>orientačný výpočet</small>'; };
 for (const [k, ids] of Object.entries(ID)) ids.forEach(id => $(id).addEventListener('input', () => { CALC[k](); stkSet(); }));
 document.querySelectorAll('.calc[data-hm] .qv').forEach(g => { if (!ID[g.closest('.calc').dataset.hm]) return;
@@ -459,38 +522,36 @@ document.querySelectorAll('.calc input').forEach(i => i.addEventListener('input'
 document.addEventListener('click', e => { if (e.target.closest('.qv')) setTimeout(qMark); });
 
 /* text nad kontaktom na poradcu – podľa režimu */
-const VCT = {new: 'Plánujete vlastné bývanie? Pomôžem vám porovnať možnosti financovania.', pay: 'Chcete vedieť, akú hypotéku môžete reálne získať?',
+const VCT = {new: 'Plánujete vlastné bývanie? Pomôžem vám porovnať možnosti financovania.', inc: 'Chcete vedieť, akú hypotéku môžete reálne získať?',
   ref: 'Preverím, či sa vám oplatí preniesť hypotéku do inej banky.', fix: 'Končí vám fixácia? Preverím možnosti vašej novej úrokovej sadzby.'};
-['hRes','pRes','rRes','fRes'].forEach((id, i) => { const el = $(id); if (id !== 'hRes') VSG.callBar(el); else VSG.callBar(el);
-  const v = el.querySelector('.vcall'); if (v) v.insertAdjacentHTML('beforebegin', `<p class="vct">${VCT[['new','pay','ref','fix'][i]]}</p>`); });
+['hRes','rRes','fRes'].forEach((id, i) => { const el = $(id); if (id !== 'hRes') VSG.callBar(el); else VSG.callBar(el);
+  const v = el.querySelector('.vcall'); if (v) v.insertAdjacentHTML('beforebegin', `<p class="vct">${VCT[['new','ref','fix'][i]]}</p>`); });
 
 /* zdieľanie: e-mail, kopírovanie (a WhatsApp na mobile) – všetky parametre, režim aj poradca */
 const link = (m, o) => { const u = new URL('hypoteka.html', location.href); u.search = new URLSearchParams(Object.assign({hm: m}, o)); if (VSG.isAdv) u.searchParams.set('p', VSG.slug); return u.href; };
 const SH = {
-  pay: () => ({ subject: 'Akú hypotéku môžem splácať', url: link('pay', {pp: val('pP'), pr: val('pR'), py: val('pY')}),
-    text: ['*Hypotéka podľa splátky*', 'Splátka *' + eur(val('pP'), 2) + '* mesačne · úrok ' + pc(val('pR'), 2) + ' · ' + yrs(val('pY')), 'Orientačná výška hypotéky: *' + $('pBig').textContent + '*', '', '_Orientačný výpočet, nejde o schválenú výšku úveru._'].join('\n') }),
   ref: () => ({ subject: 'Refinancovanie hypotéky', url: link('ref', {rb: val('rB'), r0: val('rR0'), r1: val('rR1'), ry: val('rY'), rc: val('rC'), rf: val('rF', -100, 100)}),
-    text: ['*Refinancovanie hypotéky*', 'Zostatok *' + eur(val('rB')) + '* · ' + yrs(val('rY')), 'Úrok ' + pc(val('rR0'), 2) + ' → ' + pc(val('rR1'), 2), $('rLbl').textContent + ': *' + $('rBig').textContent + '*', $('rTx').textContent, '', '_Orientačný výpočet, podmienky závisia od banky._'].join('\n') }),
+    text: ['*Refinancovanie hypotéky*', 'Zostatok *' + eur(val('rB')) + '* · ' + yrs(val('rY')), 'Ročná úroková sadzba ' + pc(val('rR0'), 2) + ' → ' + pc(val('rR1'), 2), $('rLbl').textContent + ': *' + $('rBig').textContent + '*', $('rTx').textContent, '', '_Orientačný výpočet, podmienky závisia od banky._'].join('\n') }),
   fix: () => ({ subject: 'Koniec fixácie hypotéky', url: link('fix', {fb: val('fB'), f0: val('fR0'), f1: val('fR1'), fy: val('fY')}),
-    text: ['*Koniec fixácie*', 'Zostatok *' + eur(val('fB')) + '* · ' + yrs(val('fY')), 'Úrok ' + pc(val('fR0'), 2) + ' → ' + pc(val('fR1'), 2), 'Nová mesačná splátka: *' + $('fBig').textContent + '*', $('fTx').textContent, '', '_Modelový výpočet, nejde o ponuku banky._'].join('\n') })};
-[['shrP','pay'],['shrR','ref'],['shrF','fix']].forEach(([id, k]) => VSG.shareBox($(id), 'Poslať výpočet', SH[k]));
+    text: ['*Koniec fixácie*', 'Zostatok *' + eur(val('fB')) + '* · ' + yrs(val('fY')), 'Ročná úroková sadzba ' + pc(val('fR0'), 2) + ' → ' + pc(val('fR1'), 2), 'Nová mesačná splátka: *' + $('fBig').textContent + '*', $('fTx').textContent, '', '_Modelový výpočet, nejde o ponuku banky._'].join('\n') })};
+[['shrR','ref'],['shrF','fix']].forEach(([id, k]) => VSG.shareBox($(id), 'Poslať výpočet', SH[k]));
 window.VSGsimFor = k => SH[k]();   // pre PDF: odkaz späť na výpočet v danom režime
 
 /* prepínanie režimov */
-const setHm = m => { hm = ['new','pay','ref','fix'].includes(m) ? m : 'new';
+const setHm = m => { hm = ['new','inc','ref','fix'].includes(m) ? m : 'new';
   $('hMode').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.hm === hm));
-  document.querySelectorAll('.calc[data-hm]').forEach(c => c.hidden = c.dataset.hm !== hm);
-  if (hm === 'new') window.HYcalc && window.HYcalc(); stkSet(); qMark(); window.dispatchEvent(new Event('resize')); };
+  document.querySelectorAll('.calc[data-hm]').forEach(c => c.hidden = c.dataset.hm !== (hm === 'inc' ? 'new' : hm));
+  if (hm === 'new' || hm === 'inc') { window.HYmode(hm); window.HYcalc(); $('hRes').querySelectorAll('.vct').forEach(v => v.textContent = VCT[hm]); window.VSGplace && window.VSGplace(); } stkSet(); qMark(); window.dispatchEvent(new Event('resize')); };
 $('hMode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { setHm(b.dataset.hm); VSG.stat && VSG.stat('kalkulacka', 'hypoteka-' + hm); } });
-cPay(); cRef(); cFix();
+cRef(); cFix();
 setHm(new URLSearchParams(location.search).get('hm'));
 
 /* pásik s výsledkom: na mobile, kým klient vidí polia a nevidí veľké číslo */
 { const stk = $('stk'), MQ = matchMedia('(max-width:700px)'), see = {};
-  const big = () => ({new: 'hPay', pay: 'pBig', ref: 'rBig', fix: 'fBig'})[hm];
-  const upd = () => { const c = document.querySelector(`.calc[data-hm="${hm}"] .fields`); stk.hidden = !(MQ.matches && see[c && c.dataset.k] && !see[big()]); };
+  const big = () => ({new: 'hPay', inc: 'hPay', ref: 'rBig', fix: 'fBig'})[hm];
+  const upd = () => { const c = document.querySelector(`.calc[data-hm="${hm === 'inc' ? 'new' : hm}"] .fields`); stk.hidden = !(MQ.matches && see[c && c.dataset.k] && !see[big()]); };
   const io1 = new IntersectionObserver(es => { es.forEach(e => see[e.target.id] = e.intersectionRatio > .95); upd(); }, {threshold: [0, .95, 1]});
-  ['hPay','pBig','rBig','fBig'].forEach(id => io1.observe($(id)));
+  ['hPay','rBig','fBig'].forEach(id => io1.observe($(id)));
   const io2 = new IntersectionObserver(es => { es.forEach(e => see[e.target.dataset.k] = e.isIntersecting); upd(); }, {rootMargin: '0px 0px -40% 0px'});
   document.querySelectorAll('.calc[data-hm] .fields').forEach(f => { f.dataset.k = 'f-' + f.closest('.calc').dataset.hm; io2.observe(f); });
   MQ.addEventListener('change', upd); $('hMode').addEventListener('click', () => setTimeout(upd, 50));
@@ -501,6 +562,6 @@ document.querySelector('.calc[data-hm="new"]').addEventListener('click', () => s
 }
 </script>
 <script type="module" src="hot.js"></script>
-<script src="pomocnik.js?v=202612262145f"></script>
+<script src="pomocnik.js?v=202612262211g"></script>
 </body>
 </html>
