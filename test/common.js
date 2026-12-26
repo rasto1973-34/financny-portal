@@ -61,7 +61,7 @@ const telL = String(tel).replace(/^\+421\s?/, '0');   // zobrazenie: 0948 166 00
 const mail = AG.email || S.email || '';
 const page = document.body.dataset.page || '';
 /* stránka poradcu aj tipéra = poistenie, investície, hypotéka (+ právne stránky) */
-if (isAdv && !['poistenie','investicie','hypoteka','pu','vp','ochrana','cookies'].includes(page)) {   // poradca aj tipér: poistenie, investície, hypotéka
+if (isAdv && !['poistenie','investicie','hypoteka','pu','vp','ochrana','cookies','grafy'].includes(page)) {   // poradca aj tipér: poistenie, investície, hypotéka
   const h = location.hash === '#kontakt' ? '' : location.hash;
   location.replace('poistenie.html?p=' + encodeURIComponent(slug) + h);
 }
