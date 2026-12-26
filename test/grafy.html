@@ -23,12 +23,18 @@
 .dk b{font:800 26px Archivo,sans-serif}.dk small{color:var(--mut);font-size:13px}
 .gp{background:var(--ac);color:var(--bgd);border:0;border-radius:8px;min-height:44px;padding:0 18px;font:800 15px Archivo,sans-serif;cursor:pointer}
 @media(max-width:860px){.gw{grid-template-columns:minmax(0,1fr)}.gg{height:260px}}
+.gsel{grid-column:1/-1}.gch{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.gch button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--ac) 45%,transparent);background:none;color:#fff;font:700 14.5px Archivo,sans-serif;cursor:pointer}
+.gch button[aria-pressed=true]{background:var(--ac);color:var(--bgd);border-color:var(--ac)}
+.ght{width:100%;border-collapse:separate;border-spacing:3px;font:700 14px Archivo,sans-serif;margin-top:14px;table-layout:fixed}.ght th{font-weight:600;color:var(--mut);font-size:13px;padding:6px 2px}.ght td{text-align:center;padding:13px 2px;border-radius:6px;color:#fff}
+@media(max-width:560px){.ght{font-size:12.5px;border-spacing:2px}.ght th{font-size:11.5px}}
 </style>
 </head>
 <body data-page="grafy">
 <div id="hdr"></div>
 <div class="w gi"><h1>Ukážka grafov</h1><p>Prejdite po grafe prstom alebo myšou, ukážu sa presné sumy. Modelové príklady.</p></div>
 <div class="w gw">
+  <section class="gc gsel"><h2>Vyskúšajte: každý si vyberie svoj graf</h2><p>Investícia 100 € mesačne, 20 rokov, 6 % ročne. Výnos nie je zaručený. Výber si stránka zapamätá.</p><div class="gch" id="gC" role="group" aria-label="Typ grafu"><button type="button" data-g="plocha">Plocha</button><button type="button" data-g="stlpce">Stĺpce</button><button type="button" data-g="kruh">Kruh</button><button type="button" data-g="ciary">Čiary</button></div><div class="gg" id="g0"></div><div class="gl"><span><i class="a"></i><span id="g0a">Výnos</span></span><span><i></i>Vložené peniaze</span></div></section>
   <section class="gc"><h2>1. Hypotéka: koľko ešte dlhujete</h2><p>90 000 € na 30 rokov, úrok 3,9 %</p><div class="gg" id="g1"></div></section>
   <section class="gc"><h2>2. Hypotéka: z čoho sa skladá splátka</h2><p>Koľko za rok zaplatíte na istine a koľko na úrokoch</p><div class="gg" id="g2"></div><div class="gl"><span><i class="a"></i>Istina</span><span><i></i>Úroky</span></div></section>
   <section class="gc"><h2>3. Investícia: vklady a výnos</h2><p>100 € mesačne, 20 rokov, 6 % ročne. Výnos nie je zaručený.</p><div class="gg" id="g3"></div><div class="gl"><span><i class="a"></i>Hodnota investície</span><span><i></i>Vložené peniaze</span></div></section>
@@ -39,11 +45,15 @@
   <section class="gc"><h2>8. Budík: splátka z príjmu</h2><p>Splátka 424,50 € pri čistom príjme 1 500 €</p><div class="gg" id="g8"></div></section>
   <section class="gc"><h2>9. Investícia rok po roku</h2><p>Stĺpce: vložené peniaze a výnos</p><div class="gg" id="g9"></div><div class="gl"><span><i class="a"></i>Výnos</span><span><i></i>Vložené peniaze</span></div></section>
   <section class="gc"><h2>10. Prehrať: ako rastie investícia</h2><p>Kliknite a sledujte 20 rokov za pár sekúnd</p><button type="button" class="gp" id="gP">▶ Prehrať</button><div class="gg" id="g10"></div><div class="gl"><span><i class="a"></i>Výnos</span><span><i></i>Vložené peniaze</span></div></section>
+  <section class="gc"><h2>11. Schodíky: z čoho je celková suma</h2><p>90 000 € na 30 rokov: požičané, úroky a úspora pri 100 € mesačne navyše</p><div class="gg" id="g11"></div></section>
+  <section class="gc"><h2>12. Tabuľka splátok</h2><p>Mesačná splátka podľa sumy a rokov pri úroku 3,9 %. Čím sýtejšia farba, tým vyššia splátka.</p><table class="ght" id="g12t"></table></section>
+  <section class="gc"><h2>13. Stĺpce mincí</h2><p>Koľko môžete mať po 20 rokoch pri 6 % ročne. Výnos nie je zaručený.</p><div class="gg" id="g13"></div></section>
+  <section class="gc"><h2>14. Krúžky: koľko už máte splatené</h2><p>Hypotéka 90 000 € na 30 rokov po 10, 20 a 25 rokoch</p><div class="gg" id="g14"></div></section>
 </div>
 <div id="ftr"></div>
 <script src="../poradcovia.js?v=202612262107"></script>
 <script src="common.js?v=202612262107"></script>
-<script src="echarts-vsg.js?v=202612262107b"></script>
+<script src="echarts-vsg.js?v=202612262107c"></script>
 <script>
 (() => { const eur = n => Math.round(n).toLocaleString('sk-SK') + ' €', kr = n => n >= 1000 ? (n / 1000).toLocaleString('sk-SK') + ' tis. €' : n + ' €';
   // hypotéka: rovnaký výpočet ako v kalkulačke (mesačná anuita)
@@ -57,7 +67,7 @@
   const uSad = s => { const k = s / 1200; return P * k / (1 - Math.pow(1 + k, -n)) * n - P; }, SAD = [3.4, 3.9, 4.4, 4.9];
   const rast = p => { const k = Math.pow(1 + p / 100, 1 / 12) - 1, o = [0]; let q = 0; for (let y = 1; y <= 20; y++) { for (let m = 0; m < 12; m++) q = (q + 100) * (1 + k); o.push(q); } return o; };
   const FN = 'Archivo,Arial,sans-serif', perc = v => v.toLocaleString('sk-SK') + ' %';
-  const G = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'g8', 'g9', 'g10'].map(i => VG.init(document.getElementById(i), null, { renderer: 'svg', locale: 'EN' }));
+  const G = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'g8', 'g9', 'g10', 'g11', 'g13', 'g14', 'g0'].map(i => VG.init(document.getElementById(i), null, { renderer: 'svg', locale: 'EN' }));
   function kresli() {
     const cs = getComputedStyle(document.documentElement), pr = document.createElement('i'); pr.style.color = 'var(--ac)'; document.body.append(pr); const AC = getComputedStyle(pr).color; pr.remove();
     const f = AC.match(/[\d.]+/g).slice(0, 3), al = a => AC.startsWith('rgb') ? `rgba(${f.join()},${a})` : AC, SV = '#8993a8', TX = '#a9b1c2', bg = '#0f1a1f';
@@ -83,9 +93,26 @@
     G[8].setOption({ ...ax(rad(21), kaz(5), 1), tooltip: T9, series: st(20).map(s => ({ ...s, animationDelay: i => i * 45 })) }, true);
     const A10 = k => { const o = ax(rad(21), kaz(5), 1); o.yAxis.max = 60000; return { ...o, animationDuration: 200, tooltip: T9, series: st(k) }; }; G[9].setOption(A10(20), true);
     const b = document.getElementById('gP'); clearInterval(b.t); b.textContent = '▶ Prehrať'; b.onclick = () => { clearInterval(b.t); let k = 0; G[9].setOption(A10(0), true); b.t = setInterval(() => { k++; G[9].setOption({ series: st(k) }); b.textContent = `${k}. rok: ${eur(hod[k])}`; if (k === 20) { clearInterval(b.t); setTimeout(() => { if (!b.dataset.x) b.textContent = '▶ Prehrať znova'; }, 2500); } }, 260); };
+    // 11 schodíky: neviditeľná spodná časť + viditeľný stĺpec
+    let q = P, u2 = 0; while (q > .01) { const i = q * r; u2 += i; q = Math.max(0, q + i - M - 100); }
+    const US = U - u2, W = [['Požičané', 0, P, AC], ['Úroky', P, U, SV], ['Spolu', 0, P + U, AC], ['Úspora', P + u2, US, '#ffb020'], ['Zaplatíte', 0, P + u2, AC]], A11 = ax(W.map(w => w[0]), 0, 1); A11.xAxis.axisLabel.formatter = v => v; A11.xAxis.axisLabel.color = '#fff';
+    G[10].setOption({ ...A11, tooltip: { trigger: 'item', confine: true, backgroundColor: '#0a1014', borderColor: al(.5), textStyle: { color: '#fff', fontFamily: FN }, formatter: p => `${p.name}: <b>${eur(W[p.dataIndex][2])}</b>` }, series: [{ type: 'bar', stack: 'w', silent: true, data: W.map(w => w[1]), itemStyle: { color: 'transparent' } }, { type: 'bar', stack: 'w', barWidth: '62%', data: W.map(w => ({ value: w[2], itemStyle: { color: w[3], borderRadius: 4 } })), animationDelay: i => i * 260, label: { show: true, position: 'top', color: '#fff', fontFamily: FN, fontWeight: 700, fontSize: 12, formatter: p => (p.dataIndex === 3 ? '−' : '') + (innerWidth < 560 ? Math.round(W[p.dataIndex][2] / 1000) + ' tis.' : kr(Math.round(W[p.dataIndex][2] / 1000) * 1000)) } }] }, true);
+    // 12 tabuľka splátok
+    const ROK = [15, 20, 25, 30], SUM = [60000, 90000, 120000, 150000, 180000], spl = (s, y) => s * r / (1 - Math.pow(1 + r, -y * 12)), mx = spl(180000, 15), mn = spl(60000, 30);
+    document.getElementById('g12t').innerHTML = `<tr><th></th>${ROK.map(y => `<th>${y} rokov</th>`).join('')}</tr>` + SUM.map(s => `<tr><th>${kr(s)}</th>${ROK.map(y => { const v = spl(s, y); return `<td style="background:color-mix(in srgb,var(--ac) ${Math.round(8 + 42 * (v - mn) / (mx - mn))}%,#0f1a1f)">${eur(v)}</td>`; }).join('')}</tr>`).join('');
+    // 13 mince
+    const V13 = [50, 100, 150, 200], A13 = ax(V13.map(v => v + ' € mes.'), 0, 1); A13.xAxis.axisLabel.formatter = v => v; A13.xAxis.axisLabel.color = '#fff'; A13.grid.top = 34; A13.yAxis.show = false;
+    G[11].setOption({ ...A13, series: [{ type: 'pictorialBar', symbol: 'roundRect', symbolRepeat: true, symbolSize: ['58%', 9], symbolMargin: 2, itemStyle: { color: '#f5b942', borderColor: '#8a5a00', borderWidth: 1 }, data: V13.map(v => hod[20] * v / 100), animationDelay: (i, p) => (p?.index || 0) * 28, label: { show: true, position: 'top', color: '#fff', fontFamily: FN, fontWeight: 700, fontSize: 14, formatter: p => eur(p.value) } }] }, true);
+    // 14 krúžky
+    G[12].setOption({ series: [10, 20, 25].map((y, i) => ({ type: 'gauge', startAngle: 90, endAngle: -270, radius: Math.min(74, document.getElementById('g14').clientWidth * .145), center: [['17%', '50%', '83%'][i], '46%'], pointer: { show: false }, progress: { show: true, roundCap: true, width: 11, itemStyle: { color: AC } }, axisLine: { lineStyle: { width: 11, color: [[1, '#26333b']] } }, axisTick: { show: false }, splitLine: { show: false }, axisLabel: { show: false }, title: { offsetCenter: [0, '150%'], color: '#fff', fontFamily: FN, fontSize: 13, fontWeight: 700 }, detail: { offsetCenter: [0, 0], color: '#fff', fontFamily: FN, fontSize: 19, fontWeight: 800, formatter: v => Math.round(v) + ' %' }, data: [{ value: (P - zost[y]) / P * 100, name: `po ${y} rokoch` }], animationDuration: 1400 })) }, true);
+    // výber typu grafu – zapamätá sa v prehliadači
+    const vyb = t => { try { localStorage.setItem('vsgGraf', t); } catch (_) {} document.querySelectorAll('#gC button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === t)); document.getElementById('g0a').textContent = t === 'plocha' || t === 'ciary' ? 'Hodnota investície' : 'Výnos';
+      const T3 = tip(0, a => `výnos: ${eur(a[0].value - a[1].value)}`), H = pl('Hodnota', hod, AC, VG.grad(al(.5), al(.04))), K = pl('Vložené', vkl, SV, VG.grad('rgba(137,147,168,.45)', 'rgba(137,147,168,.08)')), bez = o => ({ ...o, areaStyle: undefined });
+      G[13].setOption(t === 'stlpce' ? { ...ax(rad(21), kaz(5), 1), tooltip: T9, series: st(20) } : t === 'kruh' ? { tooltip: { trigger: 'item', confine: true, backgroundColor: '#0a1014', textStyle: { color: '#fff', fontFamily: FN }, formatter: p => `${p.name}: <b>${eur(p.value)}</b>` }, series: [{ type: 'pie', radius: ['60%', '84%'], padAngle: 2, itemStyle: { borderRadius: 6 }, label: { show: true, position: 'center', formatter: () => 'Spolu\n' + eur(hod[20]), color: '#fff', fontFamily: FN, fontSize: 22, fontWeight: 800, lineHeight: 30 }, data: [{ name: 'Výnos', value: hod[20] - vkl[20], itemStyle: { color: AC } }, { name: 'Vložené peniaze', value: vkl[20], itemStyle: { color: SV } }] }] } : { ...ax(rad(21), kaz(5)), tooltip: T3, series: t === 'ciary' ? [bez(H), bez(K)] : [H, K] }, true); };
+    document.querySelectorAll('#gC button').forEach(b => b.onclick = () => vyb(b.dataset.g)); let t0 = 'plocha'; try { t0 = localStorage.getItem('vsgGraf') || t0; } catch (_) {} vyb(['plocha', 'stlpce', 'kruh', 'ciary'].includes(t0) ? t0 : 'plocha');
     document.getElementById('g4t').textContent = eur(P + U); document.getElementById('g4l').innerHTML = `<span><i class="a"></i>Požičané ${eur(P)}</span><span><i></i>Úroky ${eur(U)}</span>`; }
-  kresli(); addEventListener('resize', () => G.forEach(g => g.resize()));
-  let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(kresli, 120); }).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class'] });   // zmena farby stránky
+  let t; kresli(); let sw = innerWidth; addEventListener('resize', () => { G.forEach(g => g.resize()); if (innerWidth !== sw) { sw = innerWidth; clearTimeout(t); t = setTimeout(kresli, 200); } });
+  new MutationObserver(() => { clearTimeout(t); t = setTimeout(kresli, 120); }).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class'] });   // zmena farby stránky
 })();
 </script>
 </body>
