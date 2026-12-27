@@ -1765,4 +1765,4 @@ dialog#advD:has(#advf){box-sizing:border-box;width:420px!important;max-width:cal
   dialog#advD:has(#advf){width:92vw!important;max-width:420px!important;min-height:168px!important;padding:10px 14px!important;border-radius:14px!important}
   #advD:has(#advf)>svg{height:32px!important}#advD:has(#advf) #advf{margin-top:12px!important}#advD:has(#advf) :is(h2,#advm){margin-top:8px!important}
 }
-#advD .otp .otpv{font-size:40px;font-weight:800}
+#advD .otp :is(input,.otpv){font-size:40px;font-weight:800;color:var(--ac)}
