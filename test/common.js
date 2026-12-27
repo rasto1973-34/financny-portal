@@ -182,14 +182,16 @@ ${isMe && !isTip && !AG.vzor ? `<dialog id="fsD" class="pzd" aria-labelledby="fs
   <p class="kod"><span>${esc(slug)}</span></p>
   <button class="btn t" type="button" id="advOut">Odhlásiť sa</button>
   <button class="lnk" type="button" id="advSw">Prihlásiť sa iným kódom</button>` : `
-  <h2 id="advT">Zadajte svoje ID</h2>${SRV ? '\n  <p style="order:9;margin:4px 0 0!important">Potom vám na e-mail príde jednorazový kód.</p>' : ''}
+  ${SRV ? '<ol class="kro" id="kro" aria-label="Krok 1 z 2"><li class="on"><i>1</i>ID</li><li><i>2</i>Overenie</li></ol>' : ''}
+  <h2 id="advT">Zadajte svoje ID</h2><p id="advP" hidden></p>
   <form id="advf" novalidate>
-    <div class="otp" id="otp" role="group" aria-label="Kód poradcu: písmeno a 4 číslice">
-      <input maxlength="1" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Písmeno">
+    <div class="otp" id="otp" role="group" aria-label="Kód poradcu: V a 4 číslice">
+      <b class="otpv" aria-hidden="true">V</b>
       <input maxlength="1" inputmode="numeric" autocomplete="off" aria-label="1. číslica">
       <input maxlength="1" inputmode="numeric" autocomplete="off" aria-label="2. číslica">
       <input maxlength="1" inputmode="numeric" autocomplete="off" aria-label="3. číslica">
       <input maxlength="1" inputmode="numeric" autocomplete="off" aria-label="4. číslica">
+      <span class="otpd" aria-hidden="true">deň</span><span class="otpm" aria-hidden="true">mesiac</span>
     </div>
     <input type="hidden" id="advc">
     <button class="btn t sr" type="submit">Otvoriť moju stránku</button>
@@ -269,13 +271,26 @@ document.querySelectorAll('[data-adv]').forEach(e => e.hidden = !showAdv);
 document.querySelectorAll('[data-firm]').forEach(e => e.hidden = showAdv);
 
 /* Som poradca */
+/* druhý krok (len Cloudflare): deň a mesiac narodenia, overuje server; údaj nie je v kóde stránky */
+let k2 = '';
+const kroky = n => { const o = $('kro'); if (!o) return; o.setAttribute('aria-label', n > 2 ? 'Hotovo' : `Krok ${n} z 2`); [...o.children].forEach((li, i) => { li.classList.toggle('on', i + 1 === n); li.classList.toggle('ok', i + 1 < n); }); };
+const krok2 = k => { k2 = k; $('otp').classList.toggle('k2', !!k); box.forEach(b => b.value = ''); $('advT').textContent = k ? 'Deň a mesiac narodenia' : 'Zadajte svoje ID'; $('otp').setAttribute('aria-label', k ? 'Deň a mesiac narodenia, 4 číslice' : 'Kód poradcu: V a 4 číslice');
+  $('advP').hidden = !k; kroky(k ? 2 : 1); $('advP').innerHTML = k ? `Napríklad 2. septembra = <b>0209</b><button type="button" class="lnk" id="advZ" aria-label="Zmeniť ID ${esc(k)}"><b>${esc(k)}</b> zmeniť</button>` : ''; $('advZ')?.addEventListener('click', () => krok2('')); sync(); box[0].focus(); };
+const over = async () => { const k = k2, pin = box.map(b => b.value).join(''); if (!/^\d{4}$/.test(pin) || $('otp').dataset.caka) return; $('otp').dataset.caka = 1; $('advm').textContent = ''; let d = {};
+  try { d = await (await fetch('/overenie', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({kod: k, pin})})).json(); } catch (_) {}
+  delete $('otp').dataset.caka;
+  if (d.ok) { try { localStorage.setItem('vsgPoradca', k); } catch (_) {} stat('prihlasenie', '', k); k2 = ''; kroky(3);
+    $('advD').classList.add('hot'); $('advf').hidden = $('advP').hidden = true; $('advT').innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M20 33l8.5 8.5L45 24"/></svg><span role="status">Vitajte${ALL[k].meno ? ', ' + esc(ALL[k].meno) : ''}</span><small>${esc(k)}</small>`;
+    setTimeout(() => { location.href = 'poistenie.html?p=' + encodeURIComponent(k); }, 1100); return; }
+  box.forEach(b => b.value = ''); sync(); box[0].focus(); $('advm').textContent = d.t || 'Overenie sa nepodarilo, skúste to znova.'; $('otp').classList.add('bad'); };
+$('advD').addEventListener('close', () => { if (k2) krok2(''); });
 $('advf')?.addEventListener('submit', e => {
-  e.preventDefault();
+  e.preventDefault(); if (k2) { over(); return; }
   const k = findKey($('advc').value);
-  if (!/^[A-Z]\d{4}$/i.test($('advc').value)) { $('advm').textContent = 'Zadajte písmeno a 4 číslice, napríklad V0009.'; $('otp').classList.add('bad'); return; }
+  if (!/^[A-Z]\d{4}$/i.test($('advc').value)) { $('advm').textContent = 'Zadajte 4 číslice svojho ID, napríklad 0009.'; $('otp').classList.add('bad'); return; }
   if (!k && findAny($('advc').value)) { $('advm').textContent = 'Váš kód ešte nie je aktivovaný. Medzitým si stránku môžete vyskúšať so vzorovým kódom V7777 (PFA) alebo V9999 (tipér).'; $('otp').classList.add('bad'); return; }
   if (!k) { $('advm').textContent = 'Tento kód nepoznáme. Skontrolujte ho, prosím.'; $('otp').classList.add('bad'); return; }
-  if (SRV && !ALL[k].vzor) { location.href = '/prihlasenie'; return; }   // Cloudflare: najprv e-mail a jednorazový kód
+  if (SRV && !ALL[k].vzor) { krok2(k); return; }   // Cloudflare: druhý krok overí server
   try { localStorage.setItem('vsgPoradca', k); } catch(_) {}
   stat('prihlasenie', '', k);
   location.href = 'poistenie.html?p=' + encodeURIComponent(k);
@@ -356,10 +371,10 @@ if ($('fsD')) { const d = $('fsD'); let hot = false;
   if (!ftV && !asked) { const t = setInterval(() => { if (document.querySelector('dialog[open]')) return; clearInterval(t); try { sessionStorage.setItem('vsgFotoAsk', slug); } catch (_) {} open(); }, 900); } }   // pri prvom prihlásení; po zatvorení krížikom sa opýta nabudúce
 $('advX').addEventListener('click', () => $('advD').close());
 $('advD').addEventListener('click', e => { if (e.target === $('advD')) $('advD').close(); });
-/* 5 okienok: písmeno + 4 číslice, posun kurzora, vloženie celého kódu */
+/* V je napevno, 4 okienka na číslice, posun kurzora, vloženie celého kódu */
 const box = [...document.querySelectorAll('#otp input')];
-const ok = (i, c) => i === 0 ? /^[a-zA-ZÀ-ž]$/.test(c) : /^\d$/.test(c);
-const sync = () => { $('advc').value = box.map(b => b.value).join(''); $('otp').classList.remove('bad'); $('advm').textContent = ''; };
+const ok = (i, c) => /^\d$/.test(c);
+const sync = () => { $('advc').value = 'V' + box.map(b => b.value).join(''); $('otp').classList.remove('bad'); $('advm').textContent = ''; };
 const fill = (from, txt) => {
   let i = from;
   for (const c of String(txt).replace(/\s/g, '')) { if (i >= box.length) break; if (ok(i, c)) box[i++].value = c.toUpperCase(); }
