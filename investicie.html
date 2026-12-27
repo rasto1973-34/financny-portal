@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>/* web sa presťahoval z GitHubu, odkazy s kódom poradcu fungujú ďalej */if(location.hostname==='rasto1973-34.github.io')location.replace('https://vsgonline.pages.dev/'+location.pathname.split('/').pop()+location.search+location.hash)</script>
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612272246"></script>
+<script src="paleta.js?v=202612272247"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Investičná kalkulačka</title>
 <meta name="description" content="Spočítajte si, ako môže rásť jednorazová aj pravidelná investícia. Vplyv poplatkov a inflácie, graf rastu.">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612272246">
+<link rel="stylesheet" href="style.css?v=202612272247">
 <style>
 .tst{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .disc{margin:16px 0 0;font-size:13px;line-height:1.5}
@@ -71,6 +71,9 @@ footer .palb{position:relative;top:-4px}
 .hmw + .calc{margin-top:18px}
 @media(max-width:860px){.hmw + .calc{margin-top:0}}
 @media(min-width:861px){body[data-page=investicie] section.ph.ph{--phimg:url(img/investicie-pas.jpg)!important;background-position:right 62%!important}}
+/* prepínač štýlu grafu – rovnaké okienka ako rýchla voľba; rok a hodnota bežia vľavo hore v grafe */
+.gsw{position:relative;margin:18px 0 14px}.gsw[hidden]{display:none}.gsw .seg{width:100%;margin:0;display:flex}.gsw .seg button{flex:1 1 0!important;min-width:0!important;padding-inline:1px!important}
+.gyr{position:absolute;left:80px;top:calc(100% + 54px);font:600 14px Archivo,sans-serif;color:var(--mut);white-space:nowrap;background:var(--crd);padding:4px 8px;border-radius:8px;pointer-events:none}.gyr[hidden]{display:none}.gyr b{color:var(--ac);font-size:18px;margin-left:4px}
 </style>
 </head>
 <body data-page="investicie">
@@ -99,7 +102,7 @@ footer .palb{position:relative;top:-4px}
     <div class="fld" id="lM"><label for="iM">Mesačný vklad</label>
       <div class="seg qv" data-for="iM" role="group" aria-label="Rýchla voľba: mesačný vklad"><button type="button" data-v="100">100 €</button><button type="button" data-v="200">200 €</button><button type="button" data-v="300">300 €</button></div>
       <div class="inp"><input id="iM" type="number" autocomplete="off" inputmode="decimal" min="0" step="10" value="200"><span>€</span></div></div>
-    <div class="fld"><label for="iY">Doba investovania: <b id="iYo"></b></label>
+    <div class="fld"><label for="iY">Doba investovania</label>
       <div class="seg qv" data-for="iY" role="group" aria-label="Rýchla voľba: doba investovania"><button type="button" data-v="10">10 rokov</button><button type="button" data-v="20">20 rokov</button><button type="button" data-v="30">30 rokov</button></div>
       <input id="iY" type="range" autocomplete="off" min="1" max="40" step="1" value="20"></div>
     <div class="fld"><label for="iR">Predpokladaný ročný výnos</label>
@@ -134,6 +137,7 @@ footer .palb{position:relative;top:-4px}
       <div class="tr"><span>V dnešných cenách (po inflácii)</span><b id="iTl2"></b></div><div class="tb"><i class="t2" id="iTb2"></i></div>
       <p class="tlx">Ukazuje, akú kúpnu silu by mala celá výsledná suma, vklady aj výnos, po zohľadnení inflácie.</p>
     </div>
+    <div class="gsw" id="gSw"><div class="seg" id="gSt" role="group" aria-label="Štýl grafu"><button type="button" data-g="plocha">Plocha</button><button type="button" data-g="stlpce">Stĺpce</button><button type="button" data-g="ciary">Čiary</button><button type="button" data-g="schody">Schody</button><button type="button" data-g="mince">Mince</button></div><output class="gyr" id="gYr" hidden></output></div>
     <svg class="chart" id="ch" role="img" aria-label="Graf rastu investície po rokoch"></svg>
     <div class="leg" id="legS"><span><i style="background:#8993a8"></i>Vložené peniaze</span><span><i style="background:var(--ac)"></i>Hodnota investície</span></div>
     <label class="cmpc"><input type="checkbox" id="cmpC"><span>Porovnať stratégie <small id="cmpS">4 %, 8 % a 12 % ročne</small></span></label>
@@ -146,8 +150,8 @@ footer .palb{position:relative;top:-4px}
 
 <div class="stk" id="stk" hidden><button type="button" id="stkB"><span id="stkL">Odhadovaná hodnota<small>odhad, výnos nie je zaručený</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612272246"></script>
-<script src="common.js?v=202612272246"></script>
+<script src="poradcovia.js?v=202612272247"></script>
+<script src="common.js?v=202612272247"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -175,7 +179,6 @@ function setMode(m){
 function calc(){
   const G = mode === 'goal', T = num('iT'), Y = num('iY'), R = num('iR'), F = num('iF'), N = num('iN');
   const S = G ? num('iS0') : mode==='reg' ? 0 : num('iS'), M = G ? need(T, S, Y, R, F) : mode==='one' ? 0 : num('iM');
-  $('iYo').textContent = yrs(Y);
   const r = (R - F) / 100 / 12;
   let v = S, d = S; series = [[0, S, S]];
   for (let m = 1; m <= Y*12; m++) { v = v*(1+r) + M; d += M; if (m % 12 === 0) series.push([m/12, d, v]); }
@@ -201,7 +204,10 @@ const STR = [['Konzervatívna', 4, '2 5'], ['Vyvážená', 8, '8 5'], ['Dynamick
 const runR = R => { const G = mode === 'goal', Y = num('iY'), S = G ? num('iS0') : mode==='reg' ? 0 : num('iS'), M = G ? need(num('iT'), S, Y, R, num('iF')) : mode==='one' ? 0 : num('iM'), r = (R - num('iF')) / 100 / 12;
   let v = S, out = [[0, v]]; for (let m = 1; m <= Y*12; m++) { v = v*(1+r) + M; if (m % 12 === 0) out.push([m/12, v]); } return out; };
 window.VSGdraw = (w, h) => draw(w, h);   // pre PDF: graf v pevnej veľkosti
+let gT = 'plocha', gRun = 0, gHid = 0; try { const v = localStorage.getItem('vsgGrafH'); if (['plocha', 'stlpce', 'ciary', 'schody', 'mince'].includes(v)) gT = v; } catch (_) {}   // štýl grafu, spoločný s Hypotékou
+function gStop(){ cancelAnimationFrame(gRun); clearTimeout(gHid); gRun = 0; $('gYr').hidden = true; }
 function draw(fw, fh){
+  gStop();
   if (typeof fw !== 'number') fw = 0; if (typeof fh !== 'number') fh = 0;   // volá ho aj ResizeObserver s inými argumentmi
   const svg = $('ch'), W = fw || svg.clientWidth || 600, H = fh || 270, pl = fw ? 130 : 70, pb = 26, pt = 10;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -214,13 +220,43 @@ function draw(fw, fh){
   const line = k => series.map((s, i) => (i ? 'L' : 'M') + x(s[0]) + ',' + y(s[k])).join(' ');
   const area = k => `M${x(0)},${y(0)} ` + series.map(s => `L${x(s[0])},${y(s[k])}`).join(' ') + ` L${x(last)},${y(0)}Z`;
   const step = Math.max(1, Math.ceil(last / Math.max(2, Math.floor((W-pl)/(fw ? 125 : 70)))));
+  $('gSw').hidden = CMP;   // porovnanie stratégií má vlastné čiary
+  const g = CMP ? 'plocha' : gT, cs = g === 'mince' ? Math.max(1, Math.ceil(last / (W - pl < 330 ? 6 : 10))) : 1, pas = g === 'stlpce' || g === 'mince';
+  const bw = (W-pl-12) / (Math.floor(last / cs) + 1), xb = t => pas ? pl + bw / 2 + (W-pl-12-bw) * t / last : x(t);
+  const FG = 'style="fill:var(--ac)"', FV = 'fill="#8993a8"';
+  const bars = (k, f) => series.map(s => { const h = H-pb - y(s[k]), w = Math.max(2, bw * .72); return h > .5 ? `<rect x="${(xb(s[0])-w/2).toFixed(1)}" y="${y(s[k]).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(3, w/3, h/2).toFixed(1)}" ${f}/>` : ''; }).join('');
+  const mince = (k, f) => { let o = ''; for (let t = 0; t <= last; t += cs) { const n = Math.round((H-pb - y(series[t][k])) / 9), w = Math.min(46, bw * .74); for (let i = 0; i < n; i++) o += `<rect x="${(xb(t)-w/2).toFixed(1)}" y="${(H-pb-9*(i+1)+1).toFixed(1)}" width="${w.toFixed(1)}" height="7" rx="3.5" ${f}/>`; } return o; };
+  const sch = k => series.map((s, i) => i ? `H${x(s[0])} V${y(s[k])}` : `M${x(0)},${y(s[k])}`).join(' '), schA = k => `${sch(k)} V${y(0)} H${x(0)} Z`;
+  const STY = { plocha: () => `<path d="${area(2)}" style="fill:var(--ac)" fill-opacity=".8"/><path d="${area(1)}" fill="#8993a8" fill-opacity=".9"/><path d="${line(2)}" fill="none" style="stroke:var(--ac)" stroke-width="2.5"/>`,
+    stlpce: () => bars(2, FG) + bars(1, FV), mince: () => mince(2, FG) + mince(1, FV),
+    ciary: () => `<path d="${line(1)}" fill="none" stroke="#9aa1b5" stroke-width="2.5"/><path d="${line(2)}" fill="none" style="stroke:var(--ac)" stroke-width="3.5"/>`,
+    schody: () => `<path d="${schA(2)}" style="fill:var(--ac)" fill-opacity=".35"/><path d="${schA(1)}" fill="#8993a8" fill-opacity=".45"/><path d="${sch(1)}" fill="none" stroke="#9aa1b5" stroke-width="2"/><path d="${sch(2)}" fill="none" style="stroke:var(--ac)" stroke-width="2.5"/>` };
+  const mk = g === 'mince' ? cs * Math.max(1, Math.ceil((fw ? 100 : 56) / (bw || 1))) : 0;
   svg.innerHTML = [0,.5,1].map(f => `<line x1="${pl}" x2="${W-12}" y1="${y(maxV*f)}" y2="${y(maxV*f)}" stroke="#dfe2ec"/><text x="${pl-8}" y="${y(maxV*f)+4}" text-anchor="end" font-size="12" fill="#555c72">${eur(maxV*f)}</text>`).join('')
     + (CMP
       ? `<path d="${area(1)}" fill="#8993a8" fill-opacity=".9"/>` + SR.map(([n, r, d, sr]) => `<path d="${sr.map((s, i) => (i ? 'L' : 'M') + x(s[0]) + ',' + y(s[1])).join(' ')}" fill="none" style="stroke:var(--ac)" stroke-width="2.5" stroke-dasharray="${d}"/>${GT > 0 ? '' : `<text x="${x(last)-6}" y="${Math.max(y(sr[sr.length-1][1])-6, pt+14)}" text-anchor="end" font-size="12" font-weight="700" style="fill:var(--ac)">${r} %</text>`}`).join('')
-      : `<path d="${area(2)}" style="fill:var(--ac)" fill-opacity=".8"/><path d="${area(1)}" fill="#8993a8" fill-opacity=".9"/><path d="${line(2)}" fill="none" style="stroke:var(--ac)" stroke-width="2.5"/>`)
+      : `<defs><clipPath id="gCl"><rect id="gCr" x="0" y="0" width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#gCl)">${STY[g]()}</g>`)
     + (GT > 0 ? `<line x1="${pl}" x2="${W-12}" y1="${y(GT)}" y2="${y(GT)}" style="stroke:var(--ac)" stroke-width="2" stroke-dasharray="7 5"/><text x="${pl+8}" y="${Math.max(y(GT)-7, pt+12)}" font-size="12" font-weight="700" style="fill:var(--ac)">Cieľ ${eur(GT)}</text>` : '')
-    + series.filter(s => (s[0] % step === 0 && last - s[0] >= step * 0.9) || s[0] === last).map(s => `<text x="${x(s[0])}" y="${H-6}" text-anchor="${s[0]===last?'end':s[0]===0?'start':'middle'}" font-size="12" fill="#555c72">${s[0]}. rok</text>`).join('');
+    + series.filter(s => mk ? s[0] % mk === 0 : (s[0] % step === 0 && last - s[0] >= step * 0.9) || s[0] === last).map(s => `<text x="${xb(s[0])}" y="${H-6}" text-anchor="${mk || pas && s[0] !== last ? 'middle' : s[0]===last?'end':s[0]===0?'start':'middle'}" font-size="12" fill="#555c72">${s[0]}. rok</text>`).join('');
 }
+/* štýl grafu; po ťuknutí na štýl sa graf sám prehrá po rokoch */
+const gMark = () => $('gSt').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === gT));
+gMark();
+/* okienka rovnako veľké ako rýchle voľby vľavo; na mobile cez celú šírku grafu */
+const gSize = () => { const b = document.querySelector('.qv[data-for=iY] button'), w = b.getBoundingClientRect().width, g = $('gSt'), n = g.children.length, mx = g.parentElement.clientWidth; if (!w || !mx) return;
+  const zm = n * w + 2 <= mx, c = getComputedStyle(b); g.style.width = zm ? Math.round(n * w + 2) + 'px' : '100%';
+  g.querySelectorAll('button').forEach(q => { q.style.setProperty('font-size', zm || mx > 400 ? c.fontSize : mx < 240 ? '10px' : mx < 280 ? '12px' : '13px', 'important'); q.style.setProperty('height', c.height, 'important'); q.style.setProperty('min-height', '0', 'important'); }); };
+new ResizeObserver(gSize).observe($('gSw')); addEventListener('resize', gSize); gSize();
+/* prehrá sa len po ťuknutí, preto aj pri obmedzených animáciách v telefóne */
+const gPlay = () => { draw();
+  const W = $('ch').clientWidth, last = series[series.length-1][0], T = 2800, r = document.getElementById('gCr'); let t0 = 0; if (!r) return;
+  r.setAttribute('width', 70); $('gYr').hidden = false;
+  const krok = n => { t0 = t0 || n; const k = Math.min(1, (n - t0) / T), t = Math.round(last * k);
+    r.setAttribute('width', 70 + (W - 70) * k);
+    $('gYr').innerHTML = `${t}. rok <b>${eur(series[t][2])}</b>`;
+    if (k < 1) gRun = requestAnimationFrame(krok); else { gRun = 0; gHid = setTimeout(gStop, 1500); } };
+  gRun = requestAnimationFrame(krok); };
+$('gSt').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; gT = b.dataset.g; try { localStorage.setItem('vsgGrafH', gT); } catch (_) {} gMark(); gPlay(); });
 const cmpUpd = () => { const on = $('cmpC').checked;
   $('legS').innerHTML = on ? '<span><i style="background:#8993a8"></i>Vložené peniaze</span>' + STR.map(([n, r, d]) => `<span><svg width="26" height="8" aria-hidden="true"><line x1="0" y1="4" x2="26" y2="4" style="stroke:var(--ac)" stroke-width="2.5" stroke-dasharray="${d}"/></svg>${n} ${r} %</span>`).join('')
     : '<span><i style="background:#8993a8"></i>Vložené peniaze</span><span><i style="background:var(--ac)"></i>Hodnota investície</span>';
@@ -237,7 +273,7 @@ document.querySelectorAll('.qv').forEach(g => g.addEventListener('click', () => 
 { const stk = $('stk'), MQ = matchMedia('(max-width:700px)'); let seeEnd = false, seeCalc = false;
   const upd = () => { stk.hidden = !(MQ.matches && seeCalc && !seeEnd); };
   new IntersectionObserver(e => { seeEnd = e[0].intersectionRatio > .95; upd(); }, {threshold: [0, .95, 1]}).observe($('iEnd'));
-  new IntersectionObserver(e => { seeCalc = e[0].isIntersecting; upd(); }, {rootMargin: '0px 0px -40% 0px'}).observe(document.querySelector('.fields'));
+  new IntersectionObserver(e => { seeCalc = e[0].isIntersecting; upd(); }, {rootMargin: '0px 0px 2000px 0px'}).observe(document.querySelector('.fields'));
   MQ.addEventListener('change', upd);
   $('stkB').addEventListener('click', () => $('iEnd').scrollIntoView({behavior: 'smooth', block: 'center'})); }
 $('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); });
@@ -249,7 +285,7 @@ document.querySelectorAll('.qv').forEach(g => {
   $(g.dataset.for).addEventListener('input', rqMark);
 });
 rqMark();
-const ro = new ResizeObserver(draw); ro.observe($('ch'));
+const ro = new ResizeObserver(() => { const w = $('ch').clientWidth; if (w !== ro.w) { ro.w = w; draw(); } }); ro.observe($('ch'));
 /* simulácia z odkazu: investicie.html?m=both&s=5000&mm=100&y=20&r=7&f=1&n=3 */
 const Q = new URLSearchParams(location.search), F = {s:'iS', mm:'iM', y:'iY', r:'iR', f:'iF', n:'iN', t:'iT', s0:'iS0'};
 for (const [k, id] of Object.entries(F)) { const v = parseFloat(Q.get(k)); if (isFinite(v)) $(id).value = v; }
@@ -276,5 +312,11 @@ window.VSGsim = getSim;   // pre PDF: odkaz späť na túto simuláciu
 </script>
 <script type="module" src="hot.js"></script>
 <script>VSG.callBar(document.querySelector('.calc .res'));</script>
+<script>
+/* keď sa z dotyku posúvača stane posúvanie stránky, vráti sa pôvodná hodnota */
+(()=>{let r=null,v;const h=e=>e.target.matches&&e.target.matches('.calc input[type=range]');
+addEventListener('pointerdown',e=>{r=e.pointerType==='touch'&&h(e)?e.target:null;if(r)v=r.value},true);
+addEventListener('pointercancel',()=>{const e=r,x=v;r=null;if(!e)return;const f=()=>{if(e.value!==x){e.value=x;e.dispatchEvent(new Event('input',{bubbles:true}))}};f();setTimeout(f,60)},true)})();
+</script>
 </body>
 </html>

@@ -217,13 +217,14 @@ if (page === 'pu' || page === 'vp') { const ph = document.querySelector('.ph');
       ? `<a class="tile${k === 'x' ? ' soon2' : ''}" href="${h}"${k === page ? ' aria-pressed="true"' : ''} style="--c:#0e6f66;--img:url(img/${im}.jpg)"><span>${l}<small>${dsc}</small></span></a>`
       : `<div class="tile soon" style="--c:#2a3150;--img:url(img/${im}.jpg)"><span>${l}<small>${dsc}</small></span></div>`).join('') + '</div></div>'; }
 /* kalkulačky: posuvník pri každom poli, pri dobe aj okienko s rokmi; vlastná hodnota (mimo rýchlej voľby) sa zvýrazní */
-{ const RG = {hA:[10000,500000,1000], hR:[0,10,0.05], hE:[0,20000,100], iT:[1000,1000000,1000], iS0:[0,100000,500], iS:[0,100000,500], iM:[0,2000,10], iR:[0,15,0.1], iF:[0,3,0.05], iN:[0,10,0.1]};
+{ const RG = {hA:[10000,500000,1000], hR:[0.5,10,0.05], hE:[0,20000,100], iT:[1000,1000000,1000], iS0:[0,100000,500], iS:[0,100000,500], iM:[0,2000,10], iR:[0,15,0.1], iF:[0,3,0.05], iN:[0,10,0.1]};
   document.querySelectorAll('.calc input[data-rg]').forEach(e => { RG[e.id] = e.dataset.rg.split(',').map(Number); });   // ďalšie polia priamo zo stránky
   const pn = v => parseFloat(String(v).replace(/[\s\u00a0]/g, '').replace(',', '.'));
   const MONEY = ['hA', 'iS', 'iM', 'hE', 'iT', 'iS0', ...[...document.querySelectorAll('.calc input[data-money]')].map(e => e.id)];   // sumy v eurách: zobrazenie s medzerami (54 500)
   const DEC = ['hR', 'iR', 'iF', 'iN', ...[...document.querySelectorAll('.calc input[data-dec]')].map(e => e.id)];   // percentá: desatinná čiarka (3,9)
+  const SADZ = ['hR', 'rR0', 'rR1', 'fR0', 'fR1'];   // úroková sadzba hypotéky vždy na dve desatinné miesta (3,75)
   const fm = inp => { const m = MONEY.includes(inp.id); if (!m && !DEC.includes(inp.id)) return; const v = pn(inp.value);
-    if (isFinite(v)) inp.value = (m ? Math.round(v) : v).toLocaleString('sk-SK', {maximumFractionDigits: 2}).replace(/[\u00a0\u202f]/g, ' '); };
+    if (isFinite(v)) inp.value = (m ? Math.round(v) : v).toLocaleString('sk-SK', {minimumFractionDigits: SADZ.includes(inp.id) ? 2 : 0, maximumFractionDigits: 2}).replace(/[\u00a0\u202f]/g, ' '); };
   /* po obnovení stránky prehliadač niekedy vráti do číselného poľa neplatnú hodnotu (napr. „54 500“) a pole ostane prázdne – doplníme pôvodnú */
   document.querySelectorAll('.calc .inp input').forEach(i => { i.setAttribute('autocomplete', 'off'); if (i.value === '' && i.defaultValue !== '') { i.value = i.defaultValue; setTimeout(() => i.dispatchEvent(new Event('input', {bubbles: true}))); } });
   [...MONEY, ...DEC].forEach(id => { const i = $(id); if (!i) return; i.type = 'text'; i.setAttribute('inputmode', DEC.includes(id) ? 'decimal' : 'numeric'); fm(i); i.addEventListener('blur', () => fm(i)); });   // sumy s medzerami (10 000) na počítači aj mobile
@@ -244,7 +245,8 @@ if (page === 'pu' || page === 'vp') { const ph = document.querySelector('.ph');
     g.insertAdjacentHTML('afterend', `<div class="inp"><input id="${id}n" type="number" inputmode="numeric" min="${r.min}" max="${r.max}" step="1" value="${r.value}" aria-label="Počet rokov"><span>rokov</span></div>`);
     const n = $(id + 'n'), upd = () => { n.value = r.value; mark(n); };
     r.addEventListener('input', upd); r.closest('.fld').addEventListener('click', () => setTimeout(upd, 0));
-    n.addEventListener('input', () => { const v = Math.max(+r.min, Math.min(+r.max, Math.round(+n.value || 0))); if (!n.value) return; r.value = v; r.dispatchEvent(new Event('input', {bubbles: true})); mark(n); });
+    n.addEventListener('input', () => { const v = Math.min(+r.max, Math.round(+n.value || 0)); if (!n.value || v < +r.min) return; r.value = v; r.dispatchEvent(new Event('input', {bubbles: true})); mark(n); });
+    n.addEventListener('blur', () => { if (+n.value !== +r.value) { if (n.value && +n.value < +r.min) r.value = r.min; r.dispatchEvent(new Event('input', {bubbles: true})); upd(); } });
     setTimeout(upd, 0); });
 }
 /* keep ?p= on internal links */
@@ -494,7 +496,7 @@ if ($('pgB')) {
   /* posiela stránku, na ktorej PFA práve je (poistenie / investície / hypotéka) */
   const PGT = {
     investicie: ['Investície online', 'investicie', '*Investície online*\nPozrite sa, ako môžu rásť vaše úspory – jednorazovo aj pravidelne, s grafom po rokoch.'],
-    hypoteka: ['Hypotéka online', 'hypoteka', '*Hypotéka online*\nSpočítajte si mesačnú splátku a o koľko skôr splatíte úver s mimoriadnymi splátkami.'],
+    hypoteka: ['Hypotéka online', 'hypoteka', '*Hypotéka online*\nSpočítajte si mesačnú splátku a o koľko skôr splatíte hypotéku s mimoriadnymi splátkami.'],
   }[page] || ['Poistenie online', 'poistenie', '*Poistenie online*\nPZP, havarijné, cestovné, domácnosť aj zodpovednosť – porovnajte ponuky poisťovní a uzavrite poistenie online za pár minút.'];
   const TPG = {
     investicie: 'Ahoj,\n\nNašiel som stránku, kde si vieš spočítať, ako by ti rástli peniaze.',
@@ -576,7 +578,7 @@ window.VSG = {ASK,
 /* jemný pohyb (vypnutý pri „obmedziť pohyb"): zjavovanie prvkov pri posúvaní a počítadlo čísel */
 /* koláč (s voľbou mimoriadnej splátky hneď pod ním) a pruhy: na mobile pri výsledku, na počítači v ľavom stĺpci, ak to vyrovná stĺpce */
 (() => {
-  const F = document.querySelector('.calc .fields'), R = document.querySelector('.calc .res'), ch = R && R.querySelector('.chart');
+  const F = document.querySelector('.calc .fields'), R = document.querySelector('.calc .res'), ch = R && (R.querySelector('.gsw') || R.querySelector('.chart'));
   const pie = document.querySelector('.calc .pie'), opt = document.querySelector('.calc .fld.opt'), tl = document.querySelector('.calc .tl');
   const units = [[pie, opt].filter(Boolean), [tl].filter(Boolean)].filter(u => u.length && u[0]); if (!F || !ch || !units.length) return;
   const box = document.createElement('div'); box.className = 'fx';
@@ -602,31 +604,35 @@ function buildPrint(){
   const t = e => e ? e.textContent.replace(/\s+/g, ' ').trim() : '';
   const nf = v => { const n = parseFloat(String(v).replace(/[\s\u00a0\u202f]/g, '').replace(',', '.')); return isFinite(n) ? new Intl.NumberFormat('sk-SK', {maximumFractionDigits: 2}).format(n) : v; };
   const rows = [...C.querySelectorAll('.fld')].map(f => {
-    const lb = f.querySelector('label'); if (!lb || f.closest('[hidden]') || lb.closest('[hidden]')) return ''; const c = lb.cloneNode(true); c.querySelectorAll('small,b,.tg').forEach(x => x.remove());
+    const lb = f.querySelector('label'); if (!lb || f.dataset.pdf === 'no' || f.closest('[hidden]') || lb.closest('[hidden]')) return ''; const c = lb.cloneNode(true); c.querySelectorAll('small,b,.tg').forEach(x => x.remove());
     const inp = f.querySelector('.inp input') || f.querySelector('input[type=number]'), b = lb.querySelector('b');
     const sel = f.querySelector('.seg:not(.qv) button[aria-pressed="true"]');
-    const val = f.classList.contains('opt') && !f.classList.contains('on') ? 'nie' : inp ? nf(inp.value) + ' ' + t(inp.parentElement.querySelector('span')) : t(b) || (sel ? t(sel) : '');
+    const val = f.classList.contains('opt') && !f.classList.contains('on') ? 'nie' : inp ? (/^(hR|[rf]R[01])$/.test(inp.id) ? (+String(inp.value).replace(',', '.')).toFixed(2).replace('.', ',') : nf(inp.value)) + ' ' + t(inp.parentElement.querySelector('span')) : t(b) || (sel ? t(sel) + (f.dataset.zi && sel.dataset.z === 'v' && f.nextElementSibling.querySelector('[data-z=p]').getAttribute('aria-pressed') === 'true' ? ', paušál' : '') : '');
     return `<tr><td>${esc(t(c).replace(/:$/, ''))}</td><td>${esc(val)}</td></tr>`; }).join('');
   const pick = s => R.querySelector(s), hl = pick('.hl');
-  const res = [...(hl ? hl.querySelectorAll(':scope > div') : []), ...[...R.querySelectorAll('.kpis > div')].filter(d => d.offsetParent), ...R.querySelectorAll('.hk:not(#pCmp) > div'), ...R.querySelectorAll('.gkp:not([hidden]) > div')]
+  const res = [...C.querySelectorAll('#inc:not([hidden]) .incm'), ...(hl ? hl.querySelectorAll(':scope > div') : []), ...[...R.querySelectorAll('.kpis > div')].filter(d => d.offsetParent), ...R.querySelectorAll('.hk > div'), ...R.querySelectorAll('.gkp:not([hidden]) > div')]
     .map(d => `<tr><td>${esc(t(d.querySelector('span')))}</td><td>${esc(t(d.querySelector('b')))}</td></tr>`).join('');
   let svg = '';   // graf nakreslený nanovo v pevnej veľkosti, potom vrátený späť
-  if (window.VSGdraw && HM === 'new') { window.VSGdraw(1000, 420); svg = pick('.chart')?.outerHTML || ''; window.VSGdraw(); }
-  const leg = HM === 'new' ? pick('.leg') : null, pie = C.querySelector('.pie');
+  if (window.VSGdraw && HM === 'new') { { const inc = C.querySelector('#inc:not([hidden])'); window.VSGdraw(1000, !inc ? 420 : inc.querySelector('[data-ext]:not([hidden]),[data-zi$=t]:not([hidden]),[data-zi="1s"]:not([hidden])') ? 215 : 330); } svg = pick('.chart')?.outerHTML || ''; window.VSGdraw(); }
+  const leg = HM === 'new' && !document.body.classList.contains('noE') ? pick('.leg') : null, pie = C.querySelector('.pie');
   const pieH = pie ? `<div class="ppie">${pie.querySelector('svg').outerHTML}<table>
       <tr><td>${esc(t(pie.querySelector('.lbl')))}</td><td>${esc(t(pie.querySelector('.pn')))}</td></tr>
       ${[...pie.querySelectorAll('li')].map(li => `<tr><td><i class="${li.querySelector('i').className}"></i>${esc(t(li.firstChild.nextSibling))}</td><td>${esc(t(li.querySelector('b')))}</td></tr>`).join('')}</table></div>` : '';
   const r = document.createElement('div'); r.id = 'prr';
   const LG = LOGO.replace(/fill="#fff"/g, 'fill="#14242a"').replace(/var\(--ac,#fff\)/g, '#109c8c').replace('class="lgsvg"', 'class="plg"');
-  r.innerHTML = `<div class="plogo">${LG}<span>vsgonline.sk</span></div><div class="ph1"><h1>${PK === 'hypoteka' ? ({new: 'Hypotéka', pay: 'Hypotéka podľa splátky', ref: 'Refinancovanie hypotéky', fix: 'Koniec fixácie hypotéky'})[HM] || 'Hypotéka' : 'Investícia'} – orientačná simulácia</h1><span>${simU ? `<a class="plnk" href="${esc(simU)}">Simulácia ↗</a> · ` : ''}${dt}</span></div>
+  /* vizitka: poradca z odkazu (alebo prihlásený), inak VSG – ÚVERY s infolinkou; tipér sa neuvádza */
+  const vz = jeN || !AG.meno ? null : AG;
+  const VZ = `<div class="pvz">${vz ? (vz.foto ? `<img src="${esc(vz.foto)}" alt="">` : `<b class="pvi">${esc(INI)}</b>`) : ''}<div><b>${esc(vz ? vz.meno : 'VSG – ÚVERY s.r.o.')}</b><a class="pvt" href="${esc(telHref(tel))}">${esc(telL)}</a><small>${vz ? 'VSG – ÚVERY s.r.o. · ' : ''}vsgonline.sk</small></div></div>`;
+  r.classList.toggle('dl', rows.split('<tr>').length > 12);   // veľa údajov: tesnejšie riadky, aby PDF ostalo na 1 strane
+  r.innerHTML = `<div class="plogo">${LG}${VZ}</div><div class="ph1"><h1>${PK === 'hypoteka' ? ({new: C.querySelector('#inc:not([hidden])') ? 'Hypotéka podľa príjmu' : 'Hypotéka', ref: 'Refinancovanie hypotéky', fix: 'Koniec fixácie hypotéky'})[HM] || 'Hypotéka' : 'Investícia'} – orientačná simulácia</h1><span>${simU ? `<a class="plnk" href="${esc(simU)}">Simulácia ↗</a> · ` : ''}${dt}</span></div>
     <div class="pg2"><section><h3>Zadané údaje</h3><table>${rows}</table></section>
       <section><h3>${esc(t(pick('.lbl')))}</h3><div class="pnum">${esc(t(pick('.bignum')))}</div>${pick('.htx') ? `<p>${esc(t(pick('.htx')))}</p>` : ''}<table>${res}</table></section></div>
-    ${svg ? `<section><h3>${PK === 'hypoteka' ? 'Zostatok úveru v čase' : 'Vývoj hodnoty investície'}</h3>${svg}${leg ? `<div class="pleg">${leg.innerHTML}</div>` : ''}</section>` : ''}
-    ${C.querySelector('#pCmp') ? `<section><h3>Výška hypotéky podľa doby splácania</h3><table>${[...C.querySelectorAll('#pCmp > div')].map(d => `<tr><td>${esc(t(d.querySelector('span')))}</td><td>${esc(t(d.querySelector('b')))}</td></tr>`).join('')}</table></section>` : ''}
+    ${svg ? `<section><h3>${PK === 'hypoteka' ? 'Zostatok hypotéky v čase' : 'Vývoj hodnoty investície'}</h3>${svg}${leg ? `<div class="pleg">${leg.innerHTML}</div>` : ''}</section>` : ''}
     ${HM === 'fix' && C.querySelector('.hbars') ? `<section><h3>Porovnanie mesačnej splátky</h3><div class="pbars">${C.querySelector('.hbars').innerHTML}</div></section>` : ''}
     ${C.querySelector('.htab table') ? `<section><h3>${HM === 'fix' ? 'Čo ak banka ponúkne inú sadzbu (modelové sadzby)' : 'Porovnanie súčasnej a novej hypotéky'}</h3>${C.querySelector('.htab table').outerHTML}</section>` : ''}
-    ${pieH ? `<section><h3>${PK === 'hypoteka' ? (HM === 'pay' ? 'Istina a úroky' : 'Celkové náklady') : 'Vložené a zisk'}</h3>${pieH}</section>` : ''}
-    <p class="pnt">Ide o orientačný výpočet. Skutočné hodnoty sa môžu líšiť a výpočet nemusí presne zodpovedať podmienkam banky ani zmluvy. Nie je ponukou ani odporúčaním.</p>`;
+    ${pieH ? `<section><h3>${PK === 'hypoteka' ? 'Celkové náklady' : 'Vložené a zisk'}</h3>${pieH}</section>` : ''}
+    ${C.querySelector('#nNote:not([hidden])') ? `<p class="pnt">${esc(t(C.querySelector('#nNote')))}</p>` : ''}
+    <p class="pnt pn2">Ide o orientačný výpočet. Skutočné hodnoty sa môžu líšiť a výpočet nemusí presne zodpovedať podmienkam banky ani zmluvy. Nie je ponukou ani odporúčaním.</p>`;
   document.body.appendChild(r);
   document.documentElement.classList.add('prn'); }
 addEventListener('beforeprint', buildPrint);
