@@ -1752,3 +1752,17 @@ html :is(body[data-page=hypoteka] #hMode,body[data-page=investicie] #mode) butto
 #advD.hot #advT :is(svg,span){display:block}#advD.hot #advT svg{width:48px;height:48px;margin:0 auto 8px;fill:none;stroke:var(--ac);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 #advD.hot #advT path{stroke-dasharray:40;animation:fajka .45s .1s ease-out both}@keyframes fajka{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){#advD .otp[data-caka] input,#advD.hot #advT path{animation:none}#advD.dva{transition:none}}
+/* prihlásenie má presne rozmery okna Partnerská zóna, pri prepnutí sa nič nepohne */
+dialog#advD:has(#advf){box-sizing:border-box;width:420px!important;max-width:calc(100vw - 24px)!important;min-height:189px!important;padding:14px 20px!important;border-radius:16px!important}
+#advD[open]:has(#advf){justify-content:center}
+#advD:has(#advf)>svg{height:36px!important;margin:0 auto!important}
+#advD:has(#advf) #advf{margin-top:16px!important}
+#advD:has(#advf) :is(h2,#advm){margin-top:10px!important}
+#advD:has(#advf) .x{top:8px!important;right:8px!important;width:40px;height:40px;display:flex;align-items:center;justify-content:center;line-height:1;padding:0}#advD .x:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
+#advZ{top:6px;left:6px}
+#advD.hot #advT{margin:10px 0 0!important}#advD.hot #advT svg{width:42px;height:42px;margin-bottom:6px}
+@media(max-width:1024px){
+  dialog#advD:has(#advf){width:92vw!important;max-width:420px!important;min-height:168px!important;padding:10px 14px!important;border-radius:14px!important}
+  #advD:has(#advf)>svg{height:32px!important}#advD:has(#advf) #advf{margin-top:12px!important}#advD:has(#advf) :is(h2,#advm){margin-top:8px!important}
+}
+#advD .otp .otpv{font-size:40px;font-weight:800}
