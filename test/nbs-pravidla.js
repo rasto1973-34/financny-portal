@@ -12,7 +12,7 @@ window.NBS_PRAVIDLA = {
   /* živnostník: suma „od“ = (základ dane − daň) / 12, suma „do“ = podiel z ročných tržieb / 12.
      Zdroje: podiel z tržieb slsp.sk (hypotéka pre živnosť a s. r. o., 26. 12. 2026), daň financnasprava.sk (rok 2026) */
   zivnost: {
-    podielPausal: 0.6, podielSkutocne: 0.4,      // najvyšší podiel z tržieb, ktorý banka uzná (paušálne / skutočné výdavky)
+    podielPausal: 0.6, podielSkutocne: 0.3,      // podiel z tržieb, ktorý banka uzná (paušálne / skutočné výdavky); pri skutočných je to 20 – 40 % podľa odboru, berieme opatrných 30 %
     pausal: 0.6, pausalMax: 20000,               // paušálne výdavky: 60 % z tržieb, najviac 20 000 € ročne
     dan: 0.15, danDo: 100000,                    // sadzba 15 % pri ročných príjmoch do 100 000 €
     danNad: 0.19, danPasmo: 43983.32, danVyssia: 0.25,   // nad 100 000 €: 19 % / 25 % (zjednodušene)
