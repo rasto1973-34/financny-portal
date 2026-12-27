@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612270718b"></script>
+<script src="paleta.js?v=202612270722c"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <title>TESTOVACIA – Investičná kalkulačka</title>
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612270718b">
+<link rel="stylesheet" href="style.css?v=202612270722c">
 <style>
 .tst{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .disc{margin:16px 0 0;font-size:13px;line-height:1.5}
@@ -151,8 +151,8 @@ footer .palb{position:relative;top:-4px}
 
 <div class="stk" id="stk" hidden><button type="button" id="stkB"><span id="stkL">Odhadovaná hodnota<small>odhad, výnos nie je zaručený</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612270718b"></script>
-<script src="common.js?v=202612270718b"></script>
+<script src="../poradcovia.js?v=202612270722c"></script>
+<script src="common.js?v=202612270722c"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -249,7 +249,8 @@ const gSize = () => { const b = document.querySelector('.qv[data-for=iY] button'
   const zm = n * w + 2 <= mx, c = getComputedStyle(b); g.style.width = zm ? Math.round(n * w + 2) + 'px' : '100%';
   g.querySelectorAll('button').forEach(q => { q.style.setProperty('font-size', zm || mx > 400 ? c.fontSize : mx < 240 ? '10px' : mx < 280 ? '12px' : '13px', 'important'); q.style.setProperty('height', c.height, 'important'); q.style.setProperty('min-height', '0', 'important'); }); };
 new ResizeObserver(gSize).observe($('gSw')); addEventListener('resize', gSize); gSize();
-const gPlay = () => { draw(); if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+/* prehrá sa len po ťuknutí, preto aj pri obmedzených animáciách v telefóne */
+const gPlay = () => { draw();
   const W = $('ch').clientWidth, last = series[series.length-1][0], T = 2800, r = document.getElementById('gCr'); let t0 = 0; if (!r) return;
   r.setAttribute('width', 70); $('gYr').hidden = false;
   const krok = n => { t0 = t0 || n; const k = Math.min(1, (n - t0) / T), t = Math.round(last * k);
@@ -286,7 +287,7 @@ document.querySelectorAll('.qv').forEach(g => {
   $(g.dataset.for).addEventListener('input', rqMark);
 });
 rqMark();
-const ro = new ResizeObserver(draw); ro.observe($('ch'));
+const ro = new ResizeObserver(() => { const w = $('ch').clientWidth; if (w !== ro.w) { ro.w = w; draw(); } }); ro.observe($('ch'));
 /* simulácia z odkazu: investicie.html?m=both&s=5000&mm=100&y=20&r=7&f=1&n=3 */
 const Q = new URLSearchParams(location.search), F = {s:'iS', mm:'iM', y:'iY', r:'iR', f:'iF', n:'iN', t:'iT', s0:'iS0'};
 for (const [k, id] of Object.entries(F)) { const v = parseFloat(Q.get(k)); if (isFinite(v)) $(id).value = v; }
@@ -313,6 +314,6 @@ window.VSGsim = getSim;   // pre PDF: odkaz späť na túto simuláciu
 </script>
 <script type="module" src="hot.js"></script>
 <script>VSG.callBar(document.querySelector('.calc .res'));</script>
-<script src="pomocnik.js?v=202612270718b"></script>
+<script src="pomocnik.js?v=202612270722c"></script>
 </body>
 </html>

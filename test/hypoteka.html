@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612270718b"></script>
+<script src="paleta.js?v=202612270722c"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <title>TESTOVACIA – Hypotekárna kalkulačka</title>
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612270718b">
+<link rel="stylesheet" href="style.css?v=202612270722c">
 <style>
 /* mobil: pásik s mesačnou splátkou dole, kým klient nastavuje hypotéku */
 .stk{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
@@ -269,9 +269,9 @@
 
 <div class="stk" id="stk" hidden><button type="button" id="stkB"><span id="stkL">Mesačná splátka<small>orientačný výpočet</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612270718b"></script>
-<script src="nbs-pravidla.js?v=202612270718b"></script>
-<script src="common.js?v=202612270718b"></script>
+<script src="../poradcovia.js?v=202612270722c"></script>
+<script src="nbs-pravidla.js?v=202612270722c"></script>
+<script src="common.js?v=202612270722c"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -457,7 +457,8 @@ const gSize = () => { const b = document.querySelector('.qv[data-for=hA] button'
   g.style.width = n * w + 2 <= mx ? Math.round(n * w + 2) + 'px' : '100%'; const c = getComputedStyle(b); g.querySelectorAll('button').forEach(x => { x.style.setProperty('font-size', n * w + 2 <= mx || mx > 400 ? c.fontSize : mx < 240 ? '10px' : mx < 280 ? '12px' : '13px', 'important'); x.style.setProperty('height', c.height, 'important'); x.style.setProperty('min-height', '0', 'important'); });
   $('hEx').querySelectorAll('button').forEach(x => { x.style.setProperty('height', c.height, 'important'); x.style.setProperty('min-height', '0', 'important'); x.style.setProperty('font-size', innerWidth < 340 ? '10.5px' : innerWidth < 380 ? '12.5px' : c.fontSize, 'important'); }); };
 new ResizeObserver(gSize).observe($('hEx')); addEventListener('resize', gSize); gSize();
-const gPlay = () => { draw(); if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+/* prehrá sa len po ťuknutí, preto aj pri obmedzených animáciách v telefóne */
+const gPlay = () => { draw();
   const W = $('ch').clientWidth, last = A0[A0.length-1][0], T = 2800, r = document.getElementById('gCr'); let t0 = 0;
   r.setAttribute('width', 70); $('gYr').hidden = false;
   const krok = n => { t0 = t0 || n; const k = Math.min(1, (n - t0) / T), t = Math.round(last * k);
@@ -540,7 +541,7 @@ const getSim = () => {
 };
 VSG.shareBox($('shr'), 'Poslať simuláciu', getSim);
 window.VSGsim = getSim;   // pre PDF: odkaz späť na túto simuláciu
-const ro = new ResizeObserver(draw); ro.observe($('ch'));
+const ro = new ResizeObserver(() => { const w = $('ch').clientWidth; if (w !== ro.w) { ro.w = w; draw(); } }); ro.observe($('ch'));
 calc();
 window.HYcalc = calc;
 }
@@ -646,6 +647,12 @@ document.querySelector('.calc[data-hm="new"]').addEventListener('click', () => s
 }
 </script>
 <script type="module" src="hot.js"></script>
-<script src="pomocnik.js?v=202612270718b"></script>
+<script src="pomocnik.js?v=202612270722c"></script>
+<script>
+/* keď sa z dotyku posúvača stane posúvanie stránky, vráti sa pôvodná hodnota */
+(()=>{let r=null,v;const h=e=>e.target.matches&&e.target.matches('.calc input[type=range]');
+addEventListener('pointerdown',e=>{r=e.pointerType==='touch'&&h(e)?e.target:null;if(r)v=r.value},true);
+addEventListener('pointercancel',()=>{const e=r,x=v;r=null;if(!e)return;const f=()=>{if(e.value!==x){e.value=x;e.dispatchEvent(new Event('input',{bubbles:true}))}};f();setTimeout(f,60)},true)})();
+</script>
 </body>
 </html>

@@ -1714,3 +1714,7 @@ html:not(.dark) body[data-page=hypoteka] .calc .fld:has(>.seg.qv)>.inp :is(input
 html body[data-page=hypoteka] .calc .seg.qv button{font-weight:500!important;opacity:.78}
 html body[data-page=hypoteka] .calc .seg.qv button[aria-pressed=true]{background:color-mix(in srgb,var(--ac) 7%,transparent)!important;color:inherit!important;box-shadow:inset 0 0 0 1.5px var(--ac)!important;opacity:1}
 }
+/* Hypotéka, mobil: posúvač len pod predvolenými sumami, pravá strana ostáva voľná na posúvanie stránky palcom */
+body[data-page=hypoteka] .calc input[type=range]{touch-action:pan-y}
+@media(min-width:370px) and (max-width:860px){html body[data-page=hypoteka] .calc .fld:has(>.seg.qv):has(>.inp)>input[type=range]{grid-column:1/2;width:100%}}
+@media(max-width:369px){html body[data-page=hypoteka] .calc .fld:has(>.seg.qv):has(>.inp)>input[type=range]{width:62%}}
