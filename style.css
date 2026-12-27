@@ -1712,3 +1712,7 @@ dialog#advD:has(#advf){box-sizing:border-box;width:420px!important;max-width:cal
 }
 #advD .otp :is(input,.otpv){font-size:40px;font-weight:800;color:var(--ac)}
 /* koniec prihlásenia */
+/* okno Testovací režim: dve ukážky (PFA, tipér) pre ľudí bez ID */
+#tsD .tsq{font-size:15px;margin:0 0 12px}#tsD .tsq b{font-size:17px;color:#fff}
+#tsD .tsi{margin:-2px 0 12px;font-size:14.5px}#tsD .tsi .lnk{background:none;border:0;padding:10px 4px;font:700 14.5px Archivo,sans-serif;color:var(--ac);text-decoration:underline;cursor:pointer}
+#tsD .tsz{font-size:13px;color:var(--mut);margin:0 0 14px}
