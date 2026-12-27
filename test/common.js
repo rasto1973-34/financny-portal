@@ -321,7 +321,7 @@ if ($('palB')) {   // kopírovanie odkazu: poradca aj návštevník
     stat('zdielanie', isMe ? 'kopia stranka' : 'kopia stranka navstevnik'); $('pgCp').classList.add('done'); setTimeout(() => $('pgCp').classList.remove('done'), 2000); });
 }
 /* testovacia lišta: kto si ju raz otvoril, tomu sa zmenší na malý štítok „Test“; ťuknutím sa znova otvorí okno */
-{ const o = $('tOr'); if (o) { const f = location.pathname.split('/').pop() || 'index.html'; o.href = (/\/test\//.test(location.pathname) ? '../' : 'https://rasto1973-34.github.io/financny-portal/') + (f === 'grafy.html' ? 'index.html' : f) + location.search; } }   // testovacia: odkaz na rovnakú stránku v origináli
+{ const o = $('tOr'); if (o) { const f = location.pathname.split('/').pop() || 'index.html'; o.href = (/\/test\//.test(location.pathname) ? '../' : 'https://vsgonline.pages.dev/') + (f === 'grafy.html' ? 'index.html' : f) + location.search; } }   // testovacia: odkaz na rovnakú stránku v origináli
 { const mini = () => { $('test').classList.add('mini'); try { localStorage.setItem('vsgTestMini', '1'); } catch (_) {} };
   let m = false; try { m = localStorage.getItem('vsgTestMini') === '1'; } catch (_) {}
   if (m) $('test').classList.add('mini');

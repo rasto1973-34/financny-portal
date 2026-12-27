@@ -1,5 +1,5 @@
 // VSG online – anonymné počítadlo udalostí (bez IP adries a osobných údajov)
-const OK = ['https://rasto1973-34.github.io', 'https://vsgonline.sk', 'https://www.vsgonline.sk'];
+const OK = ['https://vsgonline.pages.dev', 'https://rasto1973-34.github.io', 'https://vsgonline.sk', 'https://www.vsgonline.sk'];
 const c = (s, n) => String(s ?? '').replace(/[^\w .:/#?=&\-áäčďéíĺľňóôŕšťúýžÁÄČĎÉÍĹĽŇÓÔŔŠŤÚÝŽ]/g, '').slice(0, n);
 export default {
   async fetch(req, env) {

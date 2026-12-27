@@ -5,6 +5,10 @@ const S = window.SPOLOCNE || {};
 const ALL = window.PORADCOVIA || {};
 const findAny = v => { v = String(v || '').trim().toLowerCase(); return Object.keys(ALL).find(k => k.toLowerCase() === v && !ALL[k].firma) || null; };
 const findKey = v => { const k = findAny(v); return k && ALL[k].aktivny !== false ? k : null; };   // neaktívny kód = zatiaľ nefunguje
+/* Cloudflare: kto je prihlásený, určuje server (overený kód z e-mailu) – VSG_JA = kód poradcu alebo prázdne. Na GitHube VSG_JA nie je a platí pôvodné správanie. Vzorové kódy fungujú bez overenia. */
+const SRV = typeof window.VSG_JA === 'string', JA = SRV ? findKey(window.VSG_JA) : null;
+if (SRV) try { const m = findKey(localStorage.getItem('vsgPoradca')); if (JA) localStorage.setItem('vsgPoradca', JA); else if (!m || !ALL[m].vzor) localStorage.removeItem('vsgPoradca'); } catch (_) {}
+const srvOut = () => SRV && JA ? Promise.race([Promise.allSettled([fetch('/odhlasenie', {method: 'POST'}), fetch('/cdn-cgi/access/logout', {redirect: 'manual'})]), new Promise(r => setTimeout(r, 3000))]) : Promise.resolve();   // zruší prihlásenie aj na serveri
 /* prihlásený poradca na adrese bez kódu (záložka, odkaz na úvod): doplní sa jeho kód, aby nevidel stránku pre návštevníkov */
 try { const u = new URL(location.href), k = u.searchParams.has('p') ? null : findKey(localStorage.getItem('vsgPoradca')); if (k) { u.searchParams.set('p', k); history.replaceState(null, '', u.href); } } catch (_) {}
 const q = new URLSearchParams(location.search);
@@ -176,14 +180,15 @@ ${isMe && !isTip && !AG.vzor ? `<dialog id="fsD" class="pzd" aria-labelledby="fs
   <p class="kod"><span>${esc(slug)}</span></p>
   <button class="btn t" type="button" id="advOut">Odhlásiť sa</button>
   <button class="lnk" type="button" id="advSw">Prihlásiť sa iným kódom</button>` : `
+  ${SRV ? '<button type="button" id="advZ" hidden></button>' : ''}
   <h2 id="advT">Zadajte svoje ID</h2>
   <form id="advf" novalidate>
-    <div class="otp" id="otp" role="group" aria-label="Kód poradcu: písmeno a 4 číslice">
-      <input maxlength="1" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Písmeno">
-      <input maxlength="1" inputmode="numeric" autocomplete="off" aria-label="1. číslica">
-      <input maxlength="1" inputmode="numeric" autocomplete="off" aria-label="2. číslica">
-      <input maxlength="1" inputmode="numeric" autocomplete="off" aria-label="3. číslica">
-      <input maxlength="1" inputmode="numeric" autocomplete="off" aria-label="4. číslica">
+    <div class="otp" id="otp" role="group" aria-label="Kód poradcu: V a 4 číslice">
+      <b class="otpv" aria-hidden="true">V</b>
+      <input maxlength="1" inputmode="numeric" autocomplete="off" placeholder=" " aria-label="1. číslica">
+      <input maxlength="1" inputmode="numeric" autocomplete="off" placeholder=" " aria-label="2. číslica">
+      <input maxlength="1" inputmode="numeric" autocomplete="off" placeholder=" " aria-label="3. číslica">
+      <input maxlength="1" inputmode="numeric" autocomplete="off" placeholder=" " aria-label="4. číslica">
     </div>
     <input type="hidden" id="advc">
     <button class="btn t sr" type="submit">Otvoriť moju stránku</button>
@@ -261,12 +266,29 @@ document.querySelectorAll('[data-adv]').forEach(e => e.hidden = !showAdv);
 document.querySelectorAll('[data-firm]').forEach(e => e.hidden = showAdv);
 
 /* Som poradca */
+/* druhý krok (len Cloudflare): deň a mesiac narodenia, overuje server; údaj nie je v kóde stránky */
+let k2 = '';
+const krok2 = k => { k2 = k; const z = $('advZ'); $('advD').classList.toggle('k2', !!k); $('otp').classList.toggle('k2', !!k);
+  box.forEach((b, i) => { b.value = ''; b.placeholder = k ? 'DDMM'[i] : ' '; });
+  $('advT').innerHTML = k ? 'Deň a mesiac narodenia, napr. 0703' : 'Zadajte svoje ID'; $('otp').setAttribute('aria-label', k ? 'Deň a mesiac narodenia, 4 číslice' : 'Kód poradcu: V a 4 číslice');
+  z.hidden = !k; z.textContent = k; z.setAttribute('aria-label', 'Späť, zmeniť ID ' + k); sync(); box[0].focus(); };
+$('advZ')?.addEventListener('click', () => krok2(''));
+if (SRV) $('advD').classList.add('dva');
+const over = async () => { const k = k2, pin = box.map(b => b.value).join(''); if (!/^\d{4}$/.test(pin) || $('otp').dataset.caka) return; $('otp').dataset.caka = 1; $('advm').textContent = ''; let d = {};
+  try { d = await (await fetch('/overenie', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({kod: k, pin})})).json(); } catch (_) {}
+  delete $('otp').dataset.caka;
+  if (d.ok) { try { localStorage.setItem('vsgPoradca', k); } catch (_) {} stat('prihlasenie', '', k); k2 = '';
+    $('advD').style.height = $('advD').offsetHeight + 'px'; $('advD').classList.add('hot'); $('advf').hidden = $('advZ').hidden = true; $('advT').innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M20 33l8.5 8.5L45 24"/></svg><span role="status">Vitajte${ALL[k].meno ? ', ' + esc(ALL[k].meno) : ''}</span>`;
+    setTimeout(() => { location.href = 'poistenie.html?p=' + encodeURIComponent(k); }, 1100); return; }
+  box.forEach(b => b.value = ''); sync(); box[0].focus(); $('advm').textContent = d.t || 'Overenie sa nepodarilo, skúste to znova.'; $('otp').classList.add('bad'); };
+$('advD').addEventListener('close', () => { if (k2) krok2(''); });
 $('advf')?.addEventListener('submit', e => {
-  e.preventDefault();
+  e.preventDefault(); if (k2) { over(); return; }
   const k = findKey($('advc').value);
-  if (!/^[A-Z]\d{4}$/i.test($('advc').value)) { $('advm').textContent = 'Zadajte písmeno a 4 číslice, napríklad V0009.'; $('otp').classList.add('bad'); return; }
+  if (!/^[A-Z]\d{4}$/i.test($('advc').value)) { $('advm').textContent = 'Zadajte 4 číslice svojho ID, napríklad 0009.'; $('otp').classList.add('bad'); return; }
   if (!k && findAny($('advc').value)) { $('advm').textContent = 'Váš kód ešte nie je aktivovaný. Medzitým si stránku môžete vyskúšať so vzorovým kódom V7777 (PFA) alebo V9999 (tipér).'; $('otp').classList.add('bad'); return; }
   if (!k) { $('advm').textContent = 'Tento kód nepoznáme. Skontrolujte ho, prosím.'; $('otp').classList.add('bad'); return; }
+  if (SRV && !ALL[k].vzor) { krok2(k); return; }   // Cloudflare: druhý krok overí server
   try { localStorage.setItem('vsgPoradca', k); } catch(_) {}
   stat('prihlasenie', '', k);
   location.href = 'poistenie.html?p=' + encodeURIComponent(k);
@@ -320,12 +342,12 @@ const pubUrl = () => (location.pathname.split('/').pop() || 'poistenie.html') + 
 $('pzW')?.addEventListener('click', () => {
   if (outK) { location.href = pubUrl() + '#poradca'; return; }   // po odhlásení: prihlásiť sa znova / iným kódom
   if (!isMe) { const h = $('pzD').offsetHeight; $('pzD').close();  advOpen(); return; }
-  stat('odhlasenie'); outK = slug; try { localStorage.removeItem('vsgPoradca'); sessionStorage.removeItem('vsgPalAsk'); } catch (_) {}
+  srvOut(); stat('odhlasenie'); outK = slug; try { localStorage.removeItem('vsgPoradca'); sessionStorage.removeItem('vsgPalAsk'); } catch (_) {}
   const pzSet = on => { $('pzW').innerHTML = on ? PZ_OUT : PZ_IN; $('pzW').classList.toggle('pzout', on); if ($('pzSt')) $('pzSt').hidden = !on;
     [$('pzFoot'), $('pzMenu')].forEach(fb => { if (fb) { fb.querySelector('span').innerHTML = on ? 'Partner<s>ská zóna</s> · ' + esc(slug) : 'Partnerská zóna'; fb.setAttribute('aria-label', 'Partnerská zóna' + (on ? ' · ' + slug : '')); const d = fb.querySelector('.pzdot'); if (d) d.hidden = !on; } }); };
   pzSet(false);
   const n = document.createElement('p'); n.className = 'pzn'; n.setAttribute('role', 'status');
-  n.innerHTML = `<span><b>Odhlásené: ${!isTip && RAW.meno ? esc(menoK(RAW.meno)) + ' · ' : ''}${esc(outK)}</b>Stránka ostáva poradcovi, kalkulačky aj kontakt sa nemenia.</span><button type="button">Vrátiť</button>`;
+  n.innerHTML = `<span><b>Odhlásené: ${!isTip && RAW.meno ? esc(menoK(RAW.meno)) + ' · ' : ''}${esc(outK)}</b>Stránka ostáva poradcovi, kalkulačky aj kontakt sa nemenia.</span><button type="button"${SRV && JA ? ' hidden' : ''}>Vrátiť</button>`;
   $('pzD').appendChild(n);
   n.querySelector('button').addEventListener('click', () => { try { localStorage.setItem('vsgPoradca', outK); } catch (_) {}
     outK = ''; n.remove(); pzSet(true); });
@@ -346,10 +368,10 @@ if ($('fsD')) { const d = $('fsD'); let hot = false;
   if (!ftV && !asked) { const t = setInterval(() => { if (document.querySelector('dialog[open]')) return; clearInterval(t); try { sessionStorage.setItem('vsgFotoAsk', slug); } catch (_) {} open(); }, 900); } }   // pri prvom prihlásení; po zatvorení krížikom sa opýta nabudúce
 $('advX').addEventListener('click', () => $('advD').close());
 $('advD').addEventListener('click', e => { if (e.target === $('advD')) $('advD').close(); });
-/* 5 okienok: písmeno + 4 číslice, posun kurzora, vloženie celého kódu */
+/* V je napevno, 4 okienka na číslice, posun kurzora, vloženie celého kódu */
 const box = [...document.querySelectorAll('#otp input')];
-const ok = (i, c) => i === 0 ? /^[a-zA-ZÀ-ž]$/.test(c) : /^\d$/.test(c);
-const sync = () => { $('advc').value = box.map(b => b.value).join(''); $('otp').classList.remove('bad'); $('advm').textContent = ''; };
+const ok = (i, c) => /^\d$/.test(c);
+const sync = () => { $('advc').value = 'V' + box.map(b => b.value).join(''); $('otp').classList.remove('bad'); $('advm').textContent = ''; };
 const fill = (from, txt) => {
   let i = from;
   for (const c of String(txt).replace(/\s/g, '')) { if (i >= box.length) break; if (ok(i, c)) box[i++].value = c.toUpperCase(); }
@@ -383,8 +405,8 @@ if (location.hash === '#odhlaseny') { history.replaceState(null, '', location.pa
   // okno s farbami sa po prihlásení poradcu už samo neotvára (farby ukazuje semafor a farebná paleta)
 })();
 
-$('advSw')?.addEventListener('click', () => { stat('odhlasenie'); try { sessionStorage.removeItem('vsgPalAsk'); localStorage.removeItem('vsgPoradca'); } catch(_) {} location.href = 'index.html#poradca'; });
-$('advOut')?.addEventListener('click', () => { stat('odhlasenie'); try { sessionStorage.removeItem('vsgPalAsk'); localStorage.removeItem('vsgPoradca'); } catch(_) {} location.href = 'index.html#odhlaseny'; });   // po odhlásení: dole pri pätičke a hneď okno na prihlásenie iným kódom
+$('advSw')?.addEventListener('click', () => { stat('odhlasenie'); try { sessionStorage.removeItem('vsgPalAsk'); localStorage.removeItem('vsgPoradca'); } catch(_) {} srvOut().then(() => { location.href = 'index.html#poradca'; }); });
+$('advOut')?.addEventListener('click', () => { stat('odhlasenie'); try { sessionStorage.removeItem('vsgPalAsk'); localStorage.removeItem('vsgPoradca'); } catch(_) {} srvOut().then(() => { location.href = 'index.html#odhlaseny'; }); });   // po odhlásení: dole pri pätičke a hneď okno na prihlásenie iným kódom
 
 /* menu */
 $('burger').addEventListener('click', () => { const on = $('menu').classList.toggle('on'); $('burger').setAttribute('aria-expanded', on); });

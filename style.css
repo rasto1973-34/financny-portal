@@ -1675,3 +1675,40 @@ dialog#fsD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;box-
 .tlm input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,#8a8a8a,var(--ac))}
 .tlm input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;margin-top:-4px;border:0;border-radius:50%;background:var(--ac)}
 .tlm input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:var(--ac)}
+/* prihlásenie: V je napevno, píšu sa len 4 číslice. Na Cloudflare (.dva) je druhý krok v rovnako veľkom okne: pruh hore ukazuje postup, späť je vľavo hore, chyba je na mieste popisu */
+#advD .otp{--w:56px;display:flex;justify-content:center;gap:8px}
+@media(max-width:380px){#advD .otp{--w:48px;gap:7px}}
+#advD .otp :is(input,.otpv){box-sizing:border-box;flex:none;width:var(--w);height:52px!important;margin:0;border-radius:10px;font:700 28px/1 Inter,Archivo,sans-serif}
+#advD .otp .otpv{display:grid;place-items:center;color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent);user-select:none}
+#advD .otp input{border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);transition:border-color .15s,background .15s,box-shadow .15s}
+#advD .otp input:not(:placeholder-shown){border-color:color-mix(in srgb,var(--ac) 55%,transparent)}
+#advD .otp input::placeholder{color:rgba(255,255,255,.24);font:inherit;font-weight:500;opacity:1}
+#advD .otp input:focus{border-color:var(--ac);background:rgba(255,255,255,.09);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
+#advD .otp.bad input:not(:focus){border-color:#f3a493}
+#advD .otp.k2 .otpv{display:none}#advD .otp.k2 input:nth-of-type(3){margin-left:14px}
+#advD .otp[data-caka] input{border-color:var(--ac);animation:cak .7s ease-in-out infinite alternate}@keyframes cak{to{opacity:.45}}
+#advD:has(#advf) :is(h2,#advm){font-size:14px!important;line-height:20px!important;margin:12px 0 0!important}
+#advD:has(#advm:not(:empty)) h2{display:none}
+#advD.dva{border-top-color:transparent!important;background:linear-gradient(var(--ac),var(--ac)) 0 0/50% 5px no-repeat border-box,linear-gradient(color-mix(in srgb,var(--ac) 25%,var(--crd)),color-mix(in srgb,var(--ac) 25%,var(--crd))) 0 0/100% 5px no-repeat border-box,var(--crd)!important;transition:background-size .35s ease}
+#advD.dva:is(.k2,.hot){background-size:100% 5px,100% 5px,auto!important}
+#advZ{position:absolute;top:6px;left:8px;display:flex;align-items:center;gap:7px;height:44px;padding:0 10px;background:none;border:0;color:var(--mut);font:600 14px/1 Inter,Archivo,sans-serif;cursor:pointer}#advZ[hidden]{display:none}
+#advZ::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg)}#advZ:hover{color:#fff}
+#advD.hot{box-sizing:border-box}#advD.hot #advT{display:block!important;color:#fff!important;font-size:17px!important;line-height:24px!important;font-weight:700!important;margin:14px 0 0!important}
+#advD.hot #advT :is(svg,span){display:block}#advD.hot #advT svg{width:48px;height:48px;margin:0 auto 8px;fill:none;stroke:var(--ac);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#advD.hot #advT path{stroke-dasharray:40;animation:fajka .45s .1s ease-out both}@keyframes fajka{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){#advD .otp[data-caka] input,#advD.hot #advT path{animation:none}#advD.dva{transition:none}}
+/* prihlásenie má presne rozmery okna Partnerská zóna, pri prepnutí sa nič nepohne */
+dialog#advD:has(#advf){box-sizing:border-box;width:420px!important;max-width:calc(100vw - 24px)!important;min-height:189px!important;padding:14px 20px!important;border-radius:16px!important}
+#advD[open]:has(#advf){justify-content:center}
+#advD:has(#advf)>svg{height:36px!important;margin:0 auto!important}
+#advD:has(#advf) #advf{margin-top:16px!important}
+#advD:has(#advf) :is(h2,#advm){margin-top:10px!important}
+#advD:has(#advf) .x{top:8px!important;right:8px!important;width:40px;height:40px;display:flex;align-items:center;justify-content:center;line-height:1;padding:0}#advD .x:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
+#advZ{top:6px;left:6px}
+#advD.hot #advT{margin:10px 0 0!important}#advD.hot #advT svg{width:42px;height:42px;margin-bottom:6px}
+@media(max-width:1024px){
+  dialog#advD:has(#advf){width:92vw!important;max-width:420px!important;min-height:168px!important;padding:10px 14px!important;border-radius:14px!important}
+  #advD:has(#advf)>svg{height:32px!important}#advD:has(#advf) #advf{margin-top:12px!important}#advD:has(#advf) :is(h2,#advm){margin-top:8px!important}
+}
+#advD .otp :is(input,.otpv){font-size:40px;font-weight:800;color:var(--ac)}
+/* koniec prihlásenia */
