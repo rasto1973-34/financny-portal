@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612270108w"></script>
+<script src="paleta.js?v=202612270112x"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <title>TESTOVACIA – Hypotekárna kalkulačka</title>
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612270108w">
+<link rel="stylesheet" href="style.css?v=202612270112x">
 <style>
 /* mobil: pásik s mesačnou splátkou dole, kým klient nastavuje hypotéku */
 .stk{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
@@ -74,6 +74,11 @@
 .incm{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;margin-top:10px;border-radius:12px;padding:14px 20px;background:color-mix(in srgb,var(--ac) 16%,var(--crd));border:1.5px solid var(--ac);font:700 16px/1.35 Archivo,sans-serif;color:#fff}
 .incm b{font:800 28px/1.1 Archivo,sans-serif;color:var(--ac);white-space:nowrap}.incm b:empty{display:none}
 .incm.ok{display:none}
+/* „i“ pri mesačnej splátke */
+.ib{position:relative;width:22px;height:22px;margin-left:9px;padding:0;border:1.5px solid var(--ac);border-radius:50%;background:none;color:var(--ac);font:italic 700 14px/1 Georgia,serif;cursor:pointer;vertical-align:middle}.ib::after{content:"";position:absolute;inset:-12px}.ib[aria-expanded=true]{background:var(--ac);color:var(--bgd)}.ib[hidden],.ip[hidden]{display:none!important}
+.ip{position:relative;margin:4px 0 22px;padding:18px 20px;border:1px solid var(--ac);border-radius:12px;background:color-mix(in srgb,var(--ac) 7%,var(--crd));color:#fff}.ip .it{display:block;margin:0 34px 12px 0;font:700 16px/1.35 Archivo,sans-serif}.ip p{margin:14px 0 0;font:500 14px/1.5 Archivo,sans-serif;color:#dfe4f0}
+.ix{position:absolute;right:6px;top:6px;width:40px;height:40px;border:0;background:none;color:var(--mut);font:400 24px/1 Archivo,sans-serif;cursor:pointer}
+.ir{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;margin-top:10px;font:500 14px/1.35 Archivo,sans-serif;color:#dfe4f0}.ir b{color:#fff;white-space:nowrap}.ir i{grid-column:1/-1;height:9px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}.ir i::before{content:"";display:block;height:100%;width:var(--p);border-radius:5px;background:var(--c)}
 .hv2{display:flex;flex-wrap:wrap;gap:0 34px;align-items:flex-end}.hvt[hidden]{display:none}.hvl{display:block;margin-bottom:9px;font:600 14px/1.4 Archivo,sans-serif;color:var(--mut)}.hvt b{display:block;font:800 clamp(38px,5vw,54px)/1 Archivo,sans-serif;letter-spacing:-.03em;margin:0 0 18px;color:var(--ac);white-space:nowrap}
 @media(max-width:700px){.hvt b{font-size:40px}}@media(min-width:861px){.hv2:has(.hvt:not([hidden])) :is(.bignum,.hvt b){font-size:clamp(34px,3.5vw,44px)}}
 #hAn b{color:#fff;font-weight:700;white-space:nowrap}
@@ -171,8 +176,9 @@
     <p class="note" id="hWarn" style="margin:0"></p>
   </div>
   <div class="res vstripe" id="hRes">
-    <div class="hv2"><div class="hvt" id="hVt" hidden><span class="hvl">Výška hypotéky</span><b id="hVb"></b></div><div><span class="lbl">Mesačná splátka</span>
+    <div class="hv2"><div class="hvt" id="hVt" hidden><span class="hvl">Výška hypotéky</span><b id="hVb"></b></div><div><span class="lbl">Mesačná splátka</span><button type="button" class="ib" id="nInb" aria-expanded="false" aria-controls="nInp" aria-label="Prečo práve táto splátka?" hidden>i</button>
     <div class="bignum" id="hPay"></div></div></div>
+    <div class="ip" id="nInp" hidden><button type="button" class="ix" id="nInx" aria-label="Zavrieť">×</button><b class="it">Prečo práve táto splátka?</b><div id="nInr"></div><p id="nInt"></p></div>
     <div class="hl" id="hSave"></div>
     <div class="kpis">
       <div><span id="hI0l">Úroky bez mimoriadnych splátok</span><b id="hI0"></b></div>
@@ -263,9 +269,9 @@
 
 <div class="stk" id="stk" hidden><button type="button" id="stkB"><span id="stkL">Mesačná splátka<small>orientačný výpočet</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612270108w"></script>
-<script src="nbs-pravidla.js?v=202612270108w"></script>
-<script src="common.js?v=202612270108w"></script>
+<script src="../poradcovia.js?v=202612270112x"></script>
+<script src="nbs-pravidla.js?v=202612270112x"></script>
+<script src="common.js?v=202612270112x"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -328,10 +334,10 @@ function limit(R){
   const p2 = c || [0, 0], vek = Math.max(18, v1, v2), M = N.minimum, zm = M.dospely + (par ? M.dalsi : 0) + d * M.dieta, T = Math.min(N.maxRokov, Math.floor(N.maxVek - vek));
   const st = Math.max(R, Math.min(R + N.stres, N.stresStrop)), D = N.dti;
   const k = vek > D.odVeku && vek + T > D.dochodok ? Math.max(D.najmenej, D.zaklad - D.krok * (vek - D.odVeku)) : D.zaklad;
-  const pre = I => { const P = N.dsti * (I - zm) - S; if (P <= 0 || T < 5) return null; const mx = Math.floor(Math.min(pv0(P, st, T * 12), k * 12 * I) / 500) * 500; return mx < 10000 ? null : {P, max: mx}; };
+  const pre = I => { const P = N.dsti * (I - zm) - S; if (P <= 0 || T < 5) return null; const mx = Math.floor(Math.min(pv0(P, st, T * 12), k * 12 * I) / 500) * 500; return mx < 10000 ? null : {P, max: mx, dti: k * 12 * I < pv0(P, st, T * 12)}; };
   const L = pre(a[1] + p2[1]); if (!L) return {zle: true}; const o = pre(a[0] + p2[0]), P = L.P;
   const roz = !o || o.max < L.max;   // rozpätie „od – do“ (živnostník)
-  return {P, T, max: L.max, od: o ? o.max : 0, Po: o ? o.P : 0, roz, st: !roz ? L.max : o ? o.max : Math.max(10000, Math.floor(L.max / 3000) * 1000), vek, S, Y0: A => { let y = 5; while (y < T && ann0(A, R, y * 12) > P + 0.005) y++; return y; }}; }
+  return {P, T, sr: st, k, dti: L.dti, max: L.max, od: o ? o.max : 0, Po: o ? o.P : 0, roz, st: !roz ? L.max : o ? o.max : Math.max(10000, Math.floor(L.max / 3000) * 1000), vek, S, Y0: A => { let y = 5; while (y < T && ann0(A, R, y * 12) > P + 0.005) y++; return y; }}; }
 const putV = (id, v, t) => { const e = $(id); e.value = t || v; e.style.setProperty('--w', String(e.value).length + 0.3 + 'ch'); };
 const qBtn = (id, a, f) => { const b = document.querySelectorAll('.qv[data-for=' + id + '] button'); b.forEach((x, i) => { x.hidden = a[i] == null; if (a[i] != null) { x.dataset.v = a[i]; x.textContent = f(a[i]); } }); };
 let posl = 'a'; const MINR = 5;   // najkratšia ponúkaná doba v rokoch
@@ -360,6 +366,14 @@ function incLim(){   // drží sumu a roky v povolenom rozsahu; kým klient nič
   $('hYl').textContent = (yM > dY ? 'Čím kratšia doba, tým vyššia splátka a nižšia hypotéka, ktorú môžete získať.' : `Najviac ${yrs(L.T)}.`) + (L.T === N.maxRokov && L.vek <= 35 ? ` Niektoré banky vedia dať aj viac ako ${N.maxRokov} rokov, opýtajte sa ${VSG.isAdv ? 'ma' : 'nás'}.` : '');
   $('nNote').textContent = `Orientačný výpočet podľa pravidiel NBS, údaje platné k ${N.platneK}. ${ziv() ? (L.roz ? 'Nižšia suma vychádza z daňového priznania, vyššia z tržieb. ' : '') + (paus() ? 'Povinné odvody sú pri paušálnych výdavkoch odhadnuté podľa tržieb.' : 'Povinné odvody sú už zahrnuté v základe dane.') : `Limit NBS: splátky najviac ${eur(L.P)} mesačne pri zvýšenej sadzbe.`}${L.S > 0 ? ' Zostatky iných úverov nie sú započítané, presne to posúdi banka.' : ''} Presné podmienky určí banka.`;
 }
+/* okienko „i“: dnešná splátka, splátka pri vyššom úroku, najvyššia možná splátka */
+function info(A, P){
+  $('nInb').hidden = mod !== 'inc'; const L = lim; if (mod !== 'inc' || !L || !L.P) { $('nInp').hidden = true; $('nInb').setAttribute('aria-expanded', false); return; }
+  const v = ann0(A, L.sr, L.T * 12), hi = v > P + 0.5, u = String(+L.sr.toFixed(2)).replace('.', ','), zost = Math.floor(L.P - Math.max(P, v)), mx = Math.max(L.P, P, v);
+  const row = (t, x, c) => `<div class="ir"><span>${t}</span><b>${eur(x)}</b><i style="--p:${Math.max(2, x / mx * 100)}%;--c:${c}"></i></div>`;
+  $('nInr').innerHTML = row('Vaša splátka', P, 'var(--ac)') + (hi ? row(`Keby úrok stúpol na ${u} %`, v, '#f5b942') : '') + row(L.roz ? 'Najviac podľa banky' : 'Najviac, čo dovoľuje NBS', L.P, '#8c95ad');
+  $('nInt').textContent = (hi ? `Banka musí overiť, či by ste hypotéku zvládli splácať, aj keby úrok stúpol na ${u} %. ` : '') + (A >= L.max && L.dti ? 'Výšku hypotéky tu obmedzuje aj pomer k ročnému príjmu, preto vám viac nepožičia.' : zost < 5 ? (hi ? 'Preto vám nepožičia viac, hoci dnešná splátka je nižšia.' : 'Vyššiu splátku vám banka pri tomto príjme nedovolí.') : `Do najvyššej možnej splátky vám ostáva rezerva ${eur(zost)} mesačne.`);
+}
 /* prepnutie Nová hypotéka / Podľa príjmu: každá záložka si pamätá svoje hodnoty */
 const ST = {new: null, inc: {a: null, r: 3.9, y: null}};
 window.HYmode = m => { m = m === 'inc' ? 'inc' : 'new'; if (m === mod) return;
@@ -379,7 +393,7 @@ function calc(){
   const r = R/100/12, n = Y*12, P = A <= 0 ? 0 : r ? A*r/(1-(1+r)**-n) : A/n;
   const s0 = sim(A, r, P, 0), s1 = sim(A, r, P, X());
   A0 = s0.bal; A1 = s1.bal;
-  $('hPay').textContent = eur(P, 2); $('hVb').textContent = sk(A) + ' €';
+  info(A, P); $('hPay').textContent = eur(P, 2); $('hVb').textContent = sk(A) + ' €';
   { const k = document.getElementById('stkV'); if (k) k.textContent = eur(P, 2); }
   $('hI0').textContent = eur(s0.int);
   $('hI0l').textContent = E > 0 ? 'Úroky bez mimoriadnych splátok' : 'Úroky spolu';
@@ -491,6 +505,9 @@ const setEx = x => { ex = x; $('hEx').querySelectorAll('button').forEach(b => b.
 $('hEx').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; setEx(b.dataset.x); calc(); window.VSGplace && window.VSGplace(); });
 setEx(['m','y','j'].includes(Q.get('ex')) ? Q.get('ex') : !Q.get('ex') && parseFloat(Q.get('e')) > 0 ? 'y' : '0');   // starý odkaz s e=2000 → ročne
 if (num('hE') <= 0) $('hE').value = 2000;
+const iSet = o => { $('nInp').hidden = !o; $('nInb').setAttribute('aria-expanded', o); };
+$('nInb').addEventListener('click', () => iSet($('nInp').hidden)); $('nInx').addEventListener('click', () => { iSet(false); $('nInb').focus(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('nInp').hidden) { iSet(false); $('nInb').focus(); } });
 /* rýchle voľby */
 const rqMark = () => document.querySelectorAll('.qv').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === num(g.dataset.for))));
 document.querySelectorAll('.qv').forEach(g => {
@@ -629,6 +646,6 @@ document.querySelector('.calc[data-hm="new"]').addEventListener('click', () => s
 }
 </script>
 <script type="module" src="hot.js"></script>
-<script src="pomocnik.js?v=202612270108w"></script>
+<script src="pomocnik.js?v=202612270112x"></script>
 </body>
 </html>
