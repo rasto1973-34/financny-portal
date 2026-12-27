@@ -1750,6 +1750,6 @@ html :is(body[data-page=hypoteka] #hMode,body[data-page=investicie] #mode) butto
 #advD #advP{order:9;margin:4px 0 0!important}#advD #advP[hidden]{display:none}#advD #advP b{color:#fff}
 #advD #advP .lnk{display:flex;align-items:center;gap:8px;min-height:40px;margin:14px auto 0;padding:0 16px;border:1px solid rgba(255,255,255,.2);border-radius:20px;text-decoration:none;font-size:13.5px;color:var(--mut)}#advD #advP .lnk:active{border-color:var(--ac)}
 #advD.hot #advT{color:#fff!important;font-size:19px!important;font-weight:700!important;margin:0 0 10px!important}#advD.hot #advT :is(svg,span,small){display:block}#advD.hot #advT small{font-size:14px;font-weight:600;color:var(--mut);margin-top:3px}
-#advD.hot #advT svg{width:64px;height:64px;margin:0 auto 12px;fill:none;stroke:var(--ac);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#advD.hot #advT svg{width:64px;height:64px;margin:12px auto 12px;fill:none;stroke:var(--ac);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 #advD.hot #advT path{stroke-dasharray:40;animation:fajka .45s .1s ease-out both}@keyframes fajka{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.otp[data-caka] input,#advD.hot #advT path{animation:none}}

@@ -275,7 +275,7 @@ document.querySelectorAll('[data-firm]').forEach(e => e.hidden = showAdv);
 let k2 = '';
 const kroky = n => { const o = $('kro'); if (!o) return; o.setAttribute('aria-label', n > 2 ? 'Hotovo' : `Krok ${n} z 2`); [...o.children].forEach((li, i) => { li.classList.toggle('on', i + 1 === n); li.classList.toggle('ok', i + 1 < n); }); };
 const krok2 = k => { k2 = k; $('otp').classList.toggle('k2', !!k); box.forEach(b => b.value = ''); $('advT').textContent = k ? 'Deň a mesiac narodenia' : 'Zadajte svoje ID'; $('otp').setAttribute('aria-label', k ? 'Deň a mesiac narodenia, 4 číslice' : 'Kód poradcu: V a 4 číslice');
-  $('advP').hidden = !k; kroky(k ? 2 : 1); $('advP').innerHTML = k ? `Napríklad 2. septembra = <b>0209</b><button type="button" class="lnk" id="advZ" aria-label="Zmeniť ID ${esc(k)}"><b>${esc(k)}</b> zmeniť</button>` : ''; $('advZ')?.addEventListener('click', () => krok2('')); sync(); box[0].focus(); };
+  $('advP').hidden = !k; kroky(k ? 2 : 1); $('advP').innerHTML = k ? `Napríklad 7. marca = <b>0703</b><button type="button" class="lnk" id="advZ" aria-label="Zmeniť ID ${esc(k)}"><b>${esc(k)}</b> zmeniť</button>` : ''; $('advZ')?.addEventListener('click', () => krok2('')); sync(); box[0].focus(); };
 const over = async () => { const k = k2, pin = box.map(b => b.value).join(''); if (!/^\d{4}$/.test(pin) || $('otp').dataset.caka) return; $('otp').dataset.caka = 1; $('advm').textContent = ''; let d = {};
   try { d = await (await fetch('/overenie', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({kod: k, pin})})).json(); } catch (_) {}
   delete $('otp').dataset.caka;
