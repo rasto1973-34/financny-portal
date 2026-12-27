@@ -153,13 +153,13 @@ if (ftr) ftr.outerHTML = back + `
   <div class="bt"><button class="btn t" type="button" id="cAll">Prijať všetko</button><button class="btn s" type="button" id="cSave">Uložiť výber</button><button class="btn s" type="button" id="cNec">Len nevyhnutné</button></div>
 </div>
 <dialog id="tsD" class="pzd" aria-labelledby="tsT"><button class="x" type="button" id="tsX" aria-label="Zavrieť">×</button><h2 id="tsT" tabindex="-1" autofocus><i class="tsdot"></i>Testovací režim</h2>
-  <p class="tsq"><b>Nemáte ešte svoje ID?</b><br>Prihláste sa na ukážku a pozrite si, ako to bude vyzerať.</p>
+  <p class="tsq"><b>Nemáte ešte svoje ID?</b><br>Pozrite si ukážku, ako to bude vyzerať.</p>
   <div class="tsg"><button type="button" class="pzo" data-vz="V7777"><b>PFA</b><span>prihlásiť sa</span></button><button type="button" class="pzo" data-vz="V9999"><b>Tipér</b><span>prihlásiť sa</span></button></div>
   <p class="tsi">Máte svoje ID? <button type="button" class="lnk" id="tsLogin">Prihlásiť sa</button></p>
-  <p class="tsz">Poistenie si môžete skúšobne uzavrieť na seba. Zmluvu nezaplaťte, potom nevznikne.</p>
+  <p class="tsz">Poistenie si môžete skúšobne uzavrieť na seba.<br>Zmluvu nezaplaťte, potom nevznikne.</p>
   <p class="tsk">Postrehy a nápady posielajte Rastovi:</p>
   <div class="tsc"><a class="tsw" href="https://wa.me/421905910910" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zM16.5 14.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>WhatsApp</a><a class="tsm" href="mailto:rastislav.uhlir@universal.sk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>E-mail</a></div>
-  <p class="tsn">Po odladení sa web presunie na vsgonline.sk – informáciu dostanete.</p>
+  <p class="tsn">Po odladení sa web presunie na vsgonline.sk.<br>Dáme vám vedieť.</p>
 </dialog>
 <dialog id="svD" class="pzd" aria-labelledby="svT"><button class="x" type="button" id="svX" aria-label="Zavrieť">×</button><h2 id="svT">Servis pre klienta</h2>
   <div class="pzg svg2"><a class="pzo" href="poistna-udalost.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.4v.1"/></svg></i><b>Nahlásiť poistnú udalosť</b></a>
