@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612270731h"></script>
+<script src="paleta.js?v=202612270747i"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <title>TESTOVACIA – Hypotekárna kalkulačka</title>
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612270731h">
+<link rel="stylesheet" href="style.css?v=202612270747i">
 <style>
 /* mobil: pásik s mesačnou splátkou dole, kým klient nastavuje hypotéku */
 .stk{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
@@ -158,7 +158,7 @@
     <div class="fld"><label for="hR">Ročná úroková sadzba</label>
       <div class="seg qv" data-for="hR" role="group" aria-label="Rýchla voľba: ročná úroková sadzba"><button type="button" data-v="3.7">3,70 %</button><button type="button" data-v="3.9">3,90 %</button><button type="button" data-v="4.1">4,10 %</button></div>
       <div class="inp"><input id="hR" type="number" autocomplete="off" inputmode="decimal" min="0.5" max="20" step="0.05" value="3.9"><span>%</span></div></div>
-    <div class="fld"><label for="hY">Doba splácania: <b id="hYo"></b></label>
+    <div class="fld"><label for="hY">Doba splácania</label>
       <div class="seg qv" data-for="hY" role="group" aria-label="Rýchla voľba: doba splácania"><button type="button" data-v="20">20 rokov</button><button type="button" data-v="25">25 rokov</button><button type="button" data-v="30">30 rokov</button></div>
       <input id="hY" type="range" autocomplete="off" min="5" max="40" step="1" value="30"><p class="lm" id="hYl" hidden></p></div>
     <div class="fld" id="fX"><label>Mimoriadne splátky<small>Mesačná splátka ostáva rovnaká, skracuje sa doba splácania.</small></label>
@@ -217,7 +217,7 @@
     <div class="fld"><label for="rR1">Nová ročná úroková sadzba</label>
       <div class="seg qv" data-for="rR1" role="group" aria-label="Rýchla voľba: nová sadzba"><button type="button" data-v="3.4">3,40 %</button><button type="button" data-v="3.9">3,90 %</button><button type="button" data-v="4.4">4,40 %</button></div>
       <div class="inp"><input id="rR1" type="number" autocomplete="off" inputmode="decimal" min="0.5" max="20" step="0.05" value="3.9" data-dec data-rg="0.5,10,0.05"><span>%</span></div></div>
-    <div class="fld"><label for="rY">Zostávajúca doba splácania: <b id="rYo"></b></label>
+    <div class="fld"><label for="rY">Zostávajúca doba splácania</label>
       <div class="seg qv" data-for="rY" role="group" aria-label="Rýchla voľba: zostávajúca doba splácania"><button type="button" data-v="15">15 rokov</button><button type="button" data-v="20">20 rokov</button><button type="button" data-v="25">25 rokov</button></div>
       <input id="rY" type="range" autocomplete="off" min="1" max="40" step="1" value="25" data-yrs></div>
     <div class="fld"><label for="rC">Jednorazové náklady refinancovania</label>
@@ -250,7 +250,7 @@
     <div class="fld"><label for="fR1">Nová ročná úroková sadzba</label>
       <div class="seg qv" data-for="fR1" role="group" aria-label="Rýchla voľba: nová sadzba"><button type="button" data-v="3.5">3,50 %</button><button type="button" data-v="3.9">3,90 %</button><button type="button" data-v="4.5">4,50 %</button></div>
       <div class="inp"><input id="fR1" type="number" autocomplete="off" inputmode="decimal" min="0.5" max="20" step="0.05" value="3.9" data-dec data-rg="0.5,10,0.05"><span>%</span></div></div>
-    <div class="fld"><label for="fY">Zostávajúca doba splácania po fixácii: <b id="fYo"></b></label>
+    <div class="fld"><label for="fY">Zostávajúca doba splácania po fixácii</label>
       <div class="seg qv" data-for="fY" role="group" aria-label="Rýchla voľba: zostávajúca doba splácania po fixácii"><button type="button" data-v="15">15 rokov</button><button type="button" data-v="20">20 rokov</button><button type="button" data-v="25">25 rokov</button></div>
       <input id="fY" type="range" autocomplete="off" min="1" max="40" step="1" value="25" data-yrs></div>
   </div>
@@ -269,9 +269,9 @@
 
 <div class="stk" id="stk" hidden><button type="button" id="stkB"><span id="stkL">Mesačná splátka<small>orientačný výpočet</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612270731h"></script>
-<script src="nbs-pravidla.js?v=202612270731h"></script>
-<script src="common.js?v=202612270731h"></script>
+<script src="../poradcovia.js?v=202612270747i"></script>
+<script src="nbs-pravidla.js?v=202612270747i"></script>
+<script src="common.js?v=202612270747i"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -389,7 +389,6 @@ window.HYmode = m => { m = m === 'inc' ? 'inc' : 'new'; if (m === mod) return;
 function calc(){
   if (mod === 'inc') { incLim(); if (lim.zle || lim.caka) return; }
   const A = Math.max(0, num('hA')), R = Math.max(0, num('hR')), Y = Math.max(1, num('hY')), E = xOn() ? 1 : 0;
-  $('hYo').textContent = yrs(Y);
   const r = R/100/12, n = Y*12, P = A <= 0 ? 0 : r ? A*r/(1-(1+r)**-n) : A/n;
   const s0 = sim(A, r, P, 0), s1 = sim(A, r, P, X());
   A0 = s0.bal; A1 = s1.bal;
@@ -564,7 +563,6 @@ const pie = (pf, pp, f) => { const C = 2 * Math.PI * 46; $(pf).setAttribute('str
 
 /* REFINANCOVANIE: oplatí sa preniesť hypotéku? */
 function cRef(){ const B = val('rB'), R0 = val('rR0', 0, 20), R1 = val('rR1', 0, 20), Y = val('rY', 1, 40), C = val('rC'), Fd = val('rF', -100, 100), n = Y * 12;
-  $('rYo').textContent = yrs(Y);
   const P0 = ann(B, R0, n), P1 = ann(B, R1, n), M1 = P1 + Fd;   // nové mesačné náklady = splátka + rozdiel poplatkov
   const I0 = P0 * n - B, I1 = P1 * n - B, T0 = P0 * n, T1 = M1 * n + C;
   const dm = P0 - M1, net = T0 - T1, up = dm >= 0;
@@ -586,7 +584,6 @@ function cRef(){ const B = val('rB'), R0 = val('rR0', 0, 20), R1 = val('rR1', 0,
 
 /* KONIEC FIXÁCIE: nová splátka po fixácii */
 function cFix(){ const B = val('fB'), R0 = val('fR0', 0, 20), R1 = val('fR1', 0, 20), Y = val('fY', 1, 40), n = Y * 12;
-  $('fYo').textContent = yrs(Y);
   const P0 = ann(B, R0, n), P1 = ann(B, R1, n), d = P1 - P0, dp = P0 > 0 ? d / P0 * 100 : 0;
   $('fBig').textContent = eur(P1, 2);
   $('fTx').textContent = Math.abs(d) < 0.005 ? 'Vaša mesačná splátka zostáva rovnaká.' : d > 0 ? `Mesačne zaplatíte o ${eur(d, 2)} viac.` : `Mesačne zaplatíte o ${eur(-d, 2)} menej.`;
@@ -650,7 +647,7 @@ document.querySelector('.calc[data-hm="new"]').addEventListener('click', () => s
 }
 </script>
 <script type="module" src="hot.js"></script>
-<script src="pomocnik.js?v=202612270731h"></script>
+<script src="pomocnik.js?v=202612270747i"></script>
 <script>
 /* keď sa z dotyku posúvača stane posúvanie stránky, vráti sa pôvodná hodnota */
 (()=>{let r=null,v;const h=e=>e.target.matches&&e.target.matches('.calc input[type=range]');

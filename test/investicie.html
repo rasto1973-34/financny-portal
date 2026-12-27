@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612270731h"></script>
+<script src="paleta.js?v=202612270747i"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <title>TESTOVACIA – Investičná kalkulačka</title>
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612270731h">
+<link rel="stylesheet" href="style.css?v=202612270747i">
 <style>
 .tst{display:inline-block;font:700 12px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--bgd);background:var(--ac);padding:5px 10px;border-radius:99px}
 .disc{margin:16px 0 0;font-size:13px;line-height:1.5}
@@ -103,7 +103,7 @@ footer .palb{position:relative;top:-4px}
     <div class="fld" id="lM"><label for="iM">Mesačný vklad</label>
       <div class="seg qv" data-for="iM" role="group" aria-label="Rýchla voľba: mesačný vklad"><button type="button" data-v="100">100 €</button><button type="button" data-v="200">200 €</button><button type="button" data-v="300">300 €</button></div>
       <div class="inp"><input id="iM" type="number" autocomplete="off" inputmode="decimal" min="0" step="10" value="200"><span>€</span></div></div>
-    <div class="fld"><label for="iY">Doba investovania: <b id="iYo"></b></label>
+    <div class="fld"><label for="iY">Doba investovania</label>
       <div class="seg qv" data-for="iY" role="group" aria-label="Rýchla voľba: doba investovania"><button type="button" data-v="10">10 rokov</button><button type="button" data-v="20">20 rokov</button><button type="button" data-v="30">30 rokov</button></div>
       <input id="iY" type="range" autocomplete="off" min="1" max="40" step="1" value="20"></div>
     <div class="fld"><label for="iR">Predpokladaný ročný výnos</label>
@@ -151,8 +151,8 @@ footer .palb{position:relative;top:-4px}
 
 <div class="stk" id="stk" hidden><button type="button" id="stkB"><span id="stkL">Odhadovaná hodnota<small>odhad, výnos nie je zaručený</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612270731h"></script>
-<script src="common.js?v=202612270731h"></script>
+<script src="../poradcovia.js?v=202612270747i"></script>
+<script src="common.js?v=202612270747i"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -180,7 +180,6 @@ function setMode(m){
 function calc(){
   const G = mode === 'goal', T = num('iT'), Y = num('iY'), R = num('iR'), F = num('iF'), N = num('iN');
   const S = G ? num('iS0') : mode==='reg' ? 0 : num('iS'), M = G ? need(T, S, Y, R, F) : mode==='one' ? 0 : num('iM');
-  $('iYo').textContent = yrs(Y);
   const r = (R - F) / 100 / 12;
   let v = S, d = S; series = [[0, S, S]];
   for (let m = 1; m <= Y*12; m++) { v = v*(1+r) + M; d += M; if (m % 12 === 0) series.push([m/12, d, v]); }
@@ -314,7 +313,7 @@ window.VSGsim = getSim;   // pre PDF: odkaz späť na túto simuláciu
 </script>
 <script type="module" src="hot.js"></script>
 <script>VSG.callBar(document.querySelector('.calc .res'));</script>
-<script src="pomocnik.js?v=202612270731h"></script>
+<script src="pomocnik.js?v=202612270747i"></script>
 <script>
 /* keď sa z dotyku posúvača stane posúvanie stránky, vráti sa pôvodná hodnota */
 (()=>{let r=null,v;const h=e=>e.target.matches&&e.target.matches('.calc input[type=range]');
