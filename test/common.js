@@ -5,6 +5,10 @@ const S = window.SPOLOCNE || {};
 const ALL = window.PORADCOVIA || {};
 const findAny = v => { v = String(v || '').trim().toLowerCase(); return Object.keys(ALL).find(k => k.toLowerCase() === v && !ALL[k].firma) || null; };
 const findKey = v => { const k = findAny(v); return k && ALL[k].aktivny !== false ? k : null; };   // neaktívny kód = zatiaľ nefunguje
+/* Cloudflare: kto je prihlásený, určuje server (overený kód z e-mailu) – VSG_JA = kód poradcu alebo prázdne. Na GitHube VSG_JA nie je a platí pôvodné správanie. Vzorové kódy fungujú bez overenia. */
+const SRV = typeof window.VSG_JA === 'string', JA = SRV ? findKey(window.VSG_JA) : null;
+if (SRV) try { const m = findKey(localStorage.getItem('vsgPoradca')); if (JA) localStorage.setItem('vsgPoradca', JA); else if (!m || !ALL[m].vzor) localStorage.removeItem('vsgPoradca'); } catch (_) {}
+const srvOut = () => SRV && JA ? Promise.race([Promise.allSettled([fetch('/odhlasenie', {method: 'POST'}), fetch('/cdn-cgi/access/logout', {redirect: 'manual'})]), new Promise(r => setTimeout(r, 3000))]) : Promise.resolve();   // zruší prihlásenie aj na serveri
 /* prihlásený poradca na adrese bez kódu (záložka, odkaz na úvod): doplní sa jeho kód, aby nevidel stránku pre návštevníkov */
 try { const u = new URL(location.href), k = u.searchParams.has('p') ? null : findKey(localStorage.getItem('vsgPoradca')); if (k) { u.searchParams.set('p', k); history.replaceState(null, '', u.href); } } catch (_) {}
 const q = new URLSearchParams(location.search);
@@ -178,7 +182,7 @@ ${isMe && !isTip && !AG.vzor ? `<dialog id="fsD" class="pzd" aria-labelledby="fs
   <p class="kod"><span>${esc(slug)}</span></p>
   <button class="btn t" type="button" id="advOut">Odhlásiť sa</button>
   <button class="lnk" type="button" id="advSw">Prihlásiť sa iným kódom</button>` : `
-  <h2 id="advT">Zadajte svoje ID</h2>
+  <h2 id="advT">Zadajte svoje ID</h2>${SRV ? '\n  <p>Potom vám na e-mail príde jednorazový kód.</p>' : ''}
   <form id="advf" novalidate>
     <div class="otp" id="otp" role="group" aria-label="Kód poradcu: písmeno a 4 číslice">
       <input maxlength="1" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Písmeno">
@@ -271,6 +275,7 @@ $('advf')?.addEventListener('submit', e => {
   if (!/^[A-Z]\d{4}$/i.test($('advc').value)) { $('advm').textContent = 'Zadajte písmeno a 4 číslice, napríklad V0009.'; $('otp').classList.add('bad'); return; }
   if (!k && findAny($('advc').value)) { $('advm').textContent = 'Váš kód ešte nie je aktivovaný. Medzitým si stránku môžete vyskúšať so vzorovým kódom V7777 (PFA) alebo V9999 (tipér).'; $('otp').classList.add('bad'); return; }
   if (!k) { $('advm').textContent = 'Tento kód nepoznáme. Skontrolujte ho, prosím.'; $('otp').classList.add('bad'); return; }
+  if (SRV && !ALL[k].vzor) { location.href = '/prihlasenie'; return; }   // Cloudflare: najprv e-mail a jednorazový kód
   try { localStorage.setItem('vsgPoradca', k); } catch(_) {}
   stat('prihlasenie', '', k);
   location.href = 'poistenie.html?p=' + encodeURIComponent(k);
@@ -325,12 +330,12 @@ const pubUrl = () => (location.pathname.split('/').pop() || 'poistenie.html') + 
 $('pzW')?.addEventListener('click', () => {
   if (outK) { location.href = pubUrl() + '#poradca'; return; }   // po odhlásení: prihlásiť sa znova / iným kódom
   if (!isMe) { const h = $('pzD').offsetHeight; $('pzD').close();  advOpen(); return; }
-  stat('odhlasenie'); outK = slug; try { localStorage.removeItem('vsgPoradca'); sessionStorage.removeItem('vsgPalAsk'); } catch (_) {}
+  srvOut(); stat('odhlasenie'); outK = slug; try { localStorage.removeItem('vsgPoradca'); sessionStorage.removeItem('vsgPalAsk'); } catch (_) {}
   const pzSet = on => { $('pzW').innerHTML = on ? PZ_OUT : PZ_IN; $('pzW').classList.toggle('pzout', on); if ($('pzSt')) $('pzSt').hidden = !on;
     [$('pzFoot'), $('pzMenu')].forEach(fb => { if (fb) { fb.querySelector('span').innerHTML = on ? 'Partner<s>ská zóna</s> · ' + esc(slug) : 'Partnerská zóna'; fb.setAttribute('aria-label', 'Partnerská zóna' + (on ? ' · ' + slug : '')); const d = fb.querySelector('.pzdot'); if (d) d.hidden = !on; } }); };
   pzSet(false);
   const n = document.createElement('p'); n.className = 'pzn'; n.setAttribute('role', 'status');
-  n.innerHTML = `<span><b>Odhlásené: ${!isTip && RAW.meno ? esc(menoK(RAW.meno)) + ' · ' : ''}${esc(outK)}</b>Stránka ostáva poradcovi, kalkulačky aj kontakt sa nemenia.</span><button type="button">Vrátiť</button>`;
+  n.innerHTML = `<span><b>Odhlásené: ${!isTip && RAW.meno ? esc(menoK(RAW.meno)) + ' · ' : ''}${esc(outK)}</b>Stránka ostáva poradcovi, kalkulačky aj kontakt sa nemenia.</span><button type="button"${SRV && JA ? ' hidden' : ''}>Vrátiť</button>`;
   $('pzD').appendChild(n);
   n.querySelector('button').addEventListener('click', () => { try { localStorage.setItem('vsgPoradca', outK); } catch (_) {}
     outK = ''; n.remove(); pzSet(true); });
@@ -388,8 +393,8 @@ if (location.hash === '#odhlaseny') { history.replaceState(null, '', location.pa
   // okno s farbami sa po prihlásení poradcu už samo neotvára (farby ukazuje semafor a farebná paleta)
 })();
 
-$('advSw')?.addEventListener('click', () => { stat('odhlasenie'); try { sessionStorage.removeItem('vsgPalAsk'); localStorage.removeItem('vsgPoradca'); } catch(_) {} location.href = 'index.html#poradca'; });
-$('advOut')?.addEventListener('click', () => { stat('odhlasenie'); try { sessionStorage.removeItem('vsgPalAsk'); localStorage.removeItem('vsgPoradca'); } catch(_) {} location.href = 'index.html#odhlaseny'; });   // po odhlásení: dole pri pätičke a hneď okno na prihlásenie iným kódom
+$('advSw')?.addEventListener('click', () => { stat('odhlasenie'); try { sessionStorage.removeItem('vsgPalAsk'); localStorage.removeItem('vsgPoradca'); } catch(_) {} srvOut().then(() => { location.href = 'index.html#poradca'; }); });
+$('advOut')?.addEventListener('click', () => { stat('odhlasenie'); try { sessionStorage.removeItem('vsgPalAsk'); localStorage.removeItem('vsgPoradca'); } catch(_) {} srvOut().then(() => { location.href = 'index.html#odhlaseny'; }); });   // po odhlásení: dole pri pätičke a hneď okno na prihlásenie iným kódom
 
 /* menu */
 $('burger').addEventListener('click', () => { const on = $('menu').classList.toggle('on'); $('burger').setAttribute('aria-expanded', on); });
