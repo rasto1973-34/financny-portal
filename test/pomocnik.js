@@ -1,8 +1,8 @@
 /* Pomocník: postavička príde po hornej lište, opýta sa v bublinke a po odchode ostane otáznik s video návodom.
    Zadanie: súkromné úložisko, navody/ZADANIE.md. Zatiaľ len na zálohe webu (test/). Videá sa doplnia do VIDEO. */
 (() => {
-const VIDEO = {poistenie: 'video/poistenie.mp4?v=2', hypoteka: 'video/hypoteka.mp4?v=2', investicie: 'video/investicie.mp4?v=2', servis: 'video/servis.mp4?v=2'};   // návody s hovoreným slovom, 1. kolo; prázdne = „video pripravujeme“
-const MENO = {poistenie: 'Poistenie online', hypoteka: 'Hypotéka', investicie: 'Investície', servis: 'Servis pre klienta'}, PORADIE = Object.keys(MENO);
+const VIDEO = {poistenie: 'video/poistenie.mp4?v=2', hypoteka: 'video/hypoteka.mp4?v=2', prijem: 'video/prijem.mp4?v=1', investicie: 'video/investicie.mp4?v=2', servis: 'video/servis.mp4?v=2'};   // návody s hovoreným slovom, 1. kolo; prázdne = „video pripravujeme“
+const MENO = {poistenie: 'Poistenie online', hypoteka: 'Hypotéka', prijem: 'Hypotéka podľa príjmu', investicie: 'Investície', servis: 'Servis pre klienta'}, PORADIE = Object.keys(MENO);
 const f = (location.pathname.split('/').pop() || '').replace('.html', '');
 const AN = ['Áno, pustiť', 'video'], NIE = ['Nie, ďakujem', 'nie'], TEL = ['Zavolať', 'tel'];
 const P = {
@@ -88,7 +88,11 @@ pv.addEventListener('close', () => { pv.innerHTML = ''; });
 
 /* ---- otáznik pri názve sekcie ---- */
 const pq = el('button', 'pq', `<b>?</b><span><i>▶</i><em style="font-style:normal">Video návod: ${MENO[P.n]}<small>kliknite a pustí sa</small></em></span>`); pq.type = 'button'; pq.setAttribute('aria-label', 'Video návod: ' + MENO[P.n]);
-pq.addEventListener('click', () => video(P.n));
+/* v časti Podľa príjmu má Hypotéka vlastný návod */
+const navod = () => document.querySelector('#hMode [data-hm="inc"][aria-pressed="true"]') ? 'prijem' : P.n;
+const popis = () => { const t = 'Video návod: ' + MENO[navod()]; pq.querySelector('em').firstChild.data = t; pq.setAttribute('aria-label', t); };
+if (P.n === 'hypoteka') { document.querySelector('#hMode')?.addEventListener('click', () => setTimeout(popis)); popis(); }
+pq.addEventListener('click', () => video(navod()));
 const NAD = {poistenie: 'Poistenie online', hypoteka: 'Hypotéka', investicie: 'Investície', 'poistna-udalost': 'Vaša poisťovňa', vypoved: 'Výpoveď PZP'}[f];
 const najdi = () => { const w = document.createTreeWalker(document.querySelector('main') || document.body, 4), r = document.createRange(); let m = null;
   while (w.nextNode()) { const n = w.currentNode; if (n.textContent.trim() !== NAD || n.parentElement.closest('header,footer,dialog,#pq,script')) continue; r.selectNodeContents(n); const b = r.getBoundingClientRect(); if (b.width > 20 && b.height > 14 && (!m || b.height > m.b.height)) m = {b, n}; } return m; };
@@ -125,7 +129,7 @@ const odchod = (preco, potom) => { if (stav !== 'pyta') return; stav = 'preč'; 
   if (potom) potom(); if (RM) return koniec();
   bez(P.ticho ? 300 : 800, (t, s) => kresli(P.ticho ? {} : {mava: s * 13 + .01}), () => bez(1500, (t, s) => { kresli({chod: s * 11}); poloha(X + (OD - X) * ease(t)); }, koniec)); };
 pb.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
-  odchod(a, a === 'video' ? () => video(P.n) : a === 'tel' ? () => { location.href = tel(); } : a === 'vypoved' ? () => { location.href = 'vypoved.html' + location.search; }
+  odchod(a, a === 'video' ? () => video(navod()) : a === 'tel' ? () => { location.href = tel(); } : a === 'vypoved' ? () => { location.href = 'vypoved.html' + location.search; }
     : a === 'udalost' ? () => { const m = najdi(); if (m) scrollTo({top: m.b.top + scrollY - 20, behavior: RM ? 'auto' : 'smooth'}); } : null); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) odchod('esc'); });
 
