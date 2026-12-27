@@ -182,7 +182,7 @@ ${isMe && !isTip && !AG.vzor ? `<dialog id="fsD" class="pzd" aria-labelledby="fs
   <p class="kod"><span>${esc(slug)}</span></p>
   <button class="btn t" type="button" id="advOut">Odhlásiť sa</button>
   <button class="lnk" type="button" id="advSw">Prihlásiť sa iným kódom</button>` : `
-  <h2 id="advT">Zadajte svoje ID</h2>${SRV ? '\n  <p>Potom vám na e-mail príde jednorazový kód.</p>' : ''}
+  <h2 id="advT">Zadajte svoje ID</h2>${SRV ? '\n  <p style="order:9;margin:4px 0 0!important">Potom vám na e-mail príde jednorazový kód.</p>' : ''}
   <form id="advf" novalidate>
     <div class="otp" id="otp" role="group" aria-label="Kód poradcu: písmeno a 4 číslice">
       <input maxlength="1" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Písmeno">
