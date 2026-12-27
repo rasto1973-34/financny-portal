@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612270042t"></script>
+<script src="paleta.js?v=202612270105v"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <title>TESTOVACIA – Hypotekárna kalkulačka</title>
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612270042t">
+<link rel="stylesheet" href="style.css?v=202612270105v">
 <style>
 /* mobil: pásik s mesačnou splátkou dole, kým klient nastavuje hypotéku */
 .stk{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
@@ -109,7 +109,7 @@
         <div class="seg" id="nVy0" role="group" aria-label="Výdavky v daňovom priznaní"><button type="button" data-z="p" aria-pressed="true">Paušálne</button><button type="button" data-z="s" aria-pressed="false">Skutočné</button></div></div>
       <div class="fld" data-zi="0t" hidden><label for="nT">Ročné tržby</label>
         <div class="seg qv" data-for="nT" role="group" aria-label="Rýchla voľba: ročné tržby"><button type="button" data-v="20000">20 000 €</button><button type="button" data-v="30000">30 000 €</button><button type="button" data-v="50000">50 000 €</button></div>
-        <div class="inp"><input id="nT" type="number" autocomplete="off" inputmode="numeric" min="0" step="any" value="30000" data-money data-rg="5000,100000,1000"><span>€</span></div></div>
+        <div class="inp"><input id="nT" type="number" autocomplete="off" inputmode="numeric" min="0" step="any" value="30000" data-money data-rg="1000,100000,1000"><span>€</span></div></div>
       <div class="fld" data-zi="0b" hidden><label for="nB">Ročný základ dane</label>
         <div class="seg qv" data-for="nB" role="group" aria-label="Rýchla voľba: ročný základ dane"><button type="button" data-v="10000">10 000 €</button><button type="button" data-v="15000">15 000 €</button><button type="button" data-v="20000">20 000 €</button></div>
         <div class="inp"><input id="nB" type="number" autocomplete="off" inputmode="numeric" min="0" step="any" value="15000" data-money data-rg="0,80000,500"><span>€</span></div></div>
@@ -131,7 +131,7 @@
         <div class="seg" id="nVy1" role="group" aria-label="Výdavky partnera v daňovom priznaní"><button type="button" data-z="p" aria-pressed="true">Paušálne</button><button type="button" data-z="s" aria-pressed="false">Skutočné</button></div></div>
       <div class="fld" data-zi="1t" hidden><label for="nTp">Ročné tržby partnera</label>
         <div class="seg qv" data-for="nTp" role="group" aria-label="Rýchla voľba: ročné tržby partnera"><button type="button" data-v="20000">20 000 €</button><button type="button" data-v="30000">30 000 €</button><button type="button" data-v="50000">50 000 €</button></div>
-        <div class="inp"><input id="nTp" type="number" autocomplete="off" inputmode="numeric" min="0" step="any" value="30000" data-money data-rg="5000,100000,1000"><span>€</span></div></div>
+        <div class="inp"><input id="nTp" type="number" autocomplete="off" inputmode="numeric" min="0" step="any" value="30000" data-money data-rg="1000,100000,1000"><span>€</span></div></div>
       <div class="fld" data-zi="1b" hidden><label for="nBp">Ročný základ dane partnera</label>
         <div class="seg qv" data-for="nBp" role="group" aria-label="Rýchla voľba: ročný základ dane partnera"><button type="button" data-v="10000">10 000 €</button><button type="button" data-v="15000">15 000 €</button><button type="button" data-v="20000">20 000 €</button></div>
         <div class="inp"><input id="nBp" type="number" autocomplete="off" inputmode="numeric" min="0" step="any" value="15000" data-money data-rg="0,80000,500"><span>€</span></div></div>
@@ -142,7 +142,7 @@
         <div class="seg qv" data-for="nW" role="group" aria-label="Rýchla voľba: vek partnera"><button type="button" data-v="25">25</button><button type="button" data-v="30">30</button><button type="button" data-v="35">35</button><button type="button" data-v="40">40</button><button type="button" data-v="45">45</button></div>
         <div class="inp"><input id="nW" type="number" autocomplete="off" inputmode="numeric" min="0" step="any" value="35" data-rg="18,69,1"><span>rokov</span></div></div>
     </div>
-    <div class="incp"><button type="button" id="nDb" aria-expanded="false">+ Mám deti</button><button type="button" id="nPb" aria-expanded="false">+ Žiadam s partnerom (spoludlžník)</button></div>
+    <div class="incp"><button type="button" id="nZb" aria-expanded="false">+ Mám aj živnosť</button><button type="button" id="nDb" aria-expanded="false">+ Mám deti</button><button type="button" id="nPb" aria-expanded="false">+ Žiadam s partnerom (spoludlžník)</button></div>
     <p class="lm" id="nSro" hidden></p>
     <div class="incm" id="nBar" role="status"><span id="nTx">Najviac môžete získať</span><b id="nMax"></b></div>
   </div>
@@ -263,9 +263,9 @@
 
 <div class="stk" id="stk" hidden><button type="button" id="stkB"><span id="stkL">Mesačná splátka<small>orientačný výpočet</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612270042t"></script>
-<script src="nbs-pravidla.js?v=202612270042t"></script>
-<script src="common.js?v=202612270042t"></script>
+<script src="../poradcovia.js?v=202612270105v"></script>
+<script src="nbs-pravidla.js?v=202612270105v"></script>
+<script src="common.js?v=202612270105v"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -307,10 +307,18 @@ const ann0 = (B, R, n) => { const r = R/1200; return r ? B*r/(1-(1+r)**-n) : B/n
 /* typ príjmu žiadateľa a partnera: z = zamestnanec, v = živnostník; výdavky: p = paušálne, s = skutočné */
 const typ = ['z', 'z'], vyd = ['p', 'p'], PI = ['nI', 'nP'], PT = ['nT', 'nTp'], PB = ['nB', 'nBp'];
 /* mesačný príjem [od, do]: zamestnanec rovnaký, živnostník z daňového priznania až po podiel z tržieb; null = nevyplnené */
+let ved = false;   // zamestnanec má popri práci aj živnosť
 function prijem(i){
-  if (typ[i] === 'z') { const v = Math.max(0, num(PI[i])); return v ? [v, v] : null; }
+  if (typ[i] === 'v') return zivn(i, false);
+  const v = Math.max(0, num(PI[i])); if (!v) return null; if (i || !ved) return [v, v];
+  const z = zivn(0, true); return z && [v + z[0], v + z[1]]; }
+/* povinné odvody za rok zo zisku pred odvodmi; zamestnaný popri živnosti nemá minimum v zdravotnom */
+function odvody(t, zisk, zam){ const O = N.zivnost.odvody, vz = zisk / O.koef / 12;
+  const soc = t <= O.bezSoc ? 0 : t <= O.mikroDo ? O.mikro : O.soc * Math.min(O.socMax, Math.max(O.socMin, vz));
+  return 12 * (soc + O.zdr * (zam ? vz : Math.max(O.zdrMin, vz))); }
+function zivn(i, zam){
   const Z = N.zivnost, t = Math.max(0, num(PT[i])), sk = vyd[i] === 's'; if (!t || sk && !num(PB[i])) return null;
-  const b = sk ? Math.min(t, Math.max(0, num(PB[i]))) : t - Math.min(t * Z.pausal, Z.pausalMax);
+  const zp = t - Math.min(t * Z.pausal, Z.pausalMax), b = sk ? Math.min(t, Math.max(0, num(PB[i]))) : Math.max(0, zp - odvody(t, zp, zam));
   const d = Math.max(0, b - Math.max(0, Math.min(Z.nczd, Z.nczdKratenie - b / 3)));
   const dan = t <= Z.danDo ? d * Z.dan : Math.min(d, Z.danPasmo) * Z.danNad + Math.max(0, d - Z.danPasmo) * Z.danVyssia;
   const od = (b - dan) / 12; return [od, Math.max(od, t * (sk ? Z.podielSkutocne : Z.podielPausal) / 12)]; }
@@ -328,7 +336,7 @@ const putV = (id, v, t) => { const e = $(id); e.value = t || v; e.style.setPrope
 const qBtn = (id, a, f) => { const b = document.querySelectorAll('.qv[data-for=' + id + '] button'); b.forEach((x, i) => { x.hidden = a[i] == null; if (a[i] != null) { x.dataset.v = a[i]; x.textContent = f(a[i]); } }); };
 let posl = 'a'; const MINR = 5;   // najkratšia ponúkaná doba v rokoch
 const uniq = a => a.filter((v, i) => a.indexOf(v) === i);
-const ziv = () => typ[0] === 'v' || par && typ[1] === 'v';
+const zv = i => i ? par && typ[1] === 'v' : typ[0] === 'v' || ved, ziv = () => zv(0) || zv(1), paus = () => [0, 1].some(i => zv(i) && vyd[i] === 'p');
 function incLim(){   // drží sumu a roky v povolenom rozsahu; kým klient nič nezmení, sú na maxime
   const A = num('hA'), Y = +$('hY').value, R = Math.min(20, Math.max(0, num('hR'))), rg = $('hA').closest('.fld').querySelector('.rg'), bar = $('nBar');
   if (aPut !== null && A !== aPut) aFix = lim && lim.max && A >= lim.max ? Infinity : A, posl = 'a';
@@ -350,7 +358,7 @@ function incLim(){   // drží sumu a roky v povolenom rozsahu; kým klient nič
   const kto = VSG.isAdv ? 'nájdem' : 'nájdeme', dY0 = cap(y) < L.max ? `Pri dobe ${yrs(y)}` : 'Podľa banky';
   $('hAn').innerHTML = L.roz && !L.od ? `Príjem v daňovom priznaní je na hypotéku nízky. Niektoré banky však počítajú aj z tržieb a môžu dať až <b>${sk(cap(y))} €</b>, ${VSG.isAdv ? 'zavolajte mi' : 'zavolajte nám'}.` : L.roz ? `${dY0} môžete${cap(y) < L.max ? ' podľa banky' : ''} získať <b>${sk(capP(y, L.Po, L.od))} €</b> až <b>${sk(cap(y))} €</b>. Každá banka počíta príjem živnostníka inak, ${kto} vám tú najvhodnejšiu.` : cap(y) < L.max ? `Pri dobe ${yrs(y)} môžete získať najviac <b>${sk(cap(y))} €</b>, pri dlhšej dobe až <b>${sk(L.max)} €</b>.` : `Podľa príjmu môžete získať najviac <b>${sk(L.max)} €</b>.`;
   $('hYl').textContent = (yM > dY ? 'Čím kratšia doba, tým vyššia splátka a nižšia hypotéka, ktorú môžete získať.' : `Najviac ${yrs(L.T)}.`) + (L.T === N.maxRokov && L.vek <= 35 ? ` Niektoré banky vedia dať aj viac ako ${N.maxRokov} rokov, opýtajte sa ${VSG.isAdv ? 'ma' : 'nás'}.` : '');
-  $('nNote').textContent = `Orientačný výpočet podľa pravidiel NBS, údaje platné k ${N.platneK}. ${ziv() ? (L.roz ? 'Nižšia suma vychádza z daňového priznania, vyššia z tržieb. ' : '') + 'Zaplatené odvody výpočet nezohľadňuje, môžu sumu ešte znížiť.' : `Limit NBS: splátky najviac ${eur(L.P)} mesačne pri zvýšenej sadzbe.`}${L.S > 0 ? ' Zostatky iných úverov nie sú započítané, presne to posúdi banka.' : ''} Presné podmienky určí banka.`;
+  $('nNote').textContent = `Orientačný výpočet podľa pravidiel NBS, údaje platné k ${N.platneK}. ${ziv() ? (L.roz ? 'Nižšia suma vychádza z daňového priznania, vyššia z tržieb. ' : '') + (paus() ? 'Povinné odvody sú pri paušálnych výdavkoch odhadnuté podľa tržieb.' : 'Povinné odvody sú už zahrnuté v základe dane.') : `Limit NBS: splátky najviac ${eur(L.P)} mesačne pri zvýšenej sadzbe.`}${L.S > 0 ? ' Zostatky iných úverov nie sú započítané, presne to posúdi banka.' : ''} Presné podmienky určí banka.`;
 }
 /* prepnutie Nová hypotéka / Podľa príjmu: každá záložka si pamätá svoje hodnoty */
 const ST = {new: null, inc: {a: null, r: 3.9, y: null}};
@@ -461,15 +469,21 @@ for (const [k, id] of Object.entries(F)) { const v = qf(k); if (v !== null) { co
 /* Podľa príjmu: polia a pluská (deti, spoludlžník); čo klient nedoplní, sa nepočíta */
 ['nI','nV','nS','nD','nP','nW','nT','nB','nTp','nBp'].forEach(id => $(id).addEventListener('input', calc));
 const ext = () => {
-  [0, 1].forEach(i => { const on = !i || par, v = typ[i] === 'v', vis = {s: on, e: on && v, t: on && v, b: on && v && vyd[i] === 's', z: on && !v};
+  [0, 1].forEach(i => { const on = !i || par, v = zv(i), vis = {s: on, e: on && v, t: on && v, b: on && v && vyd[i] === 's', z: on && typ[i] === 'z'};
     for (const k in vis) document.querySelector(`[data-zi="${i}${k}"]`).hidden = !vis[k];
     $('nTy' + i).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.z === typ[i])); $('nVy' + i).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.z === vyd[i])); });
-  $('nSro').hidden = !ziv(); $('nSro').textContent = `Podnikáte cez s. r. o.? ${VSG.isAdv ? 'Zavolajte mi, vypočítam' : 'Zavolajte nám, vypočítame'} vám to osobne.`; document.querySelectorAll('[data-ext]').forEach(f => f.hidden = !(f.dataset.ext === 'det' ? det : par));
+  /* zamestnanec so živnosťou: polia živnosti až za jeho údajmi */
+  const zf = k => document.querySelector(`[data-zi="${k}"]`), za = ved ? zf('1s') : zf('0z'); ['0e', '0t', '0b'].forEach(k => za.before(zf(k)));
+  document.querySelector('label[for=nT]').textContent = ved ? 'Ročné tržby zo živnosti' : 'Ročné tržby'; qBtn('nT', ved ? [5000, 10000, 20000] : [20000, 30000, 50000], v => sk(v) + ' €');
+  $('nZb').hidden = typ[0] !== 'z'; $('nZb').textContent = ved ? '− Nemám živnosť' : '+ Mám aj živnosť'; $('nZb').setAttribute('aria-expanded', ved);
+  $('nSro').hidden = false; $('nSro').textContent = `Máte s. r. o. alebo viac príjmov naraz? ${VSG.isAdv ? 'Zavolajte mi, vypočítam' : 'Zavolajte nám, vypočítame'} vám to osobne.`; document.querySelectorAll('[data-ext]').forEach(f => f.hidden = !(f.dataset.ext === 'det' ? det : par));
   $('nDb').textContent = det ? '− Nemám deti' : '+ Mám deti'; $('nPb').textContent = par ? '− Žiadam bez partnera' : '+ Žiadam s partnerom (spoludlžník)'; $('nDb').setAttribute('aria-expanded', det); $('nPb').setAttribute('aria-expanded', par); };
 $('nDb').addEventListener('click', () => { det = !det; ext(); calc(); rqMark(); }); $('nPb').addEventListener('click', () => { par = !par; ext(); calc(); rqMark(); });
+const putT = v => { putV('nT', v, sk(v)); const r = $('nT').closest('.fld').querySelector('.rg'); if (r) r.value = v; };
+$('nZb').addEventListener('click', () => { ved = !ved; putT(ved ? 10000 : 30000); aFix = null; posl = 'a'; ext(); calc(); rqMark(); });
 [0, 1].forEach(i => [['nTy', typ], ['nVy', vyd]].forEach(([id, st]) => $(id + i).addEventListener('click', e => { const b = e.target.closest('button'); if (!b || st[i] === b.dataset.z) return;
-  st[i] = b.dataset.z; aFix = null; posl = 'a'; ext(); calc(); rqMark(); })));   // iný typ príjmu = nový výpočet od začiatku
-det = qf('det') > 0; par = qf('inc2') !== null || qf('tz2') !== null; ['', '2'].forEach((x, i) => { if (qf('tz' + x) !== null) typ[i] = 'v'; if (qf('zd' + x) !== null) vyd[i] = 's'; }); ext();
+  st[i] = b.dataset.z; if (st === typ && !i && ved) { ved = false; putT(30000); } aFix = null; posl = 'a'; ext(); calc(); rqMark(); })));   // iný typ príjmu = nový výpočet od začiatku
+det = qf('det') > 0; par = qf('inc2') !== null || qf('tz2') !== null; ['', '2'].forEach((x, i) => { if (qf('tz' + x) !== null) { if (!i && qf('inc') > 0) ved = true; else typ[i] = 'v'; } if (qf('zd' + x) !== null) vyd[i] = 's'; }); ext();
 ['nV','nW'].forEach(id => $(id).addEventListener('blur', () => { const v = num(id); if (v && v < 18) { $(id).value = 18; $(id).dispatchEvent(new Event('input', {bubbles: true})); } }));
 /* mimoriadne splátky: Bez / Mesačne / Ročne / Jednorazovo */
 const setEx = x => { ex = x; $('hEx').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.x === x));
@@ -485,7 +499,7 @@ document.querySelectorAll('.qv').forEach(g => {
 });
 rqMark();
 const fmt = (n, d=0) => new Intl.NumberFormat('sk-SK',{maximumFractionDigits:d}).format(n);
-const pq = i => { const x = i ? '2' : ''; return typ[i] === 'z' ? {['inc' + x]: num(PI[i])} : Object.assign({['tz' + x]: num(PT[i])}, vyd[i] === 's' ? {['zd' + x]: num(PB[i])} : {}); };
+const pq = i => { const x = i ? '2' : ''; return !zv(i) ? {['inc' + x]: num(PI[i])} : Object.assign(typ[i] === 'z' ? {inc: num('nI')} : {}, {['tz' + x]: num(PT[i])}, vyd[i] === 's' ? {['zd' + x]: num(PB[i])} : {}); };
 const getSim = () => {
   if (mod === 'inc') { const u = new URL('hypoteka.html', location.href), A = num('hA'), R = num('hR'), Y = num('hY');
     u.search = new URLSearchParams(Object.assign({hm: 'inc'}, pq(0), {vek: num('nV'), spl: num('nS')}, det ? {det: num('nD')} : {}, par ? Object.assign(pq(1), {vek2: num('nW')}) : {}, {a: A, r: R, y: Y}));
@@ -615,6 +629,6 @@ document.querySelector('.calc[data-hm="new"]').addEventListener('click', () => s
 }
 </script>
 <script type="module" src="hot.js"></script>
-<script src="pomocnik.js?v=202612270042t"></script>
+<script src="pomocnik.js?v=202612270105v"></script>
 </body>
 </html>

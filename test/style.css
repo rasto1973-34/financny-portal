@@ -1705,4 +1705,4 @@ footer .fbt .pomR.pz:focus-visible{outline:2px solid var(--ac);outline-offset:2p
 @media print{#prr .ph1 span{white-space:nowrap;padding-left:6mm}#prr .ph1 h1{font-size:16.5pt;white-space:nowrap}#prr .pg2 td{padding:1.8mm 0}#prr .pnt + .pn2{border:0;padding:0;margin-top:1.5mm}}
 /* paletka v hlavičke: jemnejší obrys (ako v pätičke), veľkosť rovnaká */
 #thm.thb svg path:first-child{stroke:color-mix(in srgb,#fff 80%,transparent)!important;stroke-width:1.6!important}
-@media print{#prr.dl .ppie svg{width:24mm;height:24mm}#prr.dl .pg2 td{padding:1mm 0;font-size:10pt}#prr.dl .pg2{margin-bottom:5mm}#prr.dl section{margin-bottom:4mm}#prr.dl .chart{max-height:42mm}}
+@media print{#prr.dl .ppie svg{width:24mm;height:24mm}#prr.dl .pg2 td{padding:1mm 0;font-size:10pt}#prr.dl .pg2{margin-bottom:5mm}#prr.dl section{margin-bottom:4mm}#prr.dl .chart{max-height:36mm}#prr.dl .ppie td{padding:1.3mm 0}}
