@@ -31,7 +31,7 @@ const zLink = (u, ch) => { try { const x = new URL(u, location.href); if (x.host
   x.searchParams.set('z', ch + '-' + (matchMedia('(pointer:coarse)').matches ? 'm' : 'p')); return x.href; } catch (_) { return u; } };
 const stat = (e, x, k) => { try {
   if (!S.pocitadlo || (location.protocol === 'file:' && !window.__statTest)) return;
-  if (/\/test\//.test(location.pathname) && e !== 'suhlas-foto') return;   // záloha webu sa do štatistiky nepočíta (okrem súhlasu s fotkou)
+  if ((/\/test\//.test(location.pathname) || /^(vsg-)?test\./.test(location.hostname)) && e !== 'suhlas-foto') return;   // záloha webu sa do štatistiky nepočíta (okrem súhlasu s fotkou)
   const kk = k || (isMe ? slug : ''), r = kk ? ((ALL[kk] || {}).vzor ? 'test ' : '') + ((ALL[kk] || {}).rola === 'tiper' ? 'tiper' : 'PFA') : '';
   const pal = window.VSGPaleta, f = pal ? ((pal.list[pal.get()] || [])[0] || '') : '';
   const b = JSON.stringify({e, x: x || '', k: kk, r, pg: statPg, p: !isMe && slug ? slug : '', ref: statRef, f, z: statZ});
@@ -321,7 +321,7 @@ if ($('palB')) {   // kopírovanie odkazu: poradca aj návštevník
     stat('zdielanie', isMe ? 'kopia stranka' : 'kopia stranka navstevnik'); $('pgCp').classList.add('done'); setTimeout(() => $('pgCp').classList.remove('done'), 2000); });
 }
 /* testovacia lišta: kto si ju raz otvoril, tomu sa zmenší na malý štítok „Test“; ťuknutím sa znova otvorí okno */
-{ const o = $('tOr'); if (o) { const f = location.pathname.split('/').pop() || 'index.html'; o.href = '../' + (f === 'grafy.html' ? 'index.html' : f) + location.search; } }   // testovacia: odkaz na rovnakú stránku v origináli
+{ const o = $('tOr'); if (o) { const f = location.pathname.split('/').pop() || 'index.html'; o.href = (/\/test\//.test(location.pathname) ? '../' : 'https://rasto1973-34.github.io/financny-portal/') + (f === 'grafy.html' ? 'index.html' : f) + location.search; } }   // testovacia: odkaz na rovnakú stránku v origináli
 { const mini = () => { $('test').classList.add('mini'); try { localStorage.setItem('vsgTestMini', '1'); } catch (_) {} };
   let m = false; try { m = localStorage.getItem('vsgTestMini') === '1'; } catch (_) {}
   if (m) $('test').classList.add('mini');
@@ -668,7 +668,7 @@ addEventListener('afterprint', () => { document.getElementById('prh')?.remove();
 })();
 
 // štatistika návštev: Cloudflare Web Analytics (bez cookies, bez osobných údajov) – zapne sa vyplnením S.statistika
-if (S.statistika && !/\/test\//.test(location.pathname)) {
+if (S.statistika && !(/\/test\//.test(location.pathname) || /^(vsg-)?test\./.test(location.hostname))) {
   const b = document.createElement('script');
   b.defer = true; b.src = 'https://static.cloudflareinsights.com/beacon.min.js';
   b.dataset.cfBeacon = JSON.stringify({token: S.statistika});
