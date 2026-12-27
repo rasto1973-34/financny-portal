@@ -233,9 +233,10 @@ if (page === 'pu' || page === 'vp') { const ph = document.querySelector('.ph');
   document.querySelectorAll('.calc .inp input').forEach(i => { fit(i); i.closest('.inp').addEventListener('click', e => { if (e.target !== i) i.focus(); }); i.addEventListener('input', () => fit(i)); i.addEventListener('blur', () => setTimeout(() => fit(i), 0)); });
   const mark = inp => { fit(inp); const f = inp.closest('.fld'), g = f && f.querySelector('.seg.qv'); if (!g) return;
     const on = ![...g.querySelectorAll('button')].some(b => +b.dataset.v === pn(inp.value)); inp.closest('.inp').classList.toggle('own', on); };
+  const po = f => { setTimeout(f, 0); if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => f()); };   // hodnoty z odkazu dopĺňa až ďalší skript; pri pomalom načítaní ich treba prevziať znova
   const watch = (inp, r) => { const f = inp.closest('.fld');
     const sync = typed => { if (r) r.value = pn(inp.value); if (!typed) fm(inp); mark(inp); };
-    inp.addEventListener('input', () => sync(true)); f.addEventListener('click', () => setTimeout(sync, 0)); setTimeout(sync, 0); return sync; };
+    inp.addEventListener('input', () => sync(true)); f.addEventListener('click', () => setTimeout(sync, 0)); po(sync); return sync; };
   for (const [id, [mn, mx, st]] of Object.entries(RG)) { const inp = $(id); if (!inp) continue;
     const r = document.createElement('input'); r.type = 'range'; r.min = mn; r.max = mx; r.step = st; r.className = 'rg'; r.setAttribute('aria-label', 'Posuvník');
     inp.closest('.inp').after(r); const sync = watch(inp, r);
@@ -247,7 +248,7 @@ if (page === 'pu' || page === 'vp') { const ph = document.querySelector('.ph');
     r.addEventListener('input', upd); r.closest('.fld').addEventListener('click', () => setTimeout(upd, 0));
     n.addEventListener('input', () => { const v = Math.min(+r.max, Math.round(+n.value || 0)); if (!n.value || v < +r.min) return; r.value = v; r.dispatchEvent(new Event('input', {bubbles: true})); mark(n); });
     n.addEventListener('blur', () => { if (+n.value !== +r.value) { if (n.value && +n.value < +r.min) r.value = r.min; r.dispatchEvent(new Event('input', {bubbles: true})); upd(); } });
-    setTimeout(upd, 0); });
+    po(upd); });
 }
 /* keep ?p= on internal links */
 if (slug) document.querySelectorAll('a[href]').forEach(a => {
