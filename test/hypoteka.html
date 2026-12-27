@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612270722c"></script>
+<script src="paleta.js?v=202612270726d"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <title>TESTOVACIA – Hypotekárna kalkulačka</title>
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612270722c">
+<link rel="stylesheet" href="style.css?v=202612270726d">
 <style>
 /* mobil: pásik s mesačnou splátkou dole, kým klient nastavuje hypotéku */
 .stk{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
@@ -157,7 +157,7 @@
       <div class="inp"><input id="hA" type="number" autocomplete="off" inputmode="decimal" min="1000" step="500" value="140000"><span>€</span></div><p class="lm" id="hAn" hidden></p></div>
     <div class="fld"><label for="hR">Ročná úroková sadzba</label>
       <div class="seg qv" data-for="hR" role="group" aria-label="Rýchla voľba: ročná úroková sadzba"><button type="button" data-v="3.7">3,7 %</button><button type="button" data-v="3.9">3,9 %</button><button type="button" data-v="4.1">4,1 %</button></div>
-      <div class="inp"><input id="hR" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.05" value="3.9"><span>%</span></div></div>
+      <div class="inp"><input id="hR" type="number" autocomplete="off" inputmode="decimal" min="0.5" max="20" step="0.05" value="3.9"><span>%</span></div></div>
     <div class="fld"><label for="hY">Doba splácania: <b id="hYo"></b></label>
       <div class="seg qv" data-for="hY" role="group" aria-label="Rýchla voľba: doba splácania"><button type="button" data-v="20">20 rokov</button><button type="button" data-v="25">25 rokov</button><button type="button" data-v="30">30 rokov</button></div>
       <input id="hY" type="range" autocomplete="off" min="5" max="40" step="1" value="30"><p class="lm" id="hYl" hidden></p></div>
@@ -213,10 +213,10 @@
       <div class="inp"><input id="rB" type="number" autocomplete="off" inputmode="decimal" min="0" step="any" value="100000" data-money data-rg="5000,500000,1000"><span>€</span></div></div>
     <div class="fld"><label for="rR0">Súčasná ročná úroková sadzba</label>
       <div class="seg qv" data-for="rR0" role="group" aria-label="Rýchla voľba: súčasná sadzba"><button type="button" data-v="4.4">4,4 %</button><button type="button" data-v="4.9">4,9 %</button><button type="button" data-v="5.4">5,4 %</button></div>
-      <div class="inp"><input id="rR0" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.05" value="4.9" data-dec data-rg="0,10,0.05"><span>%</span></div></div>
+      <div class="inp"><input id="rR0" type="number" autocomplete="off" inputmode="decimal" min="0.5" max="20" step="0.05" value="4.9" data-dec data-rg="0.5,10,0.05"><span>%</span></div></div>
     <div class="fld"><label for="rR1">Nová ročná úroková sadzba</label>
       <div class="seg qv" data-for="rR1" role="group" aria-label="Rýchla voľba: nová sadzba"><button type="button" data-v="3.4">3,4 %</button><button type="button" data-v="3.9">3,9 %</button><button type="button" data-v="4.4">4,4 %</button></div>
-      <div class="inp"><input id="rR1" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.05" value="3.9" data-dec data-rg="0,10,0.05"><span>%</span></div></div>
+      <div class="inp"><input id="rR1" type="number" autocomplete="off" inputmode="decimal" min="0.5" max="20" step="0.05" value="3.9" data-dec data-rg="0.5,10,0.05"><span>%</span></div></div>
     <div class="fld"><label for="rY">Zostávajúca doba splácania: <b id="rYo"></b></label>
       <div class="seg qv" data-for="rY" role="group" aria-label="Rýchla voľba: zostávajúca doba splácania"><button type="button" data-v="15">15 rokov</button><button type="button" data-v="20">20 rokov</button><button type="button" data-v="25">25 rokov</button></div>
       <input id="rY" type="range" autocomplete="off" min="1" max="40" step="1" value="25" data-yrs></div>
@@ -246,10 +246,10 @@
       <div class="inp"><input id="fB" type="number" autocomplete="off" inputmode="decimal" min="0" step="any" value="100000" data-money data-rg="5000,500000,1000"><span>€</span></div></div>
     <div class="fld"><label for="fR0">Pôvodná ročná úroková sadzba</label>
       <div class="seg qv" data-for="fR0" role="group" aria-label="Rýchla voľba: pôvodná sadzba"><button type="button" data-v="1">1 %</button><button type="button" data-v="1.5">1,5 %</button><button type="button" data-v="2">2 %</button></div>
-      <div class="inp"><input id="fR0" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.05" value="1.5" data-dec data-rg="0,10,0.05"><span>%</span></div></div>
+      <div class="inp"><input id="fR0" type="number" autocomplete="off" inputmode="decimal" min="0.5" max="20" step="0.05" value="1.5" data-dec data-rg="0.5,10,0.05"><span>%</span></div></div>
     <div class="fld"><label for="fR1">Nová ročná úroková sadzba</label>
       <div class="seg qv" data-for="fR1" role="group" aria-label="Rýchla voľba: nová sadzba"><button type="button" data-v="3.5">3,5 %</button><button type="button" data-v="3.9">3,9 %</button><button type="button" data-v="4.5">4,5 %</button></div>
-      <div class="inp"><input id="fR1" type="number" autocomplete="off" inputmode="decimal" min="0" max="20" step="0.05" value="3.9" data-dec data-rg="0,10,0.05"><span>%</span></div></div>
+      <div class="inp"><input id="fR1" type="number" autocomplete="off" inputmode="decimal" min="0.5" max="20" step="0.05" value="3.9" data-dec data-rg="0.5,10,0.05"><span>%</span></div></div>
     <div class="fld"><label for="fY">Zostávajúca doba splácania po fixácii: <b id="fYo"></b></label>
       <div class="seg qv" data-for="fY" role="group" aria-label="Rýchla voľba: zostávajúca doba splácania po fixácii"><button type="button" data-v="15">15 rokov</button><button type="button" data-v="20">20 rokov</button><button type="button" data-v="25">25 rokov</button></div>
       <input id="fY" type="range" autocomplete="off" min="1" max="40" step="1" value="25" data-yrs></div>
@@ -269,9 +269,9 @@
 
 <div class="stk" id="stk" hidden><button type="button" id="stkB"><span id="stkL">Mesačná splátka<small>orientačný výpočet</small></span><b id="stkV"></b></button></div>
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612270722c"></script>
-<script src="nbs-pravidla.js?v=202612270722c"></script>
-<script src="common.js?v=202612270722c"></script>
+<script src="../poradcovia.js?v=202612270726d"></script>
+<script src="nbs-pravidla.js?v=202612270726d"></script>
+<script src="common.js?v=202612270726d"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -480,6 +480,9 @@ for (const [k, id] of Object.entries(F)) { const v = qf(k); if (v !== null) { co
   const jm = +Q.get('jm'), jy = +Q.get('jy');
   $('hJm').value = jm >= 1 && jm <= 12 ? jm : JM0; $('hJy').value = jy >= JY0 && jy <= JY0 + 40 ? jy : JY0 + 1; }
 ['hA','hR','hY','hE','hEm','hEj','hJm','hJy'].forEach(id => $(id).addEventListener('input', calc));
+/* úroková sadzba najmenej 0,5 %: v odkaze hneď, pri písaní po opustení poľa */
+['hR','rR0','rR1','fR0','fR1'].forEach(id => { const e = $(id), ok = () => { if (!(num(id) >= 0.5)) { e.value = '0,5'; if (e.type === 'number') e.value = 0.5; return true; } };
+  ok(); e.addEventListener('blur', () => { if (ok()) e.dispatchEvent(new Event('input', {bubbles: true})); }); });
 ['hJm','hJy'].forEach(id => $(id).addEventListener('change', calc));
 /* Podľa príjmu: polia a pluská (deti, spoludlžník); čo klient nedoplní, sa nepočíta */
 ['nI','nV','nS','nD','nP','nW','nT','nB','nTp','nBp'].forEach(id => $(id).addEventListener('input', calc));
@@ -647,7 +650,7 @@ document.querySelector('.calc[data-hm="new"]').addEventListener('click', () => s
 }
 </script>
 <script type="module" src="hot.js"></script>
-<script src="pomocnik.js?v=202612270722c"></script>
+<script src="pomocnik.js?v=202612270726d"></script>
 <script>
 /* keď sa z dotyku posúvača stane posúvanie stránky, vráti sa pôvodná hodnota */
 (()=>{let r=null,v;const h=e=>e.target.matches&&e.target.matches('.calc input[type=range]');
