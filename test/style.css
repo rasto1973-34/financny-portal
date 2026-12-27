@@ -1720,3 +1720,13 @@ html.dark :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .seg.qv
 :is(body[data-page=hypoteka],body[data-page=investicie]) .calc input[type=range]{touch-action:pan-y}
 @media(min-width:370px) and (max-width:860px){html :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp)>input[type=range]{grid-column:1/2;width:100%}}
 @media(max-width:369px){html :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp)>input[type=range]{width:62%}}
+
+/* Hypotéka, Investície: všetky prepínače rovnako ako predvolené sumy – vybraný je len biely a hrubý, bez výplne */
+@media screen{
+html :is(body[data-page=hypoteka],body[data-page=investicie]) :is(#gSt,#hMode,#mode,#hEx,#nTy0,#nTy1,#nVy0,#nVy1) button{font-weight:500!important;opacity:.7}
+html :is(body[data-page=hypoteka],body[data-page=investicie]) :is(#gSt,#hMode,#mode,#hEx,#nTy0,#nTy1,#nVy0,#nVy1) button[aria-pressed=true]{background:transparent!important;color:var(--ink)!important;font-weight:700!important;box-shadow:none!important;opacity:1}
+html.dark :is(body[data-page=hypoteka],body[data-page=investicie]) :is(#gSt,#hMode,#mode,#hEx,#nTy0,#nTy1,#nVy0,#nVy1) button[aria-pressed=true]{color:#fff!important}
+}
+/* horné prepínače na mobile (2 × 2): čiara aj medzi riadkami */
+@media screen and (max-width:560px){html :is(body[data-page=hypoteka] #hMode,body[data-page=investicie] #mode) button:nth-child(n+3){border-top:1px solid var(--line,rgba(230,235,240,.2))!important}
+html :is(body[data-page=hypoteka] #hMode,body[data-page=investicie] #mode) button:nth-child(3){border-left:0!important}}
