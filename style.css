@@ -1671,8 +1671,8 @@ dialog#fsD.pzd{width:420px!important;max-width:calc(100vw - 24px)!important;box-
 #tlP .tlm input{height:20px;width:100%}
 /* tenká lišta: vľavo sivá (tlmené), vpravo farba stránky; dotyková plocha ostáva 20 px */
 .tlm input[type=range]{-webkit-appearance:none;appearance:none;background:none}
-.tlm input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,#8a8a8a,var(--ac))}
-.tlm input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,#8a8a8a,var(--ac))}
+.tlm input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 45%,#5f6670),var(--ac))}
+.tlm input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 45%,#5f6670),var(--ac))}
 .tlm input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;margin-top:-4px;border:0;border-radius:50%;background:var(--ac)}
 .tlm input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:var(--ac)}
 /* úzke mobily (do 369 px): rýchla voľba na celú šírku, všetky okienka rovnako široké */
@@ -1755,3 +1755,5 @@ dialog#advD:has(#advf){box-sizing:border-box;width:420px!important;max-width:cal
 #tsD .tsi{margin:-2px 0 12px;font-size:14.5px}#tsD .tsi .lnk{background:none;border:0;padding:10px 4px;font:700 14.5px Archivo,sans-serif;color:var(--ac);text-decoration:underline;cursor:pointer}
 #tsD .tsz{font-size:13px;color:var(--mut);margin:0 0 14px}
 #tsD p{text-wrap:balance}
+/* paletka v hlavičke: jemnejší obrys (ako v pätičke), veľkosť rovnaká */
+#thm.thb svg path:first-child{stroke:color-mix(in srgb,#fff 80%,transparent)!important;stroke-width:1.6!important}

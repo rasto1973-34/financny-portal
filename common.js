@@ -16,7 +16,7 @@ const slug = findKey(q.get('p'));
 const RAW = ALL[slug] || ALL.vsg || Object.values(ALL)[0] || {kody:{}};
 const isTip = !!slug && RAW.rola === 'tiper';
 const PFA = isTip ? (ALL[RAW.pod] || ALL.vsg) : RAW;     // tipér používa promo a kalkulačky svojho PFA
-const TLM_H = '<label class="tlm"><input type="range" min="0" max="100" step="10" value="100" aria-label="Sila farieb: vľavo čiernobiela, vpravo plné farby"></label>';   // posuvník tlmenia farieb
+const TLM_H = '<label class="tlm"><input type="range" min="0" max="100" step="10" value="100" aria-label="Sila farieb: vľavo jemnejšie, vpravo plné farby"></label>';   // posuvník tlmenia farieb
 const AG = isTip ? Object.assign({}, PFA, RAW, {promo: PFA.promo, kody: PFA.kody, inicialy: '', meno: '', firma: false}) : RAW;
 const isAdv = !!slug && !AG.firma;
 const link = (k, promo) => (S.kalkulacka || '') + ((window.ODKAZY || {})[k] || k) + '?promo_kod=' + encodeURIComponent(promo || AG.promo || '');
@@ -535,7 +535,7 @@ if (window.VSGPaleta?.tlm && $('palB')) {
   document.body.insertAdjacentHTML('beforeend', `<div id="tlP" hidden>${TLM_H}</div>`);
   const box = $('tlP'), all = document.querySelectorAll('.tlm input'); let tT = 0, drzi = false;
   const hide = () => { clearTimeout(tT); box.hidden = true; }, wait = () => { clearTimeout(tT); if (!drzi) tT = setTimeout(hide, 3000); };
-  const sync = () => all.forEach(x => { x.value = PV.tlm(); x.setAttribute('aria-valuetext', x.value === '100' ? 'plné farby' : x.value === '0' ? 'čiernobiela' : x.value + ' %'); });
+  const sync = () => all.forEach(x => { x.value = PV.tlm(); x.setAttribute('aria-valuetext', x.value === '100' ? 'plné farby' : x.value === '0' ? 'najjemnejšie farby' : x.value + ' %'); });
   const show = e => { const t = e.currentTarget.getBoundingClientRect(), W = document.documentElement.clientWidth; box.hidden = false;
     const w = box.offsetWidth, h = box.offsetHeight, dole = t.bottom + h + 14 < innerHeight;   // pod paletou, keď tam nie je miesto, tak nad ňou
     if (e.currentTarget.id === 'palB' && innerWidth > 860) {   // pätička na počítači: vedľa palety
