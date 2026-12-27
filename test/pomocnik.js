@@ -1,7 +1,7 @@
 /* Pomocník: postavička príde po hornej lište, opýta sa v bublinke a po odchode ostane otáznik s video návodom.
    Zadanie: súkromné úložisko, navody/ZADANIE.md. Zatiaľ len na zálohe webu (test/). Videá sa doplnia do VIDEO. */
 (() => {
-const VIDEO = {poistenie: 'video/poistenie.mp4?v=2', hypoteka: 'video/hypoteka.mp4?v=2', prijem: 'video/prijem.mp4?v=3', investicie: 'video/investicie.mp4?v=2', servis: 'video/servis.mp4?v=2'};   // návody s hovoreným slovom, 1. kolo; prázdne = „video pripravujeme“
+const VIDEO = {poistenie: 'video/poistenie.mp4?v=2', hypoteka: 'video/hypoteka.mp4?v=2', prijem: 'video/prijem.mp4?v=4', investicie: 'video/investicie.mp4?v=2', servis: 'video/servis.mp4?v=2'};   // návody s hovoreným slovom, 1. kolo; prázdne = „video pripravujeme“
 const MENO = {poistenie: 'Poistenie online', hypoteka: 'Hypotéka', prijem: 'Hypotéka podľa príjmu', investicie: 'Investície', servis: 'Servis pre klienta'}, PORADIE = Object.keys(MENO);
 const f = (location.pathname.split('/').pop() || '').replace('.html', '');
 const AN = ['Áno, pustiť', 'video'], NIE = ['Nie, ďakujem', 'nie'], TEL = ['Zavolať', 'tel'];

@@ -1710,6 +1710,7 @@ footer .fbt .pomR.pz:focus-visible{outline:2px solid var(--ac);outline-offset:2p
 @media screen{
 :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv)>.inp{border-color:var(--ac)!important;background:color-mix(in srgb,var(--ac) 12%,transparent)!important;box-shadow:0 0 0 1px var(--ac),0 0 8px color-mix(in srgb,var(--ac) 24%,transparent)!important}
 :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv)>.inp input{color:var(--ac)!important;font-weight:700!important}
+html.dark :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv)>.inp span{color:var(--ac)!important}
 html:not(.dark) :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv)>.inp :is(input,span){color:var(--ink)!important}
 html :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .seg.qv button{font-weight:500!important;opacity:.7}
 html :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .seg.qv button[aria-pressed=true]{background:transparent!important;color:var(--ink)!important;font-weight:700!important;box-shadow:none!important;opacity:1}
