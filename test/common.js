@@ -182,16 +182,15 @@ ${isMe && !isTip && !AG.vzor ? `<dialog id="fsD" class="pzd" aria-labelledby="fs
   <p class="kod"><span>${esc(slug)}</span></p>
   <button class="btn t" type="button" id="advOut">Odhlásiť sa</button>
   <button class="lnk" type="button" id="advSw">Prihlásiť sa iným kódom</button>` : `
-  ${SRV ? '<ol class="kro" id="kro" aria-label="Krok 1 z 2"><li class="on"><i>1</i>ID</li><li><i>2</i>Overenie</li></ol>' : ''}
-  <h2 id="advT">Zadajte svoje ID</h2><p id="advP" hidden></p>
+  ${SRV ? '<button type="button" id="advZ" hidden></button>' : ''}
+  <h2 id="advT">Zadajte svoje ID</h2>
   <form id="advf" novalidate>
     <div class="otp" id="otp" role="group" aria-label="Kód poradcu: V a 4 číslice">
       <b class="otpv" aria-hidden="true">V</b>
-      <input maxlength="1" inputmode="numeric" autocomplete="off" aria-label="1. číslica">
-      <input maxlength="1" inputmode="numeric" autocomplete="off" aria-label="2. číslica">
-      <input maxlength="1" inputmode="numeric" autocomplete="off" aria-label="3. číslica">
-      <input maxlength="1" inputmode="numeric" autocomplete="off" aria-label="4. číslica">
-      <span class="otpd" aria-hidden="true">deň</span><span class="otpm" aria-hidden="true">mesiac</span>
+      <input maxlength="1" inputmode="numeric" autocomplete="off" placeholder=" " aria-label="1. číslica">
+      <input maxlength="1" inputmode="numeric" autocomplete="off" placeholder=" " aria-label="2. číslica">
+      <input maxlength="1" inputmode="numeric" autocomplete="off" placeholder=" " aria-label="3. číslica">
+      <input maxlength="1" inputmode="numeric" autocomplete="off" placeholder=" " aria-label="4. číslica">
     </div>
     <input type="hidden" id="advc">
     <button class="btn t sr" type="submit">Otvoriť moju stránku</button>
@@ -273,14 +272,17 @@ document.querySelectorAll('[data-firm]').forEach(e => e.hidden = showAdv);
 /* Som poradca */
 /* druhý krok (len Cloudflare): deň a mesiac narodenia, overuje server; údaj nie je v kóde stránky */
 let k2 = '';
-const kroky = n => { const o = $('kro'); if (!o) return; o.setAttribute('aria-label', n > 2 ? 'Hotovo' : `Krok ${n} z 2`); [...o.children].forEach((li, i) => { li.classList.toggle('on', i + 1 === n); li.classList.toggle('ok', i + 1 < n); }); };
-const krok2 = k => { k2 = k; $('otp').classList.toggle('k2', !!k); box.forEach(b => b.value = ''); $('advT').textContent = k ? 'Deň a mesiac narodenia' : 'Zadajte svoje ID'; $('otp').setAttribute('aria-label', k ? 'Deň a mesiac narodenia, 4 číslice' : 'Kód poradcu: V a 4 číslice');
-  $('advP').hidden = !k; kroky(k ? 2 : 1); $('advP').innerHTML = k ? `Napríklad 7. marca = <b>0703</b><button type="button" class="lnk" id="advZ" aria-label="Zmeniť ID ${esc(k)}"><b>${esc(k)}</b> zmeniť</button>` : ''; $('advZ')?.addEventListener('click', () => krok2('')); sync(); box[0].focus(); };
+const krok2 = k => { k2 = k; const z = $('advZ'); $('advD').classList.toggle('k2', !!k); $('otp').classList.toggle('k2', !!k);
+  box.forEach((b, i) => { b.value = ''; b.placeholder = k ? 'DDMM'[i] : ' '; });
+  $('advT').innerHTML = k ? 'Deň a mesiac narodenia, napr. 0703' : 'Zadajte svoje ID'; $('otp').setAttribute('aria-label', k ? 'Deň a mesiac narodenia, 4 číslice' : 'Kód poradcu: V a 4 číslice');
+  z.hidden = !k; z.textContent = k; z.setAttribute('aria-label', 'Späť, zmeniť ID ' + k); sync(); box[0].focus(); };
+$('advZ')?.addEventListener('click', () => krok2(''));
+if (SRV) $('advD').classList.add('dva');
 const over = async () => { const k = k2, pin = box.map(b => b.value).join(''); if (!/^\d{4}$/.test(pin) || $('otp').dataset.caka) return; $('otp').dataset.caka = 1; $('advm').textContent = ''; let d = {};
   try { d = await (await fetch('/overenie', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({kod: k, pin})})).json(); } catch (_) {}
   delete $('otp').dataset.caka;
-  if (d.ok) { try { localStorage.setItem('vsgPoradca', k); } catch (_) {} stat('prihlasenie', '', k); k2 = ''; kroky(3);
-    $('advD').classList.add('hot'); $('advf').hidden = $('advP').hidden = true; $('advT').innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M20 33l8.5 8.5L45 24"/></svg><span role="status">Vitajte${ALL[k].meno ? ', ' + esc(ALL[k].meno) : ''}</span><small>${esc(k)}</small>`;
+  if (d.ok) { try { localStorage.setItem('vsgPoradca', k); } catch (_) {} stat('prihlasenie', '', k); k2 = '';
+    $('advD').style.height = $('advD').offsetHeight + 'px'; $('advD').classList.add('hot'); $('advf').hidden = $('advZ').hidden = true; $('advT').innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M20 33l8.5 8.5L45 24"/></svg><span role="status">Vitajte${ALL[k].meno ? ', ' + esc(ALL[k].meno) : ''}</span>`;
     setTimeout(() => { location.href = 'poistenie.html?p=' + encodeURIComponent(k); }, 1100); return; }
   box.forEach(b => b.value = ''); sync(); box[0].focus(); $('advm').textContent = d.t || 'Overenie sa nepodarilo, skúste to znova.'; $('otp').classList.add('bad'); };
 $('advD').addEventListener('close', () => { if (k2) krok2(''); });
