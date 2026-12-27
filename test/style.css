@@ -1706,15 +1706,16 @@ footer .fbt .pomR.pz:focus-visible{outline:2px solid var(--ac);outline-offset:2p
 /* paletka v hlavičke: jemnejší obrys (ako v pätičke), veľkosť rovnaká */
 #thm.thb svg path:first-child{stroke:color-mix(in srgb,#fff 80%,transparent)!important;stroke-width:1.6!important}
 @media print{#prr.dl .ppie svg{width:24mm;height:24mm}#prr.dl .pg2 td{padding:1mm 0;font-size:10pt}#prr.dl .pg2{margin-bottom:5mm}#prr.dl section{margin-bottom:4mm}#prr.dl .chart{max-height:36mm}#prr.dl .ppie td{padding:1.3mm 0}}
-/* Hypotéka: okienko s číslom svieti stále (platné číslo je vždy v ňom), predvolené sumy sú sivé, zhodná má len tyrkysový okraj */
+/* Hypotéka, Investície: okienko s číslom svieti stále (platné číslo je vždy v ňom), predvolené sumy sú sivé, zhodná je len biela a výraznejšia */
 @media screen{
-body[data-page=hypoteka] .calc .fld:has(>.seg.qv)>.inp{border-color:var(--ac)!important;background:color-mix(in srgb,var(--ac) 12%,transparent)!important;box-shadow:0 0 0 1px var(--ac),0 0 8px color-mix(in srgb,var(--ac) 24%,transparent)!important}
-body[data-page=hypoteka] .calc .fld:has(>.seg.qv)>.inp input{color:var(--ac)!important;font-weight:700!important}
-html:not(.dark) body[data-page=hypoteka] .calc .fld:has(>.seg.qv)>.inp :is(input,span){color:var(--ink)!important}
-html body[data-page=hypoteka] .calc .seg.qv button{font-weight:500!important;opacity:.78}
-html body[data-page=hypoteka] .calc .seg.qv button[aria-pressed=true]{background:color-mix(in srgb,var(--ac) 7%,transparent)!important;color:inherit!important;box-shadow:inset 0 0 0 1.5px var(--ac)!important;opacity:1}
+:is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv)>.inp{border-color:var(--ac)!important;background:color-mix(in srgb,var(--ac) 12%,transparent)!important;box-shadow:0 0 0 1px var(--ac),0 0 8px color-mix(in srgb,var(--ac) 24%,transparent)!important}
+:is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv)>.inp input{color:var(--ac)!important;font-weight:700!important}
+html:not(.dark) :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv)>.inp :is(input,span){color:var(--ink)!important}
+html :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .seg.qv button{font-weight:500!important;opacity:.7}
+html :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .seg.qv button[aria-pressed=true]{background:transparent!important;color:var(--ink)!important;font-weight:700!important;box-shadow:none!important;opacity:1}
+html.dark :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .seg.qv button[aria-pressed=true]{color:#fff!important}
 }
-/* Hypotéka, mobil: posúvač len pod predvolenými sumami, pravá strana ostáva voľná na posúvanie stránky palcom */
-body[data-page=hypoteka] .calc input[type=range]{touch-action:pan-y}
-@media(min-width:370px) and (max-width:860px){html body[data-page=hypoteka] .calc .fld:has(>.seg.qv):has(>.inp)>input[type=range]{grid-column:1/2;width:100%}}
-@media(max-width:369px){html body[data-page=hypoteka] .calc .fld:has(>.seg.qv):has(>.inp)>input[type=range]{width:62%}}
+/* Hypotéka, Investície, mobil: posúvač len pod predvolenými sumami, pravá strana ostáva voľná na posúvanie stránky palcom */
+:is(body[data-page=hypoteka],body[data-page=investicie]) .calc input[type=range]{touch-action:pan-y}
+@media(min-width:370px) and (max-width:860px){html :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp)>input[type=range]{grid-column:1/2;width:100%}}
+@media(max-width:369px){html :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld:has(>.seg.qv):has(>.inp)>input[type=range]{width:62%}}
