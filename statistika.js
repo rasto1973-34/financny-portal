@@ -79,7 +79,7 @@ ${pf.length ? `<section class="bx"><h2>PFA</h2>${tabL(pf)}</section>` : ''}${ti.
 <p class="note">${IC['počítač']} počítač &nbsp; ${IC.mobil} mobil. Pri dni je počet návštev a čas na webe. Cestovné a Portos: či ich v tomto období otvorili. Klienti: návštevy cez odkaz poradcu.${own && tim !== NASE ? ` Naše skúšanie webu (${pl(own)}) nie je započítané.` : ''}</p>`;
   // vlastník webu: práca na projekte (z času jeho správ) a skúšanie webu, malým písmom na spodku
   const WV = DATA.w || [], W = WV.filter(x => x[0]), pri = sum(WV, x => x[0] ? 0 : x[1]), hod = m => (m / 60).toFixed(1).replace('.', ',').replace(',0', '') + ' h', wo = W.filter(x => x[0] >= a && x[0] <= b), wz = Math.min(...W.map(x => x[0]));
-  const praca = W.length && L[NASE] ? `<section class="prc"><b>${Math.round(sum(WV, x => x[1]) / 60)} hodín</b><div><strong>${E(L[NASE].m)} – práca na projekte VSG online</strong><span>Od začiatku: ${hod(Math.round(sum(W, x => x[1]) / 60) * 60)} práca na webe od ${dl(wz)} ${dt(wz).getUTCFullYear()}${pri ? ` + ${hod(pri)} kreslenie, príprava a riešenie` : ''}. V zobrazenom období ${hod(sum(wo, x => x[1]))} na webe, z toho skúšanie webu ${mm(sum(ow, v => v.sec))}. Čas je odhad.</span></div></section>` : '';
+  const praca = W.length && L[NASE] ? `<section class="prc"><strong>${E(L[NASE].m)}</strong> – práca na projekte VSG online spolu <b>${Math.round(sum(WV, x => x[1]) / 60)} hodín</b>, v priemere <b>${hod(sum(WV, x => x[1]) / (dnes() - wz + 1))} denne</b>. <span>Od začiatku: ${hod(Math.round(sum(W, x => x[1]) / 60) * 60)} práca na webe od ${dl(wz)} ${dt(wz).getUTCFullYear()}${pri ? ` + ${hod(pri)} kreslenie, príprava a riešenie` : ''}. V zobrazenom období ${hod(sum(wo, x => x[1]))} na webe, z toho skúšanie webu ${mm(sum(ow, v => v.sec))}. Čas je odhad.</span></section>` : '';
   const vr = (v, kto) => `<tr><td class="t">${dl(v.day)} ${v.hm}</td>${kto ? `<td class="kt">${v.c ? E(v.c) : v.p ? 'cez ' + E(promo(L, v.p)) : '–'}</td>` : ''}<td class="pl">${ico(v.dev)}<span>${E(v.m)}<small>${E(v.dev)}</small></span></td><td class="co">${E(v.o.join(', ')) || '–'}</td><td class="r n">${mm(v.sec)}</td></tr>`;
   const tab = (l, kto) => `<table class="po${kto ? ' s4' : ''}"><thead><tr><th>Kedy</th>${kto ? `<th>${kto}</th>` : ''}<th>Odkiaľ</th><th>Čo robil</th><th class="r">Čas</th></tr></thead><tbody>${l.map(v => vr(v, kto)).join('')}</tbody></table>`;
   const ag = {}; nn.forEach(v => (ag[v.m + '|' + v.dev] ??= []).push(v));
@@ -121,6 +121,13 @@ function pdf() {
   document.body.appendChild(r); const st = document.title; document.title = `VSG-statistika-${iso(P.a)}${P.a === P.b ? '' : '_' + iso(P.b)}`; window.VSG?.stat?.('pdf', 'statistika');
   addEventListener('afterprint', () => { document.title = st; }, {once: true}); setTimeout(() => window.print(), 80);
 }
+/* štatistika len pre práve prihláseného: po odhlásení (aj v inom okne alebo cez tlačidlo Späť) hneď zmizne a prihlásenie sa zruší aj na serveri */
+let von = false;
+const prihl = () => { try { return !!window.VSG_JA && localStorage.getItem('vsgPoradca') === window.VSG_JA; } catch (_) { return false; } };
+const straz = () => { if (von) return false; if (prihl()) return true; von = true; pocitam++; DATA = null; $('stO').textContent = ''; $('stPrn')?.remove(); const w = document.querySelector('.stw'); if (w) w.hidden = true;
+  Promise.race([fetch('/odhlasenie', {method: 'POST', keepalive: true}).catch(() => {}), new Promise(r => setTimeout(r, 3000))]).then(() => location.replace('poistenie.html')); return false; };
+['pageshow', 'focus', 'storage'].forEach(e => addEventListener(e, straz)); document.addEventListener('visibilitychange', straz);
+document.addEventListener('click', () => setTimeout(straz, 0));
 const posun = s => { const [a, b] = obdobie(); if (rezim === 'vlastne') { const n = b - a + 1; vod = Math.max(ZAC, Math.min(a + s * n, dnes() - n + 1)); vdo = Math.min(vod + n - 1, dnes()); return nacitaj(); } kon = rezim === 'den' ? kon + s : rezim === 'tyzden' ? kon + 7 * s : s < 0 ? a - 1 : b + 28; if (rezim === 'mesiac' && s > 0) { const x = dt(a); kon = Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 1) / D; } kon = Math.max(ZAC, Math.min(kon, dnes())); nacitaj(); };
 document.querySelectorAll('#stR button').forEach(x => x.addEventListener('click', () => { if (rezim === x.dataset.r) return; rezim = x.dataset.r; kon = dnes(); nacitaj(); }));
 $('stPr').addEventListener('click', () => posun(-1)); $('stS').addEventListener('click', () => posun(1)); $('stPdf').addEventListener('click', pdf);

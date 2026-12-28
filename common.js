@@ -8,7 +8,7 @@ const findKey = v => { const k = findAny(v); return k && ALL[k].aktivny !== fals
 /* Cloudflare: kto je prihlásený, určuje server (overený kód z e-mailu) – VSG_JA = kód poradcu alebo prázdne. Na GitHube VSG_JA nie je a platí pôvodné správanie. Vzorové kódy fungujú bez overenia. */
 const SRV = typeof window.VSG_JA === 'string', JA = SRV ? findKey(window.VSG_JA) : null;
 if (SRV) try { const m = findKey(localStorage.getItem('vsgPoradca')); if (JA) localStorage.setItem('vsgPoradca', JA); else if (!m || !ALL[m].vzor) localStorage.removeItem('vsgPoradca'); } catch (_) {}
-const srvOut = () => SRV && JA ? Promise.race([Promise.allSettled([fetch('/odhlasenie', {method: 'POST'}), fetch('/cdn-cgi/access/logout', {redirect: 'manual'})]), new Promise(r => setTimeout(r, 3000))]) : Promise.resolve();   // zruší prihlásenie aj na serveri
+const srvOut = () => SRV && JA ? Promise.race([Promise.allSettled([fetch('/odhlasenie', {method: 'POST', keepalive: true}), fetch('/cdn-cgi/access/logout', {redirect: 'manual'})]), new Promise(r => setTimeout(r, 3000))]) : Promise.resolve();   // zruší prihlásenie aj na serveri
 /* prihlásený poradca na adrese bez kódu (záložka, odkaz na úvod): doplní sa jeho kód, aby nevidel stránku pre návštevníkov */
 try { const u = new URL(location.href), k = u.searchParams.has('p') ? null : findKey(localStorage.getItem('vsgPoradca')); if (k) { u.searchParams.set('p', k); history.replaceState(null, '', u.href); } } catch (_) {}
 const q = new URLSearchParams(location.search);
