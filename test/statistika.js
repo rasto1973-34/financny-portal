@@ -106,12 +106,24 @@ function kresli() {
   $('stO').innerHTML = P.strana + `<section class="bx"><h2>Podrobne</h2>${[...P.osoby, ...P.ost].map(kr).join('') || '<p class="z">V tomto období nikto.</p>'}${P.nebol.length ? `<p class="note">Bez prihlásenia v tomto období: ${P.nebol.join(', ')}</p>` : ''}${MIESTO}</section>${P.neakt}${P.praca}`;
   document.querySelectorAll('#stO details').forEach(d => d.addEventListener('toggle', () => otv[d.open ? 'add' : 'delete'](d.dataset.id)));
 }
+/* raz za deň: štatistika si znova vypýta deň a mesiac narodenia (overuje server, tu sa nič neukladá) */
+let denD = 0;
+function overDnes() {
+  DATA = null; $('stPrn')?.remove(); $('stPdf').disabled = true;
+  $('stO').innerHTML = '<form class="ovr" id="stF"><h2>Prihláste sa do štatistiky</h2><p>Kvôli bezpečnosti raz za deň.</p><label for="stK">Deň a mesiac narodenia, napr. 0703</label><div><input id="stK" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required><button type="submit">Otvoriť</button></div><p class="chy" id="stE" role="alert"></p></form>';
+  const i = $('stK'); i.focus({preventScroll: true}); let caka = false;
+  const posli = async () => { if (caka) return; if (!/^\d{4}$/.test(i.value)) { $('stE').textContent = 'Zadajte 4 číslice.'; return; } caka = true; $('stE').textContent = ''; let d = {};
+    try { d = await (await fetch('/overenie', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({kod: window.VSG_JA, pin: i.value})})).json(); } catch (_) {}
+    caka = false; if (d.ok) return nacitaj(); i.value = ''; $('stE').textContent = d.t || 'Overenie sa nepodarilo, skúste to znova.'; i.focus(); };
+  $('stF').addEventListener('submit', e => { e.preventDefault(); posli(); }); i.addEventListener('input', () => { if (i.value.length === 4) posli(); });
+}
 async function nacitaj(tichy) {
   const [a, b] = obdobie(), c = ++pocitam; if (!tichy) { DATA = null; $('stO').innerHTML = '<p class="cakaj" role="status">Načítavam…</p>'; $('stPdf').disabled = true; } kresli();
   try {
     const r = await fetch(`/statistika-data?od=${polnoc(a)}&do=${polnoc(b + 1)}`, {cache: 'no-store'}); if (c !== pocitam) return;
+    if (r.status === 401) { overDnes(); return; }
     if (r.status === 403) { $('stO').innerHTML = '<p class="cakaj">Prihlásenie vypršalo. Prihláste sa, prosím, znova v Partnerskej zóne.</p>'; return; }
-    if (!r.ok) throw 0; const d = await r.json(); if (c !== pocitam) return; DATA = d; if (tim && !DATA.l.some(x => x.k === tim)) tim = ''; $('stPdf').disabled = false; kresli();
+    if (!r.ok) throw 0; const d = await r.json(); if (c !== pocitam) return; DATA = d; denD = dnes(); if (tim && !DATA.l.some(x => x.k === tim)) tim = ''; $('stPdf').disabled = false; kresli();
   } catch (_) { if (c === pocitam && !tichy) { $('stO').innerHTML = '<p class="cakaj">Nepodarilo sa načítať údaje. <button type="button" class="lnk" id="stZ">Skúsiť znova</button></p>'; $('stZ').addEventListener('click', () => nacitaj()); } }
 }
 function pdf() {
@@ -140,5 +152,5 @@ document.addEventListener('pointerdown', e => { if (!e.target.closest('.vyb')) v
 const vlast = kt => { let a = zIso($('stOd').value), b = zIso($('stDo').value); if (!(a >= ZAC - 4e4) || !(b >= ZAC - 4e4)) return; const t = dnes(); a = Math.max(ZAC, Math.min(a, t)); b = Math.max(ZAC, Math.min(b, t)); if (a > b) kt === 'a' ? b = a : a = b; if (b - a > 61) kt === 'a' ? b = a + 61 : a = b - 61; vod = a; vdo = b; rezim = 'vlastne'; nacitaj(); };
 $('stOd').addEventListener('change', () => vlast('a')); $('stDo').addEventListener('change', () => vlast('b'));
 vod = Math.max(ZAC, vod); nacitaj();
-const obnov = () => { if (document.visibilityState === 'visible' && DATA && obdobie()[1] === dnes()) nacitaj(true); }; setInterval(obnov, 120000); document.addEventListener('visibilitychange', obnov);
+const obnov = () => { if (DATA && denD !== dnes()) { nacitaj(); return; } if (document.visibilityState === 'visible' && DATA && obdobie()[1] === dnes()) nacitaj(true); }; setInterval(obnov, 120000); document.addEventListener('visibilitychange', obnov);
 })();
