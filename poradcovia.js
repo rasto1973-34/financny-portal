@@ -80,7 +80,7 @@ window.PORADCOVIA = {
   'V0022': { rola: 'PFA', inicialy: 'JT', meno: 'Jaroslav Tunák', foto: 'foto/V0022.jpg?v=3', fotoSuhlas: 'ano', telefon: '0907 663 920', nbs: '296505', promo: '3478-V0022', kody: KODY_VSG },
   'V1111': { rola: 'PFA', inicialy: 'RH', meno: 'Richard Hudec', telefon: '0905 910 986', nbs: '296508', promo: PROMO_VSG, kody: KODY_VSG },
   'V0018': { rola: 'PFA', inicialy: 'VM', meno: 'Vladimír Mulik', foto: 'foto/V0018.jpg?v=2', fotoSuhlas: 'ano', telefon: '0905 240 927', promo: PROMO_VSG, kody: KODY_VSG },
-  'V1601': { aktivny: false, rola: 'PFA', inicialy: 'RB', meno: 'Richard Buzinkai', promo: PROMO_VSG, kody: KODY_VSG },
+  'V1601': { aktivny: false, rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
   'V1679': { aktivny: false, rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
   'V2022': { aktivny: false, rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
   'V1198': { aktivny: false, rola: 'PFA', inicialy: 'MV', meno: 'Miloš Vágner', telefon: '0911 542 450', promo: PROMO_VSG, kody: KODY_VSG },
