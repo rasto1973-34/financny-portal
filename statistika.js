@@ -13,9 +13,10 @@ const DNI = ['nedeľa', 'pondelok', 'utorok', 'streda', 'štvrtok', 'piatok', 's
 const mm = s => s < 10 ? '< 10 s' : s < 60 ? s + ' s' : s < 5400 ? Math.round(s / 60) + ' min' : (s / 3600).toFixed(1).replace('.', ',') + ' h';
 const nav3 = (n, a, b, c) => `${n} ${n === 1 ? a : n >= 2 && n <= 4 ? b : c}`, pl = n => nav3(n, 'návšteva', 'návštevy', 'návštev');
 const IC = {mobil: '<svg class="ic" viewBox="0 0 24 24" role="img" aria-label="mobil"><rect x="6.5" y="2" width="11" height="20" rx="2.6"/><path d="M10.8 18.8h2.4"/></svg>', 'počítač': '<svg class="ic" viewBox="0 0 24 24" role="img" aria-label="počítač"><rect x="2" y="3.5" width="20" height="13.5" rx="2"/><path d="M8.5 21h7M12 17v4"/></svg>'};
+const fot = (ma, t = '') => `<svg class="fo${ma ? '' : ' nf'}" viewBox="0 0 24 24" ${t ? `role="img" aria-label="${t}"` : 'aria-hidden="true"'}><path d="M4 7.5h3.6l1.7-2.7h5.4l1.7 2.7H20a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z"/><circle cx="12" cy="13.2" r="3.6"/>${ma ? '' : '<path d="M3 2.5l18 19"/>'}</svg>`;
 const ico = d => IC[d] || IC.mobil;
 /* ---------- stav ---------- */
-let rezim = 'tyzden', kon = dnes(), vod = dnes() - 13, vdo = dnes(), tim = '', DATA = null, pocitam = 0, otv = new Set();
+let rezim = 'den', kon = dnes(), vod = dnes() - 13, vdo = dnes(), tim = '', DATA = null, pocitam = 0, otv = new Set();
 const obdobie = () => {
   const t = dnes(); let a, b;
   if (rezim === 'den') a = b = kon; else if (rezim === 'tyzden') { b = kon; a = b - 6; }
@@ -97,10 +98,10 @@ function kresli() {
   if (!DATA) return;
   // výber = kmeň v poradí podľa čísla: tučné PFA, tenké tipéri, pod každým jeho ľudia, neaktívni zošednutí, na konci tí bez nadriadeného
   const rad = f => DATA.l.filter(x => x.s !== 2 && f(x)).sort((x, y) => (x.k || 'Z').localeCompare(y.k || 'Z') || x.m.split(' ').pop().localeCompare(y.m.split(' ').pop(), 'sk'));
-  const pol = (x, h = 0) => `<button type="button" role="option" tabindex="-1" data-k="${E(x.k)}" style="--h:${h}" class="${h ? 'po2 ' : ''}${x.r === 'tip' ? 'tp' : ''}" aria-selected="${!!x.s && x.k === tim}"${x.s ? '' : ' disabled'}><span>${E(x.m)}</span><small>${x.r !== 'pfa' ? '' : x.s === 1 && (window.PORADCOVIA || {})[x.k]?.promo ? '<i class="zel" role="img" aria-label="linky nasadené"></i>' : '<i class="zel cer" role="img" aria-label="linky ešte nemá"></i>'}${E(x.k)}</small></button>`;
+  const pol = (x, h = 0) => `<button type="button" role="option" tabindex="-1" data-k="${E(x.k)}" style="--h:${h}" class="${h ? 'po2 ' : ''}${x.r === 'tip' ? 'tp' : ''}" aria-selected="${!!x.s && x.k === tim}"${x.s ? '' : ' disabled'}><span>${E(x.m)}</span><small>${x.r === 'pfa' ? ((ma) => fot(ma, ma ? 'fotku dal' : 'fotku ešte nedal'))(!!(window.PORADCOVIA || {})[x.k]?.foto) : ''}${x.r !== 'pfa' ? '' : x.s === 1 && (window.PORADCOVIA || {})[x.k]?.promo ? '<i class="zel" role="img" aria-label="linky nasadené"></i>' : '<i class="zel cer" role="img" aria-label="linky ešte nemá"></i>'}${E(x.k)}</small></button>`;
   const vet = (x, h = 0) => pol(x, h) + (x.k && x.k !== NASE ? rad(y => y.pod === x.k && y !== x).map(y => vet(y, h + 1)).join('') : ''), kor = x => x.k === NASE || x.pod === 'VSG' || x.pod === NASE, bez = rad(x => !x.pod && x.k !== NASE);
   $('stTv').textContent = DATA.l.find(x => x.k && x.k === tim)?.m || 'Všetci';
-  $('stTl').innerHTML = pol({k: '', m: 'Všetci', s: 1}).replace('aria-selected="false"', `aria-selected="${!tim}"`) + '<p role="presentation"><b>Tučné = PFA</b>, tenké = tipér, šedé = ešte neaktívny<br><i class="zel"></i>linky nasadené &nbsp; <i class="zel cer"></i>linky ešte nemá</p>' + rad(kor).map(x => vet(x)).join('') + (bez.length ? '<p role="presentation">Tipéri, zatiaľ bez nadriadeného</p>' + bez.map(x => vet(x)).join('') : '');
+  $('stTl').innerHTML = pol({k: '', m: 'Všetci', s: 1}).replace('aria-selected="false"', `aria-selected="${!tim}"`) + '<p role="presentation"><b>Tučné = PFA</b>, tenké = tipér, šedé = ešte neaktívny<br><i class="zel"></i>linky nasadené &nbsp; <i class="zel cer"></i>linky ešte nemá<br>' + fot(1) + 'fotku dal &nbsp; ' + fot(0) + 'fotku ešte nedal</p>' + rad(kor).map(x => vet(x)).join('') + (bez.length ? '<p role="presentation">Tipéri, zatiaľ bez nadriadeného</p>' + bez.map(x => vet(x)).join('') : '');
   const P = prehlad(), kr = x => `<details class="dt" data-id="${x.id}"${otv.has(x.id) ? ' open' : ''}><summary><span><b>${x.h}</b><small>${x.s}</small></span><em>${x.d}</em></summary><div>${x.t}</div></details>`;
   $('stO').innerHTML = P.strana + `<section class="bx"><h2>Podrobne</h2>${[...P.osoby, ...P.ost].map(kr).join('') || '<p class="z">V tomto období nikto.</p>'}${P.nebol.length ? `<p class="note">Bez prihlásenia v tomto období: ${P.nebol.join(', ')}</p>` : ''}${MIESTO}</section>${P.neakt}${P.praca}`;
   document.querySelectorAll('#stO details').forEach(d => d.addEventListener('toggle', () => otv[d.open ? 'add' : 'delete'](d.dataset.id)));
