@@ -1,3 +1,4 @@
+// STARÉ počítadlo (worker vsg-stat): od 28. 12. 2026 beží priamo na vsgonline.pages.dev/api/udalost (súkromný repozitár, cloudflare-test/worker.js). Toto ostáva len pre stránky otvorené z vyrovnávacej pamäte.
 // VSG online – anonymné počítadlo udalostí (bez IP adries a osobných údajov)
 const OK = ['https://vsgonline.pages.dev', 'https://rasto1973-34.github.io', 'https://vsgonline.sk', 'https://www.vsgonline.sk'];
 const AUTO = new Set(['Council Bluffs', 'Columbus', 'San Francisco']);
