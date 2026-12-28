@@ -78,13 +78,13 @@ window.PORADCOVIA = {
   'V0015': { rola: 'PFA', inicialy: 'JŠ', meno: 'Jaroslav Švantner', foto: 'foto/V0015.jpg?v=4', fotoSuhlas: 'ano', telefon: '0915 983 819', nbs: '296501', promo: '3473-V0015', kody: KODY_VSG },
   'V0022': { rola: 'PFA', inicialy: 'JT', meno: 'Jaroslav Tunák', foto: 'foto/V0022.jpg?v=3', fotoSuhlas: 'ano', telefon: '0907 663 920', nbs: '296505', promo: '3478-V0022', kody: KODY_VSG },
   'V1111': { rola: 'PFA', inicialy: 'RH', meno: 'Richard Hudec', telefon: '0905 910 986', nbs: '296508', promo: '3716-P3659', kody: KODY_VSG },
-  'V0018': { rola: 'PFA', inicialy: 'VM', meno: 'Vladimír Mulík', foto: 'foto/V0018.jpg?v=2', fotoSuhlas: 'ano', telefon: '0905 240 927', promo: '3717-P3659', kody: KODY_VSG },
+  'V0018': { rola: 'PFA', inicialy: 'VM', meno: 'Vladimír Mulik', foto: 'foto/V0018.jpg?v=2', fotoSuhlas: 'ano', telefon: '0905 240 927', promo: '3717-P3659', kody: KODY_VSG },
   'V1601': { aktivny: false, rola: 'PFA', inicialy: 'RB', meno: 'Richard Buzinkai', promo: '3718-P3659', kody: KODY_VSG },
   'V1679': { aktivny: false, rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
   'V2022': { aktivny: false, rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
   'V1198': { aktivny: false, rola: 'PFA', inicialy: 'MV', meno: 'Miloš Vágner', telefon: '0911 542 450', promo: '3721-P3659', kody: KODY_VSG },
   'V1194': { aktivny: false, rola: 'PFA', inicialy: 'LC', meno: 'Lívia Csóka', telefon: '0907 218 457', promo: '3722-P3659', kody: KODY_VSG },
-  'V1792': { rola: 'PFA', inicialy: 'AP', meno: 'Andrii Poida', telefon: '0950 773 196', promo: '3723-P3659', kody: KODY_VSG },
+  'V1792': { rola: 'PFA', inicialy: 'AP', meno: 'Andrii Poida', telefon: '0950 773 196', nbs: '296520', nbsFirma: 'AYP Management s. r. o.', promo: '3723-P3659', kody: KODY_VSG },
 
   // VZOROVÝ PORADCA na skúšanie (napr. pre tých, čo čakajú na registráciu) – firemný promo kód, zmluvy idú firme
   'V9999': { rola: 'tiper', pod: 'vsg', vzor: true },   // vzorový tipér – na ukážku, ako stránka vyzerá pre tipéra
