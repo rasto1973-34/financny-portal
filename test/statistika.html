@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>/* web sa presťahoval z GitHubu, odkazy s kódom poradcu fungujú ďalej */if(location.hostname==='rasto1973-34.github.io')location.replace('https://test.vsgonline.workers.dev/'+location.pathname.split('/').pop()+location.search+location.hash)</script>
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612282016k"></script>
+<script src="paleta.js?v=202612282019k"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg?v=202612272321" type="image/svg+xml">
 <title>TESTOVACIA – Štatistika webu</title>
@@ -12,7 +12,7 @@
 <meta name="description" content="Interný prehľad návštevnosti.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612282016k">
+<link rel="stylesheet" href="style.css?v=202612282019k">
 <style>
 .ph{padding:26px 0 28px!important}
 .stw{padding-top:22px;padding-bottom:56px}
@@ -42,7 +42,11 @@
 .stc .dl{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
 .stc .pdfb{height:46px;padding:0 18px;border:0;border-radius:10px;background:var(--ac);color:var(--nv);font:800 16px Archivo,sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer}
 .stc .pdfb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-@media(min-width:901px){.stc{grid-template-columns:minmax(330px,1.1fr) minmax(290px,1fr) minmax(340px,1.1fr);align-items:end;gap:18px;margin-bottom:28px}}
+.stc .ob{display:grid;gap:12px}.stc .ob .vl{order:-1}
+/* na počítači vždy rovnaké dva riadky: obdobie, od, do, koho / dátum so šípkami, PDF */
+@media(min-width:760px){.stc{grid-template-columns:repeat(24,1fr);gap:14px 0;align-items:end}.stc .ob,.stc .dl{display:contents}.stc .rz{grid-column:1/span 24}.stc .vl{grid-column:1/span 12;grid-row:2;margin-right:9px}.stc .vyb{grid-column:13/-1;grid-row:2;margin-left:9px}.stc .nb{grid-column:1/span 18;grid-row:3;margin-right:9px}.stc .pdfb{grid-column:19/-1;grid-row:3;margin-left:9px;justify-content:center}.stc .nb p{font-size:22px}}
+@media(min-width:1000px){.stc .rz{grid-column:1/span 8;grid-row:1;margin-right:18px}.stc .vl{grid-column:9/span 8;grid-row:1;margin-right:18px}.stc .vyb{grid-column:17/-1;grid-row:1;margin:0}.stc .nb{grid-column:1/span 16;grid-row:2;margin-right:18px}.stc .pdfb{grid-column:17/-1;grid-row:2;margin:0}
+#stO>.k{gap:12px}#stO>.k div{display:flex;align-items:center;gap:12px;padding:10px 14px}#stO>.k b{font-size:26px;white-space:nowrap}#stO>.k span{margin:0}#stO .lu th,#stO .lu td{padding-left:5px;padding-right:5px}}
 /* prehľad */
 #stO .cakaj{padding:40px 0;text-align:center;color:var(--mut)}
 #stO .ic,#stPrn .ic{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}#stO .ic{width:17px;height:17px;stroke:var(--ac);vertical-align:-3px}
@@ -66,7 +70,7 @@
 #stO details>div{padding:2px 16px 14px}#stO .f{margin:0 0 12px;font:500 14px/1.45 Archivo,sans-serif;color:var(--mut)}#stO details tr:last-child td{border-bottom:0}
 #stO .ex,#stPrn .ex{display:none}
 @media(max-width:900px){#stO .two{grid-template-columns:1fr;gap:26px}}
-@media(max-width:700px){
+@media(max-width:999px){
   .stw{padding-top:18px}#stO .prc{display:block}#stO .prc b{display:block;margin-bottom:10px}#stO .wb td,#stO .wb th{padding-left:3px;padding-right:3px;font-size:12.5px}#stO .wb td.jm b{font-size:14px}#stO .wb td small{font-size:12px}#stO .sh{grid-template-columns:1fr 1fr}
   #stO .k{grid-template-columns:1fr 1fr;gap:10px}#stO .k div{padding:12px 13px}#stO .k b{font-size:26px}
   /* tabuľka ľudí: každý človek je samostatné okienko, dni sú vedľa seba */
@@ -85,7 +89,7 @@
   #stO .po tr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;padding:11px 0;border-top:1px solid var(--fbr,#2c3a40)}#stO .ag tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 0;border-top:1px solid var(--fbr,#2c3a40)}
   #stO .po td,#stO .ag td{display:block;border:0;padding:0}#stO .po td.co,#stO .ag td.co{grid-column:1/-1;grid-row:3;color:var(--mut);font-size:14px}#stO .po td.kt{grid-column:1/-1;grid-row:2;color:var(--ac)}#stO .po td.n{grid-column:3;grid-row:1}#stO .po td.t{grid-row:1}#stO .po td.pl{grid-row:1;white-space:normal}#stO td.pl span{display:inline}#stO td.pl small{display:none}#stO .po td.pl .ic{margin-right:5px}
 }
-.stc .dl{position:relative}@media(max-width:900px){.stc .vyb{position:static}}
+.stc .dl{position:relative}@media(max-width:759px){.stc .vyb{position:static}}@media(min-width:760px){.stc #stTl{max-height:min(640px,62vh)}}
 @media(max-width:350px){.stc .rz button{font-size:14px}}
 /* PDF: rovnaký vzhľad ako denná štatistika */
 #stPrn{display:none}
@@ -111,16 +115,16 @@
 <div class="w stw">
   <div class="stc">
     <div class="rz" id="stR" role="group" aria-label="Obdobie"><button type="button" data-r="den" aria-pressed="true">Deň</button><button type="button" data-r="tyzden" aria-pressed="false">Týždeň</button><button type="button" data-r="mesiac" aria-pressed="false">Mesiac</button><button type="button" data-r="vlastne" aria-pressed="false">Vlastné</button></div>
-    <div><div class="nb" id="stN"><button type="button" id="stPr" aria-label="Predchádzajúce obdobie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><p id="stP" aria-live="polite"></p><button type="button" id="stS" aria-label="Nasledujúce obdobie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-    <div class="vl" id="stVl" hidden><label>Od<input type="date" id="stOd"></label><label>Do<input type="date" id="stDo"></label></div></div>
+    <div class="ob"><div class="nb" id="stN"><button type="button" id="stPr" aria-label="Predchádzajúce obdobie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><p id="stP" aria-live="polite"></p><button type="button" id="stS" aria-label="Nasledujúce obdobie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="vl" id="stVl"><label>Od<input type="date" id="stOd"></label><label>Do<input type="date" id="stDo"></label></div></div>
     <div class="dl"><div class="vyb"><span id="stTn">Koho zobraziť</span><button type="button" id="stT" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="stTn stTv"><b id="stTv">Všetci</b></button><div id="stTl" role="listbox" aria-labelledby="stTn" hidden></div></div><button type="button" class="pdfb" id="stPdf" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg>PDF</button></div>
   </div>
   <div id="stO"></div>
 </div>
 
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612282016k"></script>
-<script src="common.js?v=202612282016k"></script>
-<script src="statistika.js?v=202612282016k"></script>
+<script src="../poradcovia.js?v=202612282019k"></script>
+<script src="common.js?v=202612282019k"></script>
+<script src="statistika.js?v=202612282019k"></script>
 </body>
 </html>

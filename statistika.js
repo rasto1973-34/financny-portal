@@ -94,7 +94,7 @@ const popis = (a, b) => rezim === 'den' ? `${DNI[dt(a).getUTCDay()]} ${dl(a)} ${
 const MIESTO = '<p class="note">Mesto je odhad podľa internetového pripojenia, pri mobile často nepresný. Či vznikla zmluva, štatistika nevidí.</p>';
 function kresli() {
   const [a, b] = obdobie(), t = dnes(); document.querySelectorAll('#stR button').forEach(x => x.setAttribute('aria-pressed', x.dataset.r === rezim));
-  $('stP').textContent = popis(a, b); $('stVl').hidden = rezim !== 'vlastne'; $('stN').hidden = rezim === 'vlastne'; $('stS').disabled = b >= t; $('stPr').disabled = a <= ZAC; $('stOd').value = iso(vod); $('stDo').value = iso(vdo); ['stOd', 'stDo'].forEach(i => { $(i).min = iso(ZAC); $(i).max = iso(t); });
+  $('stP').textContent = popis(a, b); $('stS').disabled = b >= t; $('stPr').disabled = a <= ZAC; $('stOd').value = iso(Math.max(a, ZAC)); $('stDo').value = iso(Math.min(b, t)); ['stOd', 'stDo'].forEach(i => { $(i).min = iso(ZAC); $(i).max = iso(t); });
   if (!DATA) return;
   // výber = kmeň v poradí podľa čísla: tučné PFA, tenké tipéri, pod každým jeho ľudia, neaktívni zošednutí, na konci tí bez nadriadeného
   const rad = f => DATA.l.filter(x => x.s !== 2 && f(x)).sort((x, y) => (x.k || 'Z').localeCompare(y.k || 'Z') || x.m.split(' ').pop().localeCompare(y.m.split(' ').pop(), 'sk'));
@@ -121,7 +121,7 @@ function pdf() {
   document.body.appendChild(r); const st = document.title; document.title = `VSG-statistika-${iso(P.a)}${P.a === P.b ? '' : '_' + iso(P.b)}`; window.VSG?.stat?.('pdf', 'statistika');
   addEventListener('afterprint', () => { document.title = st; }, {once: true}); setTimeout(() => window.print(), 80);
 }
-const posun = s => { const [a, b] = obdobie(); kon = rezim === 'den' ? kon + s : rezim === 'tyzden' ? kon + 7 * s : s < 0 ? a - 1 : b + 28; if (rezim === 'mesiac' && s > 0) { const x = dt(a); kon = Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 1) / D; } kon = Math.max(ZAC, Math.min(kon, dnes())); nacitaj(); };
+const posun = s => { const [a, b] = obdobie(); if (rezim === 'vlastne') { const n = b - a + 1; vod = Math.max(ZAC, Math.min(a + s * n, dnes() - n + 1)); vdo = Math.min(vod + n - 1, dnes()); return nacitaj(); } kon = rezim === 'den' ? kon + s : rezim === 'tyzden' ? kon + 7 * s : s < 0 ? a - 1 : b + 28; if (rezim === 'mesiac' && s > 0) { const x = dt(a); kon = Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 1) / D; } kon = Math.max(ZAC, Math.min(kon, dnes())); nacitaj(); };
 document.querySelectorAll('#stR button').forEach(x => x.addEventListener('click', () => { if (rezim === x.dataset.r) return; rezim = x.dataset.r; kon = dnes(); nacitaj(); }));
 $('stPr').addEventListener('click', () => posun(-1)); $('stS').addEventListener('click', () => posun(1)); $('stPdf').addEventListener('click', pdf);
 // výber človeka: vlastný zoznam vo farbe stránky
@@ -130,7 +130,7 @@ $('stT').addEventListener('click', () => vyb($('stTl').hidden));
 $('stTl').addEventListener('click', e => { const x = e.target.closest('button'); if (!x) return; tim = x.dataset.k; vyb(false, true); kresli(); });
 $('stTl').addEventListener('keydown', e => { const l = [...$('stTl').querySelectorAll('button:not(:disabled)')], i = l.indexOf(document.activeElement), n = {ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: l.length - 1}; if (e.key in n) { e.preventDefault(); l[n[e.key]]?.focus(); } else if (e.key === 'Escape' || e.key === 'Tab') vyb(false, true); });
 document.addEventListener('pointerdown', e => { if (!e.target.closest('.vyb')) vyb(false); });
-const vlast = kt => { let a = zIso($('stOd').value), b = zIso($('stDo').value); if (!(a >= ZAC - 4e4) || !(b >= ZAC - 4e4)) return; const t = dnes(); a = Math.max(ZAC, Math.min(a, t)); b = Math.max(ZAC, Math.min(b, t)); if (a > b) kt === 'a' ? b = a : a = b; if (b - a > 61) kt === 'a' ? b = a + 61 : a = b - 61; vod = a; vdo = b; nacitaj(); };
+const vlast = kt => { let a = zIso($('stOd').value), b = zIso($('stDo').value); if (!(a >= ZAC - 4e4) || !(b >= ZAC - 4e4)) return; const t = dnes(); a = Math.max(ZAC, Math.min(a, t)); b = Math.max(ZAC, Math.min(b, t)); if (a > b) kt === 'a' ? b = a : a = b; if (b - a > 61) kt === 'a' ? b = a + 61 : a = b - 61; vod = a; vdo = b; rezim = 'vlastne'; nacitaj(); };
 $('stOd').addEventListener('change', () => vlast('a')); $('stDo').addEventListener('change', () => vlast('b'));
 vod = Math.max(ZAC, vod); nacitaj();
 const obnov = () => { if (document.visibilityState === 'visible' && DATA && obdobie()[1] === dnes()) nacitaj(true); }; setInterval(obnov, 120000); document.addEventListener('visibilitychange', obnov);
