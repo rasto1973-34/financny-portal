@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<script>/* web sa presťahoval z GitHubu, odkazy s kódom poradcu fungujú ďalej */if(location.hostname==='rasto1973-34.github.io')location.replace('https://vsgonline.pages.dev/'+location.pathname.split('/').pop()+location.search+location.hash)</script>
+<script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
+<script src="paleta.js?v=202612281958"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg?v=202612272321" type="image/svg+xml">
+<title>Štatistika webu</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Interný prehľad návštevnosti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=202612281958">
+<style>
+.ph{padding:26px 0 28px!important}
+.stw{padding-top:22px;padding-bottom:56px}
+/* ovládanie */
+.stc{display:grid;gap:12px;margin-bottom:22px}
+.stc .rz{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--fbr,#2c3a40);border-radius:10px;overflow:hidden}
+.stc .rz button{min-height:46px;padding:0 4px;border:0;border-left:1px solid var(--fbr,#2c3a40);background:var(--fld,#0e1a1e);color:inherit;font:600 15px Archivo,sans-serif;cursor:pointer}
+.stc .rz button:first-child{border-left:0}.stc .rz button[aria-pressed=true]{background:var(--ac);color:var(--nv);font-weight:800}
+.stc .rz button:focus-visible{outline:2px solid var(--ac);outline-offset:-4px}.stc .rz button[aria-pressed=true]:focus-visible{outline-color:var(--nv)}
+.stc .nb{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;gap:8px}
+.stc .nb p{margin:0;text-align:center;font:800 18px/1.25 Archivo,sans-serif}
+.stc .nb p::first-letter{text-transform:uppercase}
+.stc .nb button{width:46px;height:46px;border:1px solid var(--fbr,#2c3a40);border-radius:10px;background:var(--fld,#0e1a1e);color:var(--ac);cursor:pointer;display:grid;place-items:center;padding:0}
+.stc .nb button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.stc button:disabled{opacity:.35;cursor:default}
+.stc .vl{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stc [hidden]{display:none!important}
+.stc label{display:grid;gap:5px;font:600 13px Archivo,sans-serif;color:var(--mut)}
+.stc input,.stc select{box-sizing:border-box;width:100%;min-width:0;height:46px;padding:0 12px;border:1px solid var(--fbr,#2c3a40);border-radius:10px;background-color:var(--fld,#0e1a1e);color:#fff;font:600 16px Archivo,sans-serif;color-scheme:dark}
+.stc .dl{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+.stc .pdfb{height:46px;padding:0 18px;border:0;border-radius:10px;background:var(--ac);color:var(--nv);font:800 16px Archivo,sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer}
+.stc .pdfb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:901px){.stc{grid-template-columns:minmax(330px,1.1fr) minmax(290px,1fr) minmax(340px,1.1fr);align-items:end;gap:18px;margin-bottom:28px}}
+/* prehľad */
+#stO .cakaj{padding:40px 0;text-align:center;color:var(--mut)}
+#stO .ic,#stPrn .ic{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}#stO .ic{width:17px;height:17px;stroke:var(--ac);vertical-align:-3px}
+#stO .k{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 26px}
+#stO .k div{border:1px solid var(--fbr,#2c3a40);border-top:4px solid var(--ac);border-radius:10px;background:var(--fld,#0e1a1e);padding:14px 16px}
+#stO .k b{display:block;font:900 30px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}#stO .k span{display:block;margin-top:8px;font:600 13.5px/1.25 Archivo,sans-serif;color:var(--mut)}
+#stO .bx{margin:0 0 30px}#stO h2{margin:0 0 12px;padding-left:11px;border-left:6px solid var(--ac);font:800 22px/1.15 Archivo,sans-serif}#stO h3{margin:0 0 12px;font:800 16px/1.3 Archivo,sans-serif}
+#stO table{width:100%;border-collapse:collapse;font:500 15px/1.35 Archivo,sans-serif}
+#stO th{padding:0 8px 8px;text-align:left;vertical-align:bottom;font:700 13px/1.2 Archivo,sans-serif;color:var(--mut);border-bottom:2px solid var(--ac);white-space:nowrap}
+#stO td{padding:9px 8px;border-bottom:1px solid var(--fbr,#2c3a40);vertical-align:top}#stO td small{display:block;margin-top:1px;font-size:13px;color:var(--mut)}
+#stO .r{text-align:right}#stO .z{color:color-mix(in srgb,var(--mut) 62%,transparent)}#stO .y{color:var(--ac);font-weight:800}#stO td i{font-style:normal}#stO .nw{white-space:nowrap}#stO .nw .ic{margin-right:4px}
+#stO td.t,#stO td.n,#stO td.kt{font-weight:700;white-space:nowrap}#stO td.pl{white-space:nowrap}#stO td.pl .ic{margin-right:8px;vertical-align:top;margin-top:2px}#stO td.pl span{display:inline-block}
+#stO .two{display:grid;grid-template-columns:1.35fr 1fr;gap:44px}#stO .br{display:grid;grid-template-columns:118px 1fr 26px;gap:12px;align-items:center;margin-bottom:9px;font:500 15px Archivo,sans-serif}
+#stO .br i{height:13px;border-radius:4px;background:var(--fbr,#2c3a40);overflow:hidden}#stO .br b{display:block;height:100%;border-radius:4px;background:var(--ac)}#stO .br em{font-style:normal;font-weight:800;text-align:right}
+#stO .note{max-width:none;margin:10px 0 0;font:500 13.5px/1.5 Archivo,sans-serif;color:var(--mut)}#stO .note.cak{margin:-16px 0 28px}#stO>.note{margin:-12px 0 34px}
+#stO details{margin:0 0 10px;border:1px solid var(--fbr,#2c3a40);border-left:6px solid var(--ac);border-radius:10px;background:var(--fld,#0e1a1e);overflow:hidden}
+#stO summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:9px 16px;box-sizing:border-box;cursor:pointer;list-style:none}#stO summary::-webkit-details-marker{display:none}
+#stO summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--ac);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px);transition:transform .18s}#stO details[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+#stO summary:focus-visible{outline:2px solid var(--ac);outline-offset:-4px;border-radius:9px}
+#stO summary span{flex:1;min-width:0}#stO summary b{display:block;font:800 16px/1.25 Archivo,sans-serif}#stO summary small{font:600 13px Archivo,sans-serif;color:var(--mut)}#stO summary em{font:700 14.5px Archivo,sans-serif;color:var(--ac);text-align:right}
+#stO details>div{padding:2px 16px 14px}#stO .f{margin:0 0 12px;font:500 14px/1.45 Archivo,sans-serif;color:var(--mut)}#stO details tr:last-child td{border-bottom:0}
+#stO .ex,#stPrn .ex{display:none}
+@media(max-width:900px){#stO .two{grid-template-columns:1fr;gap:26px}}
+@media(max-width:700px){
+  .stw{padding-top:18px}
+  #stO .k{grid-template-columns:1fr 1fr;gap:10px}#stO .k div{padding:12px 13px}#stO .k b{font-size:26px}
+  /* tabuľka ľudí: každý človek je samostatné okienko, dni sú vedľa seba */
+  #stO table.lu,#stO .lu tbody{display:block}#stO .lu thead{display:none}
+  #stO .lu tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin:0 0 10px;padding:12px 12px 10px;border:1px solid var(--fbr,#2c3a40);border-radius:10px;background:var(--fld,#0e1a1e)}
+  #stO .lu td{display:block;border:0;padding:8px 1px 0;text-align:center;font-size:14px}#stO .lu td::before{content:attr(data-h);display:block;margin-bottom:4px;font:600 11.5px/1.2 Archivo,sans-serif;color:var(--mut)}
+  #stO .lu td.jm{grid-column:1/-1;padding:0 0 2px;text-align:left}#stO .lu td.jm::before{content:none}#stO .lu td.jm b{font:800 16.5px/1.25 Archivo,sans-serif}
+  #stO .lu td.c small{font-size:11.5px;line-height:1.2;margin-top:3px;color:inherit}#stO .lu .nw{display:flex;flex-direction:column;align-items:center;gap:2px}#stO .lu .nw .ic{margin:0}#stO .lu .nw i{font-weight:700}
+  #stO .os td.x4{display:none}
+  #stO .os{position:relative}#stO .os td.sp{position:absolute;right:13px;top:12px;padding:0;color:var(--ac);font-size:16px}#stO .os td.sp::before{content:none}
+  #stO .lu td.ex{display:block;grid-column:1/-1;margin-top:9px;padding:9px 0 0;border-top:1px solid var(--fbr,#2c3a40);font-size:13px;color:var(--mut)}#stO .ex b{color:#fff}#stO .ex::before{content:none!important}
+  #stO .os.nic{display:flex;justify-content:space-between;align-items:center}#stO .os.nic td:not(.jm){display:none}#stO .os.nic::after{content:"neprihlásený";font:600 13.5px Archivo,sans-serif;color:var(--mut)}
+  #stO .nv tr{position:relative}#stO .nv td.jm{font-weight:700}#stO .nv td.sp{position:absolute;right:13px;top:12px;padding:0;color:var(--ac);font-size:16px}#stO .nv td.sp::before{content:none}
+  /* podrobnosti: dátum, miesto a čas v riadku, pod nimi čo robil */
+  #stO .po,#stO .po tbody,#stO .ag,#stO .ag tbody{display:block}#stO .po thead,#stO .ag thead{display:none}
+  #stO .po tr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;padding:11px 0;border-top:1px solid var(--fbr,#2c3a40)}#stO .ag tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 0;border-top:1px solid var(--fbr,#2c3a40)}
+  #stO .po td,#stO .ag td{display:block;border:0;padding:0}#stO .po td.co,#stO .ag td.co{grid-column:1/-1;grid-row:3;color:var(--mut);font-size:14px}#stO .po td.kt{grid-column:1/-1;grid-row:2;color:var(--ac)}#stO .po td.n{grid-column:3;grid-row:1}#stO .po td.t{grid-row:1}#stO .po td.pl{grid-row:1;white-space:normal}#stO td.pl span{display:inline}#stO td.pl small{display:none}#stO .po td.pl .ic{margin-right:5px}
+}
+@media(max-width:350px){.stc .rz button{font-size:14px}}
+/* PDF: rovnaký vzhľad ako denná štatistika */
+#stPrn{display:none}
+@media print{
+  @page{size:A4 portrait;margin:11mm 0 10mm}@page:first{margin-top:0}
+  html,html.dark{color-scheme:light!important}html,body{background:#fff!important;height:auto!important;padding:0!important;margin:0!important}body>*:not(#stPrn){display:none!important}
+  #stPrn{display:block;font:9.6pt/1.4 Archivo,Arial,sans-serif;color:#14242a;text-align:left}#stPrn *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
+  #stPrn header{position:static;background:#0d1f24;color:#fff;padding:7mm 15mm 6mm;display:flex;justify-content:space-between;align-items:flex-end;border:0;border-bottom:1.6mm solid #2de2d0}#stPrn header svg{height:15mm;width:auto;display:block}#stPrn header div{text-align:right}#stPrn header h1{margin:0;font:900 18pt/1.1 Archivo,Arial,sans-serif;color:#fff}#stPrn header p{margin:1.5mm 0 0;color:#2de2d0;font-weight:700}
+  #stPrn main{padding:6mm 15mm 0;margin:0;background:#fff}#stPrn .k{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin-bottom:5mm}#stPrn .k div{border:.3mm solid #d5e2e3;border-top:1.2mm solid #0b8f84;border-radius:2mm;padding:3mm 4mm}#stPrn .k b{display:block;font:900 18pt/1 Archivo,Arial,sans-serif}#stPrn .k span{display:block;margin-top:1.5mm;font-size:8pt;font-weight:600;color:#51666c}
+  #stPrn h2{font:800 13pt Archivo,Arial,sans-serif;color:#14242a;margin:0 0 2mm;border-left:1.6mm solid #2de2d0;padding-left:2.5mm}#stPrn h2.big{font-size:17pt;margin-bottom:5mm}#stPrn h3{font:800 10.5pt Archivo,Arial,sans-serif;color:#14242a;margin:0 0 2mm}
+  #stPrn table{width:100%;border-collapse:collapse;margin-bottom:5mm;font:9.6pt/1.4 Archivo,Arial,sans-serif;color:#14242a}#stPrn th{text-align:left;vertical-align:bottom;font:700 8pt Archivo,Arial,sans-serif;color:#51666c;padding:0 1.6mm 1.2mm;border-bottom:.5mm solid #0d1f24;white-space:nowrap}#stPrn td{padding:1.1mm 1.6mm;border-bottom:.25mm solid #dbe5e6;vertical-align:top}#stPrn td small{display:block;color:#62767b;font-size:7.8pt}#stPrn tr{break-inside:avoid}#stPrn td i{font-style:normal}#stPrn .nw{white-space:nowrap}
+  #stPrn .r{text-align:right}#stPrn .z{color:#9aabaf}#stPrn .y{color:#0b8f84;font-weight:800}#stPrn td.t{font-weight:800;white-space:nowrap}#stPrn td.n,#stPrn td.kt{font-weight:700;white-space:nowrap}#stPrn .os .sp{display:none}#stPrn .os th.sp,#stPrn table:not(.nv) th.sp{display:none}
+  #stPrn .bx{margin:0}#stPrn .two{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:7mm;break-inside:avoid}#stPrn .nv th{font-size:7.4pt;padding:0 .8mm 1.2mm}#stPrn .nv td{padding:1.1mm .8mm}#stPrn .br{display:grid;grid-template-columns:25mm 1fr 5mm;gap:2mm;align-items:center;margin-bottom:1.6mm;font-size:9pt}#stPrn .br i{height:3.6mm;background:#e8f0f0;border-radius:1mm}#stPrn .br b{display:block;height:100%;background:#0b8f84;border-radius:1mm}#stPrn .br em{font-style:normal;font-weight:800;text-align:right}
+  #stPrn .ic{width:3.9mm;height:3.9mm;stroke:#0b8f84;vertical-align:-.75mm;margin-right:.6mm}#stPrn td.pl{white-space:nowrap}#stPrn td.pl .ic{margin:.4mm 1.6mm 0 0;vertical-align:top}#stPrn td.pl span{display:inline-block}#stPrn .note{max-width:none;font-size:7.8pt;color:#62767b;margin:2mm 0 0}#stPrn .note.cak{margin:-2mm 0 4mm}
+  #stPrn .pb{break-before:page}#stPrn .b{margin-bottom:3mm}#stPrn .os-b{break-inside:avoid}#stPrn .h{display:flex;justify-content:space-between;align-items:baseline;break-after:avoid}#stPrn .h h3{font-size:12.5pt;margin:0 0 1mm}#stPrn .h span{font-weight:700;color:#0b8f84}#stPrn .f{margin:.5mm 0 2mm;color:#51666c}
+}
+</style>
+</head>
+<body data-page="statistika">
+<div id="hdr"></div>
+
+<section class="ph" style="background:var(--navy)"><div class="w"><small>Partnerská zóna</small><h1>Štatistika webu</h1></div></section>
+<div class="w stw">
+  <div class="stc">
+    <div class="rz" id="stR" role="group" aria-label="Obdobie"><button type="button" data-r="den" aria-pressed="false">Deň</button><button type="button" data-r="tyzden" aria-pressed="true">Týždeň</button><button type="button" data-r="mesiac" aria-pressed="false">Mesiac</button><button type="button" data-r="vlastne" aria-pressed="false">Vlastné</button></div>
+    <div><div class="nb" id="stN"><button type="button" id="stPr" aria-label="Predchádzajúce obdobie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><p id="stP" aria-live="polite"></p><button type="button" id="stS" aria-label="Nasledujúce obdobie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="vl" id="stVl" hidden><label>Od<input type="date" id="stOd"></label><label>Do<input type="date" id="stDo"></label></div></div>
+    <div class="dl"><label>Koho zobraziť<select id="stT"><option value="">Všetci</option></select></label><button type="button" class="pdfb" id="stPdf" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></svg>PDF</button></div>
+  </div>
+  <div id="stO"></div>
+</div>
+
+<div id="ftr"></div>
+<script src="poradcovia.js?v=202612281958"></script>
+<script src="common.js?v=202612281958"></script>
+<script src="statistika.js?v=202612281958"></script>
+</body>
+</html>

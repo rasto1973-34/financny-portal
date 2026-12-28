@@ -21,7 +21,7 @@ const AG = isTip ? Object.assign({}, PFA, RAW, {promo: PFA.promo, kody: PFA.kody
 const isAdv = !!slug && !AG.firma;
 const link = (k, promo) => (S.kalkulacka || '') + ((window.ODKAZY || {})[k] || k) + '?promo_kod=' + encodeURIComponent(promo || AG.promo || '');
 let me = null; try { me = localStorage.getItem('vsgPoradca'); } catch(_) {}
-const isMe = isAdv && me === slug;              // poradca prihlásený na svojej stránke
+const isMe = isAdv && me === slug, stOK = isMe && JA === slug && !!window.VSG_ST;              // poradca prihlásený na svojej stránke
 // anonymné počítadlo udalostí (Cloudflare Worker): žiadne osobné údaje, len kód poradcu, stránka a názov udalosti
 const statPg = (location.pathname.split('/').pop() || 'index.html').replace('.html', '');
 const statRef = (() => { try { const h = document.referrer ? new URL(document.referrer).hostname : ''; return h && h !== location.hostname ? h : ''; } catch (_) { return ''; } })();
@@ -65,7 +65,7 @@ const telL = String(tel).replace(/^\+421\s?/, '0');   // zobrazenie: 0948 166 00
 const mail = AG.email || S.email || '';
 const page = document.body.dataset.page || '';
 /* stránka poradcu aj tipéra = poistenie, investície, hypotéka (+ právne stránky) */
-if (isAdv && !['poistenie','investicie','hypoteka','pu','vp','ochrana','cookies','grafy'].includes(page)) {   // poradca aj tipér: poistenie, investície, hypotéka
+if (isAdv && !['poistenie','investicie','hypoteka','pu','vp','ochrana','cookies','statistika','grafy'].includes(page)) {   // poradca aj tipér: poistenie, investície, hypotéka
   const h = location.hash === '#kontakt' ? '' : location.hash;
   location.replace('poistenie.html?p=' + encodeURIComponent(slug) + h);
 }
@@ -141,7 +141,7 @@ if (ftr) ftr.outerHTML = back + `
     : `<span class="cpy">© 2007–${new Date().getFullYear()} ${esc(S.firma)}</span>`}
   <nav class="fl" aria-label="Pätička"><a href="ochrana-udajov.html">Ochrana osobných údajov</a><a href="cookies.html">Cookies</a><button type="button" id="palB" class="palb" title="Farba stránky" aria-label="Farba stránky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11.5" r="1.9" style="fill:#ff6577"/><circle cx="10.5" cy="7.2" r="1.9" style="fill:#ffd24a"/><circle cx="15" cy="7.5" r="1.9" style="fill:#2ee68a"/></svg></button></nav>
   <dialog id="palD" aria-labelledby="palT"><button class="x" type="button" id="palX" aria-label="Zavrieť">×</button><h2 id="palT">Farba stránky</h2><p>Vyberte si farbu, ktorú budete mať na tomto zariadení pri každej návšteve.</p><div class="pals" id="palL"></div>${TLM_H}<button class="lnk" type="button" id="palN">Neskôr</button></dialog>
-  <div class="fbt"><button class="pz pzw" type="button" id="pzFoot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg><span>${isMe ? `Partner<s>ská zóna</s> · ${esc(slug)}` : 'Partnerská zóna'}</span>${isMe ? '<i class="pzdot" title="Prihlásený" aria-label="Prihlásený"></i>' : ''}</button></div>
+  <div class="fbt${stOK ? ' fst' : ''}">${stOK ? `<a class="pzs" href="statistika.html?p=${esc(slug)}" data-st><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg><span>Štatistika</span></a>` : ''}<button class="pz pzw" type="button" id="pzFoot"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg><span>${isMe ? `Partner<s>ská zóna</s> · ${esc(slug)}` : 'Partnerská zóna'}</span>${isMe ? '<i class="pzdot" title="Prihlásený" aria-label="Prihlásený"></i>' : ''}</button></div>
   <p class="law">${isAdv && AG.meno && AG.nbs
     ? `${esc(AG.meno)}${AG.nbsFirma ? ' (' + esc(AG.nbsFirma) + ')' : ''}, finančný agent${AG.nbs ? ', registrácia NBS č. ' + esc(AG.nbs) : ''}. Finančné sprostredkovanie vykonáva v mene samostatného finančného agenta ${esc(S.sfa)}`.replace(/\.?$/, '.')
     : `Podriadený finančný agent ${esc(S.sfa)}${S.nbsFirmy ? ', NBS č. <button class="nbsl" type="submit" form="nbsF" title="Overiť v registri NBS">' + esc(S.nbsFirmy) + ' ↗</button>' : ''}`.replace(/\.?$/, '.')}
@@ -168,6 +168,7 @@ if (ftr) ftr.outerHTML = back + `
   <a class="pzo" href="vypoved.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></i><b>Výpoveď PZP</b></a></div>
 </dialog>
 <dialog id="pzD" class="pzd" aria-labelledby="pzT"><button class="x" type="button" id="pzX" aria-label="Zavrieť">×</button><h2 id="pzT" tabindex="-1" autofocus>Partnerská zóna</h2>${isMe ? `<p class="pzst" id="pzSt"><i class="pzdot" aria-hidden="true"></i>Prihlásené: ${!isTip && RAW.meno ? esc(menoK(RAW.meno)) + ' · ' : ''}${esc(slug)}</p>` : ''}${isMe && !isTip && !AG.vzor ? `<p class="pzf">Zverejnenie fotky: <b>${ftV === 'ano' ? 'súhlasím' : ftV === 'nie' ? 'nesúhlasím' : 'zatiaľ bez odpovede'}</b> <button type="button" class="lnk" id="fsO">Zmeniť</button></p>` : ''}
+  ${stOK ? `<a class="pzstat" href="statistika.html?p=${esc(slug)}" data-st><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg></i><b>Štatistika webu</b></a>` : ''}
   <div class="pzg pz3">${S.webmail ? `<a class="pzo" href="${esc(S.webmail)}" rel="noopener">` : '<span class="pzo pzx" aria-disabled="true">'}<i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></i><b>Webmail</b>${S.webmail ? '</a>' : '<span>adresa sa doplní</span></span>'}<a class="pzo" href="${esc(S.partnerskaZona)}" rel="noopener"><svg class="ptl" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" style="fill:var(--ac)"/><g style="fill:var(--nv)"><rect x="16.3" y="24.6" width="37.4" height="8.3" rx="4.15"/><rect x="45.7" y="24.6" width="8.6" height="37.6" rx="4.3"/><rect x="61.7" y="24.6" width="22" height="8.3" rx="4.15"/><path d="M39.1 65.2 50 69.4l10.7-4.4L50 91.3z"/></g></svg><b class="pzt"><em>●</em>Portos<br><em>●</em>Tiport</b></a>
   <button type="button" class="pzo${isMe ? ' pzout' : ''}" id="pzW">${isMe ? PZ_OUT : PZ_IN}</button></div>
 </dialog>
@@ -345,7 +346,7 @@ $('pzW')?.addEventListener('click', () => {
   if (outK) { location.href = pubUrl() + '#poradca'; return; }   // po odhlásení: prihlásiť sa znova / iným kódom
   if (!isMe) { const h = $('pzD').offsetHeight; $('pzD').close();  advOpen(); return; }
   srvOut(); stat('odhlasenie'); outK = slug; try { localStorage.removeItem('vsgPoradca'); sessionStorage.removeItem('vsgPalAsk'); } catch (_) {}
-  const pzSet = on => { $('pzW').innerHTML = on ? PZ_OUT : PZ_IN; $('pzW').classList.toggle('pzout', on); if ($('pzSt')) $('pzSt').hidden = !on;
+  const pzSet = on => { $('pzW').innerHTML = on ? PZ_OUT : PZ_IN; $('pzW').classList.toggle('pzout', on); if ($('pzSt')) $('pzSt').hidden = !on; document.querySelectorAll('[data-st]').forEach(x => x.hidden = !on);
     [$('pzFoot'), $('pzMenu')].forEach(fb => { if (fb) { fb.querySelector('span').innerHTML = on ? 'Partner<s>ská zóna</s> · ' + esc(slug) : 'Partnerská zóna'; fb.setAttribute('aria-label', 'Partnerská zóna' + (on ? ' · ' + slug : '')); const d = fb.querySelector('.pzdot'); if (d) d.hidden = !on; } }); };
   pzSet(false);
   const n = document.createElement('p'); n.className = 'pzn'; n.setAttribute('role', 'status');

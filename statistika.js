@@ -1,0 +1,119 @@
+/* Štatistika webu pre prihlásených s povolením (V0001, V0002). Údaje posiela server (/statistika-data) len im, tu sa z nich skladá prehľad aj PDF. Mená ani čísla v tomto súbore nie sú. */
+(() => {
+const $ = i => document.getElementById(i), D = 864e5, ZAC = Date.UTC(2026, 11, 19) / D, NASE = 'V0002', MESTA = ['Prievidza', 'Bojnice'], NITRA = 'V0001';
+const E = t => String(t ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+/* ---------- čas podľa Bratislavy, deň = poradové číslo dňa ---------- */
+const FT = new Intl.DateTimeFormat('en-US', {timeZone: 'Europe/Bratislava', hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric'}), OF = {};
+const ofs = t => OF[Math.floor(t / 36e5)] ??= (() => { const h = Math.floor(t / 36e5) * 36e5, p = Object.fromEntries(FT.formatToParts(h).map(x => [x.type, +x.value])); return Date.UTC(p.year, p.month - 1, p.day, p.hour) - h; })();
+const polnoc = d => { const t = d * D; return (t - ofs(t - 72e5)) / 1000; };
+const dnes = () => Math.floor((Date.now() + ofs(Date.now())) / D), dt = d => new Date(d * D);
+const dl = d => `${dt(d).getUTCDate()}. ${dt(d).getUTCMonth() + 1}.`, iso = d => dt(d).toISOString().slice(0, 10), zIso = s => Date.parse(s + 'T00:00:00Z') / D;
+const rozsah = (a, b) => a === b ? dl(a) : dt(a).getUTCMonth() === dt(b).getUTCMonth() ? `${dt(a).getUTCDate()}. – ${dl(b)}` : `${dl(a)} – ${dl(b)}`;
+const DNI = ['nedeľa', 'pondelok', 'utorok', 'streda', 'štvrtok', 'piatok', 'sobota'], MES = ['január', 'február', 'marec', 'apríl', 'máj', 'jún', 'júl', 'august', 'september', 'október', 'november', 'december'];
+const mm = s => s < 10 ? '< 10 s' : s < 60 ? s + ' s' : s < 5400 ? Math.round(s / 60) + ' min' : (s / 3600).toFixed(1).replace('.', ',') + ' h';
+const nav3 = (n, a, b, c) => `${n} ${n === 1 ? a : n >= 2 && n <= 4 ? b : c}`, pl = n => nav3(n, 'návšteva', 'návštevy', 'návštev');
+const IC = {mobil: '<svg class="ic" viewBox="0 0 24 24" role="img" aria-label="mobil"><rect x="6.5" y="2" width="11" height="20" rx="2.6"/><path d="M10.8 18.8h2.4"/></svg>', 'počítač': '<svg class="ic" viewBox="0 0 24 24" role="img" aria-label="počítač"><rect x="2" y="3.5" width="20" height="13.5" rx="2"/><path d="M8.5 21h7M12 17v4"/></svg>'};
+const ico = d => IC[d] || IC.mobil;
+/* ---------- stav ---------- */
+let rezim = 'tyzden', kon = dnes(), vod = dnes() - 13, vdo = dnes(), tim = '', DATA = null, pocitam = 0, otv = new Set();
+const obdobie = () => {
+  const t = dnes(); let a, b;
+  if (rezim === 'den') a = b = kon; else if (rezim === 'tyzden') { b = kon; a = b - 6; }
+  else if (rezim === 'mesiac') { const x = dt(kon); a = Date.UTC(x.getUTCFullYear(), x.getUTCMonth(), 1) / D; b = Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 0) / D; } else { a = vod; b = vdo; }
+  return [Math.max(ZAC, a), Math.min(b, t)];
+};
+const useky = (a, b) => { const u = []; if (b - a < 10) for (let d = a; d <= b; d++) u.push({a: d, b: d, l: dl(d)}); else for (let d = a; d <= b;) { const e = Math.min(b, d + (7 - (dt(d).getUTCDay() || 7))); u.push({a: d, b: e, l: rozsah(d, e)}); d = e + 1; } return u; };   // dlhšie obdobie po týždňoch
+/* ---------- z udalostí návštevy: to isté mesto a zariadenie, prestávka do 30 minút ---------- */
+const PR = {pzp: 'PZP', cp: 'cestovné', kasko: 'havarijné', dbd: 'domácnosť', pzz: 'zodpovednosť'};
+const PG = {index: 'Úvod', poistenie: 'Poistenie', pzp: 'PZP', cestovne: 'cestovné', havarijne: 'havarijné', dom: 'domácnosť', zodpovednost: 'zodpovednosť', investicie: 'Investície', hypoteka: 'Hypotéka', vypoved: 'Výpoveď PZP', 'poistna-udalost': 'Poistná udalosť', spolupraca: 'Spolupráca', cookies: 'Cookies', 'ochrana-udajov': 'Ochrana údajov', statistika: 'Štatistika'};
+const UD = {simulacia: 'simulácia', pdf: 'PDF', zdielanie: 'zdieľanie', volanie: 'klik na telefón', odhlasenie: 'odhlásenie', 'udaje-klient': 'vypýtať údaje', 'vypoved-vytvorena': 'výpoveď vytvorená'};
+const CIN = new Set(['produkt', 'prihlasenie', 'simulacia', 'zdielanie', 'volanie', 'odkaz-von', 'farba', 'pdf', 'udaje-klient', 'pu-poistovna', 'vypoved-poistovna', 'vypoved-vytvorena', 'suhlas-foto']);
+function navstevy(u, L) {
+  const S = [], posl = {}, nase = [];
+  for (const [cas, e, k, pg, x, p, m, dev] of u) {
+    const lt = cas * 1000 + ofs(cas * 1000), v = {cas, e, k, pg, x, p, m, dev, lt, day: Math.floor(lt / D)}, kl = m + '|' + dev; let s = posl[kl];
+    if (!s || s.at(-1).day !== v.day || cas - s.at(-1).cas >= 1800) S.push(s = posl[kl] = []);
+    s.push(v); if (k === NASE && m !== 'Nitra') nase.push(v);
+  }
+  return S.map(s => {
+    const ks = [...new Set(s.map(e => e.k).filter(Boolean))], real = ks.filter(k => L[k] && L[k].s !== 2), {m, dev, cas, day, lt} = s[0]; let kind = 'nav', c = '';
+    if (m === 'Nitra' && (day <= Date.UTC(2026, 11, 22) / D || ks.includes(NITRA) || real.length > 1)) [kind, c] = ['tip', NITRA];
+    else if (MESTA.includes(m) || ks.includes(NASE) || real.length > 1 || nase.some(n => n.m === m && n.dev === dev && Math.abs(n.cas - cas) < 14400)) [kind, c] = ['own', NASE];
+    else if (real.length) [kind, c] = [L[real[0]].r, real[0]]; else if (ks.length) [kind, c] = ['vz', ks[0]];
+    const o = new Set(), od = s.filter(e => e.e === 'odchod' && /^\d/.test(e.x)).reduce((a, e) => a + parseInt(e.x), 0);
+    for (const e of s) { const a = e.e, x = e.x;
+      if (a === 'navsteva') { const g = e.pg.split('/').pop().replace('-test', ''); o.add(PG[g] || g); } else if (a === 'prihlasenie') o.add('prihlásenie ' + (L[e.k]?.s === 2 ? 'vzorom ' + e.k : e.k === c ? 'vlastným ID' : 'cez ' + e.k));
+      else if (a === 'produkt') o.add(PR[x] || x); else if (a === 'odkaz-von') o.add('→ ' + (x.startsWith('umd') ? 'Portos' : x.startsWith('webmail') ? 'webmail' : x.replace('www.', '')));
+      else if (a === 'farba') o.add('farby'); else if (a === 'suhlas-foto') o.add('súhlas s fotkou'); else if (UD[a]) o.add(UD[a]); else if (a === 'pu-poistovna' || a === 'vypoved-poistovna') o.add('poisťovňa ' + x.toUpperCase()); }
+    const je = f => s.some(f), poc = a => s.filter(e => e.e === a).length;
+    return {kind, c, day, hm: dt(lt / D).toISOString().slice(11, 16), m: m.replace('Prague', 'Praha').replace('Nahoany', 'Nahořany') || 'neznáme', dev: dev === 'pc' ? 'počítač' : dev, sec: od || s.at(-1).cas - cas, o: [...o],
+      act: je(e => CIN.has(e.e)) || new Set(s.filter(e => e.e === 'navsteva').map(e => e.pg)).size > 1, p: s.find(e => e.p && e.p !== c)?.p || '', login: poc('prihlasenie'), cp: je(e => e.e === 'produkt' && e.x === 'cp'), sh: poc('zdielanie'), portos: je(e => e.e === 'odkaz-von' && e.x.startsWith('umd')), tel: je(e => e.e === 'volanie')};
+  });
+}
+/* ---------- prehľad: tie isté tabuľky na obrazovke aj v PDF ---------- */
+const sum = (l, f) => l.reduce((a, x) => a + f(x), 0), promo = (L, k) => L[k]?.promo || k;
+function prehlad() {
+  const [a, b] = obdobie(), U = useky(a, b), L = {}; DATA.l.forEach(x => { if (x.k) L[x.k] = x; });
+  const pod = k => [k, ...DATA.l.filter(x => x.k && x.pod === k && x.k !== k).flatMap(x => pod(x.k))], T = tim ? pod(tim) : null, vT = k => !T || T.includes(k);
+  const V = navstevy(DATA.u, L), poCase = l => l.sort((x, y) => sum(V.filter(v => v.c === y), v => v.sec) - sum(V.filter(v => v.c === x), v => v.sec));
+  const lud = r => poCase(DATA.l.filter(x => x.k && x.r === r && x.s === 1 && x.k !== NASE && vT(x.k)).map(x => x.k)), pf = lud('pfa'), ti = lud('tip');
+  const nav = V.filter(v => v.kind === 'nav' && (!T || vT(v.p))), na = nav.filter(v => v.act), nn = nav.filter(v => !v.act), vz = T ? [] : V.filter(v => v.kind === 'vz'), own = V.filter(v => v.kind === 'own').length;
+  const jeho = c => V.filter(v => v.c === c && (v.kind === 'pfa' || v.kind === 'tip')), viac = U.length > 1, n0 = (n, h, x = '') => `<td class="r${n ? '' : ' z'}${x}" data-h="${h}">${n || '–'}</td>`, ano = (x, h) => `<td class="r x4 ${x ? 'y' : 'z'}" data-h="${h}">${x ? 'áno' : '–'}</td>`;
+  const hl = U.map(u => `<th class="r">${u.l.replace(' – ', ' –<br>')}</th>`).join('');
+  const riadok = c => { const vs = jeho(c), kl = V.filter(v => v.kind === 'nav' && v.p === c).length;
+    return `<tr class="os${vs.length || kl ? '' : ' nic'}"><td class="jm"><b>${E(L[c].m)}</b><small>${E(promo(L, c))}</small></td>${U.map(u => { const x = vs.filter(v => v.day >= u.a && v.day <= u.b); return x.length ? `<td class="r c" data-h="${u.l}"><span class="nw">${Object.keys(IC).reverse().filter(z => x.some(v => (v.dev === 'počítač' ? 'počítač' : 'mobil') === z)).map(ico).join('')}<i>${x.length}×</i></span><small>${mm(sum(x, v => v.sec))}</small></td>` : `<td class="r c z" data-h="${u.l}">–</td>`; }).join('')}${viac ? `<td class="r sp${vs.length ? '' : ' z'}" data-h="Spolu"><b>${vs.length ? mm(sum(vs, v => v.sec)) : '–'}</b></td>` : ''}${ano(vs.some(v => v.cp), 'Cestovné')}${ano(vs.some(v => v.portos), 'Portos')}${n0(sum(vs, v => v.sh), 'Zdieľanie', ' x4')}${n0(kl, 'Klienti', ' x4')}<td class="ex">Cestovné <b>${vs.some(v => v.cp) ? 'áno' : 'nie'}</b> · Portos <b>${vs.some(v => v.portos) ? 'áno' : 'nie'}</b> · Zdieľanie <b>${sum(vs, v => v.sh)}</b> · Klienti <b>${kl}</b></td></tr>`; };
+  const tabL = l => l.length ? `<table class="lu" style="--n:${U.length}"><thead><tr><th>Meno</th>${hl}${viac ? '<th class="r sp">Spolu</th>' : ''}<th class="r">Cestovné</th><th class="r">Portos</th><th class="r">Zdieľanie</th><th class="r">Klienti</th></tr></thead><tbody>${l.map(riadok).join('')}</tbody></table>` : '';
+  const nr = (n, l) => `<tr><td class="jm">${n}</td>${U.map(u => n0(l.filter(v => v.day >= u.a && v.day <= u.b).length, u.l)).join('')}${viac ? `<td class="r sp" data-h="Spolu"><b>${l.length}</b></td>` : ''}</tr>`;
+  const top = {}; na.forEach(v => v.o.forEach(x => { if (Object.values(PR).includes(x) || ['Hypotéka', 'Investície', 'Výpoveď PZP', 'Poistná udalosť', 'simulácia', 'klik na telefón'].includes(x)) top[x] = (top[x] || 0) + 1; }));
+  const mx = Math.max(1, ...Object.values(top)), pasy = Object.entries(top).sort((x, y) => y[1] - x[1]).slice(0, 7).map(([k, n]) => `<div class="br"><span>${E(k[0].toUpperCase() + k.slice(1))}</span><i><b style="width:${Math.round(n / mx * 100)}%"></b></i><em>${n}</em></div>`).join('') || '<p class="z">zatiaľ nič</p>';
+  const cak = T ? DATA.l.filter(x => x.s === 0 && vT(x.pod)).map(x => x.m) : [];
+  const strana = `<div class="k"><div><b>${pf.filter(c => jeho(c).length).length} z ${pf.length}</b><span>PFA prihlásených</span></div><div><b>${ti.filter(c => jeho(c).length).length} z ${ti.length}</b><span>tipérov prihlásených</span></div><div><b>${na.length}</b><span>návštev s činnosťou</span></div><div><b>${sum(nav, v => +v.tel)}</b><span>klikov na telefón</span></div></div>
+${pf.length ? `<section class="bx"><h2>PFA</h2>${tabL(pf)}</section>` : ''}${ti.length ? `<section class="bx"><h2>Tipéri</h2>${tabL(ti)}</section>` : ''}${cak.length ? `<p class="note cak">V tíme zatiaľ čakajú na zapnutie: ${cak.map(E).join(', ')}</p>` : ''}
+<section class="bx"><h2>Návštevníci</h2><div class="two"><table class="lu nv" style="--n:${U.length}"><thead><tr><th>Bez prihlásenia</th>${hl}${viac ? '<th class="r sp">Spolu</th>' : ''}</tr></thead><tbody>${nr('Niečo na webe robili', na)}${nr('Len otvorili stránku', nn)}${T ? '' : nr('Skúšali vzorové ID', vz)}${T ? '' : nr('Prišli cez odkaz poradcu', nav.filter(v => v.p))}</tbody></table><div><h3>Čo ich zaujímalo (počet návštev)</h3>${pasy}</div></div></section>
+<p class="note">${IC['počítač']} počítač &nbsp; ${IC.mobil} mobil. Pri dni je počet návštev a čas na webe. Cestovné a Portos: či ich v tomto období otvorili. Klienti: návštevy cez odkaz poradcu.${own ? ` Naše skúšanie webu (${pl(own)}) nie je započítané.` : ''}</p>`;
+  const vr = (v, kto) => `<tr><td class="t">${dl(v.day)} ${v.hm}</td>${kto ? `<td class="kt">${v.c ? E(v.c) : v.p ? 'cez ' + E(promo(L, v.p)) : '–'}</td>` : ''}<td class="pl">${ico(v.dev)}<span>${E(v.m)}<small>${E(v.dev)}</small></span></td><td class="co">${E(v.o.join(', ')) || '–'}</td><td class="r n">${mm(v.sec)}</td></tr>`;
+  const tab = (l, kto) => `<table class="po${kto ? ' s4' : ''}"><thead><tr><th>Kedy</th>${kto ? `<th>${kto}</th>` : ''}<th>Odkiaľ</th><th>Čo robil</th><th class="r">Čas</th></tr></thead><tbody>${l.map(v => vr(v, kto)).join('')}</tbody></table>`;
+  const ag = {}; nn.forEach(v => (ag[v.m + '|' + v.dev] ??= []).push(v));
+  const osoby = [...pf, ...ti].filter(c => jeho(c).length).map(c => { const l = jeho(c); return {id: c, h: E(L[c].m), s: E(promo(L, c)), d: `${pl(l.length)} · ${mm(sum(l, v => v.sec))}`, t: `<p class="f">${sum(l, v => v.login)}× prihlásenie · cestovné ${l.some(v => v.cp) ? 'otvorené ' + [...new Set(l.filter(v => v.cp).map(v => dl(v.day)))].join(', ') : 'neotvorené'} · Portos cez web ${l.some(v => v.portos) ? 'áno' : 'nie'}</p>` + tab(l)}; });
+  const nebol = [...pf, ...ti].filter(c => !jeho(c).length).map(c => E(L[c].m)), ost = [];
+  if (vz.length) ost.push({id: 'vz', h: 'Skúšali vzorové ID', s: 'V7777 = PFA, V9999 = tipér', d: pl(vz.length), t: tab(vz, 'Vzor')});
+  if (na.length) ost.push({id: 'na', h: 'Návštevníci, ktorí niečo robili', s: '', d: pl(na.length), t: tab(na, 'Odkaz')});
+  if (nn.length) ost.push({id: 'nn', h: 'Len otvorili stránku a odišli', s: '', d: pl(nn.length), t: `<table class="ag"><thead><tr><th>Odkiaľ</th><th>Kedy</th><th class="r">Počet</th></tr></thead><tbody>${Object.values(ag).sort((x, y) => y.length - x.length).map(l => `<tr><td class="pl">${ico(l[0].dev)}<span>${E(l[0].m)}<small>${E(l[0].dev)}</small></span></td><td class="co">${l.map(v => `${dl(v.day)} ${v.hm}${v.p ? ` (odkaz ${E(promo(L, v.p))})` : ''}`).join(', ')}</td><td class="r n">${l.length}</td></tr>`).join('')}</tbody></table>`});
+  return {a, b, strana, osoby, ost, nebol, tim: tim ? L[tim].m : ''};
+}
+const popis = (a, b) => rezim === 'den' ? `${DNI[dt(a).getUTCDay()]} ${dl(a)} ${dt(a).getUTCFullYear()}` : rezim === 'mesiac' ? `${MES[dt(a).getUTCMonth()]} ${dt(a).getUTCFullYear()}` : `${rozsah(a, b)} ${dt(b).getUTCFullYear()}`;
+const MIESTO = '<p class="note">Mesto je odhad podľa internetového pripojenia, pri mobile často nepresný. Či vznikla zmluva, štatistika nevidí.</p>';
+function kresli() {
+  const [a, b] = obdobie(), t = dnes(); document.querySelectorAll('#stR button').forEach(x => x.setAttribute('aria-pressed', x.dataset.r === rezim));
+  $('stP').textContent = popis(a, b); $('stVl').hidden = rezim !== 'vlastne'; $('stN').hidden = rezim === 'vlastne'; $('stS').disabled = b >= t; $('stPr').disabled = a <= ZAC; $('stOd').value = iso(vod); $('stDo').value = iso(vdo); ['stOd', 'stDo'].forEach(i => { $(i).min = iso(ZAC); $(i).max = iso(t); });
+  if (!DATA) return;
+  const ved = DATA.l.filter(x => x.k && x.r === 'pfa' && x.s === 1 && x.pod === 'VSG' && x.k !== NASE).sort((x, y) => x.m.split(' ').pop().localeCompare(y.m.split(' ').pop(), 'sk')), sel = $('stT');
+  sel.innerHTML = '<option value="">Všetci</option>' + ved.map(x => `<option value="${E(x.k)}">${E(x.m)}${DATA.l.some(y => y.pod === x.k) ? ' a tím' : ''}</option>`).join(''); sel.value = tim;
+  const P = prehlad(), kr = x => `<details class="dt" data-id="${x.id}"${otv.has(x.id) ? ' open' : ''}><summary><span><b>${x.h}</b><small>${x.s}</small></span><em>${x.d}</em></summary><div>${x.t}</div></details>`;
+  $('stO').innerHTML = P.strana + `<section class="bx"><h2>Podrobne</h2>${[...P.osoby, ...P.ost].map(kr).join('') || '<p class="z">V tomto období nikto.</p>'}${P.nebol.length ? `<p class="note">Bez prihlásenia v tomto období: ${P.nebol.join(', ')}</p>` : ''}${MIESTO}</section>`;
+  document.querySelectorAll('#stO details').forEach(d => d.addEventListener('toggle', () => otv[d.open ? 'add' : 'delete'](d.dataset.id)));
+}
+async function nacitaj(tichy) {
+  const [a, b] = obdobie(), c = ++pocitam; if (!tichy) { DATA = null; $('stO').innerHTML = '<p class="cakaj" role="status">Načítavam…</p>'; $('stPdf').disabled = true; } kresli();
+  try {
+    const r = await fetch(`/statistika-data?od=${polnoc(a)}&do=${polnoc(b + 1)}`, {cache: 'no-store'}); if (c !== pocitam) return;
+    if (r.status === 403) { $('stO').innerHTML = '<p class="cakaj">Prihlásenie vypršalo. Prihláste sa, prosím, znova v Partnerskej zóne.</p>'; return; }
+    if (!r.ok) throw 0; const d = await r.json(); if (c !== pocitam) return; DATA = d; if (tim && !DATA.l.some(x => x.k === tim)) tim = ''; $('stPdf').disabled = false; kresli();
+  } catch (_) { if (c === pocitam && !tichy) { $('stO').innerHTML = '<p class="cakaj">Nepodarilo sa načítať údaje. <button type="button" class="lnk" id="stZ">Skúsiť znova</button></p>'; $('stZ').addEventListener('click', () => nacitaj()); } }
+}
+function pdf() {
+  const P = prehlad(), t = dnes(), n = new Date(Date.now() + ofs(Date.now())).toISOString().slice(11, 16), logo = (document.querySelector('.lgsvg')?.outerHTML || '').replace(/var\(--ac,#fff\)/g, '#2de2d0');
+  $('stPrn')?.remove(); const r = document.createElement('div'); r.id = 'stPrn'; const cast = (x, i, a) => `<section class="b${a === P.osoby ? ' os-b' : ''}"><div class="h"><h3>${x.h}</h3><span>${x.s}</span></div>${x.t}</section>`;
+  r.innerHTML = `<header>${logo}<div><h1>Štatistika webu</h1><p>${rozsah(P.a, P.b)} ${dt(P.b).getUTCFullYear()}${P.b === t ? ', do ' + n : ''}${P.tim ? ' · ' + E(P.tim) + ' a tím' : ''}</p></div></header><main>${P.strana}${P.osoby.length || P.nebol.length ? `<div class="pb"><h2 class="big">Podrobne: poradcovia</h2>${P.osoby.map(cast).join('')}${P.nebol.length ? `<section class="b"><h3>Bez prihlásenia v tomto období</h3><p>${P.nebol.join(' · ')}</p></section>` : ''}</div>` : ''}${P.ost.length ? `<div class="pb"><h2 class="big">Podrobne: návštevníci</h2>${P.ost.map(cast).join('')}${MIESTO}</div>` : ''}</main>`;
+  document.body.appendChild(r); const st = document.title; document.title = `VSG-statistika-${iso(P.a)}${P.a === P.b ? '' : '_' + iso(P.b)}`; window.VSG?.stat?.('pdf', 'statistika');
+  addEventListener('afterprint', () => { document.title = st; }, {once: true}); setTimeout(() => window.print(), 80);
+}
+const posun = s => { const [a, b] = obdobie(); kon = rezim === 'den' ? kon + s : rezim === 'tyzden' ? kon + 7 * s : s < 0 ? a - 1 : b + 28; if (rezim === 'mesiac' && s > 0) { const x = dt(a); kon = Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 1) / D; } kon = Math.max(ZAC, Math.min(kon, dnes())); nacitaj(); };
+document.querySelectorAll('#stR button').forEach(x => x.addEventListener('click', () => { if (rezim === x.dataset.r) return; rezim = x.dataset.r; kon = dnes(); nacitaj(); }));
+$('stPr').addEventListener('click', () => posun(-1)); $('stS').addEventListener('click', () => posun(1)); $('stPdf').addEventListener('click', pdf);
+$('stT').addEventListener('change', () => { tim = $('stT').value; kresli(); });
+const vlast = kt => { let a = zIso($('stOd').value), b = zIso($('stDo').value); if (!(a >= ZAC - 4e4) || !(b >= ZAC - 4e4)) return; const t = dnes(); a = Math.max(ZAC, Math.min(a, t)); b = Math.max(ZAC, Math.min(b, t)); if (a > b) kt === 'a' ? b = a : a = b; if (b - a > 61) kt === 'a' ? b = a + 61 : a = b - 61; vod = a; vdo = b; nacitaj(); };
+$('stOd').addEventListener('change', () => vlast('a')); $('stDo').addEventListener('change', () => vlast('b'));
+vod = Math.max(ZAC, vod); nacitaj();
+const obnov = () => { if (document.visibilityState === 'visible' && DATA && obdobie()[1] === dnes()) nacitaj(true); }; setInterval(obnov, 120000); document.addEventListener('visibilitychange', obnov);
+})();

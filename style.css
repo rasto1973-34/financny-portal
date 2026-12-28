@@ -1757,3 +1757,11 @@ dialog#advD:has(#advf){box-sizing:border-box;width:420px!important;max-width:cal
 #tsD p{text-wrap:balance}
 /* paletka v hlavičke: jemnejší obrys (ako v pätičke), veľkosť rovnaká */
 #thm.thb svg path:first-child{stroke:color-mix(in srgb,#fff 80%,transparent)!important;stroke-width:1.6!important}
+
+/* Štatistika: tlačidlo v pätičke vedľa Partnerskej zóny a v jej okne, len pre prihlásených s povolením */
+footer .fbt.fst{gap:10px!important;flex-wrap:nowrap!important}
+footer .fbt .pzs{display:inline-flex;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;height:40px;padding:0 16px;border:1.5px solid var(--ac);border-radius:10px;background:var(--ac);color:var(--nv);font:700 13px Archivo,sans-serif;text-decoration:none;white-space:nowrap}
+footer .fbt .pzs svg,.pzstat svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+@media(hover:hover){footer .fbt .pzs:hover{filter:brightness(1.08)}}footer .fbt .pzs:focus-visible,.pzstat:focus-visible{outline:2px solid #fff;outline-offset:2px}[data-st][hidden]{display:none!important}
+.pzstat{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;margin:14px 0 -4px;border-radius:11px;background:var(--ac);color:var(--nv)!important;font:800 16px Archivo,sans-serif;text-decoration:none!important}.pzstat i{display:flex}.pzstat svg{width:20px;height:20px}
+footer .fbt.fst{align-items:center!important}@media(min-width:1025px){footer .fbt .pzs{height:32px;padding:0 14px;border-radius:8px}}
