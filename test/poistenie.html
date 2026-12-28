@@ -67,6 +67,7 @@
 .ct-bar #ctTile span{margin:0;font:inherit;color:inherit;white-space:normal}
 .ct-bar #ctTile small{color:inherit}
 .ct-bar .share{position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:2}
+.ct-bar:not(:has(#ctTile)){height:46px}   /* bez vybraného poistenia: miesto pre ikonky, inak ich rámik oreže */
 
 /* rámik: rovnaké zaoblenie ako dlaždice, jeden okraj bez dvojitého lemu */
 .ct-box{border-radius:12px!important;box-shadow:none!important;border:1.5px solid var(--ac)!important}
