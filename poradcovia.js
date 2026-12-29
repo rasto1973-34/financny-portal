@@ -78,7 +78,7 @@ window.PORADCOVIA = {
   'V0009': { rola: 'PFA', inicialy: 'RC', meno: 'Roman Chilý', foto: 'foto/V0009.jpg?v=3', fotoSuhlas: 'ano', telefon: '0915 883 425', nbs: '296500', promo: '3474-V0009', kody: KODY_VSG },
   'V0015': { rola: 'PFA', inicialy: 'JŠ', meno: 'Jaroslav Švantner', foto: 'foto/V0015.jpg?v=4', fotoSuhlas: 'ano', telefon: '0915 983 819', nbs: '296501', promo: '3473-V0015', kody: KODY_VSG },
   'V0022': { rola: 'PFA', inicialy: 'JT', meno: 'Jaroslav Tunák', foto: 'foto/V0022.jpg?v=3', fotoSuhlas: 'ano', telefon: '0907 663 920', nbs: '296505', promo: '3478-V0022', kody: KODY_VSG },
-  'V1111': { rola: 'PFA', inicialy: 'RH', meno: 'Richard Hudec', telefon: '0905 910 986', nbs: '296508', promo: PROMO_VSG, kody: KODY_VSG },
+  'V1111': { rola: 'PFA', inicialy: 'RH', meno: 'Richard Hudec', telefon: '0905 910 986', nbs: '296508', promo: '3485-V1111', kody: KODY_VSG },
   'V0018': { rola: 'PFA', inicialy: 'VM', meno: 'Vladimír Mulik', foto: 'foto/V0018.jpg?v=2', fotoSuhlas: 'ano', telefon: '0905 240 927', promo: PROMO_VSG, kody: KODY_VSG },
   'V1601': { aktivny: false, rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
   'V1679': { aktivny: false, rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
