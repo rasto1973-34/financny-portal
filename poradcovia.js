@@ -84,7 +84,7 @@ window.PORADCOVIA = {
   'V1679': { aktivny: false, rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
   'V2022': { aktivny: false, rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
   'V1198': { aktivny: false, rola: 'PFA', inicialy: 'MV', meno: 'Miloš Vágner', telefon: '0911 542 450', promo: PROMO_VSG, kody: KODY_VSG },
-  'V1194': { aktivny: false, rola: 'PFA', inicialy: 'LC', meno: 'Lívia Csóka', telefon: '0907 218 457', promo: PROMO_VSG, kody: KODY_VSG },
+  'V1194': { aktivny: false, rola: 'PFA', inicialy: 'LC', meno: 'Lívia Csóka', telefon: '0907 218 457', promo: '3488-V1194', kody: KODY_VSG },
   'V1792': { rola: 'PFA', inicialy: 'AP', meno: 'Andrii Poida', telefon: '0950 773 196', nbs: '296520', nbsFirma: 'AYP Management s. r. o.', promo: PROMO_VSG, kody: KODY_VSG },
 
   // VZOROVÝ PORADCA na skúšanie (napr. pre tých, čo čakajú na registráciu) – firemný promo kód, zmluvy idú firme
