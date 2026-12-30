@@ -101,7 +101,7 @@ function pdf() {
 function sprava(h) { window.VSG_STT.zmaz(); $('tmSt').hidden = true; $('tmD').textContent = ''; $('tmO').hidden = false; $('tmO').innerHTML = h; }
 function overDnes() {
   O = null; $('tmP')?.remove(); $('tmA').textContent = '';
-  sprava('<form class="ovr" id="tmF"><h2>Potvrďte, že ste to vy</h2><p>Kvôli bezpečnosti raz za deň.</p><label for="tmK">Deň a mesiac narodenia, napr. 0703</label><div><input id="tmK" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required><button type="submit" class="pdfb">Otvoriť</button></div><p class="chy" id="tmE" role="alert"></p></form>');
+  sprava('<form class="ovr" id="tmF"><h2>Potvrďte, že ste to vy</h2><p>Kvôli bezpečnosti raz za deň.</p><label for="tmK">Deň a mesiac narodenia, napr. 0703</label><div><input id="tmK" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required><button type="submit" class="pdfb">Otvoriť</button></div><p class="chy" id="tmE" role="alert"></p><p class="chm2">alebo na skúšku:</p><a class="pdfb pdfm" href="/prihlasenie?kam=tim">Poslať kód na e-mail</a></form>');
   const i = $('tmK'); i.focus({preventScroll: true}); let caka = false;
   const posli = async () => { if (caka) return; if (!/^\d{4}$/.test(i.value)) { $('tmE').textContent = 'Zadajte 4 číslice.'; return; } caka = true; $('tmE').textContent = ''; let d = {};
     try { d = await (await fetch('/overenie', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({kod: window.VSG_JA, pin: i.value})})).json(); } catch (_) {}
