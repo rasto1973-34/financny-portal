@@ -112,16 +112,11 @@ function kresli() {
   $('stO').innerHTML = P.strana + `<section class="bx"><h2>Podrobne</h2>${[...P.osoby, ...P.ost].map(kr).join('') || '<p class="z">V tomto období nikto.</p>'}${P.nebol.length ? `<p class="note">Bez prihlásenia v tomto období: ${P.nebol.join(', ')}</p>` : ''}${MIESTO}</section>${P.praca}`;
   document.querySelectorAll('#stO details').forEach(d => d.addEventListener('toggle', () => otv[d.open ? 'add' : 'delete'](d.dataset.id)));
 }
-/* raz za deň: štatistika si znova vypýta deň a mesiac narodenia (overuje server, tu sa nič neukladá) */
+/* raz za deň: štatistika si znova vypýta kód z e-mailu (overuje server, tu sa nič neukladá) */
 let denD = 0;
 function overDnes() {
   DATA = null; $('stPrn')?.remove(); $('stPdf').disabled = true;
-  $('stO').innerHTML = '<form class="ovr" id="stF"><h2>Prihláste sa do štatistiky</h2><p>Kvôli bezpečnosti raz za deň.</p><label for="stK">Deň a mesiac narodenia, napr. 0703</label><div><input id="stK" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required><button type="submit">Otvoriť</button></div><p class="chy" id="stE" role="alert"></p></form>';
-  const i = $('stK'); i.focus({preventScroll: true}); let caka = false;
-  const posli = async () => { if (caka) return; if (!/^\d{4}$/.test(i.value)) { $('stE').textContent = 'Zadajte 4 číslice.'; return; } caka = true; $('stE').textContent = ''; let d = {};
-    try { d = await (await fetch('/overenie', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({kod: window.VSG_JA, pin: i.value})})).json(); } catch (_) {}
-    caka = false; if (d.ok) return nacitaj(); i.value = ''; $('stE').textContent = d.t || 'Overenie sa nepodarilo, skúste to znova.'; i.focus(); };
-  $('stF').addEventListener('submit', e => { e.preventDefault(); posli(); }); i.addEventListener('input', () => { if (i.value.length === 4) posli(); });
+  $('stO').innerHTML = '<div class="ovr"><h2>Potvrďte, že ste to vy</h2><p>Kvôli bezpečnosti raz za 24 hodín. Na pracovný e-mail vám príde kód.</p><a class="ovm" href="/prihlasenie?kam=stat">Prihlásenie mailom</a></div>';
 }
 async function nacitaj(tichy) {
   const [a, b] = obdobie(), c = ++pocitam; if (!tichy) { DATA = null; $('stO').innerHTML = '<p class="cakaj" role="status">Načítavam…</p>'; $('stPdf').disabled = true; } kresli();
