@@ -65,7 +65,7 @@ const telL = String(tel).replace(/^\+421\s?/, '0');   // zobrazenie: 0948 166 00
 const mail = AG.email || S.email || '';
 const page = document.body.dataset.page || '';
 /* stránka poradcu aj tipéra = poistenie, investície, hypotéka (+ právne stránky) */
-if (isAdv && !['poistenie','investicie','hypoteka','pu','vp','ochrana','cookies','statistika','grafy'].includes(page)) {   // poradca aj tipér: poistenie, investície, hypotéka
+if (isAdv && !['poistenie','investicie','hypoteka','pu','vp','ochrana','cookies','statistika','tim','grafy'].includes(page)) {   // poradca aj tipér: poistenie, investície, hypotéka
   const h = location.hash === '#kontakt' ? '' : location.hash;
   location.replace('poistenie.html?p=' + encodeURIComponent(slug) + h);
 }
@@ -169,6 +169,7 @@ if (ftr) ftr.outerHTML = back + `
 </dialog>
 <dialog id="pzD" class="pzd" aria-labelledby="pzT"><button class="x" type="button" id="pzX" aria-label="Zavrieť">×</button><h2 id="pzT" tabindex="-1" autofocus>Partnerská zóna</h2>${isMe ? `<p class="pzst" id="pzSt"><i class="pzdot" aria-hidden="true"></i>Prihlásené: ${!isTip && RAW.meno ? esc(menoK(RAW.meno)) + ' · ' : ''}${esc(slug)}</p>` : ''}${isMe && !isTip && !AG.vzor ? `<p class="pzf">Zverejnenie fotky: <b>${ftV === 'ano' ? 'súhlasím' : ftV === 'nie' ? 'nesúhlasím' : 'zatiaľ bez odpovede'}</b> <button type="button" class="lnk" id="fsO">Zmeniť</button></p>` : ''}
   ${stOK ? `<a class="pzstat" href="statistika.html?p=${esc(slug)}" data-st><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg></i><b>Štatistika webu</b></a>` : ''}
+  ${isMe && JA === slug && window.VSG_TIM ? `<a class="pzstat" href="tim.html?p=${esc(slug)}" data-st><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.500 20c0-4 3-6.500 6.500-6.500s6.500 2.500 6.500 6.500M15.500 5a3.500 3.500 0 0 1 0 6.500M18 14c2.200.8 3.500 3 3.500 6"/></svg></i><b>Môj tím a percentá</b></a>` : ''}
   <div class="pzg pz3">${S.webmail ? `<a class="pzo" href="${esc(S.webmail)}" rel="noopener">` : '<span class="pzo pzx" aria-disabled="true">'}<i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></i><b>Webmail</b>${S.webmail ? '</a>' : '<span>adresa sa doplní</span></span>'}<a class="pzo" href="${esc(S.partnerskaZona)}" rel="noopener"><svg class="ptl" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" style="fill:var(--ac)"/><g style="fill:var(--nv)"><rect x="16.3" y="24.6" width="37.4" height="8.3" rx="4.15"/><rect x="45.7" y="24.6" width="8.6" height="37.6" rx="4.3"/><rect x="61.7" y="24.6" width="22" height="8.3" rx="4.15"/><path d="M39.1 65.2 50 69.4l10.7-4.4L50 91.3z"/></g></svg><b class="pzt"><em>●</em>Portos<br><em>●</em>Tiport</b></a>
   <button type="button" class="pzo${isMe ? ' pzout' : ''}" id="pzW">${isMe ? PZ_OUT : PZ_IN}</button></div>
 </dialog>

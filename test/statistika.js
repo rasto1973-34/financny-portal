@@ -94,7 +94,7 @@ ${pf.length ? `<section class="bx"><h2>PFA</h2>${tabL(pf)}</section>` : ''}${ti.
 }
 const popis = (a, b) => rezim === 'den' ? `${DNI[dt(a).getUTCDay()]} ${dl(a)} ${dt(a).getUTCFullYear()}` : rezim === 'mesiac' ? `${MES[dt(a).getUTCMonth()]} ${dt(a).getUTCFullYear()}` : `${rozsah(a, b)} ${dt(b).getUTCFullYear()}`;
 const MIESTO = '<p class="note">Mesto je odhad podľa internetového pripojenia, pri mobile často nepresný. Či vznikla zmluva, štatistika nevidí.</p>';
-let pohl = 'stat';   // stat = štatistika webu, tim = tím
+let pohl = location.hash === '#tim' ? 'tim' : 'stat';   // stat = štatistika webu, tim = tím
 function kresli() {
   document.querySelector('.stw').classList.toggle('tim', pohl === 'tim'); document.querySelectorAll('#stH button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === pohl));
   const [a, b] = obdobie(), t = dnes(); document.querySelectorAll('#stR button').forEach(x => x.setAttribute('aria-pressed', x.dataset.r === rezim));
@@ -170,7 +170,7 @@ const straz = () => { if (von) return false; if (prihl()) return true; von = tru
 document.addEventListener('click', () => setTimeout(straz, 0));
 const posun = s => { const [a, b] = obdobie(); if (rezim === 'vlastne') { const n = b - a + 1; vod = Math.max(ZAC, Math.min(a + s * n, dnes() - n + 1)); vdo = Math.min(vod + n - 1, dnes()); return nacitaj(); } kon = rezim === 'den' ? kon + s : rezim === 'tyzden' ? kon + 7 * s : s < 0 ? a - 1 : b + 28; if (rezim === 'mesiac' && s > 0) { const x = dt(a); kon = Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 1) / D; } kon = Math.max(ZAC, Math.min(kon, dnes())); nacitaj(); };
 document.querySelectorAll('#stR button').forEach(x => x.addEventListener('click', () => { if (rezim === x.dataset.r) return; rezim = x.dataset.r; kon = dnes(); nacitaj(); }));
-document.querySelectorAll('#stH button').forEach(x => x.addEventListener('click', () => { if (pohl === x.dataset.v) return; pohl = x.dataset.v; vyb(false); kresli(); }));
+document.querySelectorAll('#stH button').forEach(x => x.addEventListener('click', () => { if (pohl === x.dataset.v) return; pohl = x.dataset.v; history.replaceState(null, '', location.pathname + location.search + (pohl === 'tim' ? '#tim' : '')); vyb(false); kresli(); }));
 $('stPr').addEventListener('click', () => posun(-1)); $('stS').addEventListener('click', () => posun(1)); $('stPdf').addEventListener('click', pdf);
 // výber človeka: vlastný zoznam vo farbe stránky
 const vyb = (o, f) => { const l = $('stTl'); l.hidden = !o; $('stT').setAttribute('aria-expanded', o); if (o) (l.querySelector('[aria-selected=true]') || l.querySelector('button'))?.focus(); else if (f) $('stT').focus(); };
