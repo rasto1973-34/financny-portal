@@ -35,11 +35,11 @@ function poTimoch(sF = true) {
 }
 /* vidno len priamych ľudí; tím pod niekým sa rozbalí kliknutím na jeho riadok (Rasťo 30. 12. 2026). Pamätá si to do zavretia stránky. */
 const otv = new Set(), vidno = c => c.every(i => i === O.ja || otv.has(i));
-/* „iba aktívni“: kto už môže robiť zmluvy a nad ním jeho šéfovia; kliknutie na šéfa tento pohľad ukončí a nechá otvorené, čo bolo vidno */
+/* „iba aktívni“: len tí, čo už môžu robiť zmluvy, šéf tiež len ak môže (Rasťo 30. 12. 2026); kliknutie na šéfa tento pohľad ukončí a nechá otvorené, čo bolo vidno */
 let akt = false;
 function rozbal() {
   const P = poTimoch(), T = P.filter(x => x.n && x.r.id !== O.ja), R = new Map([...document.querySelectorAll('.mt tr[data-i]')].map(t => [t.dataset.i, t]));
-  const A = new Set(P.filter(x => x.r.moze_pracovat && x.r.typ !== 'FIRMA').flatMap(x => [x.r.id, ...x.c]));
+  const A = new Set(P.filter(x => x.r.moze_pracovat).map(x => x.r.id));
   if (akt) { otv.clear(); T.forEach(x => { if (P.some(y => y.c.includes(x.r.id) && A.has(y.r.id))) otv.add(x.r.id); }); }
   P.forEach(x => { R.get(x.r.id).hidden = akt ? x.r.id !== O.ja && !A.has(x.r.id) : !vidno(x.c); }); document.querySelectorAll('.roz').forEach(b => b.setAttribute('aria-expanded', otv.has(b.dataset.r)));
   const a = $('tmN'); if (a) { a.textContent = akt ? 'Ukázať všetkých' : 'Rozbaliť iba aktívnych'; a.setAttribute('aria-pressed', akt); a.onclick = () => { akt = !akt; if (!akt) otv.clear(); rozbal(); }; }
