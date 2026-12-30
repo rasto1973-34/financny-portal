@@ -4,7 +4,8 @@ const LOGO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 211.6 108.4" 
 const S = window.SPOLOCNE || {};
 const ALL = window.PORADCOVIA || {};
 const findAny = v => { v = String(v || '').trim().toLowerCase(); return Object.keys(ALL).find(k => k.toLowerCase() === v && !ALL[k].firma) || null; };
-const findKey = v => { const k = findAny(v); return k && ALL[k].aktivny !== false ? k : null; };   // neaktívny kód = zatiaľ nefunguje
+const findKey = v => { const k = findAny(v); return k && ALL[k].aktivny !== false && !ALL[k].vzor ? k : null; };   // vzorové kódy (V7777, V9999) fungujú len na testovacej, tu by zmluva išla na firmu (Rasťo 30. 12. 2026)
+const TEST = false;   // testovací režim (pás a okno) je na origináli vypnutý
 /* Cloudflare: kto je prihlásený, určuje server (overený kód z e-mailu) – VSG_JA = kód poradcu alebo prázdne. Na GitHube VSG_JA nie je a platí pôvodné správanie. Vzorové kódy fungujú bez overenia. */
 const SRV = typeof window.VSG_JA === 'string', JA = SRV ? findKey(window.VSG_JA) : null;
 if (SRV) try { const m = findKey(localStorage.getItem('vsgPoradca')); if (JA) localStorage.setItem('vsgPoradca', JA); else if (!m || !ALL[m].vzor) localStorage.removeItem('vsgPoradca'); } catch (_) {}
@@ -110,7 +111,7 @@ const PZ_IN = '<i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" c
 /* header */
 const hdr = $('hdr');
 if (hdr) hdr.outerHTML = `
-<div id="test"${S.test ? '' : ' hidden'} role="note"><button type="button" id="tT" aria-expanded="false" aria-controls="tD"><b><i></i>Testovací režim</b><span class="ts"><span class="td">·</span>Tréningové zmluvy si môžete skúšať na seba.</span><em>Viac ▾</em></button><div id="tD" hidden><p>Uzavrite si tréningovú zmluvu na seba alebo na rodinu a vyskúšajte celý proces. Nezaplatená zmluva nevznikne. Po odladení sa web presunie na vsgonline.sk.</p><p>Ak už máte podpísanú zmluvu a ste odoslaní na registráciu do NBS, prihláste sa svojím ID číslom: <a class="tl" href="#poradca">Pre poradcov</a></p><p>Nemáte ešte kód? Pozrite si, ako stránka vyzerá pre poradcu PFA – kód <b>V7777</b>, alebo pre tipéra – kód <b>V9999</b>.</p><p class="tk">Postrehy a nápady posielajte Rastovi: <span class="tb"><a class="tw" href="https://wa.me/421905910910" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>WhatsApp</a></span></p></div></div>
+<div id="test"${TEST ? '' : ' hidden'} role="note"><button type="button" id="tT" aria-expanded="false" aria-controls="tD"><b><i></i>Testovací režim</b><span class="ts"><span class="td">·</span>Tréningové zmluvy si môžete skúšať na seba.</span><em>Viac ▾</em></button><div id="tD" hidden><p>Uzavrite si tréningovú zmluvu na seba alebo na rodinu a vyskúšajte celý proces. Nezaplatená zmluva nevznikne. Po odladení sa web presunie na vsgonline.sk.</p><p>Ak už máte podpísanú zmluvu a ste odoslaní na registráciu do NBS, prihláste sa svojím ID číslom: <a class="tl" href="#poradca">Pre poradcov</a></p><p>Nemáte ešte kód? Pozrite si, ako stránka vyzerá pre poradcu PFA – kód <b>V7777</b>, alebo pre tipéra – kód <b>V9999</b>.</p><p class="tk">Postrehy a nápady posielajte Rastovi: <span class="tb"><a class="tw" href="https://wa.me/421905910910" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>WhatsApp</a></span></p></div></div>
 <header class="top${jeN ? '' : ' am'}"><div class="w hd">
   <a class="lg" href="${isAdv ? 'poistenie.html' : 'index.html'}">${LOGO}</a>
   ${badge}
@@ -289,7 +290,7 @@ $('advf')?.addEventListener('submit', e => {
   e.preventDefault(); if (k2) { over(); return; }
   const k = findKey($('advc').value);
   if (!/^[A-Z]\d{4}$/i.test($('advc').value)) { $('advm').textContent = 'Zadajte 4 číslice svojho ID, napríklad 0009.'; $('otp').classList.add('bad'); return; }
-  if (!k && findAny($('advc').value)) { $('advm').textContent = 'Váš kód ešte nie je aktivovaný. Medzitým si stránku môžete vyskúšať so vzorovým kódom V7777 (PFA) alebo V9999 (tipér).'; $('otp').classList.add('bad'); return; }
+  if (!k && findAny($('advc').value)) { $('advm').textContent = 'Váš kód ešte nie je aktivovaný. Keď bude, dáme vám vedieť.'; $('otp').classList.add('bad'); return; }
   if (!k) { $('advm').textContent = 'Tento kód nepoznáme. Skontrolujte ho, prosím.'; $('otp').classList.add('bad'); return; }
   if (SRV && !ALL[k].vzor) { krok2(k); return; }   // Cloudflare: druhý krok overí server
   try { localStorage.setItem('vsgPoradca', k); } catch(_) {}
@@ -307,7 +308,7 @@ $('tsX')?.addEventListener('click', () => $('tsD').close());
 $('tsD')?.addEventListener('click', e => { if (e.target === $('tsD')) $('tsD').close(); const b = e.target.closest('[data-vz]'); if (b) vzorIn(b.dataset.vz); });
 $('tsLogin')?.addEventListener('click', () => { $('tsD').close(); advOpen(); });
 /* testovací režim: okno sa samo otvorí pri prvej návšteve (na tomto zariadení), kým sa nikto neprihlási */
-if (S.test && !isMe && !location.hash) { let seen = false; try { seen = localStorage.getItem('vsgTestSeen') === '1'; localStorage.setItem('vsgTestSeen', '1'); } catch (_) {} if (!seen) setTimeout(() => { if (!document.querySelector('dialog[open]')) $('tsD').showModal(); }, 700); }
+if (TEST && !isMe && !location.hash) { let seen = false; try { seen = localStorage.getItem('vsgTestSeen') === '1'; localStorage.setItem('vsgTestSeen', '1'); } catch (_) {} if (!seen) setTimeout(() => { if (!document.querySelector('dialog[open]')) $('tsD').showModal(); }, 700); }
 /* päta: prihlásený poradca – ikona na skopírovanie odkazu na stránku (vedľa paletky) */
 if ($('palB')) {   // kopírovanie odkazu: poradca aj návštevník
   $('palB').insertAdjacentHTML('beforebegin', '<button type="button" id="pgCp" class="palb pgcp' + (isMe ? '' : ' pgv') + '" title="Kopírovať odkaz na túto stránku" aria-label="Kopírovať odkaz na túto stránku"><svg class="i-cp" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><svg class="i-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>');
