@@ -53,6 +53,7 @@ function kresli() {
   const j = ja(), n = pn();
   $('tmH').innerHTML = `<h1>Tím <b>${E(j.meno)}</b></h1><p>${typF(j)} · ID: <b class="pfa">${E(j.id)}</b></p>${vTime()}${nbsH(j)}${n ? `<p>Priamy nadriadený: <b>${E(n.meno)}</b>, <span style="white-space:nowrap">ID: <span class="id">${E(n.id)}</span></span></p>` : ''}`;
   $('tmA').innerHTML = `<div class="ako"${O.vyber ? '' : ' style="border:0;padding:0"'}>${O.vyber ? `<label for="tmS">Zobraziť ako</label><select id="tmS">${O.vyber.map(v => `<option value="${E(v.id)}"${v.id === O.ja ? ' selected' : ''}>${E(v.meno)}</option>`).join('')}</select>` : ''}<button type="button" class="pdfb" id="tmPdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10.500l5 5 5-5M4 20h16"/></svg>PDF</button>${O.vyber ? '<p>Presne toto uvidí vybraný človek po prihlásení. Tento výber vidíš len ty.</p>' : ''}</div><div class="zal" role="tablist">${[['tim', 'Môj tím'], ['stat', 'Návštevnosť webu']].map(([k, t]) => `<button type="button" role="tab" aria-selected="${tab === k}" data-t="${k}">${t}</button>`).join('')}</div>`;
+  $('tmP')?.remove();
   $('tmO').innerHTML = tab === 'tim' ? mojTim() : ''; $('tmO').hidden = tab !== 'tim'; $('tmSt').hidden = tab !== 'stat';
   if (tab === 'stat') window.VSG_STT.ukaz(O.ja, j.meno); else window.VSG_STT.zmaz();
   $('tmD').innerHTML = tab === 'stat' && window.VSG_ST && O.ja === window.VSG_JA ? '<p class="nebol"><a class="viac" href="statistika.html">Celá štatistika webu</a><br><a class="viac" href="statistika.html#tim">Prehľad zmlúv, fotiek a odkazov na webe</a></p>' : '';

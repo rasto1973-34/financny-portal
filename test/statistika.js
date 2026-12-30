@@ -160,6 +160,7 @@ function pdf() {
   r.innerHTML = `<header>${logo}<div><h1>Štatistika webu</h1><p>${rozsah(P.a, P.b)} ${dt(P.b).getUTCFullYear()}${P.b === t ? ', do ' + n : ''}${P.tim ? ' · ' + E(P.tim) : ''}</p></div></header><main>${P.strana}${P.praca}${P.osoby.length || P.nebol.length ? `<div class="pb"><h2 class="big">Podrobne: poradcovia</h2>${P.osoby.map(cast).join('')}${P.nebol.length ? `<section class="b"><h3>Bez prihlásenia v tomto období</h3><p>${P.nebol.join(' · ')}</p></section>` : ''}</div>` : ''}${P.ost.length ? `<div class="pb"><h2 class="big">Podrobne: návštevníci</h2>${P.ost.map(cast).join('')}${MIESTO}</div>` : ''}</main>`;
   if (pohl === 'tim') r.innerHTML = `<header>${logo}<div><h1>Tím</h1><p>${dl(t)} ${dt(t).getUTCFullYear()}${P.tim ? ' · ' + E(P.tim) : ''}</p></div></header><main>${P.naWebe}${pavuk()}</main>`;
   document.body.appendChild(r); const st = document.title; document.title = pohl === 'tim' ? `VSG-tim-${iso(t)}` : `VSG-statistika-${iso(P.a)}${P.a === P.b ? '' : '_' + iso(P.b)}`; window.VSG?.stat?.('pdf', 'statistika');
+  if (TS) r.insertAdjacentHTML('beforeend', '<style>@media print{@page{size:A4 portrait;margin:11mm 0 10mm}@page:first{margin-top:0}}</style>');   // Môj tím má inak PDF na šírku
   addEventListener('afterprint', () => { document.title = st; }, {once: true}); setTimeout(() => window.print(), 80);
 }
 /* štatistika len pre práve prihláseného: po odhlásení (aj v inom okne alebo cez tlačidlo Späť) hneď zmizne a prihlásenie sa zruší aj na serveri */
