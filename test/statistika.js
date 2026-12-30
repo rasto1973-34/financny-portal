@@ -119,10 +119,17 @@ async function kodOkno(el, kam, dnu) {
   const okno = h => { el.innerHTML = `<div class="ovr okm"><h2>Potvrďte, že ste to vy</h2>${h}</div>`; }, P = async (a, b) => { try { return await (await fetch(a, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(b)})).json(); } catch (_) { return {t: 'Nepodarilo sa spojiť. Skúste to znova.'}; } };
   const posli = async znova => {
     okno('<p role="status">Posielame vám kód na e-mail…</p>'); const d = await P('/kod-posli', {znova}); if (!el.querySelector('.okm')) return;
-    if (d.cf) return okno(`<p>Kvôli bezpečnosti raz za 24 hodín. Na pracovný e-mail vám príde kód.</p><a class="ovm" href="/prihlasenie?kam=${kam}">Prihlásenie mailom</a>`);
+    /* celý e-mail len vtedy, keď je u nás na webe verejný; inak skrátený od servera */
+    const ve = (window.PORADCOVIA || {})[window.VSG_JA]?.email || '', cely = ve && d.na && ve.replace(/^(.{2}).*@/, '$1•••••@') === d.na ? ve : '', na = cely || d.na || '';
+    if (d.cf) {
+      okno(`<ol class="okk"><li>${cely ? 'Kliknite na tlačidlo, váš e-mail sa skopíruje:' : 'Kliknite na tlačidlo a napíšte svoj pracovný e-mail:'} <b class="okn"></b></li><li>${cely ? 'V ďalšom okne ho vložte do políčka „Email“ (Ctrl+V, na mobile podržte prst)' : 'V ďalšom okne ho zadajte do políčka „Email“'} a stlačte modré tlačidlo.</li><li>Opíšte kód, ktorý vám príde. Platí to 24 hodín.</li></ol><a class="ovm" href="/prihlasenie?kam=${kam}">${cely ? 'Skopírovať e-mail a pokračovať' : 'Pokračovať'}</a>`);
+      el.querySelector('.okn').textContent = na;
+      if (cely) el.querySelector('.ovm').onclick = async e => { e.preventDefault(); const h = e.currentTarget.href; try { await Promise.race([navigator.clipboard.writeText(cely), new Promise(r => setTimeout(r, 800))]); } catch (_) {} location.href = h; };
+      return;
+    }
     if (!d.ok) { okno('<p class="chy" role="alert"></p><button type="button" class="ovm">Skúsiť znova</button>'); el.querySelector('.chy').textContent = d.t || 'Skúste to znova.'; el.querySelector('.ovm').onclick = () => posli(true); return; }
     okno('<p>Zadajte kód z e-mailu, ktorý sme vám poslali na <b class="okn"></b></p><form><input inputmode="numeric" autocomplete="one-time-code" maxlength="7" aria-label="Kód z e-mailu, 6 číslic" placeholder="000000" required><button type="submit" class="ovm">Potvrdiť</button></form><p class="chy" role="alert"></p><p class="okz">Kód platí 10 minút, overenie 24 hodín. Neprišiel? Pozrite aj spam. <button type="button" class="lnk">Poslať nový kód</button></p>');
-    el.querySelector('.okn').textContent = d.na; const i = el.querySelector('input'), c = el.querySelector('.chy'); let caka = false; i.focus({preventScroll: true}); el.querySelector('.lnk').onclick = () => posli(true);
+    el.querySelector('.okn').textContent = na; const i = el.querySelector('input'), c = el.querySelector('.chy'); let caka = false; i.focus({preventScroll: true}); el.querySelector('.lnk').onclick = () => posli(true);
     const over = async () => { const k = i.value.replace(/\D/g, ''); if (caka) return; if (k.length !== 6) { c.textContent = 'Zadajte 6 číslic z e-mailu.'; return; } caka = true; c.textContent = ''; const r = await P('/kod-over', {kod: k}); caka = false; if (r.ok) return dnu(); i.value = ''; c.textContent = r.t || 'Skúste to znova.'; i.focus(); };
     el.querySelector('form').onsubmit = e => { e.preventDefault(); over(); }; i.oninput = () => { if (i.value.replace(/\D/g, '').length === 6) over(); };
   };

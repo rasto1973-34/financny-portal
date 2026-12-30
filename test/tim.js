@@ -123,5 +123,6 @@ const prihl = () => { try { return !!window.VSG_JA && localStorage.getItem('vsgP
 const straz = () => { if (von) return; if (prihl()) return; von = true; cislo++; O = null; $('tmP')?.remove(); document.querySelector('.stw').hidden = true; $('tmH').textContent = '';
   Promise.race([fetch('/odhlasenie', {method: 'POST', keepalive: true}).catch(() => {}), new Promise(r => setTimeout(r, 3000))]).then(() => location.replace('poistenie.html')); };
 ['pageshow', 'focus', 'storage'].forEach(e => addEventListener(e, straz)); document.addEventListener('visibilitychange', straz); document.addEventListener('click', () => setTimeout(straz, 0));
+addEventListener('hashchange', () => location.reload());   // piktogramy v päte na tejto istej stránke
 if (prihl()) nacitaj(); else straz();
 })();

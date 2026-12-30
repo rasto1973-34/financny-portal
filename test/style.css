@@ -1780,3 +1780,5 @@ footer .fbt .pzs svg,.pzstat svg{width:16px;height:16px;fill:none;stroke:current
 @media(hover:hover){footer .fbt .pzs:hover{filter:brightness(1.08)}}footer .fbt .pzs:focus-visible,.pzstat:focus-visible{outline:2px solid #fff;outline-offset:2px}[data-st][hidden]{display:none!important}
 .pzstat{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;margin:14px 0 -4px;border-radius:11px;background:var(--ac);color:var(--nv)!important;font:800 16px Archivo,sans-serif;text-decoration:none!important}.pzstat i{display:flex}.pzstat svg{width:20px;height:20px}
 footer .fbt.fst{align-items:center!important}@media(min-width:1025px){footer .fbt .pzs{height:32px;padding:0 14px;border-radius:8px}}
+/* päta: Môj tím a Návštevnosť webu len ako piktogramy (Rasťo 30. 12. 2026) */
+footer .fbt .pzs{flex:none;width:44px;height:40px;padding:0}footer .fbt .pzs svg{width:20px;height:20px;stroke-width:2.4;stroke-linejoin:round}@media(min-width:1025px){footer .fbt .pzs{width:38px;height:32px}footer .fbt .pzs svg{width:18px;height:18px}}

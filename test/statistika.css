@@ -99,3 +99,6 @@
 }
 .ovr .ovm{display:flex;align-items:center;justify-content:center;height:48px;border-radius:10px;background:var(--ac);color:var(--nv,#06222a);font:700 16px Archivo,sans-serif;text-decoration:none}
 .okm{max-width:420px}.okm form{display:grid;gap:10px;margin:0}.okm .okn{color:#fff;white-space:nowrap}.okm input{width:100%;box-sizing:border-box;height:58px;padding:0 0 0 .3em;border:1px solid var(--fbr,#2c3a40);border-radius:10px;background:#050d10;color:#fff;font:800 28px Archivo,sans-serif;letter-spacing:.3em;text-align:center}.okm input::placeholder{color:#ffffff2e}.ovr button.ovm{width:100%;border:0;cursor:pointer}.okm .okz{margin:12px 0 0;font-size:14px;line-height:1.5}.okm .okz .lnk{padding:0;border:0;background:none;color:var(--ac);font:700 14px Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.okm .okz button.lnk{height:auto;padding:0;border-radius:0;background:none;color:var(--ac);font:700 14px Archivo,sans-serif}
+@media(max-width:420px){#stH{font-size:27px}}
+.okm .okk{margin:0 0 18px;padding:0 0 0 1.3em;color:var(--mut);font-size:15px;line-height:1.5}.okm .okk li{margin:0 0 8px}.okm .okk li::marker{color:var(--ac);font-weight:800}
