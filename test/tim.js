@@ -26,7 +26,7 @@ const kodWeb = r => { const W = window.PORADCOVIA || {}, w = W[r.id]; return !!w
 /* poradie po tímoch: človek a hneď pod ním jeho ľudia, odsadení podľa úrovne; firma riadok nemá, jej ľudia sú hore */
 function poTimoch() {
   const v = [], bol = new Set(), zor = l => [...l].sort((a, b) => b.moze_pracovat - a.moze_pracovat || (b.typ === 'PFA') - (a.typ === 'PFA')), pocet = id => deti(id).reduce((n, r) => n + (r.typ !== 'FIRMA') + pocet(r.id), 0);
-  const f = (r, u) => { if (bol.has(r.id)) return; bol.add(r.id); const hore = r.id === O.ja || r.typ === 'FIRMA'; if (r.typ !== 'FIRMA') v.push({r, u, n: pocet(r.id)}); zor(deti(r.id)).forEach(x => f(x, hore ? 0 : u + 1)); };
+  const f = (r, u) => { if (bol.has(r.id)) return; bol.add(r.id); const hore = r.typ === 'FIRMA'; if (r.typ !== 'FIRMA') v.push({r, u, n: pocet(r.id)}); zor(deti(r.id)).forEach(x => f(x, hore ? 0 : u + 1)); };
   f(ja(), 0); O.ludia.forEach(r => { if (!M.has(r.nadriadeny)) f(r, 0); }); return v;
 }
 function mojTim() {
