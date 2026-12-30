@@ -25,13 +25,14 @@ function mojTim() {
   const vs = O.ludia.filter(r => r.typ !== 'FIRMA'), mo = vs.filter(r => r.moze_pracovat).length;
   return `<h2>Kto už môže robiť zmluvy</h2><p class="pod">${mo} z ${vs.length}, tí majú zelený riadok. PFA potrebuje Portos aj NBS, tipérovi stačí Portos. Kód = má na webe zapnutý vlastný promokód.</p><table class="pr"><thead><tr><th>Meno</th><th>Portos</th><th>Kód</th><th>NBS</th></tr></thead><tbody>${[...vs].sort((a, b) => b.moze_pracovat - a.moze_pracovat).map(r => `<tr${r.moze_pracovat ? ' class="ok"' : ''}><td><b>${E(r.meno)}</b><small>${E(r.id)} · ${TYP[r.typ]}</small>${r.typ === 'T' ? '' : `<span class="r6" ${maSek(r)}>${sek6(r)}</span>`}${r.email ? `<small><a href="mailto:${E(r.email)}">${E(r.email)}</a></small>` : '<small class="chm">e-mail doplníme</small>'}</td><td>${faj(r.aktivny_portos)}</td><td>${faj(kodWeb(r))}</td><td>${r.nbs === 'tipér' ? '<span class="ntr">netreba</span>' : faj(r.nbs === 'áno')}</td></tr>`).join('')}</tbody></table>`;
 }
+const sDel = id => deti(id).filter(r => r.delenie);   // len ľudia, ktorí majú v podkladoch percentá
 function kody() {
-  const sk = []; if (ja().typ === 'T') sk.push(['Tvoj promokód', '', [ja()]]);
-  veduci().forEach(id => sk.push(id === O.ja ? [ja().typ === 'FIRMA' ? 'Priamo pod firmou' : 'Priamo pod tebou', '', deti(id)] : ['Pod: ' + meno(id), id, deti(id)]));
+  const sk = []; if (ja().typ === 'T' && ja().delenie) sk.push(['Tvoj promokód', '', [ja()]]);
+  veduci().filter(id => sDel(id).length).forEach(id => sk.push(id === O.ja ? [ja().typ === 'FIRMA' ? 'Priamo pod firmou' : 'Priamo pod tebou', '', sDel(id)] : ['Pod: ' + meno(id), id, sDel(id)]));
   return `<h2>Percentuálne rozdelenie promokódov</h2><p class="pod">Kto koľko dostane z provízie za zmluvu cez promokód. Veľké číslo je podiel človeka, farebné diely sú podiely nad ním.</p>${sk.map(([n, i, l]) => `<h3>${E(n)} ${i ? `<span>ID: ${E(i)}</span>` : ''}</h3><div class="mr">${l.map(kup).join('')}</div>`).join('')}<div class="leg">${legenda(O.ludia).map(([f, n]) => `<span><i class="${f}"></i>${n.map(E).join(', ')}</span>`).join('')}<span>${ik('PFA')} PFA</span><span>${ik('T')} Tipér</span></div>`;
 }
 /* registrácia: číslo a sektory z registra NBS; tipér sa v NBS nezapisuje */
-const nbsH = r => `<p>${r.typ === 'T' ? 'Tipér, v NBS sa nezapisuje' : r.register ? `NBS: <b>${E(r.register.cislo)}</b> <span style="white-space:nowrap">od ${E(r.register.od)}</span>` : 'NBS: <b>zatiaľ nezapísaný</b>'}</p>${r.typ === 'T' ? '' : `<div class="sek" ${maSek(r)}>${sek6(r, 1)}</div>`}`;
+const nbsH = r => `<p>${r.typ === 'T' ? 'Tipér, v NBS sa nezapisuje' : r.register ? `NBS: <b>${E(r.register.cislo)}</b> <span style="white-space:nowrap">od ${E(r.register.od)}</span>` : r.nbs === 'áno' ? 'NBS: <b>áno</b>' : 'NBS: <b>zatiaľ nezapísaný</b>'}</p>${r.typ === 'T' ? '' : `<div class="sek" ${maSek(r)}>${sek6(r, 1)}</div>`}`;
 const uz = r => `<li><div class="uz${r.id === O.ja ? ' ja' : ''}"><span>${ik(r.typ)} <b>${E(r.meno)}</b></span><span class="id">${E(r.id)}</span></div>${deti(r.id).length ? `<ul>${deti(r.id).map(uz).join('')}</ul>` : ''}</li>`;
 function kresli() {
   const j = ja(), n = pn();
@@ -68,7 +69,7 @@ function schema(id) {   // ak má v každom rade tím najviac jeden človek, kre
 }
 function pdf() {
   $('tmP')?.remove(); const V = veduci(), S = [], logo = (document.querySelector('.lgsvg')?.outerHTML || '').replace(/fill="#fff"/g, 'fill="#14242a"').replace(/fill="var\(--ac[^"]*"/g, 'fill="#0b8f84"');
-  const L = V.length ? V : [O.ja], po = id => V.length ? deti(id) : [ja()];
+  const VD = V.filter(id => sDel(id).length), L = VD.length ? VD : ja().delenie ? [O.ja] : [], po = id => VD.length ? sDel(id) : [ja()];
   const hl = (id, u) => { const r = M.get(id), n = r.id === O.ja ? pn() : M.get(r.nadriadeny), d = r.meno.length; return `<header>${logo}<div><h1 style="font-size:${Math.min(29, 760 / (d + 12)).toFixed(1)}pt">Tím <b>${E(r.meno)}</b> <small>ID: <span class="id">${E(r.id)}</span></small></h1>${n ? `<p>priamy nadriadený: <b>${E(n.meno)}</b>, ID: ${E(n.id)}${r.register ? ` &nbsp;·&nbsp; NBS: <b>${E(r.register.cislo)}</b>` : ''}</p>` : ''}${r.typ === 'T' ? '' : `<p class="srk">${sek6(r, 1)}</p>`}</div><div class="sl">${ik('KT')} Investície<br>${ik('PO')} Poistenie<br>${ik('UV')} Hypotéka</div></header>`; };
   const riad = ja().typ !== 'T', rok = '1. 1. 2027';
   L.forEach(id => { const l = po(id), po1 = l.length > 8 ? 10 : 8; for (let k = 0; k < l.length; k += po1) { const c = l.slice(k, k + po1), leg = legenda(c);
