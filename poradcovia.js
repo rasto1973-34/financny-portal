@@ -42,7 +42,7 @@ window.SPOLOCNE = {
   test:    true                                  // false = skryje žltý pruh „Testovacia verzia“
 };
 
-const PROMO_VSG = '3407-P3659';   // firemný promo kód: má ho každý, kto ešte nemá vlastný od Universalu (kódy sa nikdy nevymýšľajú)
+const PROMO_VSG = '3517-P3659';   // firemný promo kód: má ho každý, kto ešte nemá vlastný od Universalu (kódy sa nikdy nevymýšľajú)
 const KODY_VSG = {
   pzp:   '853ce8103a733efab4c864717ba76ab20012031d',
   kasko: '555ca537833bc4767dcb5e66c525e7920751a35b',
@@ -63,7 +63,7 @@ window.PORADCOVIA = {
     meno:    'VSG – ÚVERY s.r.o.',
     telefon: '+421 948 166 000',
     email:   'vsg@universal.sk',
-    promo:   '3407-P3659',
+    promo:   '3517-P3659',
     kody:    KODY_VSG
   },
 
@@ -111,6 +111,6 @@ window.PORADCOVIA = {
 
   // VZOROVÝ PORADCA na skúšanie (napr. pre tých, čo čakajú na registráciu) – firemný promo kód, zmluvy idú firme
   'V9999': { rola: 'tiper', pod: 'vsg', vzor: true },   // vzorový tipér – na ukážku, ako stránka vyzerá pre tipéra
-  'V7777': { rola: 'PFA', vzor: true, meno: 'Janko Mrkvička', telefon: '0999 123 456', email: 'janko.mrkvicka@vsgonline.sk', promo: '3407-P3659', kody: KODY_VSG },
+  'V7777': { rola: 'PFA', vzor: true, meno: 'Janko Mrkvička', telefon: '0999 123 456', email: 'janko.mrkvicka@vsgonline.sk', promo: '3517-P3659', kody: KODY_VSG },
 
 };
