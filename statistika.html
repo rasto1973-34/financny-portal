@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>/* web sa presťahoval z GitHubu, odkazy s kódom poradcu fungujú ďalej */if(location.hostname==='rasto1973-34.github.io')location.replace('https://vsgonline.pages.dev/'+location.pathname.split('/').pop()+location.search+location.hash)</script>
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612300909"></script>
+<script src="paleta.js?v=202612300947"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg?v=202612272321" type="image/svg+xml">
 <title>Štatistika webu</title>
@@ -12,7 +12,7 @@
 <meta name="description" content="Interný prehľad návštevnosti.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612300909">
+<link rel="stylesheet" href="style.css?v=202612300947">
 <style>
 .ph{padding:26px 0 28px!important}
 .stw{padding-top:22px;padding-bottom:56px}
@@ -94,6 +94,11 @@
 @media(max-width:350px){.stc .rz button{font-size:14px}}
 /* PDF: rovnaký vzhľad ako denná štatistika */
 #stPrn{display:none}
+#stH{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:0}#stH button{margin:0;padding:4px 0 7px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mut);font:inherit;letter-spacing:inherit;cursor:pointer;white-space:nowrap}#stH button[aria-pressed=true]{color:#fff;border-bottom-color:var(--ac)}#stH button:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.stw.tim .rz,.stw.tim .nb,.stw.tim .vl{display:none!important}@media(min-width:760px){.stw.tim .stc .vyb{grid-column:1/span 12!important;grid-row:1!important}.stw.tim .stc .pdfb{grid-row:1!important}}
+#stO .strm,#stO .strm ul{list-style:none;margin:0;padding:0}#stO .strm{max-width:760px}#stO .strm ul{margin-left:11px;padding-left:14px}#stO .strm ul>li{position:relative}#stO .strm ul>li::before{content:"";position:absolute;left:-14px;top:0;bottom:0;border-left:1px solid var(--ac);opacity:.55}#stO .strm ul>li:last-child::before{bottom:auto;height:29px}#stO .strm ul>li::after{content:"";position:absolute;left:-14px;top:29px;width:14px;border-top:1px solid var(--ac);opacity:.55}
+#stO .uz{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;margin:0;padding:6px 13px;border:1px solid color-mix(in srgb,var(--ac) 30%,transparent);background:color-mix(in srgb,var(--ac) 5%,transparent)}#stO .strm li{padding-top:6px}#stO .uz b{display:block;color:#fff;font-size:15px;font-weight:400;line-height:1.3}#stO .uz small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4}#stO .uz em{color:#ffb347;font-style:normal}#stO .uz.pfa{background:color-mix(in srgb,var(--ac) 16%,transparent);border-color:color-mix(in srgb,var(--ac) 65%,transparent)}#stO .uz.pfa b,#stO .uz.fi b{font-weight:800}#stO .uz.fi{border:2px solid var(--ac)}#stO .uz.ck{border-style:dashed;background:none}#stO .uz.ck b{color:var(--mut)}
+#stO .uz .zel,#stO .lgs .zel{flex:none;display:inline-block;width:9px;height:9px;border-radius:50%;background:#2ee68a;box-shadow:0 0 6px #2ee68a}#stO .uz .cer,#stO .lgs .cer{background:#ff4d5e;box-shadow:0 0 6px #ff4d5e}#stO .lgs{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 6px;color:var(--mut);font-size:13px}#stO .lgs .zel{margin-right:7px}
 @media print{
   @page{size:A4 portrait;margin:11mm 0 10mm}@page:first{margin-top:0}
   html,html.dark{color-scheme:light!important}html,body{background:#fff!important;height:auto!important;padding:0!important;margin:0!important}body>*:not(#stPrn){display:none!important}
@@ -113,7 +118,7 @@
 <body data-page="statistika">
 <div id="hdr"></div>
 
-<section class="ph" style="background:var(--navy)"><div class="w"><small>Partnerská zóna</small><h1>Štatistika webu</h1></div></section>
+<section class="ph" style="background:var(--navy)"><div class="w"><small>Partnerská zóna</small><h1 id="stH"><button type="button" data-v="stat" aria-pressed="true">Štatistika webu</button><button type="button" data-v="tim" aria-pressed="false">Tím</button></h1></div></section>
 <div class="w stw">
   <div class="stc">
     <div class="rz" id="stR" role="group" aria-label="Obdobie"><button type="button" data-r="den" aria-pressed="true">Deň</button><button type="button" data-r="tyzden" aria-pressed="false">Týždeň</button><button type="button" data-r="mesiac" aria-pressed="false">Mesiac</button><button type="button" data-r="vlastne" aria-pressed="false">Vlastné</button></div>
@@ -125,8 +130,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="poradcovia.js?v=202612300909"></script>
-<script src="common.js?v=202612300909"></script>
-<script src="statistika.js?v=202612300909"></script>
+<script src="poradcovia.js?v=202612300947"></script>
+<script src="common.js?v=202612300947"></script>
+<script src="statistika.js?v=202612300947"></script>
 </body>
 </html>
