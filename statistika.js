@@ -52,8 +52,8 @@ function navstevy(u, L) {
   });
 }
 /* ---------- prehľad: tie isté tabuľky na obrazovke aj v PDF ---------- */
-const vlastne = k => { const p = (window.PORADCOVIA || {})[k]?.promo; return !!p && !/-P\d+$/.test(p); };   // vlastný promo kód; firemný (…-P3659) sa neráta
-const sum = (l, f) => l.reduce((a, x) => a + f(x), 0), promo = (L, k) => L[k]?.promo || k;
+const vlastne = k => { const p = (window.PORADCOVIA || {})[k]?.promo; return !!p && p !== window.PORADCOVIA.vsg.promo; };   // vlastný promo kód; spoločný firemný sa neráta
+const sum = (l, f) => l.reduce((a, x) => a + f(x), 0), promo = (L, k) => { const p = L[k]?.promo; return !p ? k : p.endsWith(k) ? p : k + ' · ' + p; };
 function prehlad() {
   const [a, b] = obdobie(), U = useky(a, b), L = {}; DATA.l.forEach(x => { if (x.k) L[x.k] = x; });
   const pod = k => [k, ...DATA.l.filter(x => x.k && x.pod === k && x.k !== k).flatMap(x => pod(x.k))], T = !tim ? null : tim === NASE || tim === NITRA ? [tim] : pod(tim), vT = k => !T || T.includes(k);
@@ -71,8 +71,13 @@ function prehlad() {
   // ešte neaktívni: zošednuté okienka v samostatnej časti na spodku
   const nea = r => { const l = DATA.l.filter(x => x.s === 0 && x.r === r && (!T || T.includes(x.pod))).sort((x, y) => (x.k || 'Z').localeCompare(y.k || 'Z')); return l.length ? `<h3 class="nh">${r === 'pfa' ? 'PFA' : 'Tipéri'} (${l.length})</h3><div class="sh">${l.map(x => `<div><b>${E(x.m)}</b><small>${[x.k, x.z].filter(Boolean).map(E).join(' · ') || 'ID ešte nemá'}</small></div>`).join('')}</div>` : ''; }, nn2 = nea('pfa') + nea('tip');
   // čo už má PFA na webe: berie sa z poradcovia.js, takže je vždy aktuálne
-  const WEB = window.PORADCOVIA || {}, an = (v, h, t = 'áno') => `<td class="${v ? 'y' : 'z'}" data-h="${h}">${v ? t : 'chýba'}</td>`, pw = DATA.l.filter(x => x.k && x.r === 'pfa' && x.s !== 2 && (!T || T.includes(x.k))).sort((x, y) => x.k.localeCompare(y.k));
-  const naWebe = pw.length ? `<section class="bx nw2"><h2>Čo už má PFA na webe</h2><table class="wb"><thead><tr><th>Meno</th><th>NBS</th><th>Foto</th><th>Promo linky</th><th>Web</th></tr></thead><tbody>${pw.map(x => { const a = WEB[x.k] || {}; return `<tr><td class="jm"><b>${E(x.m)}</b><small>${E(x.k)}</small></td>${an(x.z === 'v NBS', 'NBS')}${an(a.foto, 'Foto')}${an(vlastne(x.k), 'Promo linky', E(a.promo || ''))}<td class="${x.s ? 'y' : 'z'}" data-h="Web">${x.s ? 'zapnutý' : 'vypnutý'}</td></tr>`; }).join('')}</tbody></table>${pw.some(x => /\*$/.test(x.m)) ? '<p class="f">* PFA, v poistení ako tipér</p>' : ''}</section>` : '';
+  const WEB = window.PORADCOVIA || {}, an = (v, h, t = 'áno') => `<td class="${v ? 'y' : 'z'}" data-h="${h}">${v ? t : 'chýba'}</td>`, pw = DATA.l.filter(x => x.k && x.s !== 2 && (!T || T.includes(x.k))).sort((x, y) => x.k.localeCompare(y.k)), hv = x => /\*$/.test(x.m);
+  // stav zmluvy z databázy: podpísaná / v Universale = hotovo zelenou, na čo sa ešte čaká oranžovou
+  const zml = z => /^v NBS|podpísan/.test(z) ? ['y', 'podpísaná'] : /Universal/i.test(z) ? ['y', 'v Universale'] : /podpis/.test(z) ? ['ora', 'čaká na podpis'] : z ? ['ora', z] : ['z', 'neuvedené'];
+  const web1 = x => `<td class="${x.s ? 'y' : 'z'}" data-h="Web">${x.s ? 'zapnutý' : 'vypnutý'}</td>`, pr1 = x => an(vlastne(x.k), 'Promo linky', E((WEB[x.k] || {}).promo || '')), men = (x, d = '') => `<td class="jm"><b>${E(x.m)}</b><small>${E(x.k)}${d}</small></td>`;
+  const pwP = pw.filter(x => x.r === 'pfa'), pwT = pw.filter(x => x.r === 'tip'), pocz = pwT.filter(x => zml(x.z)[0] === 'y').length;
+  const naWebe = (pwP.length ? `<section class="bx nw2"><h2>Čo už má PFA na webe</h2><table class="wb"><thead><tr><th>Meno</th><th>NBS</th><th>Foto</th><th>Promo linky</th><th>Web</th></tr></thead><tbody>${pwP.map(x => `<tr>${men(x)}${an(x.z === 'v NBS', 'NBS')}${an((WEB[x.k] || {}).foto, 'Foto')}${pr1(x)}${web1(x)}</tr>`).join('')}</tbody></table>${pwP.some(hv) ? '<p class="f">* PFA, v poistení ako tipér</p>' : ''}</section>` : '')
+    + (pwT.length ? `<section class="bx nw3"><h2>Čo už majú tipéri na webe</h2><p class="f">Web zapnutý ${pwT.filter(x => x.s).length} z ${pwT.length} · zmluva hotová ${pocz} z ${pwT.length}</p><table class="wb"><thead><tr><th>Meno</th><th>Zmluva</th><th>Promo linky</th><th>Web</th></tr></thead><tbody>${pwT.map(x => { const [c, t] = zml(x.z); return `<tr>${men(x)}<td class="${c}" data-h="Zmluva">${E(t)}</td>${pr1(x)}${web1(x)}</tr>`; }).join('')}</tbody></table></section>` : '');
   const neakt = nn2 && `<section class="bx nea"><h2>Ešte neaktívni</h2>${nn2}</section>`;
   const strana = `<div class="k"><div><b>${pf.filter(c => jeho(c).length).length} z ${pf.length}</b><span>PFA prihlásených</span></div><div><b>${ti.filter(c => jeho(c).length).length} z ${ti.length}</b><span>tipérov prihlásených</span></div><div><b>${na.length}</b><span>návštev s činnosťou</span></div><div><b>${sum(nav, v => +v.tel)}</b><span>klikov na telefón</span></div></div>
 ${pf.length ? `<section class="bx"><h2>PFA</h2>${tabL(pf)}</section>` : ''}${ti.length ? `<section class="bx"><h2>Tipéri</h2>${tabL(ti)}</section>` : ''}

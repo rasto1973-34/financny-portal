@@ -80,12 +80,34 @@ window.PORADCOVIA = {
   'V0022': { rola: 'PFA', inicialy: 'JT', meno: 'Jaroslav Tunák', foto: 'foto/V0022.jpg?v=3', fotoSuhlas: 'ano', telefon: '0907 663 920', nbs: '296505', promo: '3478-V0022', kody: KODY_VSG },
   'V1111': { rola: 'PFA', inicialy: 'RH', meno: 'Richard Hudec', telefon: '0905 910 986', nbs: '296508', promo: '3485-V1111', kody: KODY_VSG },
   'V0018': { rola: 'PFA', inicialy: 'VM', meno: 'Vladimír Mulik', foto: 'foto/V0018.jpg?v=2', fotoSuhlas: 'ano', telefon: '0905 240 927', promo: PROMO_VSG, kody: KODY_VSG },
-  'V1601': { aktivny: false, rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
-  'V1679': { aktivny: false, rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
-  'V2022': { aktivny: false, rola: 'tiper', pod: 'vsg' },       // tipér priamo pod VSG – ÚVERY s.r.o.
   'V1198': { aktivny: false, rola: 'PFA', inicialy: 'MV', meno: 'Miloš Vágner', telefon: '0911 542 450', promo: PROMO_VSG, kody: KODY_VSG },
   'V1194': { rola: 'PFA', inicialy: 'LC', meno: 'Lívia Csóka', telefon: '0907 218 457', promo: '3488-V1194', kody: KODY_VSG },
   'V1792': { rola: 'PFA', inicialy: 'AP', meno: 'Andrii Poida', telefon: '0950 773 196', nbs: '296520', nbsFirma: 'AYP Management s. r. o.', promo: PROMO_VSG, kody: KODY_VSG },
+
+  // TIPÉRI s vlastným promo kódom (skutočné kódy, zapnutí 30. 12. 2026); kontakt a kalkulačky má firma
+  'V1601': { rola: 'tiper', pod: 'vsg', promo: '3511-P3659' },
+  'V1679': { rola: 'tiper', pod: 'vsg', promo: '3512-P3659' },
+  'V2001': { rola: 'tiper', pod: 'vsg', promo: '3492-P3659' },
+  'V2002': { rola: 'tiper', pod: 'vsg', promo: '3493-P3659' },
+  'V2003': { rola: 'tiper', pod: 'vsg', promo: '3494-P3659' },
+  'V2004': { rola: 'tiper', pod: 'vsg', promo: '3495-P3659' },
+  'V2005': { rola: 'tiper', pod: 'vsg', promo: '3496-P3659' },
+  'V2006': { rola: 'tiper', pod: 'vsg', promo: '3497-P3659' },
+  'V2007': { rola: 'tiper', pod: 'vsg', promo: '3513-P3659' },
+  'V2008': { rola: 'tiper', pod: 'vsg', promo: '3498-P3659' },
+  'V2009': { rola: 'tiper', pod: 'vsg', promo: '3491-P3659' },
+  'V2010': { rola: 'tiper', pod: 'vsg', promo: '3499-P3659' },
+  'V2011': { rola: 'tiper', pod: 'vsg', promo: '3510-P3659' },
+  'V2012': { rola: 'tiper', pod: 'vsg', promo: '3500-P3659' },
+  'V2013': { rola: 'tiper', pod: 'vsg', promo: '3501-P3659' },
+  'V2015': { rola: 'tiper', pod: 'vsg', promo: '3502-P3659' },
+  'V2016': { rola: 'tiper', pod: 'vsg', promo: '3503-P3659' },
+  'V2017': { rola: 'tiper', pod: 'vsg', promo: '3504-P3659' },
+  'V2018': { rola: 'tiper', pod: 'vsg', promo: '3505-P3659' },
+  'V2019': { rola: 'tiper', pod: 'vsg', promo: '3509-P3659' },
+  'V2020': { rola: 'tiper', pod: 'vsg', promo: '3506-P3659' },
+  'V2021': { rola: 'tiper', pod: 'vsg', promo: '3508-P3659' },
+  'V2022': { rola: 'tiper', pod: 'vsg', promo: '3507-P3659' },
 
   // VZOROVÝ PORADCA na skúšanie (napr. pre tých, čo čakajú na registráciu) – firemný promo kód, zmluvy idú firme
   'V9999': { rola: 'tiper', pod: 'vsg', vzor: true },   // vzorový tipér – na ukážku, ako stránka vyzerá pre tipéra
