@@ -79,7 +79,7 @@ window.PORADCOVIA = {
   'V0015': { rola: 'PFA', inicialy: 'JŠ', meno: 'Jaroslav Švantner', foto: 'foto/V0015.jpg?v=4', fotoSuhlas: 'ano', telefon: '0915 983 819', nbs: '296501', promo: '3473-V0015', kody: KODY_VSG },
   'V0022': { rola: 'PFA', inicialy: 'JT', meno: 'Jaroslav Tunák', foto: 'foto/V0022.jpg?v=3', fotoSuhlas: 'ano', telefon: '0907 663 920', nbs: '296505', promo: '3478-V0022', kody: KODY_VSG },
   'V1111': { rola: 'PFA', inicialy: 'RH', meno: 'Richard Hudec', telefon: '0905 910 986', nbs: '296508', promo: '3485-V1111', kody: KODY_VSG },
-  'V0018': { aktivny: false, rola: 'PFA', inicialy: 'VM', meno: 'Vladimír Mulik', foto: 'foto/V0018.jpg?v=2', fotoSuhlas: 'ano', telefon: '0905 240 927', promo: PROMO_VSG, kody: KODY_VSG },
+  'V0018': { rola: 'PFA', inicialy: 'VM', meno: 'Vladimír Mulik', foto: 'foto/V0018.jpg?v=2', fotoSuhlas: 'ano', telefon: '0905 240 927', promo: '3515-V0018', kody: KODY_VSG },
   'V1198': { aktivny: false, rola: 'PFA', inicialy: 'MV', meno: 'Miloš Vágner', telefon: '0911 542 450', promo: PROMO_VSG, kody: KODY_VSG },
   'V1194': { rola: 'PFA', inicialy: 'LC', meno: 'Lívia Csóka', telefon: '0907 218 457', promo: '3488-V1194', kody: KODY_VSG },
   'V1792': { aktivny: false, rola: 'PFA', inicialy: 'AP', meno: 'Andrii Poida', telefon: '0950 773 196', nbs: '296520', nbsFirma: 'AYP Management s. r. o.', promo: PROMO_VSG, kody: KODY_VSG },
