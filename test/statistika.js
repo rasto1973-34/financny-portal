@@ -131,7 +131,7 @@ async function kodOkno(el, kam, dnu) {
 window.VSG_KOD = kodOkno;
 function overDnes() {
   DATA = null; $('stPrn')?.remove(); $('stPdf').disabled = true;
-  kodOkno($('stO'), 'stat', nacitaj);
+  document.body.classList.add('neover'); kodOkno($('stO'), 'stat', nacitaj);
 }
 async function nacitaj(tichy) {
   const [a, b] = obdobie(), c = ++pocitam; if (!tichy) { DATA = null; $('stO').innerHTML = '<p class="cakaj" role="status">Načítavam…</p>'; $('stPdf').disabled = true; } kresli();
@@ -139,7 +139,7 @@ async function nacitaj(tichy) {
     const r = await fetch(`${TS ? `/tim-stat?ako=${encodeURIComponent(TS)}&` : '/statistika-data?'}od=${polnoc(a)}&do=${polnoc(b + 1)}`, {cache: 'no-store'}); if (c !== pocitam) return;
     if (r.status === 401) { overDnes(); return; }
     if (r.status === 403) { $('stO').innerHTML = '<p class="cakaj">Prihlásenie vypršalo. Prihláste sa, prosím, znova v Partnerskej zóne.</p>'; return; }
-    if (!r.ok) throw 0; const d = await r.json(); if (c !== pocitam) return; DATA = d; denD = dnes(); if (tim && !DATA.l.some(x => x.k === tim)) tim = ''; $('stPdf').disabled = false; kresli();
+    if (!r.ok) throw 0; const d = await r.json(); if (c !== pocitam) return; document.body.classList.remove('neover'); DATA = d; denD = dnes(); if (tim && !DATA.l.some(x => x.k === tim)) tim = ''; $('stPdf').disabled = false; kresli();
   } catch (_) { if (c === pocitam && !tichy) { $('stO').innerHTML = '<p class="cakaj">Nepodarilo sa načítať údaje. <button type="button" class="lnk" id="stZ">Skúsiť znova</button></p>'; $('stZ').addEventListener('click', () => nacitaj()); } }
 }
 /* štruktúra na stránke: strom, kto je pod kým, s ID, promo kódom, stavom zmluvy a svetielkom webu */
@@ -167,7 +167,7 @@ function pavuk() {
 function pdf() {
   const P = prehlad(), t = dnes(), n = new Date(Date.now() + ofs(Date.now())).toISOString().slice(11, 16), logo = (document.querySelector('.lgsvg')?.outerHTML || '');
   $('stPrn')?.remove(); const r = document.createElement('div'); r.id = 'stPrn'; const cast = (x, i, a) => `<section class="b${a === P.osoby ? ' os-b' : ''}"><div class="h"><h3>${x.h}</h3><span>${x.s}</span></div>${x.t}</section>`;
-  r.innerHTML = `<header>${logo}<div><h1>Štatistika webu</h1><p>${rozsah(P.a, P.b)} ${dt(P.b).getUTCFullYear()}${P.b === t ? ', do ' + n : ''}${P.tim ? ' · ' + E(P.tim) : ''}</p></div></header><main>${P.strana}${P.praca}${P.osoby.length || P.nebol.length ? `<div class="pb"><h2 class="big">Podrobne: poradcovia</h2>${P.osoby.map(cast).join('')}${P.nebol.length ? `<section class="b"><h3>Bez prihlásenia v tomto období</h3><p>${P.nebol.join(' · ')}</p></section>` : ''}</div>` : ''}${P.ost.length ? `<div class="pb"><h2 class="big">Podrobne: návštevníci</h2>${P.ost.map(cast).join('')}${MIESTO}</div>` : ''}</main>`;
+  r.innerHTML = `<header>${logo}<div><h1>Návštevnosť webu</h1><p>${rozsah(P.a, P.b)} ${dt(P.b).getUTCFullYear()}${P.b === t ? ', do ' + n : ''}${P.tim ? ' · ' + E(P.tim) : ''}</p></div></header><main>${P.strana}${P.praca}${P.osoby.length || P.nebol.length ? `<div class="pb"><h2 class="big">Podrobne: poradcovia</h2>${P.osoby.map(cast).join('')}${P.nebol.length ? `<section class="b"><h3>Bez prihlásenia v tomto období</h3><p>${P.nebol.join(' · ')}</p></section>` : ''}</div>` : ''}${P.ost.length ? `<div class="pb"><h2 class="big">Podrobne: návštevníci</h2>${P.ost.map(cast).join('')}${MIESTO}</div>` : ''}</main>`;
   if (pohl === 'tim') r.innerHTML = `<header>${logo}<div><h1>Tím</h1><p>${dl(t)} ${dt(t).getUTCFullYear()}${P.tim ? ' · ' + E(P.tim) : ''}</p></div></header><main>${P.naWebe}${pavuk()}</main>`;
   document.body.appendChild(r); const st = document.title; document.title = pohl === 'tim' ? `VSG-tim-${iso(t)}` : `VSG-statistika-${iso(P.a)}${P.a === P.b ? '' : '_' + iso(P.b)}`; window.VSG?.stat?.('pdf', 'statistika');
   if (TS) r.insertAdjacentHTML('beforeend', '<style>@media print{@page{size:A4 portrait;margin:11mm 0 10mm}@page:first{margin-top:0}}</style>');   // Môj tím má inak PDF na šírku

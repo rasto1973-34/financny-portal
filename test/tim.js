@@ -61,7 +61,7 @@ function kresli() {
   $('tmP')?.remove();
   $('tmO').innerHTML = tab === 'tim' ? mojTim() : ''; $('tmO').hidden = tab !== 'tim'; $('tmSt').hidden = tab !== 'stat';
   if (tab === 'stat') window.VSG_STT.ukaz(O.ja, j.meno); else window.VSG_STT.zmaz();
-  $('tmD').innerHTML = tab === 'stat' && window.VSG_ST && O.ja === window.VSG_JA ? '<p class="nebol"><a class="viac" href="statistika.html">Celá štatistika webu</a><br><a class="viac" href="statistika.html#tim">Prehľad zmlúv, fotiek a odkazov na webe</a></p>' : '';
+  $('tmD').innerHTML = tab === 'stat' && window.VSG_ST && O.ja === window.VSG_JA ? '<p class="nebol"><a class="viac" href="statistika.html">Návštevnosť celého webu</a><br><a class="viac" href="statistika.html#tim">Prehľad zmlúv, fotiek a odkazov na webe</a></p>' : '';
   $('tmO').insertAdjacentHTML('beforeend', `<div class="pdfd"><button type="button" class="pdfb" id="tmPdf2">${$('tmPdf').innerHTML.replace('PDF', 'Stiahnuť PDF')}</button><p>V PDF sú aj telefóny a e-maily ľudí v tíme.</p></div>`);
   if (tab === 'tim') { rozbal(); document.querySelectorAll('.mt tr.sef').forEach(t => { const i = t.dataset.i; if (i !== O.ja) { t.classList.add('klik'); t.addEventListener('click', e => { if (e.target.closest('a')) return; if (akt) akt = false; else otv.has(i) ? otv.delete(i) : otv.add(i); rozbal(); }); } }); }
   $('tmPdf').addEventListener('click', pdf); $('tmPdf2').addEventListener('click', pdf); $('tmS')?.addEventListener('change', e => { ako = e.target.value; try { sessionStorage.setItem('vsgTimAko', ako); } catch (_) {} nacitaj(); });
