@@ -26,7 +26,7 @@ const faj = a => a ? '<svg class="fj" viewBox="0 0 24 24" role="img" aria-label=
 const kodWeb = r => { const W = window.PORADCOVIA || {}, w = W[r.id]; return !!w && w.aktivny !== false && !!w.promo && w.promo !== W.vsg?.promo; };   // vlastný kód naozaj zapnutý na webe
 /* rozdelenie promokódu ako malý pásik: posledný, farebný diel je podiel človeka, sivé sú nad ním; len kto má percentá v podkladoch */
 const pasik = r => { if (!r.delenie) return ''; const d = r.delenie.filter(x => x.percent), k = x => x.id ? (pn() && x.id === pn().id ? pn().meno : M.get(x.id)?.meno || x.id) : 'vyššie v línii';
-  return `<span class="dl" role="img" aria-label="Rozdelenie promokódu: ${d.map(x => `${E(k(x))} ${x.percent} %`).join(', ')}">${d.map((x, i) => `<i${i === d.length - 1 ? ' class="moj"' : ''} style="flex-grow:${x.percent}" data-tip="${E(k(x))}: ${x.percent} %">${x.percent}${i === d.length - 1 ? '%' : ''}</i>`).join('')}</span>`; };
+  return `<span class="dlp" role="img" aria-label="Rozdelenie promokódu: ${d.map(x => `${E(k(x))} ${x.percent} %`).join(', ')}">${d.map((x, i) => `<i${i === d.length - 1 ? ' class="moj"' : ''} style="flex-grow:${x.percent}" data-tip="${E(k(x))}: ${x.percent} %">${x.percent}${i === d.length - 1 ? '%' : ''}</i>`).join('')}</span>`; };
 /* poradie po tímoch: človek a hneď pod ním jeho ľudia, odsadení podľa úrovne; firma riadok nemá, jej ľudia sú hore */
 function poTimoch() {
   const v = [], bol = new Set(), zor = l => [...l].sort((a, b) => b.moze_pracovat - a.moze_pracovat || (b.typ === 'PFA') - (a.typ === 'PFA')), pocet = id => deti(id).reduce((n, r) => n + (r.typ !== 'FIRMA') + pocet(r.id), 0);
@@ -53,24 +53,15 @@ function kresli() {
   const j = ja(), n = pn();
   $('tmH').innerHTML = `<h1>Tím <b>${E(j.meno)}</b></h1><p>${typF(j)} · ID: <b class="pfa">${E(j.id)}</b></p>${vTime()}${nbsH(j)}${n ? `<p>Priamy nadriadený: <b>${E(n.meno)}</b>, <span style="white-space:nowrap">ID: <span class="id">${E(n.id)}</span></span></p>` : ''}`;
   $('tmA').innerHTML = `<div class="ako"${O.vyber ? '' : ' style="border:0;padding:0"'}>${O.vyber ? `<label for="tmS">Zobraziť ako</label><select id="tmS">${O.vyber.map(v => `<option value="${E(v.id)}"${v.id === O.ja ? ' selected' : ''}>${E(v.meno)}</option>`).join('')}</select>` : ''}<button type="button" class="pdfb" id="tmPdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10.500l5 5 5-5M4 20h16"/></svg>PDF</button>${O.vyber ? '<p>Presne toto uvidí vybraný človek po prihlásení. Tento výber vidíš len ty.</p>' : ''}</div><div class="zal" role="tablist">${[['tim', 'Môj tím'], ['stat', 'Návštevnosť webu']].map(([k, t]) => `<button type="button" role="tab" aria-selected="${tab === k}" data-t="${k}">${t}</button>`).join('')}</div>`;
-  $('tmO').innerHTML = tab === 'tim' ? mojTim() : '<h2>Návštevnosť webu</h2><p class="pod">Kto bol koľkokrát na webe a koľko klientov prišlo cez jeho odkaz. Dátum je posledná návšteva.</p><div class="dnv" role="group" aria-label="Obdobie">' + [7, 30].map(d => `<button type="button" data-d="${d}" aria-pressed="${d === dni}">${d} dní</button>`).join('') + '</div><div id="tmS2" aria-live="polite"><p class="cakaj">Načítavam…</p></div>' + (window.VSG_ST && O.ja === window.VSG_JA ? '<p class="nebol"><a class="viac" href="statistika.html">Celá štatistika webu</a><br><a class="viac" href="statistika.html#tim">Prehľad zmlúv, fotiek a odkazov na webe</a></p>' : '');
-  if (tab === 'stat') { stat(); document.querySelectorAll('.dnv button').forEach(b => b.addEventListener('click', () => { dni = +b.dataset.d; kresli(); document.querySelector(`.dnv [data-d="${dni}"]`).focus({preventScroll: true}); })); }
+  $('tmO').innerHTML = tab === 'tim' ? mojTim() : ''; $('tmO').hidden = tab !== 'tim'; $('tmSt').hidden = tab !== 'stat';
+  if (tab === 'stat') window.VSG_STT.ukaz(O.ja, j.meno); else window.VSG_STT.zmaz();
+  $('tmD').innerHTML = tab === 'stat' && window.VSG_ST && O.ja === window.VSG_JA ? '<p class="nebol"><a class="viac" href="statistika.html">Celá štatistika webu</a><br><a class="viac" href="statistika.html#tim">Prehľad zmlúv, fotiek a odkazov na webe</a></p>' : '';
   $('tmO').insertAdjacentHTML('beforeend', `<div class="pdfd"><button type="button" class="pdfb" id="tmPdf2">${$('tmPdf').innerHTML.replace('PDF', 'Stiahnuť PDF')}</button><p>V PDF sú aj telefóny a e-maily ľudí v tíme.</p></div>`);
   if (tab === 'tim') { rozbal(); document.querySelectorAll('.mt tr.sef').forEach(t => { const i = t.dataset.i; if (i !== O.ja) { t.classList.add('klik'); t.addEventListener('click', e => { if (e.target.closest('a')) return; otv.has(i) ? otv.delete(i) : otv.add(i); rozbal(); }); } }); }
   $('tmPdf').addEventListener('click', pdf); $('tmPdf2').addEventListener('click', pdf); $('tmS')?.addEventListener('change', e => { ako = e.target.value; try { sessionStorage.setItem('vsgTimAko', ako); } catch (_) {} nacitaj(); });
   document.querySelectorAll('.zal button').forEach(b => b.addEventListener('click', () => { tab = b.dataset.t; history.replaceState(null, '', location.pathname + location.search + (tab === 'stat' ? '#statistika' : '')); kresli(); document.querySelector(`.zal [data-t=${tab}]`).focus({preventScroll: true}); }));
 }
-/* ---------- štatistika tímu: súčty počíta server (/tim-stat) a pošle len vlastnú vetvu ---------- */
-let dni = 7;
 const cas = s => s < 60 ? '< 1 min' : s < 5400 ? Math.round(s / 60) + ' min' : (s / 3600).toFixed(1).replace('.', ',') + ' h', den = t => new Date(t * 1000).toLocaleDateString('sk', {timeZone: 'Europe/Bratislava', day: 'numeric', month: 'numeric'});
-async function stat() {
-  const c = cislo, d = dni, m = O.ja; let S;
-  try { const r = await fetch(`/tim-stat?dni=${d}&ako=${encodeURIComponent(m)}`, {cache: 'no-store'}); if (c !== cislo || von) return; if (r.status === 401) return overDnes(); if (!r.ok) throw 0; S = await r.json(); } catch (_) { S = null; }
-  const el = $('tmS2'); if (c !== cislo || d !== dni || tab !== 'stat' || !O || O.ja !== m || !el) return;
-  if (!S) { el.innerHTML = '<p class="cakaj">Štatistiku sa nepodarilo načítať. Obnovte, prosím, stránku.</p>'; return; }
-  const l = O.ludia.filter(r => r.typ !== 'FIRMA').map(r => ({r, s: S.ludia[r.id]})), b = l.filter(x => x.s.bol || x.s.klienti).sort((x, y) => y.s.bol - x.s.bol || y.s.klienti - x.s.klienti), n = l.filter(x => !x.s.bol && !x.s.klienti), su = k => l.reduce((a, x) => a + x.s[k], 0), mx = Math.max(1, ...b.map(x => x.s.bol));
-  el.innerHTML = `<div class="cis"><div><b>${l.filter(x => x.s.bol).length} z ${l.length}</b><span>ľudí bolo na webe</span></div><div><b>${su('bol')}</b><span>ich návštev</span></div><div><b>${su('klienti')}</b><span>návštev klientov</span></div></div>${b.length ? `<table class="pr"><thead><tr><th>Meno</th><th>Na webe</th><th>Klienti</th><th><span class="skr">Kontakt</span></th></tr></thead><tbody>${b.map(({r, s}) => `<tr><td><b>${E(r.meno)}</b><small><span class="pid">${typF(r)} · ID: <span class="cid">${E(r.id)}</span></span>${s.portos ? ' · otvoril Portos' : ''}</small></td><td><span class="ps"><i style="width:${Math.round(s.bol / mx * 100)}%"></i></span><b>${s.bol}×</b><small>${s.bol ? `${cas(s.cas)}, <span style="white-space:nowrap">${den(s.naposledy)}</span>` : ''}</small></td><td><b>${s.klienti || '–'}</b></td><td>${kont(r)}</td></tr>`).join('')}</tbody></table>` : ''}${n.length ? `<p class="nebol"><b>V tomto období neboli prihlásení (${n.length}):</b> ${n.map(x => E(x.r.meno)).join(', ')}</p>` : ''}<p class="nebol">Klienti sú návštevy cez odkaz človeka. Vaše skúšanie webu sa neráta. Počet zmlúv web nevidí.</p>`;
-}
 /* ---------- PDF podľa firemnej grafiky: A4 na šírku, najprv promokódy každého tímu, potom štruktúry ---------- */
 const POD = ['var(--z1)', 'var(--z3)', 'var(--z2)', 'var(--z1)'], CIA = ['var(--c0)', 'var(--c1)', 'var(--c2)', 'var(--c3)'];
 const krat = m => /s\.\s*r\.\s*o|a\.\s*s\./i.test(m) ? m.replace(/,?\s*(s\.\s*r\.\s*o\.?|a\.\s*s\.?)\s*$/i, '').replace(/^Agentúra\s+/i, '') : m.split(' ').slice(1).join(' ') || m;
@@ -106,9 +97,10 @@ function pdf() {
   document.body.appendChild(r); const t = document.title; document.title = 'VSG-tim-' + O.ja; addEventListener('afterprint', () => { document.title = t; }, {once: true}); setTimeout(() => window.print(), 80);
 }
 /* prihlásenie raz za deň a okamžité zmiznutie po odhlásení, rovnako ako pri štatistike */
+function sprava(h) { window.VSG_STT.zmaz(); $('tmSt').hidden = true; $('tmD').textContent = ''; $('tmO').hidden = false; $('tmO').innerHTML = h; }
 function overDnes() {
   O = null; $('tmP')?.remove(); $('tmA').textContent = '';
-  $('tmO').innerHTML = '<form class="ovr" id="tmF"><h2>Potvrďte, že ste to vy</h2><p>Kvôli bezpečnosti raz za deň.</p><label for="tmK">Deň a mesiac narodenia, napr. 0703</label><div><input id="tmK" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required><button type="submit" class="pdfb">Otvoriť</button></div><p class="chy" id="tmE" role="alert"></p></form>';
+  sprava('<form class="ovr" id="tmF"><h2>Potvrďte, že ste to vy</h2><p>Kvôli bezpečnosti raz za deň.</p><label for="tmK">Deň a mesiac narodenia, napr. 0703</label><div><input id="tmK" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required><button type="submit" class="pdfb">Otvoriť</button></div><p class="chy" id="tmE" role="alert"></p></form>');
   const i = $('tmK'); i.focus({preventScroll: true}); let caka = false;
   const posli = async () => { if (caka) return; if (!/^\d{4}$/.test(i.value)) { $('tmE').textContent = 'Zadajte 4 číslice.'; return; } caka = true; $('tmE').textContent = ''; let d = {};
     try { d = await (await fetch('/overenie', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({kod: window.VSG_JA, pin: i.value})})).json(); } catch (_) {}
@@ -116,14 +108,14 @@ function overDnes() {
   $('tmF').addEventListener('submit', e => { e.preventDefault(); posli(); }); i.addEventListener('input', () => { if (i.value.length === 4) posli(); });
 }
 async function nacitaj() {
-  const c = ++cislo; $('tmP')?.remove(); if (!O) $('tmO').innerHTML = '<p class="cakaj" role="status">Načítavam…</p>';
+  const c = ++cislo; $('tmP')?.remove(); if (!O) sprava('<p class="cakaj" role="status">Načítavam…</p>');
   try {
     let r = await fetch('/tim-data' + (ako ? '?ako=' + encodeURIComponent(ako) : ''), {cache: 'no-store'}); if (c !== cislo) return;
     if (r.status === 401) return overDnes();
     if (r.status === 403 && ako) { ako = ''; try { sessionStorage.removeItem('vsgTimAko'); } catch (_) {} return nacitaj(); }
-    if (r.status === 403) { O = null; $('tmA').textContent = ''; $('tmO').innerHTML = '<p class="cakaj">Prihlásenie vypršalo. Prihláste sa, prosím, znova v Partnerskej zóne.</p>'; return; }
+    if (r.status === 403) { O = null; $('tmA').textContent = ''; sprava('<p class="cakaj">Prihlásenie vypršalo. Prihláste sa, prosím, znova v Partnerskej zóne.</p>'); return; }
     if (!r.ok) throw 0; const d = await r.json(); if (c !== cislo || von) return; O = d; M = new Map(O.ludia.map(x => [x.id, x])); kresli();
-  } catch (_) { if (c === cislo) { O = null; $('tmA').textContent = ''; $('tmO').innerHTML = '<p class="cakaj">Nepodarilo sa načítať údaje. <button type="button" class="lnk" id="tmZ">Skúsiť znova</button></p>'; $('tmZ').addEventListener('click', nacitaj); } }
+  } catch (_) { if (c === cislo) { O = null; $('tmA').textContent = ''; sprava('<p class="cakaj">Nepodarilo sa načítať údaje. <button type="button" class="lnk" id="tmZ">Skúsiť znova</button></p>'); $('tmZ').addEventListener('click', nacitaj); } }
 }
 let von = false;
 const prihl = () => { try { return !!window.VSG_JA && localStorage.getItem('vsgPoradca') === window.VSG_JA; } catch (_) { return false; } };
