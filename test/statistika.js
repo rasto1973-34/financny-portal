@@ -114,9 +114,24 @@ function kresli() {
 }
 /* raz za deň: štatistika si znova vypýta kód z e-mailu (overuje server, tu sa nič neukladá) */
 let denD = 0;
+/* okno s kódom z e-mailu: kód odíde sám, človek opíše 6 číslic. Spoločné aj pre Môj tím (window.VSG_KOD). */
+async function kodOkno(el, kam, dnu) {
+  const okno = h => { el.innerHTML = `<div class="ovr okm"><h2>Potvrďte, že ste to vy</h2>${h}</div>`; }, P = async (a, b) => { try { return await (await fetch(a, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(b)})).json(); } catch (_) { return {t: 'Nepodarilo sa spojiť. Skúste to znova.'}; } };
+  const posli = async znova => {
+    okno('<p role="status">Posielame vám kód na e-mail…</p>'); const d = await P('/kod-posli', {znova}); if (!el.querySelector('.okm')) return;
+    if (d.cf) return okno(`<p>Kvôli bezpečnosti raz za 24 hodín. Na pracovný e-mail vám príde kód.</p><a class="ovm" href="/prihlasenie?kam=${kam}">Prihlásenie mailom</a>`);
+    if (!d.ok) { okno('<p class="chy" role="alert"></p><button type="button" class="ovm">Skúsiť znova</button>'); el.querySelector('.chy').textContent = d.t || 'Skúste to znova.'; el.querySelector('.ovm').onclick = () => posli(true); return; }
+    okno('<p>Zadajte kód z e-mailu, ktorý sme vám poslali na <b class="okn"></b></p><form><input inputmode="numeric" autocomplete="one-time-code" maxlength="7" aria-label="Kód z e-mailu, 6 číslic" placeholder="000000" required><button type="submit" class="ovm">Potvrdiť</button></form><p class="chy" role="alert"></p><p class="okz">Kód platí 10 minút, overenie 24 hodín. Neprišiel? Pozrite aj spam. <button type="button" class="lnk">Poslať nový kód</button></p>');
+    el.querySelector('.okn').textContent = d.na; const i = el.querySelector('input'), c = el.querySelector('.chy'); let caka = false; i.focus({preventScroll: true}); el.querySelector('.lnk').onclick = () => posli(true);
+    const over = async () => { const k = i.value.replace(/\D/g, ''); if (caka) return; if (k.length !== 6) { c.textContent = 'Zadajte 6 číslic z e-mailu.'; return; } caka = true; c.textContent = ''; const r = await P('/kod-over', {kod: k}); caka = false; if (r.ok) return dnu(); i.value = ''; c.textContent = r.t || 'Skúste to znova.'; i.focus(); };
+    el.querySelector('form').onsubmit = e => { e.preventDefault(); over(); }; i.oninput = () => { if (i.value.replace(/\D/g, '').length === 6) over(); };
+  };
+  posli(false);
+}
+window.VSG_KOD = kodOkno;
 function overDnes() {
   DATA = null; $('stPrn')?.remove(); $('stPdf').disabled = true;
-  $('stO').innerHTML = '<div class="ovr"><h2>Potvrďte, že ste to vy</h2><p>Kvôli bezpečnosti raz za 24 hodín. Na pracovný e-mail vám príde kód.</p><a class="ovm" href="/prihlasenie?kam=stat">Prihlásenie mailom</a></div>';
+  kodOkno($('stO'), 'stat', nacitaj);
 }
 async function nacitaj(tichy) {
   const [a, b] = obdobie(), c = ++pocitam; if (!tichy) { DATA = null; $('stO').innerHTML = '<p class="cakaj" role="status">Načítavam…</p>'; $('stPdf').disabled = true; } kresli();

@@ -106,7 +106,7 @@ function pdf() {
 function sprava(h) { window.VSG_STT.zmaz(); $('tmSt').hidden = true; $('tmD').textContent = ''; $('tmO').hidden = false; $('tmO').innerHTML = h; }
 function overDnes() {
   O = null; $('tmP')?.remove(); $('tmA').textContent = '';
-  sprava('<div class="ovr"><h2>Potvrďte, že ste to vy</h2><p>Kvôli bezpečnosti raz za 24 hodín. Na pracovný e-mail vám príde kód.</p><a class="pdfb" href="/prihlasenie?kam=tim">Prihlásenie mailom</a></div>');
+  sprava(''); window.VSG_KOD($('tmO'), 'tim', nacitaj);
 }
 async function nacitaj() {
   const c = ++cislo; $('tmP')?.remove(); if (!O) sprava('<p class="cakaj" role="status">Načítavam…</p>');
