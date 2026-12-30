@@ -81,15 +81,10 @@ function pdf() {
   const r = document.createElement('div'); r.id = 'tmP'; r.innerHTML = S.map(([id, n, t, f], i) => `<section style="--h:${POD[Math.min(3, hlb(id))]}">${hl(id)}<h2>${n}</h2>${t}<footer>${f}<b>Strana ${i + 1} z ${S.length}</b></div></footer></section>`).join('');
   document.body.appendChild(r); const t = document.title; document.title = 'VSG-tim-' + O.ja; addEventListener('afterprint', () => { document.title = t; }, {once: true}); setTimeout(() => window.print(), 80);
 }
-/* prihlásenie raz za deň a okamžité zmiznutie po odhlásení, rovnako ako pri štatistike */
+/* vstup kódom z e-mailu, platí 24 hodín; po odhlásení stránka hneď zmizne */
 function overDnes() {
   O = null; $('tmP')?.remove(); $('tmA').textContent = '';
-  $('tmO').innerHTML = '<form class="ovr" id="tmF"><h2>Potvrďte, že ste to vy</h2><p>Kvôli bezpečnosti raz za deň.</p><label for="tmK">Deň a mesiac narodenia, napr. 0703</label><div><input id="tmK" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required><button type="submit" class="pdfb">Otvoriť</button></div><p class="chy" id="tmE" role="alert"></p></form>';
-  const i = $('tmK'); i.focus({preventScroll: true}); let caka = false;
-  const posli = async () => { if (caka) return; if (!/^\d{4}$/.test(i.value)) { $('tmE').textContent = 'Zadajte 4 číslice.'; return; } caka = true; $('tmE').textContent = ''; let d = {};
-    try { d = await (await fetch('/overenie', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({kod: window.VSG_JA, pin: i.value})})).json(); } catch (_) {}
-    caka = false; if (d.ok) return nacitaj(); i.value = ''; $('tmE').textContent = d.t || 'Overenie sa nepodarilo, skúste to znova.'; i.focus(); };
-  $('tmF').addEventListener('submit', e => { e.preventDefault(); posli(); }); i.addEventListener('input', () => { if (i.value.length === 4) posli(); });
+  $('tmO').innerHTML = '<div class="ovr"><h2>Vstup kódom z e-mailu</h2><p>Zadajte svoj pracovný e-mail, príde vám jednorazový kód. Po jeho zadaní máte vstup 24 hodín.</p><a class="pdfb" href="/prihlasenie?kam=tim">Poslať kód na e-mail</a><p class="chm2">E-mail s kódom posiela Cloudflare. Ak nepríde do minúty, pozrite aj nevyžiadanú poštu.</p></div>';
 }
 async function nacitaj() {
   const c = ++cislo; $('tmP')?.remove(); if (!O) $('tmO').innerHTML = '<p class="cakaj" role="status">Načítavam…</p>';
