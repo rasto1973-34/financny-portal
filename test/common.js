@@ -277,7 +277,6 @@ const krok2 = k => { k2 = k; const z = $('advZ'); $('advD').classList.toggle('k2
   $('advT').innerHTML = k ? 'Deň a mesiac narodenia, napr. 0703' : 'Zadajte svoje ID'; $('otp').setAttribute('aria-label', k ? 'Deň a mesiac narodenia, 4 číslice' : 'Kód poradcu: V a 4 číslice');
   z.hidden = !k; z.textContent = k; z.setAttribute('aria-label', 'Späť, zmeniť ID ' + k); sync(); box[0].focus(); };
 $('advZ')?.addEventListener('click', () => krok2(''));
-if (SRV) $('advD').classList.add('dva');
 const over = async () => { const k = k2, pin = box.map(b => b.value).join(''); if (!/^\d{4}$/.test(pin) || $('otp').dataset.caka) return; $('otp').dataset.caka = 1; $('advm').textContent = ''; let d = {};
   try { d = await (await fetch('/overenie', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({kod: k, pin})})).json(); } catch (_) {}
   delete $('otp').dataset.caka;
@@ -292,7 +291,10 @@ $('advf')?.addEventListener('submit', e => {
   if (!/^[A-Z]\d{4}$/i.test($('advc').value)) { $('advm').textContent = 'Zadajte 4 číslice svojho ID, napríklad 0009.'; $('otp').classList.add('bad'); return; }
   if (!k && findAny($('advc').value)) { $('advm').textContent = 'Váš kód ešte nie je aktivovaný. Medzitým si stránku môžete vyskúšať so vzorovým kódom V7777 (PFA) alebo V9999 (tipér).'; $('otp').classList.add('bad'); return; }
   if (!k) { $('advm').textContent = 'Tento kód nepoznáme. Skontrolujte ho, prosím.'; $('otp').classList.add('bad'); return; }
-  if (SRV && !ALL[k].vzor) { krok2(k); return; }   // Cloudflare: druhý krok overí server
+  if (SRV && !ALL[k].vzor) {   // na web stačí ID; štatistika a tím si pýtajú overenie zvlášť
+    fetch('/vstup', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({kod: k})}).then(r => r.json()).then(d => { if (!d.ok) throw 0; try { localStorage.setItem('vsgPoradca', k); } catch (_) {} stat('prihlasenie', '', k); location.href = 'poistenie.html?p=' + encodeURIComponent(k); })
+      .catch(() => { $('advm').textContent = 'Prihlásenie sa nepodarilo, skúste to znova.'; });
+    return; }
   try { localStorage.setItem('vsgPoradca', k); } catch(_) {}
   stat('prihlasenie', '', k);
   location.href = 'poistenie.html?p=' + encodeURIComponent(k);
