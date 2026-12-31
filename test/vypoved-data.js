@@ -1,7 +1,7 @@
 /* Výpoveď poistenia – § 800, § 802a, § 803 a § 812 Občianskeho zákonníka (znenie od 31. 7. 2026) overené 31. 12. 2026; PZP overené 19. 12. 2026: § 9 zákona 381/2001 Z. z. (znenie od 1. 10. 2026) a § 800 Občianskeho zákonníka (slov-lex.sk); adresy z oficiálnych webov poisťovní.
    Zdroje adries: allianz.sk/kontakty, csob.sk/kontakty/poistovna, generali.sk/kontakt, genertel.sk kontakt, kpas.sk/stranka/kontakt,
    koop.sk/stranka/elektronicka-komunikacia, union.sk/union-kontakty, uniqa.sk/kontakt, wuestenrot.sk/kontakt, pillow.sk/caste-otazky/kontakty, nn.sk, youplus.sk/kontakt, MetLife orsr.sk (31. 12. 2026) */
-/* zo: 1 = iba poistenie osôb (ukáže sa len pri životnom, úrazovom a inom) */
+/* zo: 1 = iba poistenie osôb (ukáže sa len pri životnom a inom) */
 window.VP_POIST = [
   {k: 'Allianz', n: 'Allianz – Slovenská poisťovňa', l: ['Allianz – Slovenská poisťovňa, a.s.'], a: ['Pribinova 19', '811 09 Bratislava']},
   {k: 'ČSOB', n: 'ČSOB Poisťovňa, a.s.', a: ['Žižkova 11', '811 02 Bratislava']},
@@ -57,7 +57,6 @@ const VP_IK = {
   dom: '<path d="M3.500 11.500L12 4l8.500 7.500"/><path d="M5.800 9.800V20h12.400V9.800"/><path d="M10 20v-5.500h4V20"/>',
   zod: '<path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-2.700 6.500a2.800 2.800 0 0 0 5.400 0zM19 7l-2.700 6.500a2.800 2.800 0 0 0 5.400 0z"/>',
   ziv: '<path d="M12 20s-8-4.700-8-10.600A4.400 4.400 0 0 1 12 6.800a4.400 4.400 0 0 1 8 2.600C20 15.300 12 20 12 20z"/>',
-  ura: '<rect x="1.800" y="8" width="20.400" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M12 9.800v4.400M9.800 12h4.400"/>',
   ine: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h.1M12 14h.1M15 14h.1"/>'
 };
 window.VP_DRUHY = {
@@ -67,7 +66,6 @@ window.VP_DRUHY = {
   zodpovednost: {i: VP_IK.zod, k: 'Zodpovednosť', h: 'poistenie zodpovednosti za škodu', co: 'poistenie zodpovednosti za škodu', r: ['vyr', 'dva', 'uda']},
   zivotne: {i: VP_IK.ziv, k: 'Životné', h: 'životné poistenie', co: 'životné poistenie', u: VP_NOVA + ' Pri zmluve so sporením si najprv overte, koľko vám poisťovňa vyplatí. ' + VP_BANKA, r: ['vyrZ', 'dva', 'ods'],
     z: 'Prosím o písomné potvrdenie zániku poistenia, o vrátenie prípadného nespotrebovaného poistného a o vyplatenie odkupnej hodnoty, ak na ňu vznikol nárok.'},
-  urazove: {i: VP_IK.ura, k: 'Úrazové', h: 'úrazové poistenie', co: 'úrazové poistenie', u: VP_NOVA, r: ['vyr', 'dva']},
-  ine: {i: VP_IK.ine, k: 'Iné poistenie', h: '{naz}', co: 'uvedenú poistnú zmluvu ({naz})', naz: 1, r: ['vyr', 'dva', 'uda']}
+  ine: {i: VP_IK.ine, k: 'Iné', h: '{naz}', co: 'uvedenú poistnú zmluvu ({naz})', naz: 1, r: ['vyr', 'dva', 'uda']}
 };
 window.VP_R = VP_R;

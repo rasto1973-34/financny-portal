@@ -214,7 +214,7 @@ if (['investicie','poistenie','hypoteka','pu','vp'].includes(page)) {
 /* Servis pre klienta: namiesto úvodnej fotky dlaždice – poistná udalosť, výpoveď PZP a ďalšie (pripravujeme) */
 if (page === 'pu' || page === 'vp') { const ph = document.querySelector('.ph');
   const SV = [['pu', 'poistna-udalost.html', 'Nahlásiť poistnú udalosť', 'Kam volať a kde nahlásiť škodu', 'octavia'],
-              ['vp', 'vypoved.html', 'Výpoveď poistenia', 'Auto, dom, život aj úraz', 'pzp'],
+              ['vp', 'vypoved.html', 'Výpoveď poistenia', 'Auto, dom, život aj iné', 'pzp'],
               ['x', 'poistenie.html', 'Poistenie online', 'Porovnajte ponuky poisťovní', 'pzp'],   // zatiaľ – neskôr ďalšie služby servisu
               ['x', 'investicie.html', 'Investície', 'Spočítajte si, ako rastú peniaze', 'investicie'],
               ['x', 'hypoteka.html', 'Hypotéka', 'Spočítajte si mesačnú splátku', 'hypoteka']];

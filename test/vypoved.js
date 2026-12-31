@@ -1,4 +1,4 @@
-/* Výpoveď poistenia (PZP, havarijné, majetok, zodpovednosť, životné, úrazové, iné) – vzor listu. Nič sa neodosiela ani neukladá: údaje sú len v tomto okne prehliadača. */
+/* Výpoveď poistenia (PZP, havarijné, majetok, zodpovednosť, životné, iné) – vzor listu. Nič sa neodosiela ani neukladá: údaje sú len v tomto okne prehliadača. */
 {
 const $ = id => document.getElementById(id), esc = VSG.esc;
 
@@ -38,7 +38,7 @@ const dovody = () => $('vpR').innerHTML = D.map((d, i) => `<label class="vp-o"><
 const druh = k => { kSel = k; $('vpA0').classList.remove('nic'); const d = DR[k]; D = d.r.map(x => VR[x]);
   $('vpK').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
   $('vpEw').hidden = !d.ecv; $('vpMw').hidden = !d.adr; $('vpNz').hidden = !d.naz; $('vpU').hidden = !d.u; $('vpU').innerHTML = d.u || '';
-  const oso = /^(zivotne|urazove|ine)$/.test(k); $('vpW').querySelectorAll('button').forEach(b => { b.hidden = !oso && !!P[+b.dataset.i]?.zo; });
+  const oso = /^(zivotne|ine)$/.test(k); $('vpW').querySelectorAll('button').forEach(b => { b.hidden = !oso && !!P[+b.dataset.i]?.zo; });
   if (!oso && P[pSel]?.zo) { pSel = -1; $('vpW').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false')); }
   dovody(); extra(); draw(); };
 $('vpK').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.k === kSel) return; const prvy = !kSel; druh(b.dataset.k); history.replaceState(null, '', location.pathname + location.search + '#' + kSel); arr();
