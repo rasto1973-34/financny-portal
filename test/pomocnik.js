@@ -9,7 +9,7 @@ const P = {
   poistenie: {n: 'poistenie', k: 'p', z: 'l', t: 'Dobrý deň! Viete, ako na to? Pustím vám krátky video návod?', b: [AN, NIE]},
   hypoteka: {n: 'hypoteka', k: 'h', z: 'r', t: 'Dobrý deň! Rátate splátku? Ukážem vám, ako na to.', b: [AN, NIE]},
   investicie: {n: 'investicie', k: 'i', z: 'l', t: 'Dobrý deň! Pozrieme sa, ako môžu rásť peniaze?', b: [AN, NIE]},
-  'poistna-udalost': {n: 'servis', k: 's', z: 'r', t: 'Dobrý deň, hádam sa nič vážne nestalo. Ako vám môžem pomôcť?', b: [['Nahlásiť udalosť', 'udalost'], ['Vypovedať PZP', 'vypoved'], TEL, NIE], ticho: 1},
+  'poistna-udalost': {n: 'servis', k: 's', z: 'r', t: 'Dobrý deň, hádam sa nič vážne nestalo. Ako vám môžem pomôcť?', b: [['Nahlásiť udalosť', 'udalost'], ['Vypovedať poistenie', 'vypoved'], TEL, NIE], ticho: 1},
   vypoved: {n: 'servis', k: 's', z: 'r', t: 'Chcete zmeniť poisťovňu? Pomôžem vám s výpoveďou.', b: [AN, TEL, NIE], ticho: 1}
 }[f];
 const head = document.querySelector('header.top'), VSG = window.VSG;
@@ -93,7 +93,7 @@ const navod = () => document.querySelector('#hMode [data-hm="inc"][aria-pressed=
 const popis = () => { const t = 'Video návod: ' + MENO[navod()]; pq.querySelector('em').firstChild.data = t; pq.setAttribute('aria-label', t); };
 if (P.n === 'hypoteka') { document.querySelector('#hMode')?.addEventListener('click', () => setTimeout(popis)); popis(); }
 pq.addEventListener('click', () => video(navod()));
-const NAD = {poistenie: 'Poistenie online', hypoteka: 'Hypotéka', investicie: 'Investície', 'poistna-udalost': 'Vaša poisťovňa', vypoved: 'Výpoveď PZP'}[f];
+const NAD = {poistenie: 'Poistenie online', hypoteka: 'Hypotéka', investicie: 'Investície', 'poistna-udalost': 'Vaša poisťovňa', vypoved: 'Výpoveď poistenia'}[f];
 const najdi = () => { const w = document.createTreeWalker(document.querySelector('main') || document.body, 4), r = document.createRange(); let m = null;
   while (w.nextNode()) { const n = w.currentNode; if (n.textContent.trim() !== NAD || n.parentElement.closest('header,footer,dialog,#pq,script')) continue; r.selectNodeContents(n); const b = r.getBoundingClientRect(); if (b.width > 20 && b.height > 14 && (!m || b.height > m.b.height)) m = {b, n}; } return m; };
 const umiestni = () => { const m = najdi(); document.querySelectorAll('.pnx').forEach(e => e.classList.remove('pnx')); if (!m) { pq.hidden = true; return; } pq.hidden = false;
