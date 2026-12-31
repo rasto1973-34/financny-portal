@@ -43,7 +43,7 @@ const druh = k => { kSel = k; $('vpA0').classList.remove('nic'); const d = DR[k]
   dovody(); extra(); draw(); };
 $('vpK').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.k === kSel) return; const prvy = !kSel; druh(b.dataset.k); history.replaceState(null, '', location.pathname + location.search + '#' + kSel); arr();
   if (prvy) center(0, false);
-  if (prvy || loop()) $('vpK2').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start'}); });
+  if (loop()) $('vpZv').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start'}); });
 addEventListener('hashchange', () => { const k = location.hash.slice(1); if (DR[k] && k !== kSel) druh(k); });
 
 const reason = () => D[+(document.querySelector('input[name=vpR]:checked')?.value || 0)];
@@ -93,7 +93,7 @@ $('vpS').addEventListener('input', () => { const d = $('vpS').value.replace(/\D/
   const L = obce(); if (L.length && !cMan) $('vpC').value = L[0]; ponuka(); draw(); });
 $('vpC').addEventListener('input', () => { cMan = !!$('vpC').value.trim(); ponuka(); });
 $('vpO').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('vpC').value = b.textContent; cMan = true; ponuka(); draw(); });
-$('vpF').addEventListener('input', draw);
+$('vpA0').addEventListener('input', draw);
 $('vpR').addEventListener('change', () => { extra(); draw(); });
 if (kSel) druh(kSel);
 }
