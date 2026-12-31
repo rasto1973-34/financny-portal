@@ -1797,3 +1797,9 @@ footer .fbt .pomR{cursor:pointer;margin:0;flex:none!important}
 @media(max-width:480px){.vp-dr button{font-size:12.5px;padding:10px 2px}}@media(max-width:375px){.vp-dr{gap:6px}.vp-dr button{font-size:11.5px}}
 @media(min-width:861px){.vp-top{grid-column:1/-1}.vp-ip{display:grid;grid-template-columns:1fr 1fr;gap:12px}#vpNz{max-width:520px}.vp-dr{grid-template-columns:repeat(6,minmax(0,1fr))}.vp-dr button{min-height:104px}}
 .vp-up{max-width:none!important}@media(min-width:701px){footer .fbt .pzs{width:38px;height:32px}footer .fbt .pzs svg{width:18px;height:18px}}
+/* Výpoveď: PDF a Poslať klientovi aj na mobile (31. 12. 2026) */
+.vp-go{display:flex;gap:10px;margin:18px 0 0}.vp-go>*{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;box-sizing:border-box;padding:0 8px;border:1.5px solid var(--ac);border-radius:11px;background:var(--ac);color:var(--nv);font:800 15px Archivo,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.vp-go svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.vp-go svg.wa{stroke:none}
+.vp-go a{background:transparent;color:var(--ac)}.vp-go [hidden]{display:none!important}.vp-go:has([hidden])>*{flex:0 1 280px}.vp-p{scroll-margin-top:84px}.vp-pr{margin:0 0 14px;max-width:none!important}
+@media(max-width:860px){.vp-go:has([hidden])>*{flex:1}}@media(max-width:375px){.vp-go>*{font-size:14px;gap:6px}}
+.vp-pr,.vp-up{text-wrap:pretty}

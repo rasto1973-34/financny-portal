@@ -95,5 +95,22 @@ $('vpC').addEventListener('input', () => { cMan = !!$('vpC').value.trim(); ponuk
 $('vpO').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('vpC').value = b.textContent; cMan = true; ponuka(); draw(); });
 $('vpA0').addEventListener('input', draw);
 $('vpR').addEventListener('change', () => { extra(); draw(); });
+/* Poslať klientovi: poradca výpoveď vyplní a pošle odkaz cez WhatsApp. Údaje sú iba v odkaze za znakom #, nikde na serveri; stránka ich pri otvorení z adresy vymaže (vypoved.html) */
+const POLIA = {n: 'vpN', a: 'vpA', s: 'vpS', c: 'vpC', z: 'vpZ', e: 'vpE', m: 'vpM', t: 'vpNa', i: 'vpIn', j: 'vpIa', x: 'vpXv'};
+const zabal = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const rozbal = t => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
+const odkaz = () => { const o = {}; for (const k in POLIA) { const e = $(POLIA[k]); if (e && e.value.trim() && !e.closest('[hidden]')) o[k] = e.value.trim(); }
+  if (pSel >= 0) o.p = pSel === P.length ? '-' : P[pSel].k; o.r = DR[kSel].r[+(document.querySelector('input[name=vpR]:checked')?.value || 0)];
+  return new URL('vypoved.html' + (VSG.slug ? '?p=' + encodeURIComponent(VSG.slug) : '') + '#' + kSel + '&d=' + zabal(o), location.href).href; };
+const wa = $('vpWa'); wa.hidden = !VSG.isMe;
+const waSet = () => { const ty = VSG.isTip, co = reason().vec ? 'pripravený list pre poisťovňu' : 'pripravenú výpoveď poistenia';
+  wa.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent((ty ? 'Ahoj,\n\nposielam ti ' : 'Dobrý deň,\n\nposielam vám ') + co + '. ' + (ty ? 'Skontroluj údaje, stiahni si PDF, podpíš ho a pošli poisťovni:' : 'Skontrolujte údaje, stiahnite si PDF, podpíšte ho a pošlite poisťovni:') + '\n' + odkaz() + (ty ? '' : '\n\nAk budete mať otázky, kľudne mi odpíšte.')); };
+['pointerdown', 'focus', 'click'].forEach(e => wa.addEventListener(e, waSet));
 if (kSel) druh(kSel);
+if (window.VP_D && kSel) try { const o = rozbal(window.VP_D), set = (k, v) => { const e = $(POLIA[k]); if (e && typeof v === 'string') e.value = v.slice(0, 120); };
+  delete window.VP_D; for (const k in POLIA) if (k !== 'x') set(k, o[k]); cMan = !!o.c;
+  const ri = DR[kSel].r.indexOf(o.r); if (ri > 0) { document.querySelectorAll('input[name=vpR]')[ri].checked = true; extra(); } set('x', o.x);
+  const pi = o.p === '-' ? P.length : P.findIndex(p => p.k === o.p); if (pi >= 0) pick(pi); draw();
+  $('vpPr').hidden = false; setTimeout(() => $('vpPr').closest('section').scrollIntoView({block: 'start'}), 450);
+} catch (_) {}
 }
