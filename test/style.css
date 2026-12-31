@@ -1803,3 +1803,13 @@ footer .fbt .pomR{cursor:pointer;margin:0;flex:none!important}
 .vp-go a{background:transparent;color:var(--ac)}.vp-go [hidden]{display:none!important}.vp-go:has([hidden])>*{flex:0 1 280px}.vp-p{scroll-margin-top:84px}.vp-pr{margin:0 0 14px;max-width:none!important}
 @media(max-width:860px){.vp-go:has([hidden])>*{flex:1}}@media(max-width:375px){.vp-go>*{font-size:14px;gap:6px}}
 .vp-pr,.vp-up{text-wrap:pretty}
+/* Poistná udalosť: piktogramy, poisťovňa, jedna karta (31. 12. 2026) */
+.pu-top{background:var(--crd);border-radius:14px;padding:22px 22px 24px;margin:0 0 20px}.pu-top h2{font-size:20px;margin:6px 0 6px}.pu-top [hidden]{display:none!important}
+.vp-dr.pu-dr{grid-template-columns:repeat(3,minmax(0,1fr))}.vp-dr small{font:500 11.5px/1.25 Archivo,sans-serif;opacity:.78;margin-top:-4px;text-wrap:balance}
+.vp-dr.pu-dr button{min-height:118px;justify-content:flex-start;padding-top:16px}.vp-dr.pu-dr button svg{width:36px;height:36px}
+#puS2{scroll-margin-top:84px}.pu-112{max-width:none!important;margin:16px 0 20px}.pu-112 a{color:var(--ac);font-weight:800;font-size:16px}
+body[data-page=pu] .pu2-ar.l{background:linear-gradient(90deg,var(--crd) 55%,transparent)}body[data-page=pu] .pu2-ar.r{background:linear-gradient(270deg,var(--crd) 55%,transparent)}.pu-top .pu2-sw{margin:10px 0 0}
+.pu2-g.pu-one{grid-template-columns:minmax(0,1fr)}.pu-one .pu2-c h2{font-size:15px!important}.pu-bs{display:grid;gap:10px}.pu-one .pu2-b{margin:0;min-height:52px;box-sizing:border-box}
+.pu-one .pu2-b.pm{min-height:64px}.pu-one .pu2-b.pm b,.pu-one .pu2-b.pm .tn{font-size:16.5px!important}.pu2-b .tn svg{width:18px;height:18px;margin-right:7px;vertical-align:-3px;fill:currentColor}
+.pu-one .pu2-b.on:not(.pm){border-color:var(--ac);color:var(--ac)}.pu-sk{margin:12px 0 0;font-size:13px;color:var(--mut)}#puPb[hidden]{display:none!important}
+@media(min-width:861px){.pu-bs{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.pu-one .pu2-b{min-height:64px}}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>/* web sa presťahoval z GitHubu, odkazy s kódom poradcu fungujú ďalej */if(location.hostname==='rasto1973-34.github.io')location.replace('https://vsgonline.pages.dev/test/'+location.pathname.split('/').pop()+location.search+location.hash)</script>
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612310553k"></script>
+<script src="paleta.js?v=202612310555k"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg?v=202612272321" type="image/svg+xml">
 <title>TESTOVACIA – Nahlásiť poistnú udalosť</title>
@@ -19,24 +19,33 @@
 <meta name="description" content="Kam volať a kde nahlásiť škodu – auto, domácnosť aj cestovné poistenie. Kontakty na poisťovne na jednom mieste.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612310553k">
+<link rel="stylesheet" href="style.css?v=202612310555k">
 </head>
 <body data-page="pu">
 <div id="hdr"></div>
 
-<section class="ph pu-ph"><div class="w"><h1>Nahlásiť poistnú udalosť</h1><p>Vyberte svoju poisťovňu – hneď uvidíte, kam volať a kde nahlásiť škodu.</p></div></section>
+<section class="ph pu-ph"><div class="w"><h1>Nahlásiť poistnú udalosť</h1><p>Vyberte, čo sa stalo, a svoju poisťovňu – hneď uvidíte, kam volať a kde nahlásiť škodu.</p></div></section>
 
 <div class="w pu2">
-  <span class="pu2-l" id="puSl">Vaša poisťovňa</span>
+  <section class="card vstripe pu-top">
+    <span class="vp-k">Krok 1 z 2</span>
+    <h2 id="puTl">Čo sa stalo?</h2>
+    <div class="vp-dr pu-dr" id="puT" role="group" aria-labelledby="puTl"></div>
+    <div id="puS2" hidden>
+    <p class="vp-tip pu-112" id="pu112"></p>
+    <span class="vp-k">Krok 2 z 2</span>
+    <h2 id="puSl">Vaša poisťovňa</h2>
   <div class="pu2-sx"><button type="button" class="pu2-ar l" id="puAl" aria-label="Posunúť doľava" hidden>‹</button><div class="pu2-sw" id="puW" role="group" aria-labelledby="puSl"></div><button type="button" class="pu2-ar r" id="puAr" aria-label="Posunúť doprava" hidden>›</button></div>
-  <div class="pu2-g" id="puG"></div>
-  <div class="vp-b pu2-pb svrow" id="puPb"><button type="button" class="vp-pdf" id="puP1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><b>PDF</b></button><button type="button" class="vp-pdf" id="puPA" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><b>PDF</b> všetky poisťovne</button><div id="puSh"></div></div>
+    </div>
+  </section>
+  <div class="pu2-g pu-one" id="puG" aria-live="polite"></div>
+  <div class="vp-b pu2-pb svrow" id="puPb" hidden><button type="button" class="vp-pdf" id="puP1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><b>PDF</b></button><button type="button" class="vp-pdf" id="puPA" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><b>PDF</b> všetky poisťovne</button><div id="puSh"></div></div>
   <div class="vbox" id="puCall"></div>
 </div>
 
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612310553k"></script>
-<script src="common.js?v=202612310553k"></script>
+<script src="../poradcovia.js?v=202612310555k"></script>
+<script src="common.js?v=202612310555k"></script>
 <script>
 /* kontakty overené na oficiálnych weboch poisťovní 19. 12. 2026 – pred zmenou vždy overiť */
 /* b = tlačidlo: l popis, t telefón alebo u odkaz, s doplnok; prvé tlačidlo je hlavné */
@@ -74,9 +83,11 @@ const P = {
   europska:  {n:'Európska cestovná', cp:[{l:'Asistencia – v zahraničí', t:'+421 2 544 177 11', s:'nonstop'}, {l:'Infolinka', t:'+421 2 544 177 04'}, {l:'Web poisťovne', u:'https://www.europska.sk/'}]},
   pillow:    {n:'Pillow', auto:[{l:'Nahlásiť online', u:'https://www.pillow.sk/'}]}
 };
-const TY = [['auto','PZP | Havarijné poistenie','Auto – nehoda, škoda, odťah','<path d="M5 16l1.5-5h11L19 16M4 16h16v3H4zM7 19v2M17 19v2"/>'],
-            ['dom','Dom | Byt | Domácnosť','Voda, požiar, krádež, živel','<path d="M3 11l9-7 9 7M5 10v10h14V10"/>'],
-            ['cp','Cestovné poistenie','Lekár, nemocnica, batožina','<path d="M2 16l20-8-6 12-3-5-5-2z"/>']];
+/* druh udalosti: kľúč, nadpis karty, popis, piktogram, názov na dlaždici, čo najprv */
+const V112 = t => `${t} <a href="tel:112">112</a>.`;
+const TY = [['auto','PZP | Havarijné poistenie','nehoda, škoda, odťah','<path d="M3 16.500v-3.200l1.600-.8L6.300 8a1.800 1.800 0 0 1 1.700-1.200h8A1.800 1.800 0 0 1 17.700 8l1.700 4.500 1.600.8v3.200z"/><path d="M4.600 12.500h14.800M5.500 16.500v2M18.500 16.500v2M6.800 14.600h.1M17.100 14.600h.1"/>','Auto',V112('<b>Zranil sa niekto?</b> Najprv volajte')],
+            ['dom','Dom | Byt | Domácnosť','voda, požiar, krádež','<path d="M3.500 11.500L12 4l8.500 7.500"/><path d="M5.800 9.800V20h12.400V9.800"/><path d="M10 20v-5.500h4V20"/>','Domov',V112('<b>Horí alebo je niekto v ohrození?</b> Najprv volajte')],
+            ['cp','Cestovné poistenie','lekár, batožina','<path d="M21 3L10.500 13.500M21 3l-6.500 18-4-7.500L3 9.500z"/>','Cestovanie',V112('<b>Ide o život?</b> Najprv volajte miestnu záchranku, v Európskej únii')]];
 const $ = id => document.getElementById(id), esc = VSG.esc;
 const tel = v => 'tel:' + v.replace(/[^\d+]/g, '');
 const WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zM16.5 14.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>';
@@ -87,27 +98,30 @@ const wmsg = (k, ty) => { const p = P[k], T = TY.find(x => x[0] === ty);
 const card = (k, [ty, h, sub, ic]) => { const p = P[k], L = p[ty];
   const wa = L ? `<a class="pu-wa2" target="_blank" rel="noopener" title="Poslať cez WhatsApp" aria-label="Poslať kontakty cez WhatsApp" href="https://api.whatsapp.com/send?text=${encodeURIComponent(wmsg(k, ty))}">${WA}</a>` : '';
   return `<section class="pu2-c${L ? '' : ' off'}"><h2><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${h}${wa}</h2>` +
-    (L ? [...L.filter(b => !(b.u && b.l.startsWith('Nahlásiť'))), ...L.filter(b => b.u && b.l.startsWith('Nahlásiť'))].map((b, i, A) => `<a class="pu2-b${(A.some(x => x.u && x.l.startsWith('Nahlásiť')) ? b.u && b.l.startsWith('Nahlásiť') : !i) ? ' pm' : ''}" href="${b.t ? tel(b.t) : esc(b.u)}"${b.u ? ' target="_blank" rel="noopener"' : ''}><b>${esc(b.l.split(' – ')[0])}${b.u ? ' ↗' : ''}${[b.l.split(' – ')[1], b.s].filter(Boolean).length ? `<em>${esc([b.l.split(' – ')[1], b.s].filter(Boolean).join(' · '))}</em>` : ''}</b>${b.t ? `<span class="tn">${esc(b.t)}</span>` : ''}</a>`).join('')
+    (L ? '<div class="pu-bs">' + [...L.filter(b => b.t), ...L.filter(b => b.u)].map((b, i) => `<a class="pu2-b${!i ? ' pm' : ''}${b.u ? ' on' : ''}" href="${b.t ? tel(b.t) : esc(b.u)}"${b.u ? ' target="_blank" rel="noopener"' : ''}><b>${esc(b.l.split(' – ')[0])}${b.u ? ' ↗' : ''}${[b.l.split(' – ')[1], b.s].filter(Boolean).length ? `<em>${esc([b.l.split(' – ')[1], b.s].filter(Boolean).join(' · '))}</em>` : ''}</b>${b.t ? `<span class="tn">${i ? '' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.500h3.500l1.700 4.400-2.200 1.600a12.500 12.500 0 0 0 6.500 6.500l1.600-2.200 4.400 1.700V19a2 2 0 0 1-2.200 2A17.300 17.300 0 0 1 3 5.700 2 2 0 0 1 5 3.500z"/></svg>'}${esc(b.t)}</span>` : ''}</a>`).join('') + '</div>'
+         + (L.some(b => /^0[89]\d0/.test(b.t || '')) ? '<p class="pu-sk">Čísla 0850 a 0800 fungujú spravidla len zo Slovenska.</p>' : '')
        : `<p class="pu2-na">${esc(p.no || 'Táto poisťovňa toto poistenie neponúka.')}</p>`) + '</section>'; };
-let shown = false;
-const show = k => {
-  cur = k;
-  $('puW').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
-  const mid = $('puW').querySelectorAll('.pu2-set')[loop() ? 1 : 0]?.querySelector(`[data-k="${k}"]`);
-  if (mid) { const w = $('puW'); w.scrollTo({left: mid.offsetLeft - (w.clientWidth - mid.offsetWidth) / 2, behavior: shown ? 'smooth' : 'auto'}); }
-  shown = true;
-  $('puG').innerHTML = k ? TY.map(t => card(k, t)).join('') : '<p class="pu2-e">Vyberte poisťovňu – zobrazia sa kontakty pre auto, domácnosť aj cestovanie.</p>';
-  if (k) history.replaceState(null, '', location.pathname + location.search + '#' + k);
-};
-let cur = '';
-const one = Object.entries(P).map(([k, p]) => `<button type="button" data-k="${k}" aria-pressed="false">${esc(p.n)}</button>`).join('');
+/* postup: čo sa stalo -> poisťovne, ktoré také poistenie majú -> jedna karta s kontaktmi. Odkazy: #auto, #auto-allianz; starý #allianz sa zapamätá a karta sa ukáže po výbere piktogramu */
+let cur = '', typ = '';
+const hash = () => history.replaceState(null, '', location.pathname + location.search + '#' + [typ, cur].filter(Boolean).join('-'));
+const stred = (k, sm) => { const m = $('puW').querySelectorAll('.pu2-set')[loop() ? 1 : 0]?.querySelector(k ? `[data-k="${k}"]` : 'button'), w = $('puW');
+  if (m) w.scrollTo({left: m.offsetLeft - (w.clientWidth - m.offsetWidth) / 2, behavior: sm ? 'smooth' : 'auto'}); };
+const show = (k, sm) => {
+  cur = k; $('puW').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); stred(k, sm);
+  $('puG').innerHTML = k ? card(k, TY.find(t => t[0] === typ)) : ''; $('puPb').hidden = !k; };
+$('puT').innerHTML = TY.map(([k, , sub, ic, l]) => `<button type="button" data-t="${k}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><b>${l}</b><small>${sub}</small></button>`).join('');
+const druh = t => { typ = t; $('puT').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+  const one = Object.entries(P).filter(([, p]) => p[t]).map(([k, p]) => `<button type="button" data-k="${k}" aria-pressed="false">${esc(p.n)}</button>`).join('');
+  $('puW').innerHTML = loop() ? `<span class="pu2-set" aria-hidden="true">${one}</span><span class="pu2-set">${one}</span><span class="pu2-set" aria-hidden="true">${one}</span>` : `<span class="pu2-set">${one}</span>`;
+  $('pu112').innerHTML = TY.find(x => x[0] === t)[5]; $('puS2').hidden = false; show(P[cur]?.[t] ? cur : ''); arr(); };
+$('puT').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; druh(b.dataset.t); hash();
+  if (loop()) $('puS2').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start'}); });
 /* kolotoč: na mobile trikrát za sebou, začína sa v strednej sade – dá sa posúvať doľava aj doprava donekonečna */
 const loop = () => matchMedia('(max-width:860px)').matches;
-$('puW').innerHTML = loop() ? `<span class="pu2-set" aria-hidden="true">${one}</span><span class="pu2-set">${one}</span><span class="pu2-set" aria-hidden="true">${one}</span>` : `<span class="pu2-set">${one}</span>`;
 const setW = () => $('puW').querySelector('.pu2-set').offsetWidth;
 const wrap = () => { if (!loop()) return; const w = $('puW'), sw = setW(); if (!sw) return;
   if (w.scrollLeft < sw * .5) w.scrollLeft += sw; else if (w.scrollLeft > sw * 1.5) w.scrollLeft -= sw; };
-$('puW').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.k); });
+$('puW').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show(b.dataset.k, true); hash(); } });
 /* jemné šípky na krajoch pásu – len keď je tým smerom ďalšia poisťovňa */
 const arr = () => { const w = $('puW'), on = loop() && w.scrollWidth > w.clientWidth + 6;
   $('puAl').hidden = $('puAr').hidden = !on; w.classList.toggle('fl', on); w.classList.toggle('fr', on); };
@@ -131,9 +145,9 @@ $('puPA').addEventListener('click', () => {
     Object.values(P).map(p => `<tr><td><b>${esc(p.n)}</b></td>${TY.map(([t]) => `<td>${p[t] ? p[t].slice(0, 2).map(line).join('<br>') : '–'}</td>`).join('')}</tr>`).join('') +
     '</table><p class="pu-pn">Čísla 0850 a 0800 fungujú spravidla len zo Slovenska. Podrobnosti a nahlásenie online: vsgonline.sk – Poistná udalosť.</p>'); });
 addEventListener('afterprint', () => { document.getElementById('prr')?.remove(); document.documentElement.classList.remove('prn'); });
-{ const q = new URLSearchParams(location.search).get('k'), h = location.hash.slice(1); show(P[h] ? h : P[q] ? q : 'allianz'); setTimeout(arr, 400); }   // predvolená Allianz
+{ const q = new URLSearchParams(location.search).get('k'), h = location.hash.slice(1).split('-'), t = TY.some(x => x[0] === h[0]) ? h.shift() : ''; cur = P[h[0]] ? h[0] : P[q] ? q : ''; if (t) druh(t); setTimeout(() => { if (typ) { arr(); stred(cur); } }, 400); }
 </script>
 <script>VSG.callBar(document.getElementById('puCall')); VSG.svcShare(document.getElementById('puSh'));</script>
-<script src="pomocnik.js?v=202612310553k"></script>
+<script src="pomocnik.js?v=202612310555k"></script>
 </body>
 </html>

@@ -93,7 +93,7 @@ const navod = () => document.querySelector('#hMode [data-hm="inc"][aria-pressed=
 const popis = () => { const t = 'Video návod: ' + MENO[navod()]; pq.querySelector('em').firstChild.data = t; pq.setAttribute('aria-label', t); };
 if (P.n === 'hypoteka') { document.querySelector('#hMode')?.addEventListener('click', () => setTimeout(popis)); popis(); }
 pq.addEventListener('click', () => video(navod()));
-const NAD = {poistenie: 'Poistenie online', hypoteka: 'Hypotéka', investicie: 'Investície', 'poistna-udalost': 'Vaša poisťovňa', vypoved: 'Výpoveď poistenia'}[f];
+const NAD = {poistenie: 'Poistenie online', hypoteka: 'Hypotéka', investicie: 'Investície', 'poistna-udalost': 'Čo sa stalo?', vypoved: 'Výpoveď poistenia'}[f];
 const najdi = () => { const w = document.createTreeWalker(document.querySelector('main') || document.body, 4), r = document.createRange(); let m = null;
   while (w.nextNode()) { const n = w.currentNode; if (n.textContent.trim() !== NAD || n.parentElement.closest('header,footer,dialog,#pq,script')) continue; r.selectNodeContents(n); const b = r.getBoundingClientRect(); if (b.width > 20 && b.height > 14 && (!m || b.height > m.b.height)) m = {b, n}; } return m; };
 const umiestni = () => { const m = najdi(); document.querySelectorAll('.pnx').forEach(e => e.classList.remove('pnx')); if (!m) { pq.hidden = true; return; } pq.hidden = false;
