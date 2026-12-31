@@ -5,10 +5,10 @@ const $ = id => document.getElementById(id), esc = VSG.esc;
 /* poisťovne – adresa pre písomnú korešpondenciu (overené z oficiálnych webov, pozri zdroj pri každej) */
 const P = window.VP_POIST || [];
 
-/* druh poistenia určuje dôvody, polia aj text listu (vypoved-data.js); odkaz vypoved.html#zivotne otvorí rovno daný druh, bez neho PZP */
+/* druh poistenia určuje dôvody, polia aj text listu (vypoved-data.js); odkaz vypoved.html#zivotne otvorí rovno daný druh, bez neho klient najprv ťukne na piktogram */
 const DR = window.VP_DRUHY || {}, VR = window.VP_R || {};
-let kSel = DR[location.hash.slice(1)] ? location.hash.slice(1) : 'pzp', D = DR[kSel].r.map(k => VR[k]);
-$('vpK').innerHTML = Object.keys(DR).map(k => `<button type="button" data-k="${k}">${esc(DR[k].k)}</button>`).join('');
+let kSel = DR[location.hash.slice(1)] ? location.hash.slice(1) : '', D = (DR[kSel] || DR.pzp).r.map(k => VR[k]);
+$('vpK').innerHTML = Object.keys(DR).map(k => `<button type="button" data-k="${k}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">${DR[k].i}</svg><b>${esc(DR[k].k)}</b></button>`).join('');
 
 const fmtD = d => d ? d.toLocaleDateString('sk-SK', {day: 'numeric', month: 'numeric', year: 'numeric'}) : '';
 const parseD = v => { if (!v) return null; const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d); };
@@ -35,13 +35,15 @@ $('vpAr').addEventListener('click', () => $('vpW').scrollBy({left: $('vpW').clie
 setTimeout(() => { center(0, false); arr(); }, 300);
 const dovody = () => $('vpR').innerHTML = D.map((d, i) => `<label class="vp-o"><input type="radio" name="vpR" value="${i}"${i ? '' : ' checked'}><span><b>${esc(d.t)}</b><small>${esc(d.s)}</small></span></label>`).join('');
 
-const druh = k => { kSel = k; const d = DR[k]; D = d.r.map(x => VR[x]);
+const druh = k => { kSel = k; $('vpA0').classList.remove('nic'); const d = DR[k]; D = d.r.map(x => VR[x]);
   $('vpK').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
   $('vpEw').hidden = !d.ecv; $('vpMw').hidden = !d.adr; $('vpNz').hidden = !d.naz; $('vpU').hidden = !d.u; $('vpU').innerHTML = d.u || '';
   const oso = /^(zivotne|urazove|ine)$/.test(k); $('vpW').querySelectorAll('button').forEach(b => { b.hidden = !oso && !!P[+b.dataset.i]?.zo; });
   if (!oso && P[pSel]?.zo) { pSel = -1; $('vpW').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false')); }
   dovody(); extra(); draw(); };
-$('vpK').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.k === kSel) return; druh(b.dataset.k); history.replaceState(null, '', location.pathname + location.search + '#' + kSel); });
+$('vpK').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.k === kSel) return; const prvy = !kSel; druh(b.dataset.k); history.replaceState(null, '', location.pathname + location.search + '#' + kSel); arr();
+  if (prvy) center(0, false);
+  if (prvy || loop()) $('vpK2').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start'}); });
 addEventListener('hashchange', () => { const k = location.hash.slice(1); if (DR[k] && k !== kSel) druh(k); });
 
 const reason = () => D[+(document.querySelector('input[name=vpR]:checked')?.value || 0)];
@@ -93,5 +95,5 @@ $('vpC').addEventListener('input', () => { cMan = !!$('vpC').value.trim(); ponuk
 $('vpO').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('vpC').value = b.textContent; cMan = true; ponuka(); draw(); });
 $('vpF').addEventListener('input', draw);
 $('vpR').addEventListener('change', () => { extra(); draw(); });
-druh(kSel);
+if (kSel) druh(kSel);
 }

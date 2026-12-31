@@ -1778,10 +1778,14 @@ footer .fbt.fst{align-items:center!important}@media(min-width:1025px){footer .fb
 footer .fbt .pzs{flex:none;width:44px;height:40px;padding:0}footer .fbt .pzs svg{width:20px;height:20px;stroke-width:2.4;stroke-linejoin:round}@media(min-width:1025px){footer .fbt .pzs{width:38px;height:32px}footer .fbt .pzs svg{width:18px;height:18px}}
 /* päta: Môj tím a Návštevnosť webu jemne ako tlačidlo Partner – obrys, bez výplne, rovnaká výška (Rasťo 31. 12. 2026) */
 footer .fbt .pzs{background:none;border:1px solid rgba(230,233,242,.45);border-radius:8px;color:#e6e9f2}@media(hover:hover){footer .fbt .pzs:hover{border-color:var(--ac);color:var(--ac);filter:none}}
-/* Výpoveď poistenia: výber druhu a upozornenie (31. 12. 2026) */
-.vp-dr{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
-.vp-dr button{background:var(--fld,#141829);border:1px solid var(--fbr,#2c3350);border-radius:24px;padding:10px 16px;min-height:44px;color:#fff;font:700 15px Archivo,sans-serif;cursor:pointer}
-.vp-dr button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--nv)}
+/* Výpoveď poistenia: výber druhu piktogramom, až potom sa otvorí formulár a náhľad (31. 12. 2026) */
+.vp-dr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 4px}
+.vp-dr button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:92px;padding:10px 4px;background:var(--fld,#141829);border:1px solid var(--fbr,#2c3350);border-radius:12px;color:#fff;font:700 13.5px/1.2 Archivo,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vp-dr button svg{width:32px;height:32px;fill:none;stroke:var(--ac);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.vp-dr button b{font-weight:700}
+.vp-dr button:last-child{grid-column:1/-1;flex-direction:row;min-height:50px}.vp-dr button:last-child svg{width:24px;height:24px}
+.vp-dr button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--nv)}.vp-dr button[aria-pressed=true] svg{stroke:var(--nv)}
+@media(hover:hover){.vp-dr button:hover{border-color:var(--ac)}}
+.vp.nic #vpZv,.vp.nic .vp-p{display:none!important}#vpK2{margin-top:26px;scroll-margin-top:84px}
 .vp-up{margin:12px 0 4px}.vp-f [hidden]{display:none!important}
 .vp-o input{flex:none;width:16px;height:16px}
 /* päta: Postavičky odznova = piktogram, vedľa Môj tím (31. 12. 2026) */
@@ -1791,3 +1795,5 @@ footer .fbt .pomR{cursor:pointer;margin:0;flex:none!important}
 #pzD .pzg.pz3.tm{grid-auto-rows:auto}#pzD .pzg.pz3.tm #pzW i{width:24px!important;height:24px!important}#pzD .pzg.pz3.tm #pzW i svg{width:14px!important;height:14px!important}#pzD .pzg.pz3.tm #pzW span{display:none}
 #pzD .pzg.pz3.tm:has([data-st][hidden]){grid-template-columns:1fr 1fr!important}
 #pzD .pzg.pz3 [data-st][hidden]{display:none!important}
+@media(max-width:480px){.vp-dr button{font-size:12.5px;padding:10px 2px}}@media(max-width:375px){.vp-dr{gap:6px}.vp-dr button{font-size:11.5px}}
+@media(min-width:861px){.vp.nic{grid-template-columns:minmax(0,1fr)}.vp.nic .vp-dr{grid-template-columns:repeat(7,minmax(0,1fr))}.vp.nic .vp-dr button:last-child{grid-column:auto;flex-direction:column;min-height:92px}.vp.nic .vp-dr button:last-child svg{width:32px;height:32px}.vp.nic .vp-dr button{min-height:112px}}

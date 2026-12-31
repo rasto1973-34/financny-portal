@@ -51,14 +51,23 @@ const VP_R = {
 const VP_NOVA = '<b>Starú zmluvu vypovedzte, až keď máte novú schválenú.</b> Nová poisťovňa vás pre zdravie nemusí prijať alebo môže niektoré riziká vylúčiť.';
 const VP_BANKA = 'Ak je poistenie založené v banke alebo pri lízingu (vinkulácia), výpoveď s nimi najprv dohodnite.';
 /* druhy poistenia: k = tlačidlo, h = do nadpisu listu, co = do vety, ecv/adr/naz = pole navyše, u = upozornenie, r = dôvody */
+const VP_IK = {
+  auto: '<path d="M3 16.500v-3.200l1.600-.8L6.300 8a1.800 1.800 0 0 1 1.700-1.200h8A1.800 1.800 0 0 1 17.700 8l1.700 4.500 1.600.8v3.200z"/><path d="M4.600 12.500h14.800M5.500 16.500v2M18.500 16.500v2M6.800 14.600h.1M17.100 14.600h.1"/>',
+  hav: '<path d="M2.500 19v-2.700l1.300-.7 1.400-3.700a1.500 1.500 0 0 1 1.400-1h6.800a1.500 1.500 0 0 1 1.400 1l1.400 3.700 1.300.7V19z"/><path d="M3.800 15.600h12.400M4.700 19v1.600M15.300 19v1.600"/><path d="M19 2.500l-2.300 3.800h3.600L18 10"/>',
+  dom: '<path d="M3.500 11.500L12 4l8.500 7.500"/><path d="M5.800 9.800V20h12.400V9.800"/><path d="M10 20v-5.500h4V20"/>',
+  zod: '<path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-2.700 6.500a2.800 2.800 0 0 0 5.400 0zM19 7l-2.700 6.500a2.800 2.800 0 0 0 5.400 0z"/>',
+  ziv: '<path d="M12 20s-8-4.700-8-10.600A4.400 4.400 0 0 1 12 6.800a4.400 4.400 0 0 1 8 2.600C20 15.300 12 20 12 20z"/>',
+  ura: '<rect x="1.800" y="8" width="20.400" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M12 9.800v4.400M9.800 12h4.400"/>',
+  ine: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h.1M12 14h.1M15 14h.1"/>'
+};
 window.VP_DRUHY = {
-  pzp: {k: 'PZP', h: 'povinné zmluvné poistenie', co: 'povinné zmluvné poistenie zodpovednosti za škodu spôsobenú prevádzkou motorového vozidla s evidenčným číslom {ecv}', ecv: 1, r: ['vyr', 'dva', 'udaP', 'preP']},
-  havarijne: {k: 'Havarijné', h: 'havarijné poistenie', co: 'havarijné poistenie vozidla s evidenčným číslom {ecv}', ecv: 1, u: VP_BANKA, r: ['vyr', 'dva', 'uda', 'preH']},
-  dom: {k: 'Dom, byt, domácnosť', h: 'poistenie majetku', co: 'poistenie majetku{adr}', adr: 1, u: VP_BANKA, r: ['vyr', 'dva', 'uda', 'preD']},
-  zodpovednost: {k: 'Zodpovednosť', h: 'poistenie zodpovednosti za škodu', co: 'poistenie zodpovednosti za škodu', r: ['vyr', 'dva', 'uda']},
-  zivotne: {k: 'Životné', h: 'životné poistenie', co: 'životné poistenie', u: VP_NOVA + ' Pri zmluve so sporením si najprv overte, koľko vám poisťovňa vyplatí. ' + VP_BANKA, r: ['vyrZ', 'dva', 'ods'],
+  pzp: {i: VP_IK.auto, k: 'PZP', h: 'povinné zmluvné poistenie', co: 'povinné zmluvné poistenie zodpovednosti za škodu spôsobenú prevádzkou motorového vozidla s evidenčným číslom {ecv}', ecv: 1, r: ['vyr', 'dva', 'udaP', 'preP']},
+  havarijne: {i: VP_IK.hav, k: 'Havarijné', h: 'havarijné poistenie', co: 'havarijné poistenie vozidla s evidenčným číslom {ecv}', ecv: 1, u: VP_BANKA, r: ['vyr', 'dva', 'uda', 'preH']},
+  dom: {i: VP_IK.dom, k: 'Dom a byt', h: 'poistenie majetku', co: 'poistenie majetku{adr}', adr: 1, u: VP_BANKA, r: ['vyr', 'dva', 'uda', 'preD']},
+  zodpovednost: {i: VP_IK.zod, k: 'Zodpovednosť', h: 'poistenie zodpovednosti za škodu', co: 'poistenie zodpovednosti za škodu', r: ['vyr', 'dva', 'uda']},
+  zivotne: {i: VP_IK.ziv, k: 'Životné', h: 'životné poistenie', co: 'životné poistenie', u: VP_NOVA + ' Pri zmluve so sporením si najprv overte, koľko vám poisťovňa vyplatí. ' + VP_BANKA, r: ['vyrZ', 'dva', 'ods'],
     z: 'Prosím o písomné potvrdenie zániku poistenia, o vrátenie prípadného nespotrebovaného poistného a o vyplatenie odkupnej hodnoty, ak na ňu vznikol nárok.'},
-  urazove: {k: 'Úrazové', h: 'úrazové poistenie', co: 'úrazové poistenie', u: VP_NOVA, r: ['vyr', 'dva']},
-  ine: {k: 'Iné', h: '{naz}', co: 'uvedenú poistnú zmluvu ({naz})', naz: 1, r: ['vyr', 'dva', 'uda']}
+  urazove: {i: VP_IK.ura, k: 'Úrazové', h: 'úrazové poistenie', co: 'úrazové poistenie', u: VP_NOVA, r: ['vyr', 'dva']},
+  ine: {i: VP_IK.ine, k: 'Iné poistenie', h: '{naz}', co: 'uvedenú poistnú zmluvu ({naz})', naz: 1, r: ['vyr', 'dva', 'uda']}
 };
 window.VP_R = VP_R;

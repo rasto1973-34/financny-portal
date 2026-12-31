@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>/* web sa presťahoval z GitHubu, odkazy s kódom poradcu fungujú ďalej */if(location.hostname==='rasto1973-34.github.io')location.replace('https://vsgonline.pages.dev/test/'+location.pathname.split('/').pop()+location.search+location.hash)</script>
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612310542k"></script>
+<script src="paleta.js?v=202612310546k"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg?v=202612272321" type="image/svg+xml">
 <title>TESTOVACIA – Výpoveď poistenia</title>
@@ -19,19 +19,21 @@
 <meta name="description" content="Výpoveď poistenia auta, domu, života aj úrazu – vyplňte údaje a stiahnite si hotovú výpoveď na podpis. Údaje zostanú len vo vašom zariadení.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612310542k">
+<link rel="stylesheet" href="style.css?v=202612310546k">
 </head>
 <body data-page="vp">
 <div id="hdr"></div>
 
 <section class="ph"><div class="w"><h1>Výpoveď poistenia</h1><p>Vzor výpovede si vyplníte sami. Nič sa neodosiela – údaje zostanú len vo vašom zariadení.</p></div></section>
 
-<div class="w vp">
+<div class="w vp nic" id="vpA0">
   <form class="vp-f card vstripe" id="vpF" autocomplete="on" onsubmit="return false">
-    <span class="vp-k">Krok 1 z 2</span>
-    <h2>Údaje do výpovede</h2>
-    <span class="vp-lb" id="vpKl">Čo chcete vypovedať</span>
+    <span class="vp-k">Krok 1 z 3</span>
+    <h2 id="vpKl">Čo chcete vypovedať?</h2>
     <div class="vp-dr" id="vpK" role="group" aria-labelledby="vpKl"></div>
+    <div id="vpZv">
+    <span class="vp-k" id="vpK2">Krok 2 z 3</span>
+    <h2>Údaje do výpovede</h2>
     <p class="vp-tip vp-up" id="vpU" hidden></p>
     <div id="vpNz" hidden><label for="vpNa">Názov poistenia</label><input id="vpNa" class="vp-in" placeholder="napr. poistenie právnej ochrany"></div>
     <span class="vp-lb" id="vpPl">Poisťovňa</span>
@@ -48,16 +50,17 @@
     <div class="vp-2">
       <div><label for="vpZ">Číslo poistnej zmluvy</label><input id="vpZ" class="vp-in" inputmode="numeric" placeholder="napr. 1234567890"></div>
       <div id="vpEw"><label for="vpE">EČV vozidla</label><input id="vpE" class="vp-in" placeholder="PD123AB" style="text-transform:uppercase"></div>
-      <div id="vpMw" hidden><label for="vpM">Adresa poisteného majetku</label><input id="vpM" class="vp-in" placeholder="ak je iná ako vaša"></div>
+      <div id="vpMw" hidden><label for="vpM">Adresa majetku</label><input id="vpM" class="vp-in" placeholder="ak je iná ako vaša"></div>
     </div>
     <label>Dôvod výpovede</label>
     <div class="vp-r" id="vpR"></div>
     <div class="vp-x" id="vpX"></div>
     <div class="vp-dt1"><label for="vpD">Dátum</label><input id="vpD" class="vp-in" type="date"></div>
     <p class="vp-tip" id="vpT" hidden></p>
+    </div>
   </form>
   <section class="vp-p">
-    <span class="vp-k">Krok 2 z 2</span>
+    <span class="vp-k">Krok 3 z 3</span>
     <h2>Náhľad výpovede</h2>
     <p class="vp-s">Vytlačte, podpíšte a pošlite poisťovni – najlepšie doporučene, aby ste mali potvrdenie o doručení.</p>
     <div class="vp-paper" id="vpL"></div>
@@ -67,12 +70,12 @@
 </div>
 
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612310542k"></script>
-<script src="common.js?v=202612310542k"></script>
-<script src="psc.js?v=202612310542k"></script>
-<script src="vypoved-data.js?v=202612310542k"></script>
-<script src="vypoved.js?v=202612310542k"></script>
+<script src="../poradcovia.js?v=202612310546k"></script>
+<script src="common.js?v=202612310546k"></script>
+<script src="psc.js?v=202612310546k"></script>
+<script src="vypoved-data.js?v=202612310546k"></script>
+<script src="vypoved.js?v=202612310546k"></script>
 <script>VSG.callBar(document.getElementById('vpF')); VSG.svcShare(document.getElementById('vpSh'));</script>
-<script src="pomocnik.js?v=202612310542k"></script>
+<script src="pomocnik.js?v=202612310546k"></script>
 </body>
 </html>
