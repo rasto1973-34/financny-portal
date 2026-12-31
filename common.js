@@ -81,9 +81,11 @@ const menoK = m => { const w = String(m || '').trim().split(/\s+/); return w.len
 const INI = AG.inicialy || NM.map(x => x[0] || '').join('').toUpperCase();
 const ftOwn = !!AG.telefon;   // poradca má vlastný telefón (inak naša infolinka, len Zavolať)
 const jeN = !isAdv || isTip;   // návštevník aj tipér: rovnaká hlavička, okno Infolinka aj texty
-const badge = jeN ? `<button type="button" class="adv ft nv" id="adv" aria-haspopup="dialog" aria-label="Zavolať na infolinku ${esc(telL)}"><span class="fk"><i class="fp">${FT_TEL}</i><i class="fg"></i></span></button>`
+/* prihlásený poradca (PFA aj tipér) vidí svoje ID aj hore na krúžku; návštevník nikdy (Rasťo 31. 12. 2026) */
+const ADID = isMe ? `<em class="adid"><span>${esc(slug)}</span><i title="Prihlásený"></i></em>` : '';
+const badge = jeN ? `<button type="button" class="adv ft nv" id="adv" aria-haspopup="dialog" aria-label="Zavolať na infolinku ${esc(telL)}"><span class="fk"><i class="fp">${FT_TEL}</i><i class="fg"></i></span>${ADID}</button>`
   : AG.meno   // poradca: fotka, alebo iniciály; strieda sa s telefónom
-  ? `<button type="button" class="adv ft${ftNie ? ' nv' : ''}" id="adv" aria-haspopup="dialog" aria-label="Kontakt: ${esc(AG.meno)}, ${esc(telL)}"><span class="fk">${AG.foto ? `<img src="${esc(AG.foto)}" alt="" width="56" height="56">` : ftNie ? '' : `<b class="fi">${esc(INI)}</b>`}<i class="fp">${FT_TEL}</i><i class="fg"></i></span></button>`
+  ? `<button type="button" class="adv ft${ftNie ? ' nv' : ''}" id="adv" aria-haspopup="dialog" aria-label="Kontakt: ${esc(AG.meno)}, ${esc(telL)}"><span class="fk">${AG.foto ? `<img src="${esc(AG.foto)}" alt="" width="56" height="56">` : ftNie ? '' : `<b class="fi">${esc(INI)}</b>`}<i class="fp">${FT_TEL}</i><i class="fg"></i></span>${ADID}</button>`
   : `<span class="adv" id="adv" title="Stránka poradcu ${esc(slug)}"><b>${esc(AG.inicialy || '')}</b><small>${esc(slug)}</small></span>`;
 /* iniciály a kód v písme loga: rovnaká výška a rozloženie ako VSG / ONLINE.SK */
 const mark = (top, bot) => {
@@ -345,7 +347,7 @@ $('pzW')?.addEventListener('click', () => {
   if (!isMe) { const h = $('pzD').offsetHeight; $('pzD').close();  advOpen(); return; }
   srvOut(); stat('odhlasenie'); outK = slug; try { localStorage.removeItem('vsgPoradca'); sessionStorage.removeItem('vsgPalAsk'); } catch (_) {}
   const pzSet = on => { $('pzW').innerHTML = on ? PZ_OUT : PZ_IN; $('pzW').classList.toggle('pzout', on); if ($('pzSt')) $('pzSt').hidden = !on; document.querySelectorAll('[data-st]').forEach(x => x.hidden = !on);
-    [$('pzFoot'), $('pzMenu')].forEach(fb => { if (fb) { fb.querySelector('span').innerHTML = on ? 'Partner<s>ská zóna</s> · ' + esc(slug) : 'Partnerská zóna'; fb.setAttribute('aria-label', 'Partnerská zóna' + (on ? ' · ' + slug : '')); const d = fb.querySelector('.pzdot'); if (d) d.hidden = !on; } }); };
+    const ai = document.querySelector('#adv .adid'); if (ai) ai.hidden = !on; [$('pzFoot'), $('pzMenu')].forEach(fb => { if (fb) { fb.querySelector('span').innerHTML = on ? 'Partner<s>ská zóna</s> · ' + esc(slug) : 'Partnerská zóna'; fb.setAttribute('aria-label', 'Partnerská zóna' + (on ? ' · ' + slug : '')); const d = fb.querySelector('.pzdot'); if (d) d.hidden = !on; } }); };
   pzSet(false);
   const n = document.createElement('p'); n.className = 'pzn'; n.setAttribute('role', 'status');
   n.innerHTML = `<span><b>Odhlásené: ${!isTip && RAW.meno ? esc(menoK(RAW.meno)) + ' · ' : ''}${esc(outK)}</b>Stránka ostáva poradcovi, kalkulačky aj kontakt sa nemenia.</span><button type="button"${SRV && JA ? ' hidden' : ''}>Vrátiť</button>`;

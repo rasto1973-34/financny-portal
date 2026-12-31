@@ -1765,3 +1765,7 @@ footer .fbt .pzs svg,.pzstat svg{width:16px;height:16px;fill:none;stroke:current
 @media(hover:hover){footer .fbt .pzs:hover{filter:brightness(1.08)}}footer .fbt .pzs:focus-visible,.pzstat:focus-visible{outline:2px solid #fff;outline-offset:2px}[data-st][hidden]{display:none!important}
 .pzstat{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;margin:14px 0 -4px;border-radius:11px;background:var(--ac);color:var(--nv)!important;font:800 16px Archivo,sans-serif;text-decoration:none!important}.pzstat i{display:flex}.pzstat svg{width:20px;height:20px}
 footer .fbt.fst{align-items:center!important}@media(min-width:1025px){footer .fbt .pzs{height:32px;padding:0 14px;border-radius:8px}}
+/* ID prihláseného na krúžku pri logu */
+.adv.ft .adid{position:absolute;z-index:3;left:calc(50% + 4px);bottom:-12px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:4px;height:17px;padding:0 7px;box-sizing:border-box;border-radius:9px;background:var(--bgd,#0b0f14);box-shadow:0 0 0 1.5px var(--ac);color:#fff;font:700 11px/1 Archivo,sans-serif;font-style:normal;letter-spacing:.02em;white-space:nowrap;pointer-events:none}
+.adv.ft .adid[hidden]{display:none}
+.adv.ft .adid i{width:6px;height:6px;border-radius:50%;background:#2ee68a;flex:none}

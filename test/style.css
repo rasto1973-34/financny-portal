@@ -1807,3 +1807,7 @@ body[data-page=pu] .pu2-ar.l{background:linear-gradient(90deg,var(--crd) 55%,tra
 .pu-one .pu2-b.pm{min-height:64px}.pu-one .pu2-b.pm b,.pu-one .pu2-b.pm .tn{font-size:16.5px!important}.pu2-b .tn svg{width:18px;height:18px;margin-right:7px;vertical-align:-3px;fill:currentColor}
 .pu-one .pu2-b.on:not(.pm){border-color:var(--ac);color:var(--ac)}.pu-sk{margin:12px 0 0;font-size:13px;color:var(--mut)}#puPb[hidden]{display:none!important}
 @media(min-width:861px){.pu-bs{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.pu-one .pu2-b{min-height:64px}}
+/* ID prihláseného na krúžku pri logu */
+.adv.ft .adid{position:absolute;z-index:3;left:calc(50% + 4px);bottom:-12px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:4px;height:17px;padding:0 7px;box-sizing:border-box;border-radius:9px;background:var(--bgd,#0b0f14);box-shadow:0 0 0 1.5px var(--ac);color:#fff;font:700 11px/1 Archivo,sans-serif;font-style:normal;letter-spacing:.02em;white-space:nowrap;pointer-events:none}
+.adv.ft .adid[hidden]{display:none}
+.adv.ft .adid i{width:6px;height:6px;border-radius:50%;background:#2ee68a;flex:none}
