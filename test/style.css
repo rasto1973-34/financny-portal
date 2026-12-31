@@ -1790,3 +1790,4 @@ footer .fbt .pomR{cursor:pointer;margin:0;flex:none!important}
 #pzD .pzg.pz3.tm #pzW{grid-column:1/-1;flex-direction:row;min-height:44px;height:44px;padding:0 10px!important;gap:8px;background:none;border-color:transparent!important}
 #pzD .pzg.pz3.tm{grid-auto-rows:auto}#pzD .pzg.pz3.tm #pzW i{width:24px!important;height:24px!important}#pzD .pzg.pz3.tm #pzW i svg{width:14px!important;height:14px!important}#pzD .pzg.pz3.tm #pzW span{display:none}
 #pzD .pzg.pz3.tm:has([data-st][hidden]){grid-template-columns:1fr 1fr!important}
+#pzD .pzg.pz3 [data-st][hidden]{display:none!important}
