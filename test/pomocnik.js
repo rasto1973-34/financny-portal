@@ -143,5 +143,5 @@ else { let ok = 0, n = 0; const t = setInterval(() => { n++;
     ok = volno ? ok + 1 : 0; if (ok >= 4) { clearInterval(t); prichod(); } }, 500); }
 
 /* len na zálohe: skúšanie znova od začiatku */
-if ((/\/test\//.test(location.pathname) || /^(vsg-)?test\./.test(location.hostname))) { const r = el('button', 'pomR', '<span>Postavičky odznova</span>'); r.className = 'pz pomR'; r.type = 'button'; r.addEventListener('click', () => { try { localStorage.removeItem('vsgPom'); sessionStorage.removeItem('vsgPomC'); } catch (_) {} scrollTo(0, 0); location.reload(); }); document.querySelector('footer .fbt')?.prepend(r); }
+if ((/\/test\//.test(location.pathname) || /^(vsg-)?test\./.test(location.hostname))) { const r = el('button', 'pomR', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12a7.500 7.500 0 1 0 2.400-5.500L4 9.200"/><path d="M4 4.200v5h5"/></svg>'); r.className = 'pzs pomR'; r.title = 'Postavičky odznova'; r.setAttribute('aria-label', 'Postavičky odznova'); r.type = 'button'; r.addEventListener('click', () => { try { localStorage.removeItem('vsgPom'); sessionStorage.removeItem('vsgPomC'); } catch (_) {} scrollTo(0, 0); location.reload(); }); document.querySelector('footer .fbt')?.prepend(r); }
 })();

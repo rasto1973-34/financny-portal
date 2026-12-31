@@ -1684,12 +1684,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:4px;background:#ffb
 @media(max-width:860px){#test.mini #tT{padding:3px 10px 4px!important}#test.mini #tT b::after{content:"Testovacia"!important;font-size:11px!important}#test.mini #tT b{gap:5px!important}#test.mini i{width:6px!important;height:6px!important}}
 #tsD{border-top-color:#ffb020!important}#tsD .tsdot{background:#ffb020;animation:none}#tsD .tsv{border:1.5px solid #ffb020;border-radius:10px;padding:10px 12px;margin-bottom:14px}#tsD .tsv a{color:#ffb020;font-weight:700;display:inline-block;padding:6px 0 0}
 .fotoc{display:block;margin-top:4px;font-size:11.5px;opacity:.75}.fotoc a{color:inherit;text-decoration:underline}
-/* pätička: Postavičky odznova – rovnaké tlačidlo ako Partnerská zóna */
-footer .fbt .pomR.pz{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto!important;width:150px!important;min-width:0!important;min-height:0!important;height:32px!important;padding:0 6px!important;box-sizing:border-box;margin:0!important;background:transparent!important;border:1px solid rgba(230,233,242,.45)!important;border-radius:8px!important;color:#e6e9f2!important;font:600 13px Archivo,sans-serif!important;white-space:nowrap;cursor:pointer;box-shadow:none!important}
-footer .fbt .pomR.pz:active{background:var(--ac)!important;border-color:var(--ac)!important;color:var(--bgd,#0b0f14)!important}
-@media(hover:hover){footer .fbt .pomR.pz:hover{background:var(--ac)!important;border-color:var(--ac)!important;color:var(--bgd,#0b0f14)!important}}
-footer .fbt .pomR.pz:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-@media(max-width:700px){footer .fbt .pomR.pz{width:160px!important;height:40px!important}}
 /* úzke mobily (do 369 px): rýchla voľba na celú šírku, všetky okienka rovnako široké */
 @media(max-width:369px){:is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld>.seg.qv{width:100%!important;display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
   :is(body[data-page=hypoteka],body[data-page=investicie]) .calc .fld>.seg.qv button{padding-inline:2px!important;min-width:0!important;white-space:nowrap}}
@@ -1790,3 +1784,5 @@ footer .fbt .pzs{background:none;border:1px solid rgba(230,233,242,.45);border-r
 .vp-dr button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--nv)}
 .vp-up{margin:12px 0 4px}.vp-f [hidden]{display:none!important}
 .vp-o input{flex:none;width:16px;height:16px}
+/* päta: Postavičky odznova = piktogram, vedľa Môj tím (31. 12. 2026) */
+footer .fbt .pomR{cursor:pointer;margin:0;flex:none!important}

@@ -1,6 +1,6 @@
 /* Výpoveď poistenia – § 800, § 802a, § 803 a § 812 Občianskeho zákonníka (znenie od 31. 7. 2026) overené 31. 12. 2026; PZP overené 19. 12. 2026: § 9 zákona 381/2001 Z. z. (znenie od 1. 10. 2026) a § 800 Občianskeho zákonníka (slov-lex.sk); adresy z oficiálnych webov poisťovní.
    Zdroje adries: allianz.sk/kontakty, csob.sk/kontakty/poistovna, generali.sk/kontakt, genertel.sk kontakt, kpas.sk/stranka/kontakt,
-   koop.sk/stranka/elektronicka-komunikacia, union.sk/union-kontakty, uniqa.sk/kontakt, wuestenrot.sk/kontakt, pillow.sk/caste-otazky/kontakty */
+   koop.sk/stranka/elektronicka-komunikacia, union.sk/union-kontakty, uniqa.sk/kontakt, wuestenrot.sk/kontakt, pillow.sk/caste-otazky/kontakty, nn.sk, youplus.sk/kontakt, MetLife orsr.sk (31. 12. 2026) */
 /* zo: 1 = iba poistenie osôb (ukáže sa len pri životnom, úrazovom a inom) */
 window.VP_POIST = [
   {k: 'Allianz', n: 'Allianz – Slovenská poisťovňa', l: ['Allianz – Slovenská poisťovňa, a.s.'], a: ['Pribinova 19', '811 09 Bratislava']},
@@ -9,10 +9,12 @@ window.VP_POIST = [
   {k: 'Genertel', n: 'Genertel (Generali Poisťovňa)', l: ['Generali Poisťovňa,', 'pobočka poisťovne z iného členského štátu'], a: ['Lamačská cesta 3/A', '841 04 Bratislava']},
   {k: 'Komunálna', n: 'KOMUNÁLNA poisťovňa', l: ['KOMUNÁLNA poisťovňa, a.s.', 'Vienna Insurance Group'], a: ['Štefánikova 17', '811 05 Bratislava']},
   {k: 'Kooperativa', n: 'KOOPERATIVA poisťovňa', l: ['KOOPERATIVA poisťovňa, a.s.', 'Vienna Insurance Group'], a: ['Mlynské nivy 16', '821 09 Bratislava']},
+  {k: 'MetLife', zo: 1, n: 'MetLife Europe d.a.c.', l: ['MetLife Europe d.a.c.,', 'pobočka poisťovne z iného členského štátu'], a: ['Pribinova 10', '811 09 Bratislava']},
   {k: 'NN', zo: 1, n: 'NN Životná poisťovňa, a.s.', a: ['Jesenského 4/C', '811 02 Bratislava']},
   {k: 'Pillow', n: 'Pillow pojišťovna, a.s.', a: ['P.O. BOX 2/13', '908 51 Holíč']},
   {k: 'Union', n: 'Union poisťovňa, a.s.', a: ['Karadžičova 10', '813 60 Bratislava']},
   {k: 'UNIQA', n: 'UNIQA poisťovňa a.s.', a: ['Krasovského 3986/15', '851 01 Bratislava']},
+  {k: 'YOUPLUS', zo: 1, n: 'YOUPLUS Životná poisťovňa', l: ['YOUPLUS Životná poisťovňa,', 'pobočka poisťovne z iného členského štátu'], a: ['Mlynské nivy 5', '821 09 Bratislava']},
   {k: 'Wüstenrot', n: 'Wüstenrot poisťovňa, a.s.', a: ['Einsteinova 21', '851 01 Bratislava']}
 ];
 const vpAdd = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
