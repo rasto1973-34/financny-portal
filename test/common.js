@@ -124,7 +124,7 @@ if (hdr) hdr.outerHTML = `
   <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </div>
 <div id="menu">
-  <nav class="mnav" aria-label="Menu">${[NAV[1], NAV[0], NAV[2]].map(([h, l, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${l}</a>`).join('')}<button type="button" class="msv" id="svMenu"${page === 'pu' || page === 'vp' ? ' aria-current="page"' : ''}>Servis pre klienta</button></nav>
+  <nav class="mnav" aria-label="Menu">${[NAV[1], NAV[0], NAV[2]].map(([h, l, k]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ''}>${l}</a>`).join('')}<a href="vypoved.html" class="msv" id="svMenu"${page === 'pu' || page === 'vp' ? ' aria-current="page"' : ''}>Servis pre klienta</a></nav>
   <div class="msec"><button type="button" class="mpz" id="pzMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4.5"/><path d="M3 23c0-5.5 4-9 9-9s9 3.5 9 9z"/></svg><span>Partnerská zóna${isMe ? ' · ' + esc(slug) : ''}</span>${isMe ? '<i class="pzdot" aria-label="Prihlásený"></i>' : ''}</button></div>
 </div>
 </header>
@@ -165,10 +165,6 @@ if (ftr) ftr.outerHTML = back + `
   <p class="tsk">Postrehy a nápady posielajte Rastovi:</p>
   <div class="tsc"><a class="tsw" href="https://wa.me/421905910910" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zM16.5 14.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>WhatsApp</a><a class="tsm" href="mailto:rastislav.uhlir@universal.sk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>E-mail</a></div>
   <p class="tsn">Po odladení sa web presunie na vsgonline.sk.<br>Dáme vám vedieť.</p>
-</dialog>
-<dialog id="svD" class="pzd" aria-labelledby="svT"><button class="x" type="button" id="svX" aria-label="Zavrieť">×</button><h2 id="svT">Servis pre klienta</h2>
-  <div class="pzg svg2"><a class="pzo" href="poistna-udalost.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.4v.1"/></svg></i><b>Nahlásiť poistnú udalosť</b></a>
-  <a class="pzo" href="vypoved.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></i><b>Výpoveď poistenia</b></a></div>
 </dialog>
 <dialog id="pzD" class="pzd" aria-labelledby="pzT"><button class="x" type="button" id="pzX" aria-label="Zavrieť">×</button><h2 id="pzT" tabindex="-1" autofocus>Partnerská zóna</h2>${isMe ? `<p class="pzst" id="pzSt"><i class="pzdot" aria-hidden="true"></i>Prihlásené: ${!isTip && RAW.meno ? esc(menoK(RAW.meno)) + ' · ' : ''}${esc(slug)}</p>` : ''}${isMe && !isTip && !AG.vzor ? `<p class="pzf">Zverejnenie fotky: <b>${ftV === 'ano' ? 'súhlasím' : ftV === 'nie' ? 'nesúhlasím' : 'zatiaľ bez odpovede'}</b> <button type="button" class="lnk" id="fsO">Zmeniť</button></p>` : ''}
   <div class="pzg pz3${PZ_T ? ' tm' : ''}">${PZ_T}<a class="pzo" href="${esc(S.partnerskaZona)}" rel="noopener"><svg class="ptl" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" style="fill:var(--ac)"/><g style="fill:var(--nv)"><rect x="16.3" y="24.6" width="37.4" height="8.3" rx="4.15"/><rect x="45.7" y="24.6" width="8.6" height="37.6" rx="4.3"/><rect x="61.7" y="24.6" width="22" height="8.3" rx="4.15"/><path d="M39.1 65.2 50 69.4l10.7-4.4L50 91.3z"/></g></svg><b class="pzt"><em>●</em>Portos<br><em>●</em>Tiport</b></a>${S.webmail ? `<a class="pzo" href="${esc(S.webmail)}" rel="noopener">` : '<span class="pzo pzx" aria-disabled="true">'}<i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></i><b>Webmail</b>${S.webmail ? '</a>' : '<span>adresa sa doplní</span></span>'}
@@ -336,11 +332,7 @@ $('pzFoot')?.addEventListener('click', () => $('pzD').showModal());
 document.querySelectorAll('#pzD .pzo').forEach(t => t.addEventListener('touchstart', () => { t.classList.add('tap'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('tap'), 260); }, {passive: true}));
 $('pzMenu')?.addEventListener('touchstart', () => { const b = $('pzMenu'); b.classList.add('tap'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('tap'), 260); }, {passive: true});
 $('pzFoot')?.addEventListener('touchstart', () => { const b = $('pzFoot'); b.classList.add('tap'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('tap'), 260); }, {passive: true});   // mobil: krátke vyplnenie pri dotyku
-/* Servis pre klienta: okienko s Nahlásiť poistnú udalosť a Výpoveď PZP */
-/* Servis pre klienta: počítač rovno na Výpoveď PZP (odkaz v hlavičke); mobilné menu ponúkne výber ako doteraz */
-$('svMenu')?.addEventListener('click', () => { menuClose(); $('svD').showModal(); });
-$('svX')?.addEventListener('click', () => $('svD').close());
-$('svD')?.addEventListener('click', e => { if (e.target === $('svD')) $('svD').close(); });
+/* Servis pre klienta: z hlavičky aj z mobilného menu rovno na Výpoveď poistenia, odtiaľ dlaždicou na poistnú udalosť (31. 12. 2026) */
 $('pzX')?.addEventListener('click', () => $('pzD').close());
 $('pzD')?.addEventListener('click', e => { if (e.target === $('pzD')) $('pzD').close(); });
 /* Web: neprihlásený → okienko na ID; prihlásený → ťuknutie odhlási (s možnosťou Vrátiť) */

@@ -93,14 +93,14 @@ const navod = () => document.querySelector('#hMode [data-hm="inc"][aria-pressed=
 const popis = () => { const t = 'Video návod: ' + MENO[navod()]; pq.querySelector('em').firstChild.data = t; pq.setAttribute('aria-label', t); };
 if (P.n === 'hypoteka') { document.querySelector('#hMode')?.addEventListener('click', () => setTimeout(popis)); popis(); }
 pq.addEventListener('click', () => video(navod()));
-const NAD = {poistenie: 'Poistenie online', hypoteka: 'Hypotéka', investicie: 'Investície', 'poistna-udalost': 'Čo sa stalo?', vypoved: 'Výpoveď poistenia'}[f];
+const NAD = {poistenie: 'Poistenie online', hypoteka: 'Hypotéka', investicie: 'Investície', 'poistna-udalost': 'Nahlásiť poistnú udalosť', vypoved: 'Výpoveď poistenia'}[f];
 const najdi = () => { const w = document.createTreeWalker(document.querySelector('main') || document.body, 4), r = document.createRange(); let m = null;
   while (w.nextNode()) { const n = w.currentNode; if (n.textContent.trim() !== NAD || n.parentElement.closest('header,footer,dialog,#pq,script')) continue; r.selectNodeContents(n); const b = r.getBoundingClientRect(); if (b.width > 20 && b.height > 14 && (!m || b.height > m.b.height)) m = {b, n}; } return m; };
 const umiestni = () => { const m = najdi(); document.querySelectorAll('.pnx').forEach(e => e.classList.remove('pnx')); if (!m) { pq.hidden = true; return; } pq.hidden = false;
   pq.style.left = Math.min(m.b.right + scrollX + 3, document.documentElement.clientWidth - 44) + 'px'; pq.style.top = m.b.top + scrollY + m.b.height / 2 - 21 + 'px';
   const a = m.n.parentElement.closest('.ph a,.ph span,.ph button'); if (a && innerWidth < 701) a.classList.add('pnx'); };
 const otaznik = duha => { if (!pq.isConnected) document.body.append(pq); umiestni(); if (duha && !RM) { pq.classList.add('duha'); setTimeout(() => pq.classList.remove('duha'), 2000); } };
-new ResizeObserver(() => pq.isConnected && umiestni()).observe(document.body); addEventListener('resize', () => pq.isConnected && umiestni()); document.fonts?.ready.then(() => pq.isConnected && umiestni());
+new ResizeObserver(() => pq.isConnected && umiestni()).observe(document.body); addEventListener('resize', () => pq.isConnected && umiestni()); [300, 900, 2000].forEach(t => setTimeout(() => pq.isConnected && umiestni(), t));   // stránka sa pri načítaní ešte posúva document.fonts?.ready.then(() => pq.isConnected && umiestni());
 
 /* ---- príchod ---- */
 const pnw = el('div', 'pnw'), pn = el('div', 'pn'), pb = el('div', 'pb'); pnw.append(pn); pb.setAttribute('role', 'status');
