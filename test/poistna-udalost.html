@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>/* web sa presťahoval z GitHubu, odkazy s kódom poradcu fungujú ďalej */if(location.hostname==='rasto1973-34.github.io')location.replace('https://vsgonline.pages.dev/test/'+location.pathname.split('/').pop()+location.search+location.hash)</script>
 <script>try{var t=localStorage.getItem('vsgTema');if(t!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
-<script src="paleta.js?v=202612311730k"></script>
+<script src="paleta.js?v=202701011514k"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg?v=202612272321" type="image/svg+xml">
 <title>TESTOVACIA – Nahlásiť poistnú udalosť</title>
@@ -19,7 +19,7 @@
 <meta name="description" content="Kam volať a kde nahlásiť škodu – auto, domácnosť aj cestovné poistenie. Kontakty na poisťovne na jednom mieste.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612311730k">
+<link rel="stylesheet" href="style.css?v=202701011514k">
 </head>
 <body data-page="pu">
 <div id="hdr"></div>
@@ -44,8 +44,8 @@
 </div>
 
 <div id="ftr"></div>
-<script src="../poradcovia.js?v=202612311730k"></script>
-<script src="common.js?v=202612311730k"></script>
+<script src="../poradcovia.js?v=202701011514k"></script>
+<script src="common.js?v=202701011514k"></script>
 <script>
 /* kontakty overené na oficiálnych weboch poisťovní 19. 12. 2026 – pred zmenou vždy overiť */
 /* b = tlačidlo: l popis, t telefón alebo u odkaz, s doplnok; prvé tlačidlo je hlavné */
@@ -87,7 +87,7 @@ const P = {
 const V112 = t => `${t} <a href="tel:112">112</a>.`;
 const TY = [['auto','PZP | Havarijné poistenie','nehoda, škoda, odťah','<path d="M3 16.500v-3.200l1.600-.8L6.300 8a1.800 1.800 0 0 1 1.700-1.200h8A1.800 1.800 0 0 1 17.700 8l1.700 4.500 1.600.8v3.200z"/><path d="M4.600 12.500h14.800M5.500 16.500v2M18.500 16.500v2M6.800 14.600h.1M17.100 14.600h.1"/>','Auto',V112('<b>Zranil sa niekto?</b> Najprv volajte')],
             ['dom','Dom | Byt | Domácnosť','voda, požiar, krádež','<path d="M3.500 11.500L12 4l8.500 7.500"/><path d="M5.800 9.800V20h12.400V9.800"/><path d="M10 20v-5.500h4V20"/>','Domov',V112('<b>Horí alebo je niekto v ohrození?</b> Najprv volajte')],
-            ['cp','Cestovné poistenie','lekár, batožina','<path d="M21 3L10.500 13.500M21 3l-6.500 18-4-7.500L3 9.500z"/>','Cestovanie',V112('<b>Ide o život?</b> Najprv volajte miestnu záchranku, v Európskej únii')]];
+            ['cp','Cestovné poistenie','lekár, batožina','<path transform="rotate(-45 12 12)" d="M16 10h4a2 2 0 0 1 0 4h-4l-4 7H9l2-7H7l-2 2H2l2-4-2-4h3l2 2h4L9 3h3z"/>','Cestovanie',V112('<b>Ide o život?</b> Najprv volajte miestnu záchranku, v Európskej únii')]];
 const $ = id => document.getElementById(id), esc = VSG.esc;
 const tel = v => 'tel:' + v.replace(/[^\d+]/g, '');
 const WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zM16.5 14.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>';
@@ -148,6 +148,6 @@ addEventListener('afterprint', () => { document.getElementById('prr')?.remove();
 { const q = new URLSearchParams(location.search).get('k'), h = location.hash.slice(1).split('-'), t = TY.some(x => x[0] === h[0]) ? h.shift() : ''; cur = P[h[0]] ? h[0] : P[q] ? q : ''; if (t) druh(t); setTimeout(() => { if (typ) { arr(); stred(cur); } }, 400); }
 </script>
 <script>VSG.callBar(document.getElementById('puCall')); VSG.svcShare(document.getElementById('puSh'));</script>
-<script src="pomocnik.js?v=202612311730k"></script>
+<script src="pomocnik.js?v=202701011514k"></script>
 </body>
 </html>
